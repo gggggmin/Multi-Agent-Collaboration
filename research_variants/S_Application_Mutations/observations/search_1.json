@@ -1,0 +1,59 @@
+{
+  "job": {
+    "id": "search_1",
+    "family": "search",
+    "i": 1,
+    "split": "development",
+    "floor": 71,
+    "term": "Toaster",
+    "products": [
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ]
+  },
+  "control": {
+    "nonempty": true,
+    "all_prices": true,
+    "unique_links": true,
+    "query_heading": true,
+    "all_titles_relevant": true,
+    "first_link_matches": true,
+    "first_price_matches": true
+  },
+  "mutants": {
+    "search-empty": {
+      "nonempty": false,
+      "all_prices": false,
+      "unique_links": true,
+      "query_heading": true,
+      "all_titles_relevant": false,
+      "first_link_matches": false,
+      "first_price_matches": false
+    },
+    "search-mismatch": {
+      "nonempty": true,
+      "all_prices": true,
+      "unique_links": true,
+      "query_heading": true,
+      "all_titles_relevant": false,
+      "first_link_matches": false,
+      "first_price_matches": true
+    }
+  },
+  "restoration": {
+    "nonempty": true,
+    "all_prices": true,
+    "unique_links": true,
+    "query_heading": true,
+    "all_titles_relevant": true,
+    "first_link_matches": true,
+    "first_price_matches": true
+  },
+  "chromium": "145.0.7632.6"
+}

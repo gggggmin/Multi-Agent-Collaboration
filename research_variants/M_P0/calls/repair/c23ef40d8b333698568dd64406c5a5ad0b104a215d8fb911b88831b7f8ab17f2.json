@@ -1,0 +1,57 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair both Playwright checks for a local Spree demo storefront. Return only JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"...\"}]} with exactly two checks in required order. Use Playwright CSS including :has, :has-text or :text-is as needed. Optional zero-based index. Select exactly the intended field. Other products may move or have identical quantities or prices. Do not relax assertions. Money expected is decimal USD string without $, quantity is a text string, enabled is boolean. Scope is main except quantity uses [role=\"dialog\"]. Inventory rows: tag.classes, visible text or product href or aria-label, parent, grandparent. Do not return executable code."
+      },
+      {
+        "role": "user",
+        "content": "{\"route\": \"/products?q=Digital\", \"family\": \"search\", \"broken\": [{\"selector\": \"main .retired-heading\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"Search results for \\\"Digital\\\"\"}, {\"selector\": \"main a[href^=\\\"/us/en/products/digital-air-fryer-4l\\\"]:has(h3) h3\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"Digital Air Fryer 4.2L\"}], \"inventory\": [[\"h1.text-3xl.font-bold.text-gray-900\", \"Search results for \\\"Digital\\\"\", \"div.mb-8\", \"div.container.mx-auto.px-4\"], [\"button.inline-flex.shrink-0.items-center\", \"Color\", \"div.flex.items-center.gap-3\", \"div.hidden.items-center.justify-between\"], [\"button.inline-flex.shrink-0.items-center\", \"Price\", \"div.flex.items-center.gap-3\", \"div.hidden.items-center.justify-between\"], [\"button.inline-flex.shrink-0.items-center\", \"Availability\", \"div.flex.items-center.gap-3\", \"div.hidden.items-center.justify-between\"], [\"button.inline-flex.shrink-0.items-center\", \"Sort\", \"div.flex.items-center.gap-3\", \"div.hidden.items-center.justify-between\"], [\"a.group.block\", \"/us/en/products/digital-air-fryer-4l\", \"div.grid.grid-cols-2.gap-6\", \"div.container.mx-auto.px-4\"], [\"h3.text-sm.font-medium.text-gray-900\", \"Digital Air Fryer 4.2L\", \"div.p-4\", \"a.group.block\"], [\"a.group.block\", \"/us/en/products/digital-air-fryer-6l\", \"div.grid.grid-cols-2.gap-6\", \"div.container.mx-auto.px-4\"], [\"h3.text-sm.font-medium.text-gray-900\", \"Digital Air Fryer 6.2L\", \"div.p-4\", \"a.group.block\"]], \"target\": \"Digital Air Fryer 4.2L\", \"target_slug\": \"digital-air-fryer-4l\", \"requirements\": [{\"field\": \"search heading\", \"read\": \"text\", \"expected\": \"Search results for \\\"Digital\\\"\"}, {\"field\": \"target card title\", \"read\": \"text\", \"expected\": \"Digital Air Fryer 4.2L\"}]}"
+      }
+    ]
+  },
+  "request_id": "d130be77-42c3-42ce-8834-656e077c9b2e",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"main h1.text-3xl.font-bold.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Search results for \\\"Digital\\\"\"},{\"selector\":\"main a.group.block[href^=\\\"/us/en/products/digital-air-fryer-4l\\\"] h3.text-sm.font-medium.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Digital Air Fryer 4.2L\"}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "main h1.text-3xl.font-bold.text-gray-900",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Search results for \"Digital\""
+      },
+      {
+        "selector": "main a.group.block[href^=\"/us/en/products/digital-air-fryer-4l\"] h3.text-sm.font-medium.text-gray-900",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Digital Air Fryer 4.2L"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 734,
+    "total_tokens": 832,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 734
+  }
+}

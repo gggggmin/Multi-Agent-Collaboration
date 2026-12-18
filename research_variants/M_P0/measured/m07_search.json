@@ -1,0 +1,71 @@
+{
+  "id": "m07_search",
+  "request_id": "f6321817-83c9-4d2f-8877-d4d33a2cef9d",
+  "clean": true,
+  "bound": true,
+  "gate": true,
+  "independent": "supported",
+  "probes": {
+    "gate": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "Search results for \"Cordless\" Plus",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "Cordless Stick Vacuum 25V Plus",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "gate",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      }
+    ],
+    "heldout": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "Updated Search results for \"Cordless\"",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "Updated Cordless Stick Vacuum 25V",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "end",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      },
+      {
+        "mode": "move",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      },
+      {
+        "mode": "format",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      }
+    ]
+  },
+  "browser": "145.0.7632.6"
+}

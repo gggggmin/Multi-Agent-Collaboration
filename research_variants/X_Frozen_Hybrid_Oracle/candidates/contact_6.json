@@ -1,0 +1,442 @@
+{
+  "job": {
+    "id": "contact_6",
+    "family": "contact",
+    "i": 6,
+    "split": "holdout",
+    "product": [
+      "drip-coffee-maker",
+      "Drip Coffee Maker 1.5L"
+    ]
+  },
+  "initial": [
+    {
+      "left": [
+        "field",
+        "b",
+        "email"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "email"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "first"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "first"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "last"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "last"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "street"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "street"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "apt"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "apt"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "city"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "city"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "zip"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "zip"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "phone"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "phone"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "country"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "country"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_rate"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "selected_rate"
+      ]
+    }
+  ],
+  "generic": [
+    {
+      "left": [
+        "field",
+        "b",
+        "email"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "email"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "first"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "first"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "last"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "last"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "street"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "street"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "apt"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "apt"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "city"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "city"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "zip"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "zip"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "phone"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "phone"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "country"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "country"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_rate"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "selected_rate"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_cost"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "selected_cost"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_count"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "selected_count"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "subtotal"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "shipping"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "shipping"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "tax"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "tax"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "discount"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "discount"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "total"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "email"
+      ],
+      "op": "ne",
+      "right": [
+        "field",
+        "a",
+        "email"
+      ]
+    }
+  ],
+  "cost": {
+    "initial": {
+      "id": "67566cd6-975b-4d67-826c-55e7a68aa4d2",
+      "tokens": 2722
+    },
+    "generic": {
+      "id": "4d8e8e52-676b-441c-8e80-beed486e772d",
+      "tokens": 3042
+    }
+  }
+}

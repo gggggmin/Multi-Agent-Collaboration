@@ -1,0 +1,236 @@
+{
+  "job": {
+    "id": "handoff_1",
+    "family": "handoff",
+    "split": "development",
+    "category": "kitchen/blenders",
+    "products": [
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ]
+    ],
+    "index": 1
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "Personal Blender 600ml",
+          "qty": 2,
+          "price": 4999
+        },
+        {
+          "id": "2-Slice Toaster",
+          "qty": 1,
+          "price": 3999
+        }
+      ],
+      "subtotal": 13997,
+      "total": 13997
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "Personal Blender 600ml",
+          "qty": 2,
+          "amount": 9998
+        },
+        {
+          "id": "2-Slice Toaster",
+          "qty": 1,
+          "amount": 3999
+        }
+      ],
+      "subtotal": 13997,
+      "total": 13997,
+      "discount": 0
+    },
+    "input": {}
+  },
+  "benign": {
+    "w-valid-checkout-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "price": 4999
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "price": 3999
+          }
+        ],
+        "subtotal": 13997,
+        "total": 13997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "amount": 9998
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "amount": 3999
+          }
+        ],
+        "subtotal": 13997,
+        "total": 13997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-valid-checkout-reorder": {
+      "a": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "price": 4999
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "price": 3999
+          }
+        ],
+        "subtotal": 13997,
+        "total": 13997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "amount": 3999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "amount": 9998
+          }
+        ],
+        "subtotal": 13997,
+        "total": 13997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-discount": {
+      "a": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "price": 4999
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "price": 3999
+          }
+        ],
+        "subtotal": 13997,
+        "total": 13997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "amount": 9998
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "amount": 3999
+          }
+        ],
+        "subtotal": 13997,
+        "total": 13272,
+        "discount": -725
+      },
+      "input": {}
+    }
+  },
+  "faults": {
+    "summary-double-total": {
+      "a": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "price": 4999
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "price": 3999
+          }
+        ],
+        "subtotal": 13997,
+        "total": 13997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "amount": 9998
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "amount": 3999
+          }
+        ],
+        "subtotal": 13997,
+        "total": 15120,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "summary-missing-row": {
+      "a": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "price": 4999
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "price": 3999
+          }
+        ],
+        "subtotal": 13997,
+        "total": 13997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "amount": 3999
+          }
+        ],
+        "subtotal": 13997,
+        "total": 13997,
+        "discount": 0
+      },
+      "input": {}
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

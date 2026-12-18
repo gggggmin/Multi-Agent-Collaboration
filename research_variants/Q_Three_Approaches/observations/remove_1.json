@@ -1,0 +1,53 @@
+{
+  "before": {
+    "target_qty": 1,
+    "other_qty": 1,
+    "target_present": true,
+    "other_present": true,
+    "subtotal": 107998,
+    "total": 107998
+  },
+  "after": {
+    "target_qty": 0,
+    "other_qty": 1,
+    "target_present": false,
+    "other_present": true,
+    "subtotal": 87999,
+    "total": 87999
+  },
+  "oracle": {
+    "target_qty": 0,
+    "other_qty": 1,
+    "target_present": false,
+    "other_present": true,
+    "subtotal": 87999,
+    "total": 87999
+  },
+  "inputs": {
+    "target": "High Speed Blender 2.0L",
+    "other": "Automatic Espresso Machine",
+    "target_unit_cents": 19999,
+    "other_unit_cents": 87999,
+    "target_start_qty": 1,
+    "other_start_qty": 1
+  },
+  "job": {
+    "id": "remove_1",
+    "family": "remove",
+    "target": [
+      "high-speed-blender",
+      "High Speed Blender 2.0L",
+      "Blender"
+    ],
+    "other": [
+      "automatic-espresso-machine",
+      "Automatic Espresso Machine",
+      "Espresso"
+    ],
+    "split": "development",
+    "index": 1
+  },
+  "chromium": "145.0.7632.6",
+  "url": "http://127.0.0.1:3001/us/en/cart",
+  "mismatches": {}
+}

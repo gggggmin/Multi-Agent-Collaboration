@@ -1,0 +1,21 @@
+{
+  "id": "x20_page3",
+  "hash": "3de2d8ff48fb261663058b29a42097ce39dcd7cb817f06c0ab976346eeaa18e5",
+  "request_id": "4400cee5-9984-4596-87dd-ff2857090930",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main .cart-line:nth-child(2) .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "449.99"
+    },
+    {
+      "selector": "main .cart-line:nth-child(2) .count",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 652
+}

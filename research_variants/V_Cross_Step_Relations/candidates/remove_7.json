@@ -1,0 +1,613 @@
+{
+  "job": {
+    "id": "remove_7",
+    "family": "remove",
+    "i": 7,
+    "split": "holdout",
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ]
+  },
+  "initial": [
+    {
+      "left": [
+        "rows",
+        "mid",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "rows",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "rows",
+        "after",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "rows",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "rows",
+        "reload",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "rows",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "subtotal",
+        "after"
+      ],
+      "op": "eq",
+      "right": [
+        "value_sum",
+        "after",
+        "all"
+      ]
+    },
+    {
+      "left": [
+        "total",
+        "after"
+      ],
+      "op": "eq",
+      "right": [
+        "subtotal",
+        "after"
+      ]
+    },
+    {
+      "left": [
+        "subtotal",
+        "reload"
+      ],
+      "op": "eq",
+      "right": [
+        "subtotal",
+        "after"
+      ]
+    }
+  ],
+  "generic": [
+    {
+      "left": [
+        "rows",
+        "mid",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "rows",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "rows",
+        "after",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "rows",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "rows",
+        "reload",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "rows",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "subtotal",
+        "after"
+      ],
+      "op": "eq",
+      "right": [
+        "value_sum",
+        "after",
+        "all"
+      ]
+    },
+    {
+      "left": [
+        "total",
+        "after"
+      ],
+      "op": "eq",
+      "right": [
+        "subtotal",
+        "after"
+      ]
+    },
+    {
+      "left": [
+        "subtotal",
+        "reload"
+      ],
+      "op": "eq",
+      "right": [
+        "subtotal",
+        "after"
+      ]
+    },
+    {
+      "left": [
+        "keys",
+        "mid",
+        "target"
+      ],
+      "op": "eq",
+      "right": [
+        "keys",
+        "after",
+        "target"
+      ]
+    },
+    {
+      "left": [
+        "keys",
+        "after",
+        "target"
+      ],
+      "op": "eq",
+      "right": [
+        "keys",
+        "reload",
+        "target"
+      ]
+    },
+    {
+      "left": [
+        "qty_sum",
+        "mid",
+        "target"
+      ],
+      "op": "eq",
+      "right": [
+        "qty_sum",
+        "after",
+        "target"
+      ]
+    },
+    {
+      "left": [
+        "qty_sum",
+        "after",
+        "target"
+      ],
+      "op": "eq",
+      "right": [
+        "qty_sum",
+        "reload",
+        "target"
+      ]
+    },
+    {
+      "left": [
+        "value_sum",
+        "mid",
+        "target"
+      ],
+      "op": "eq",
+      "right": [
+        "value_sum",
+        "after",
+        "target"
+      ]
+    },
+    {
+      "left": [
+        "value_sum",
+        "after",
+        "target"
+      ],
+      "op": "eq",
+      "right": [
+        "value_sum",
+        "reload",
+        "target"
+      ]
+    },
+    {
+      "left": [
+        "subtotal",
+        "mid"
+      ],
+      "op": "eq",
+      "right": [
+        "value_sum",
+        "mid",
+        "all"
+      ]
+    },
+    {
+      "left": [
+        "total",
+        "mid"
+      ],
+      "op": "eq",
+      "right": [
+        "subtotal",
+        "mid"
+      ]
+    },
+    {
+      "left": [
+        "subtotal",
+        "reload"
+      ],
+      "op": "eq",
+      "right": [
+        "value_sum",
+        "reload",
+        "all"
+      ]
+    },
+    {
+      "left": [
+        "total",
+        "reload"
+      ],
+      "op": "eq",
+      "right": [
+        "subtotal",
+        "reload"
+      ]
+    },
+    {
+      "left": [
+        "qty_sum",
+        "after",
+        "all"
+      ],
+      "op": "eq",
+      "right": [
+        "qty_sum",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "value_sum",
+        "after",
+        "all"
+      ],
+      "op": "eq",
+      "right": [
+        "value_sum",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "qty_sum",
+        "reload",
+        "all"
+      ],
+      "op": "eq",
+      "right": [
+        "qty_sum",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "value_sum",
+        "reload",
+        "all"
+      ],
+      "op": "eq",
+      "right": [
+        "value_sum",
+        "before",
+        "other"
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "left": [
+        "rows",
+        "mid",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "rows",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "rows",
+        "after",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "rows",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "rows",
+        "reload",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "rows",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "subtotal",
+        "after"
+      ],
+      "op": "eq",
+      "right": [
+        "value_sum",
+        "after",
+        "all"
+      ]
+    },
+    {
+      "left": [
+        "total",
+        "after"
+      ],
+      "op": "eq",
+      "right": [
+        "subtotal",
+        "after"
+      ]
+    },
+    {
+      "left": [
+        "subtotal",
+        "reload"
+      ],
+      "op": "eq",
+      "right": [
+        "subtotal",
+        "after"
+      ]
+    },
+    {
+      "left": [
+        "total",
+        "mid"
+      ],
+      "op": "eq",
+      "right": [
+        "subtotal",
+        "mid"
+      ]
+    },
+    {
+      "left": [
+        "total",
+        "reload"
+      ],
+      "op": "eq",
+      "right": [
+        "subtotal",
+        "reload"
+      ]
+    },
+    {
+      "left": [
+        "subtotal",
+        "mid"
+      ],
+      "op": "eq",
+      "right": [
+        "value_sum",
+        "mid",
+        "all"
+      ]
+    },
+    {
+      "left": [
+        "subtotal",
+        "reload"
+      ],
+      "op": "eq",
+      "right": [
+        "value_sum",
+        "reload",
+        "all"
+      ]
+    },
+    {
+      "left": [
+        "qty_sum",
+        "mid",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "qty_sum",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "qty_sum",
+        "after",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "qty_sum",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "qty_sum",
+        "reload",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "qty_sum",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "value_sum",
+        "mid",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "value_sum",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "value_sum",
+        "after",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "value_sum",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "value_sum",
+        "reload",
+        "other"
+      ],
+      "op": "eq",
+      "right": [
+        "value_sum",
+        "before",
+        "other"
+      ]
+    },
+    {
+      "left": [
+        "keys",
+        "mid",
+        "target"
+      ],
+      "op": "eq",
+      "right": [
+        "keys",
+        "after",
+        "target"
+      ]
+    },
+    {
+      "left": [
+        "keys",
+        "reload",
+        "target"
+      ],
+      "op": "eq",
+      "right": [
+        "keys",
+        "after",
+        "target"
+      ]
+    },
+    {
+      "left": [
+        "qty_sum",
+        "mid",
+        "target"
+      ],
+      "op": "eq",
+      "right": [
+        "qty_sum",
+        "after",
+        "target"
+      ]
+    },
+    {
+      "left": [
+        "qty_sum",
+        "reload",
+        "target"
+      ],
+      "op": "eq",
+      "right": [
+        "qty_sum",
+        "after",
+        "target"
+      ]
+    }
+  ],
+  "costs": {
+    "initial": {
+      "id": "35fa618e-e101-4c5f-a950-38244c87703e",
+      "tokens": 1652
+    },
+    "generic": {
+      "id": "ce503514-574d-49b3-8cd8-21ff7eb16af4",
+      "tokens": 1988
+    },
+    "feedback": {
+      "id": "a02561a7-32cb-4937-ac61-69ba217e375c",
+      "tokens": 4066
+    }
+  }
+}

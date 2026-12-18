@@ -1,0 +1,176 @@
+{
+  "id": "x33_drawer3",
+  "block": 16,
+  "family": "drawer3",
+  "level": 4,
+  "product": {
+    "name": "Steam Generator Iron",
+    "slug": "steam-generator-iron",
+    "price": "$249.99"
+  },
+  "items": [
+    "pedestal-fan",
+    "steam-generator-iron",
+    "digital-air-fryer-4l"
+  ],
+  "route": "/products/digital-air-fryer-4l",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/steam-generator-iron\"]) div.text-sm.font-medium span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "249.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/steam-generator-iron\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/steam-generator-iron\"])",
+  "broken": [
+    {
+      "selector": "[data-sku=\"pedestal-fan\"] .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02"
+    },
+    {
+      "selector": "[data-sku=\"digital-air-fryer-4l\"] .quantity",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5"
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "button",
+      "group/button.inline-flex",
+      "Close cart"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/pedestal-fan"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/pedestal-fan"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Pedestal Fan 40cm"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$59.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/steam-generator-iron"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/steam-generator-iron"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Steam Generator Iron"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$249.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/digital-air-fryer-4l"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/digital-air-fryer-4l"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Digital Air Fryer 4.2L"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$119.99"
+    ],
+    [
+      "span",
+      "",
+      "$429.97"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

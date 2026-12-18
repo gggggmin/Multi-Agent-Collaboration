@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "返回 JSON {\"issues\":[{\"severity\":\"error\",\"type\":\"consistency\",\"message\":\"具体问题\"}]}。只检核规格明示的主要业务结果。遗漏、引用错误、虚构或错误预期为 error，非必需细节记 warning。type 用 consistency、coverage、reference、hallucination。完全合格时 issues 为空。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"拒绝无效优惠码\", \"pre\": \"游客结算页中有两款商品，无优惠，已知优惠码不存在\", \"step\": \"输入该优惠码并尝试应用\", \"expected\": \"显示优惠码无效，输入框呈现错误状态。优惠码未被应用，无优惠行，小计和结算合计保持不变。\"}], \"fixture\": {\"target\": \"Drip Coffee Maker 1.5L\", \"other\": \"Personal Blender 600ml\", \"invalid_coupon\": \"RESEARCH-INVALID-613758-6\"}, \"case\": {\"pre\": \"游客结算页中有两款商品：Drip Coffee Maker 1.5L 和 Personal Blender 600ml，当前无优惠，已知优惠码 RESEARCH-INVALID-613758-6 不存在。\", \"step\": \"在优惠码输入框输入 RESEARCH-INVALID-613758-6，并点击应用优惠码。\", \"expected\": \"显示优惠码无效提示，输入框呈现错误状态；优惠码未被应用，页面无优惠行，小计和结算合计保持不变。\", \"requirement_refs\": [\"拒绝无效优惠码\"]}}"
+      }
+    ]
+  },
+  "request_id": "b686857a-b6c5-44d3-a112-d8c2d05a84de",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[]}",
+  "result": {
+    "issues": []
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 347,
+    "total_tokens": 352,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 347
+  }
+}

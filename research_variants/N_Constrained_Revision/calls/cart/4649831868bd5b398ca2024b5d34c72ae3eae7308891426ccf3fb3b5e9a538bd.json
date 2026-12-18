@@ -1,0 +1,57 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair a test of one designated product in a three-product shopping cart. The flat list is [tag,first two classes,label or product link or text]. The additional structure lists each visible element with its ancestors, nearest parent first. Use this evidence to bind each requested field to the correct product row. A crossed-out price is not the current price. Other products can change positions or have the same quantity. Return JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"decimal USD string\"},{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"quantity string\"}]}. Use Playwright CSS only, optional zero-based index. Scope is main on page3 and [role=\"dialog\"] on drawer3. No Python or JS."
+      },
+      {
+        "role": "user",
+        "content": "{\"family\": \"page3\", \"target\": \"High Speed Blender 2.0L\", \"slug\": \"high-speed-blender\", \"price\": \"199.99\", \"quantity\": \"1\", \"broken\": [{\"selector\": \"main div.flex p\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"0.02\", \"index\": 0}, {\"selector\": \"main div.flex span\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"5\", \"index\": 0}], \"inventory\": [[\"h3\", \"text-lg.font-medium\", \"Digital Air Fryer 4.2L\"], [\"p\", \"mt-2.text-lg\", \"$119.99\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"button\", \"group/button.inline-flex\", \"Remove Digital Air Fryer 4.2L\"], [\"h3\", \"text-lg.font-medium\", \"Bagless Upright Vacuum\"], [\"p\", \"mt-2.text-lg\", \"$150.00\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"button\", \"group/button.inline-flex\", \"Remove Bagless Upright Vacuum\"], [\"h3\", \"text-lg.font-medium\", \"High Speed Blender 2.0L\"], [\"p\", \"mt-2.text-lg\", \"$199.99\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"button\", \"group/button.inline-flex\", \"Remove High Speed Blender 2.0L\"]], \"hierarchy\": [[\"h3\", \"text-lg font-medium text-gray-900 truncate\", \"Digital Air Fryer 4.2L\", [[\"div\", \"flex-1 min-w-0\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"], [\"div\", \"grid grid-cols-1 gap-8\"]]], [\"p\", \"mt-2 text-lg font-semibold text-gray-900\", \"$119.99\", [[\"div\", \"flex-1 min-w-0\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"], [\"div\", \"grid grid-cols-1 gap-8\"]]], [\"button\", \"inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all\", \"Decrease quantity\", [[\"div\", \"flex items-center border border-gray-300 rounded-lg\"], [\"div\", \"flex flex-col items-end gap-2\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"]]], [\"span\", \"px-3 py-2 text-sm font-medium text-center tabular-nums\", \"1\", [[\"div\", \"flex items-center border border-gray-300 rounded-lg\"], [\"div\", \"flex flex-col items-end gap-2\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"]]], [\"button\", \"inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all\", \"Increase quantity\", [[\"div\", \"flex items-center border border-gray-300 rounded-lg\"], [\"div\", \"flex flex-col items-end gap-2\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"]]], [\"button\", \"inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap cursor-pointer transition-all outline-none\", \"Remove Digital Air Fryer 4.2L\", [[\"div\", \"flex flex-col items-end gap-2\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"], [\"div\", \"grid grid-cols-1 gap-8\"]]], [\"h3\", \"text-lg font-medium text-gray-900 truncate\", \"Bagless Upright Vacuum\", [[\"div\", \"flex-1 min-w-0\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"], [\"div\", \"grid grid-cols-1 gap-8\"]]], [\"p\", \"mt-2 text-lg font-semibold text-gray-900\", \"$150.00\", [[\"div\", \"flex-1 min-w-0\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"], [\"div\", \"grid grid-cols-1 gap-8\"]]], [\"button\", \"inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all\", \"Decrease quantity\", [[\"div\", \"flex items-center border border-gray-300 rounded-lg\"], [\"div\", \"flex flex-col items-end gap-2\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"]]], [\"span\", \"px-3 py-2 text-sm font-medium text-center tabular-nums\", \"1\", [[\"div\", \"flex items-center border border-gray-300 rounded-lg\"], [\"div\", \"flex flex-col items-end gap-2\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"]]], [\"button\", \"inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all\", \"Increase quantity\", [[\"div\", \"flex items-center border border-gray-300 rounded-lg\"], [\"div\", \"flex flex-col items-end gap-2\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"]]], [\"button\", \"inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap cursor-pointer transition-all outline-none\", \"Remove Bagless Upright Vacuum\", [[\"div\", \"flex flex-col items-end gap-2\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"], [\"div\", \"grid grid-cols-1 gap-8\"]]], [\"h3\", \"text-lg font-medium text-gray-900 truncate\", \"High Speed Blender 2.0L\", [[\"div\", \"flex-1 min-w-0\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"], [\"div\", \"grid grid-cols-1 gap-8\"]]], [\"p\", \"mt-2 text-lg font-semibold text-gray-900\", \"$199.99\", [[\"div\", \"flex-1 min-w-0\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"], [\"div\", \"grid grid-cols-1 gap-8\"]]], [\"button\", \"inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all\", \"Decrease quantity\", [[\"div\", \"flex items-center border border-gray-300 rounded-lg\"], [\"div\", \"flex flex-col items-end gap-2\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"]]], [\"span\", \"px-3 py-2 text-sm font-medium text-center tabular-nums\", \"1\", [[\"div\", \"flex items-center border border-gray-300 rounded-lg\"], [\"div\", \"flex flex-col items-end gap-2\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"]]], [\"button\", \"inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all\", \"Increase quantity\", [[\"div\", \"flex items-center border border-gray-300 rounded-lg\"], [\"div\", \"flex flex-col items-end gap-2\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"]]], [\"button\", \"inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap cursor-pointer transition-all outline-none\", \"Remove High Speed Blender 2.0L\", [[\"div\", \"flex flex-col items-end gap-2\"], [\"div\", \"p-6 flex gap-6\"], [\"div\", \"bg-white rounded-xl border border-gray-200 divide-y\"], [\"div\", \"\"], [\"div\", \"grid grid-cols-1 gap-8\"]]]]}"
+      }
+    ]
+  },
+  "request_id": "d050170b-d019-4287-99b6-ae2f160bf99e",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"main div.grid > div:nth-of-type(3) p.mt-2.text-lg\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"199.99\"},{\"selector\":\"main div.grid > div:nth-of-type(3) span.px-3.py-2\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"1\"}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "main div.grid > div:nth-of-type(3) p.mt-2.text-lg",
+        "read": "money",
+        "assert": "exact",
+        "expected": "199.99"
+      },
+      {
+        "selector": "main div.grid > div:nth-of-type(3) span.px-3.py-2",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 80,
+    "prompt_tokens": 2362,
+    "total_tokens": 2442,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2362
+  }
+}

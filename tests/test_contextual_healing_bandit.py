@@ -1,5 +1,6 @@
 import numpy as np
 
+from framework.rl.budgeted_healing import repair_batch
 from framework.rl.contextual_healing_bandit import (
     ContextualHealingBandit,
     HealingContextEncoder,
@@ -56,3 +57,29 @@ def test_reward_penalizes_high_cost_and_regressions():
 
     assert low_cost > high_cost
     assert low_cost > regression
+
+
+def test_budget_charges_regression_failure_and_keeps_local_rule_result():
+    tasks = [
+        {"diagnosis": {"category": "locator"}, "source": "locator"},
+        {"diagnosis": {"category": "syntax"}, "source": "syntax"},
+        {"diagnosis": {"category": "import"}, "source": "import"},
+    ]
+    attempts = []
+
+    def evaluate(task, strategy):
+        attempts.append((task["source"], strategy))
+        return {
+            "target_passed": True,
+            "contract_preserved": True,
+            "regression_passed": strategy == "rule_locator",
+        }
+
+    for policy in ("fifo", "budgeted_linucb"):
+        attempts.clear()
+        run = repair_batch(tasks, evaluate, 1, policy=policy)
+        assert attempts[0] == ("locator", "rule_locator")
+        assert len(attempts) == 2
+        assert attempts[1][1] == "llm_rewrite"
+        assert run["llm_calls"] == 1
+        assert run["valid_repairs"] == 1

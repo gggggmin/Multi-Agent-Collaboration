@@ -1,0 +1,53 @@
+{
+  "before": {
+    "target_qty": 1,
+    "other_qty": 1,
+    "target_present": true,
+    "other_present": true,
+    "subtotal": 23999,
+    "total": 23999
+  },
+  "after": {
+    "target_qty": 2,
+    "other_qty": 1,
+    "target_present": true,
+    "other_present": true,
+    "subtotal": 38999,
+    "total": 38999
+  },
+  "oracle": {
+    "target_qty": 2,
+    "other_qty": 1,
+    "target_present": true,
+    "other_present": true,
+    "subtotal": 38999,
+    "total": 38999
+  },
+  "inputs": {
+    "target": "Bagless Upright Vacuum",
+    "other": "Drip Coffee Maker 1.5L",
+    "target_unit_cents": 15000,
+    "other_unit_cents": 8999,
+    "target_start_qty": 1,
+    "other_start_qty": 1
+  },
+  "job": {
+    "id": "increase_4",
+    "family": "increase",
+    "target": [
+      "bagless-upright-vacuum",
+      "Bagless Upright Vacuum",
+      "Vacuum"
+    ],
+    "other": [
+      "drip-coffee-maker",
+      "Drip Coffee Maker 1.5L",
+      "Coffee"
+    ],
+    "split": "heldout",
+    "index": 4
+  },
+  "chromium": "145.0.7632.6",
+  "url": "http://127.0.0.1:3001/us/en/cart",
+  "mismatches": {}
+}

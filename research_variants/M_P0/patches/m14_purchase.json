@@ -1,0 +1,21 @@
+{
+  "id": "m14_purchase",
+  "hash": "9a83ed9e20083ce093daac7965e94ecb3de5ebe02b409f0a6967558047770757",
+  "request_id": "ab8b3961-84fd-4724-91d5-55d68b090a9d",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1:text-is(\"Bagless Upright Vacuum\")",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Bagless Upright Vacuum"
+    },
+    {
+      "selector": "main button:text-is(\"Add to Cart\"):visible",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "tokens": 1229
+}

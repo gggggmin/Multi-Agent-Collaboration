@@ -1,0 +1,52 @@
+{
+  "after": {
+    "error_shown": true,
+    "invalid_control": true,
+    "applied_code": false,
+    "discount_shown": false,
+    "subtotal_cents": 10998,
+    "total_cents": 10998
+  },
+  "oracle": {
+    "error_shown": true,
+    "invalid_control": true,
+    "applied_code": false,
+    "discount_shown": false,
+    "subtotal_cents": 10998,
+    "total_cents": 10998
+  },
+  "refs": {
+    "expected_subtotal": 10998,
+    "unchanged_total": 10998
+  },
+  "source": {
+    "prices": [
+      4499,
+      6499
+    ]
+  },
+  "job": {
+    "id": "invalid_coupon_2",
+    "family": "invalid_coupon",
+    "index": 2,
+    "seed": 412,
+    "split": "holdout",
+    "band": [
+      34,
+      86
+    ],
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-2"
+  },
+  "chromium": "145.0.7632.6",
+  "mismatches": {}
+}

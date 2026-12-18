@@ -1,0 +1,21 @@
+{
+  "id": "m00_quantity",
+  "hash": "9d1a3b53876d5ba024b2478e52538a8cfd83340f7a16e158fd2d21980ece0209",
+  "request_id": "7b4bcd04-a2d2-49d1-bc3f-cb6610e29e5c",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/digital-air-fryer-4l\"]) a.font-medium.text-gray-900.line-clamp-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Digital Air Fryer 4.2L"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/digital-air-fryer-4l\"]) div.flex.items-center.border span.px-3.py-2.text-sm",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 1059
+}

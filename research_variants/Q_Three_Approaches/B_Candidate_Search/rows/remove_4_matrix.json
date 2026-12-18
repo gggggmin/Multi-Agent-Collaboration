@@ -1,0 +1,121 @@
+[
+  {
+    "assertion": {
+      "field": "target_qty",
+      "op": "eq",
+      "value": 0
+    },
+    "coverage": [
+      [
+        "remove_0",
+        "target_not_removed"
+      ],
+      [
+        "remove_1",
+        "target_not_removed"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "other_qty",
+      "op": "eq",
+      "ref": "prior_other_qty"
+    },
+    "coverage": [
+      [
+        "remove_0",
+        "other_quantity_changed"
+      ],
+      [
+        "remove_1",
+        "other_quantity_changed"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "subtotal",
+      "op": "eq",
+      "ref": "remaining_other_total"
+    },
+    "coverage": [
+      [
+        "remove_0",
+        "stale_amounts"
+      ],
+      [
+        "remove_1",
+        "stale_amounts"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "total",
+      "op": "eq",
+      "ref": "remaining_other_total"
+    },
+    "coverage": [
+      [
+        "remove_0",
+        "stale_amounts"
+      ],
+      [
+        "remove_1",
+        "stale_amounts"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "subtotal",
+      "op": "lt",
+      "ref": "unchanged_total"
+    },
+    "coverage": [
+      [
+        "remove_0",
+        "stale_amounts"
+      ],
+      [
+        "remove_1",
+        "stale_amounts"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "total",
+      "op": "lt",
+      "ref": "unchanged_total"
+    },
+    "coverage": [
+      [
+        "remove_0",
+        "stale_amounts"
+      ],
+      [
+        "remove_1",
+        "stale_amounts"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "target_qty",
+      "op": "lt",
+      "ref": "prior_target_qty"
+    },
+    "coverage": [
+      [
+        "remove_0",
+        "target_not_removed"
+      ],
+      [
+        "remove_1",
+        "target_not_removed"
+      ]
+    ]
+  }
+]

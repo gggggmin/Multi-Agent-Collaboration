@@ -1,0 +1,21 @@
+{
+  "id": "m08_purchase",
+  "hash": "c67b5a7423597b43032bb47e45811c39c8d005d154fc55f433bc8f1b06a99d32",
+  "request_id": "4b777042-f3ec-4ebf-a2a3-818a9e6117b9",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1:text-is(\"Pedestal Fan 40cm\")",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Pedestal Fan 40cm"
+    },
+    {
+      "selector": "main button:text-is(\"Add to Cart\"):visible",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "tokens": 1212
+}

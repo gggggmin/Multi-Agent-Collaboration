@@ -1,0 +1,217 @@
+{
+  "job": {
+    "id": "checkout_6",
+    "family": "checkout",
+    "i": 6,
+    "split": "holdout",
+    "floor": 47,
+    "term": "Vacuum",
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ]
+    ]
+  },
+  "control": {
+    "obs": {
+      "item_count": 2,
+      "item_quantity": 2,
+      "line_amount_error": 0,
+      "total_cents": 16998,
+      "subtotal_cents": 16998,
+      "currency": "USD"
+    },
+    "refs": {
+      "expected_items": 2,
+      "expected_quantity": 2,
+      "expected_total": 16998,
+      "sum_of_rendered_lines": 16998,
+      "expected_currency": "USD"
+    },
+    "changes": {
+      "raw_total": "$169.98",
+      "row_order": [
+        "Drip Coffee Maker 1.5L",
+        "Temperature Control Kettle 1.7L"
+      ]
+    }
+  },
+  "benign": {
+    "benign-summary-reorder": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 16998,
+        "subtotal_cents": 16998,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 16998,
+        "sum_of_rendered_lines": 16998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$169.98",
+        "row_order": [
+          "Temperature Control Kettle 1.7L",
+          "Drip Coffee Maker 1.5L"
+        ]
+      }
+    },
+    "benign-summary-format": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 16998,
+        "subtotal_cents": 16998,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 16998,
+        "sum_of_rendered_lines": 16998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "USD 169.98",
+        "row_order": [
+          "Drip Coffee Maker 1.5L",
+          "Temperature Control Kettle 1.7L"
+        ]
+      }
+    }
+  },
+  "faults": {
+    "summary-double-total": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 18121,
+        "subtotal_cents": 16998,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 16998,
+        "sum_of_rendered_lines": 16998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$181.21",
+        "row_order": [
+          "Drip Coffee Maker 1.5L",
+          "Temperature Control Kettle 1.7L"
+        ]
+      }
+    },
+    "summary-crossed-amounts": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 2000,
+        "total_cents": 16998,
+        "subtotal_cents": 16998,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 16998,
+        "sum_of_rendered_lines": 16998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$169.98",
+        "row_order": [
+          "Drip Coffee Maker 1.5L",
+          "Temperature Control Kettle 1.7L"
+        ]
+      }
+    },
+    "summary-subtotal-only": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 16998,
+        "subtotal_cents": 17319,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 16998,
+        "sum_of_rendered_lines": 16998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$169.98",
+        "row_order": [
+          "Drip Coffee Maker 1.5L",
+          "Temperature Control Kettle 1.7L"
+        ]
+      }
+    },
+    "summary-wrong-currency": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 16998,
+        "subtotal_cents": 16998,
+        "currency": "EUR"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 16998,
+        "sum_of_rendered_lines": 16998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$169.98",
+        "row_order": [
+          "Drip Coffee Maker 1.5L",
+          "Temperature Control Kettle 1.7L"
+        ]
+      }
+    },
+    "summary-joint-totals": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 18121,
+        "subtotal_cents": 18121,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 16998,
+        "sum_of_rendered_lines": 16998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$181.21",
+        "row_order": [
+          "Drip Coffee Maker 1.5L",
+          "Temperature Control Kettle 1.7L"
+        ]
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "x13_drawer3",
+  "hash": "7ede15a95b1961b1b1cd14df4bcc063bb293c6b9453f39bf9e1922e082d4fcd8",
+  "request_id": "aafe63e4-9275-4e5c-8f8e-3e4e0cd7cc66",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] a[href=\"/us/en/products/4-slice-toaster\"]",
+      "read": "text",
+      "assert": "exact",
+      "expected": "4-Slice Toaster"
+    },
+    {
+      "selector": "[role=\"dialog\"] a[href=\"/us/en/products/4-slice-toaster\"]",
+      "read": "money",
+      "assert": "exact",
+      "expected": "64.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] span.px-3.py-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1",
+      "index": 0
+    }
+  ],
+  "tokens": 810
+}

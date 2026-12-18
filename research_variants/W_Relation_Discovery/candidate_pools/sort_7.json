@@ -1,0 +1,503 @@
+{
+  "job": {
+    "id": "sort_7",
+    "family": "sort",
+    "split": "holdout",
+    "category": "personal-care/hair-dryers",
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ],
+    "index": 7
+  },
+  "initial": [
+    {
+      "left": [
+        "asc",
+        [
+          "seq",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "desc",
+        [
+          "seq",
+          "b",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "seq",
+          "a",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "seq",
+          "b",
+          "id"
+        ]
+      ]
+    }
+  ],
+  "generic": [
+    {
+      "left": [
+        "asc",
+        [
+          "seq",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "desc",
+        [
+          "seq",
+          "b",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "seq",
+          "a",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "seq",
+          "b",
+          "id"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "path"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "path"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "path"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "path"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "qty"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "qty"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "amount"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "amount"
+      ]
+    },
+    {
+      "left": [
+        "sum",
+        [
+          "seq",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "sum",
+        [
+          "seq",
+          "b",
+          "price"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "subtotal"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "total"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "discount"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "discount"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "paths"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "paths"
+      ]
+    }
+  ],
+  "guided": [
+    {
+      "left": [
+        "asc",
+        [
+          "seq",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "desc",
+        [
+          "seq",
+          "b",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "seq",
+          "a",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "seq",
+          "b",
+          "id"
+        ]
+      ]
+    }
+  ],
+  "raw_guided": [
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "qty"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "qty"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "amount"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "amount"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "subtotal"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "total"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "discount"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "discount"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "paths"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "paths"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "input",
+        "path"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "path"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "input",
+        "path"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "path"
+      ]
+    }
+  ],
+  "admitted": [],
+  "gaps": 0,
+  "cost": {
+    "initial": {
+      "id": "7e066326-f5a4-4515-89de-551554e06970",
+      "tokens": 2158
+    },
+    "generic": {
+      "id": "79ae1d1b-af8d-4079-b070-797592ab8176",
+      "tokens": 2450
+    },
+    "guided": {
+      "id": "22b62815-c585-4f2f-878a-4366d6a0fb0c",
+      "tokens": 2477
+    }
+  }
+}

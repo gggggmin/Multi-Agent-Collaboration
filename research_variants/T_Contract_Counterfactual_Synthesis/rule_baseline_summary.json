@@ -1,0 +1,1118 @@
+{
+  "3": {
+    "clean": 40,
+    "killed": 114,
+    "total": 162,
+    "rate": 70.37,
+    "by_family": {
+      "increase": {
+        "pool": [
+          {
+            "field": "target_qty",
+            "op": "eq",
+            "ref": "incremented_target_qty"
+          },
+          {
+            "field": "other_qty",
+            "op": "eq",
+            "ref": "prior_target_qty"
+          },
+          {
+            "field": "target_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "other_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "subtotal",
+            "op": "eq",
+            "ref": "increase_total"
+          },
+          {
+            "field": "total",
+            "op": "eq",
+            "ref": "increase_total"
+          }
+        ],
+        "clean": 4,
+        "killed": 12,
+        "total": 16
+      },
+      "remove": {
+        "pool": [
+          {
+            "field": "target_qty",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "other_qty",
+            "op": "eq",
+            "ref": "prior_target_qty"
+          },
+          {
+            "field": "target_present",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "other_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "subtotal",
+            "op": "eq",
+            "ref": "remaining_other_total"
+          },
+          {
+            "field": "total",
+            "op": "eq",
+            "ref": "remaining_other_total"
+          }
+        ],
+        "clean": 4,
+        "killed": 16,
+        "total": 16
+      },
+      "hit": {
+        "pool": [
+          {
+            "field": "target_found",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "target_link",
+            "op": "eq",
+            "ref": "target_path"
+          },
+          {
+            "field": "target_price",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "empty_message",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "unrelated_count",
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "clean": 4,
+        "killed": 12,
+        "total": 16
+      },
+      "miss": {
+        "pool": [
+          {
+            "field": "result_count",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "target_found",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "target_link",
+            "op": "eq",
+            "value": ""
+          },
+          {
+            "field": "target_price",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "empty_message",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "unrelated_count",
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "clean": 4,
+        "killed": 8,
+        "total": 12
+      },
+      "price_floor": {
+        "pool": [
+          {
+            "field": "price_chip",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "below_min",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "result_count",
+            "op": "eq",
+            "ref": "original_count"
+          }
+        ],
+        "clean": 6,
+        "killed": 18,
+        "total": 18
+      },
+      "clear_filter": {
+        "pool": [
+          {
+            "field": "price_chip",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "result_count",
+            "op": "eq",
+            "ref": "original_count"
+          },
+          {
+            "field": "missing_original",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "unexpected_items",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "prices_changed",
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "clean": 6,
+        "killed": 12,
+        "total": 24
+      },
+      "checkout_summary": {
+        "pool": [
+          {
+            "field": "target_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "other_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "target_qty",
+            "op": "eq",
+            "ref": "expected_qty"
+          },
+          {
+            "field": "target_line_cents",
+            "op": "eq",
+            "ref": "target_unit_cents"
+          },
+          {
+            "field": "subtotal_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          },
+          {
+            "field": "total_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          }
+        ],
+        "clean": 6,
+        "killed": 18,
+        "total": 30
+      },
+      "invalid_coupon": {
+        "pool": [
+          {
+            "field": "error_shown",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "invalid_control",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "applied_code",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "discount_shown",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "subtotal_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          },
+          {
+            "field": "total_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          }
+        ],
+        "clean": 6,
+        "killed": 18,
+        "total": 30
+      }
+    }
+  },
+  "4": {
+    "clean": 40,
+    "killed": 134,
+    "total": 162,
+    "rate": 82.72,
+    "by_family": {
+      "increase": {
+        "pool": [
+          {
+            "field": "target_qty",
+            "op": "eq",
+            "ref": "incremented_target_qty"
+          },
+          {
+            "field": "other_qty",
+            "op": "eq",
+            "ref": "prior_target_qty"
+          },
+          {
+            "field": "target_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "other_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "subtotal",
+            "op": "eq",
+            "ref": "increase_total"
+          },
+          {
+            "field": "total",
+            "op": "eq",
+            "ref": "increase_total"
+          }
+        ],
+        "clean": 4,
+        "killed": 16,
+        "total": 16
+      },
+      "remove": {
+        "pool": [
+          {
+            "field": "target_qty",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "other_qty",
+            "op": "eq",
+            "ref": "prior_target_qty"
+          },
+          {
+            "field": "target_present",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "other_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "subtotal",
+            "op": "eq",
+            "ref": "remaining_other_total"
+          },
+          {
+            "field": "total",
+            "op": "eq",
+            "ref": "remaining_other_total"
+          }
+        ],
+        "clean": 4,
+        "killed": 16,
+        "total": 16
+      },
+      "hit": {
+        "pool": [
+          {
+            "field": "target_found",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "target_link",
+            "op": "eq",
+            "ref": "target_path"
+          },
+          {
+            "field": "target_price",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "empty_message",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "unrelated_count",
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "clean": 4,
+        "killed": 16,
+        "total": 16
+      },
+      "miss": {
+        "pool": [
+          {
+            "field": "result_count",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "target_found",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "target_link",
+            "op": "eq",
+            "value": ""
+          },
+          {
+            "field": "target_price",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "empty_message",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "unrelated_count",
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "clean": 4,
+        "killed": 8,
+        "total": 12
+      },
+      "price_floor": {
+        "pool": [
+          {
+            "field": "price_chip",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "below_min",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "result_count",
+            "op": "eq",
+            "ref": "original_count"
+          }
+        ],
+        "clean": 6,
+        "killed": 18,
+        "total": 18
+      },
+      "clear_filter": {
+        "pool": [
+          {
+            "field": "price_chip",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "result_count",
+            "op": "eq",
+            "ref": "original_count"
+          },
+          {
+            "field": "missing_original",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "unexpected_items",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "prices_changed",
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "clean": 6,
+        "killed": 18,
+        "total": 24
+      },
+      "checkout_summary": {
+        "pool": [
+          {
+            "field": "target_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "other_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "target_qty",
+            "op": "eq",
+            "ref": "expected_qty"
+          },
+          {
+            "field": "target_line_cents",
+            "op": "eq",
+            "ref": "target_unit_cents"
+          },
+          {
+            "field": "subtotal_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          },
+          {
+            "field": "total_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          }
+        ],
+        "clean": 6,
+        "killed": 24,
+        "total": 30
+      },
+      "invalid_coupon": {
+        "pool": [
+          {
+            "field": "error_shown",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "invalid_control",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "applied_code",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "discount_shown",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "subtotal_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          },
+          {
+            "field": "total_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          }
+        ],
+        "clean": 6,
+        "killed": 18,
+        "total": 30
+      }
+    }
+  },
+  "5": {
+    "clean": 40,
+    "killed": 146,
+    "total": 162,
+    "rate": 90.12,
+    "by_family": {
+      "increase": {
+        "pool": [
+          {
+            "field": "target_qty",
+            "op": "eq",
+            "ref": "incremented_target_qty"
+          },
+          {
+            "field": "other_qty",
+            "op": "eq",
+            "ref": "prior_target_qty"
+          },
+          {
+            "field": "target_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "other_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "subtotal",
+            "op": "eq",
+            "ref": "increase_total"
+          },
+          {
+            "field": "total",
+            "op": "eq",
+            "ref": "increase_total"
+          }
+        ],
+        "clean": 4,
+        "killed": 16,
+        "total": 16
+      },
+      "remove": {
+        "pool": [
+          {
+            "field": "target_qty",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "other_qty",
+            "op": "eq",
+            "ref": "prior_target_qty"
+          },
+          {
+            "field": "target_present",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "other_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "subtotal",
+            "op": "eq",
+            "ref": "remaining_other_total"
+          },
+          {
+            "field": "total",
+            "op": "eq",
+            "ref": "remaining_other_total"
+          }
+        ],
+        "clean": 4,
+        "killed": 16,
+        "total": 16
+      },
+      "hit": {
+        "pool": [
+          {
+            "field": "target_found",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "target_link",
+            "op": "eq",
+            "ref": "target_path"
+          },
+          {
+            "field": "target_price",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "empty_message",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "unrelated_count",
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "clean": 4,
+        "killed": 16,
+        "total": 16
+      },
+      "miss": {
+        "pool": [
+          {
+            "field": "result_count",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "target_found",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "target_link",
+            "op": "eq",
+            "value": ""
+          },
+          {
+            "field": "target_price",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "empty_message",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "unrelated_count",
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "clean": 4,
+        "killed": 8,
+        "total": 12
+      },
+      "price_floor": {
+        "pool": [
+          {
+            "field": "price_chip",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "below_min",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "result_count",
+            "op": "eq",
+            "ref": "original_count"
+          }
+        ],
+        "clean": 6,
+        "killed": 18,
+        "total": 18
+      },
+      "clear_filter": {
+        "pool": [
+          {
+            "field": "price_chip",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "result_count",
+            "op": "eq",
+            "ref": "original_count"
+          },
+          {
+            "field": "missing_original",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "unexpected_items",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "prices_changed",
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "clean": 6,
+        "killed": 24,
+        "total": 24
+      },
+      "checkout_summary": {
+        "pool": [
+          {
+            "field": "target_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "other_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "target_qty",
+            "op": "eq",
+            "ref": "expected_qty"
+          },
+          {
+            "field": "target_line_cents",
+            "op": "eq",
+            "ref": "target_unit_cents"
+          },
+          {
+            "field": "subtotal_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          },
+          {
+            "field": "total_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          }
+        ],
+        "clean": 6,
+        "killed": 24,
+        "total": 30
+      },
+      "invalid_coupon": {
+        "pool": [
+          {
+            "field": "error_shown",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "invalid_control",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "applied_code",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "discount_shown",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "subtotal_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          },
+          {
+            "field": "total_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          }
+        ],
+        "clean": 6,
+        "killed": 24,
+        "total": 30
+      }
+    }
+  },
+  "6": {
+    "clean": 40,
+    "killed": 162,
+    "total": 162,
+    "rate": 100.0,
+    "by_family": {
+      "increase": {
+        "pool": [
+          {
+            "field": "target_qty",
+            "op": "eq",
+            "ref": "incremented_target_qty"
+          },
+          {
+            "field": "other_qty",
+            "op": "eq",
+            "ref": "prior_target_qty"
+          },
+          {
+            "field": "target_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "other_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "subtotal",
+            "op": "eq",
+            "ref": "increase_total"
+          },
+          {
+            "field": "total",
+            "op": "eq",
+            "ref": "increase_total"
+          }
+        ],
+        "clean": 4,
+        "killed": 16,
+        "total": 16
+      },
+      "remove": {
+        "pool": [
+          {
+            "field": "target_qty",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "other_qty",
+            "op": "eq",
+            "ref": "prior_target_qty"
+          },
+          {
+            "field": "target_present",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "other_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "subtotal",
+            "op": "eq",
+            "ref": "remaining_other_total"
+          },
+          {
+            "field": "total",
+            "op": "eq",
+            "ref": "remaining_other_total"
+          }
+        ],
+        "clean": 4,
+        "killed": 16,
+        "total": 16
+      },
+      "hit": {
+        "pool": [
+          {
+            "field": "target_found",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "target_link",
+            "op": "eq",
+            "ref": "target_path"
+          },
+          {
+            "field": "target_price",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "empty_message",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "unrelated_count",
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "clean": 4,
+        "killed": 16,
+        "total": 16
+      },
+      "miss": {
+        "pool": [
+          {
+            "field": "result_count",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "target_found",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "target_link",
+            "op": "eq",
+            "value": ""
+          },
+          {
+            "field": "target_price",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "empty_message",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "unrelated_count",
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "clean": 4,
+        "killed": 12,
+        "total": 12
+      },
+      "price_floor": {
+        "pool": [
+          {
+            "field": "price_chip",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "below_min",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "result_count",
+            "op": "eq",
+            "ref": "original_count"
+          }
+        ],
+        "clean": 6,
+        "killed": 18,
+        "total": 18
+      },
+      "clear_filter": {
+        "pool": [
+          {
+            "field": "price_chip",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "result_count",
+            "op": "eq",
+            "ref": "original_count"
+          },
+          {
+            "field": "missing_original",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "unexpected_items",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "field": "prices_changed",
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "clean": 6,
+        "killed": 24,
+        "total": 24
+      },
+      "checkout_summary": {
+        "pool": [
+          {
+            "field": "target_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "other_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "target_qty",
+            "op": "eq",
+            "ref": "expected_qty"
+          },
+          {
+            "field": "target_line_cents",
+            "op": "eq",
+            "ref": "target_unit_cents"
+          },
+          {
+            "field": "subtotal_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          },
+          {
+            "field": "total_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          }
+        ],
+        "clean": 6,
+        "killed": 30,
+        "total": 30
+      },
+      "invalid_coupon": {
+        "pool": [
+          {
+            "field": "error_shown",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "invalid_control",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "applied_code",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "discount_shown",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "field": "subtotal_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          },
+          {
+            "field": "total_cents",
+            "op": "eq",
+            "ref": "expected_subtotal"
+          }
+        ],
+        "clean": 6,
+        "killed": 30,
+        "total": 30
+      }
+    }
+  }
+}

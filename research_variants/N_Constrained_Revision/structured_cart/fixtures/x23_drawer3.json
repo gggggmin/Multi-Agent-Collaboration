@@ -1,0 +1,783 @@
+{
+  "id": "x23_drawer3",
+  "block": 11,
+  "family": "drawer3",
+  "level": 4,
+  "product": {
+    "name": "Semi-Automatic Espresso Machine",
+    "slug": "semi-automatic-espresso-machine",
+    "price": "$549.99"
+  },
+  "items": [
+    "pedestal-fan",
+    "food-processor-3l",
+    "semi-automatic-espresso-machine"
+  ],
+  "route": "/products/semi-automatic-espresso-machine",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/semi-automatic-espresso-machine\"]) div.text-sm.font-medium span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "549.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/semi-automatic-espresso-machine\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/semi-automatic-espresso-machine\"])",
+  "broken": [
+    {
+      "selector": "[role=\"dialog\"] li:nth-child(1) .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:nth-child(1) .count",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5"
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "button",
+      "group/button.inline-flex",
+      "Close cart"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/pedestal-fan"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/pedestal-fan"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Pedestal Fan 40cm"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$59.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/food-processor-3l"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/food-processor-3l"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Food Processor 3.0L"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$149.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/semi-automatic-espresso-machine"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/semi-automatic-espresso-machine"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Semi-Automatic Espresso Machine"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$549.99"
+    ],
+    [
+      "span",
+      "",
+      "$759.97"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  },
+  "hierarchy": [
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer",
+      "Close cart",
+      [
+        [
+          "div",
+          "p-4 flex flex-row gap-2 items-center justify-between border-b"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "relative w-24 h-24 bg-gray-100 rounded overflow-hidden flex-shrink-0",
+      "/us/en/products/pedestal-fan",
+      [
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ],
+        [
+          "div",
+          "flex-1 overflow-y-auto"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "font-medium text-gray-900 line-clamp-2",
+      "/us/en/products/pedestal-fan",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Remove Pedestal Fan 40cm",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$59.99",
+      [
+        [
+          "div",
+          "text-sm font-medium"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "relative w-24 h-24 bg-gray-100 rounded overflow-hidden flex-shrink-0",
+      "/us/en/products/food-processor-3l",
+      [
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ],
+        [
+          "div",
+          "flex-1 overflow-y-auto"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "font-medium text-gray-900 line-clamp-2",
+      "/us/en/products/food-processor-3l",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Remove Food Processor 3.0L",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$149.99",
+      [
+        [
+          "div",
+          "text-sm font-medium"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "relative w-24 h-24 bg-gray-100 rounded overflow-hidden flex-shrink-0",
+      "/us/en/products/semi-automatic-espresso-machine",
+      [
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ],
+        [
+          "div",
+          "flex-1 overflow-y-auto"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "font-medium text-gray-900 line-clamp-2",
+      "/us/en/products/semi-automatic-espresso-machine",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Remove Semi-Automatic Espresso Machine",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$549.99",
+      [
+        [
+          "div",
+          "text-sm font-medium"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "",
+      "$759.97",
+      [
+        [
+          "div",
+          "flex justify-between items-center"
+        ],
+        [
+          "div",
+          "space-y-2"
+        ],
+        [
+          "div",
+          "mt-auto flex flex-col gap-2 border-t border-gray-200 p-4 space-y-4"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ]
+  ]
+}

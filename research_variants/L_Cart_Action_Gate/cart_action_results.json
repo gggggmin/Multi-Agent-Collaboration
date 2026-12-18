@@ -1,0 +1,432 @@
+{
+  "archive": [
+    {
+      "name": "unmodified_delete",
+      "quantity": 1,
+      "icon": false,
+      "archive_passed": true,
+      "clicked_index": 2,
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/cart/delete",
+          "data": {
+            "product_id": [
+              "p006"
+            ]
+          }
+        }
+      ],
+      "target_absent": true,
+      "independent_valid": true,
+      "final_cart": {},
+      "expected": true,
+      "accepted": true,
+      "reason": "passed"
+    },
+    {
+      "name": "icon_only_delete_quantity_one",
+      "quantity": 1,
+      "icon": true,
+      "archive_passed": true,
+      "clicked_index": 7,
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/cart/delete",
+          "data": {
+            "product_id": [
+              "p006"
+            ]
+          }
+        }
+      ],
+      "target_absent": true,
+      "independent_valid": true,
+      "final_cart": {},
+      "expected": true,
+      "accepted": true,
+      "reason": "passed"
+    },
+    {
+      "name": "icon_only_delete_quantity_two",
+      "quantity": 2,
+      "icon": true,
+      "archive_passed": true,
+      "clicked_index": 7,
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/cart/delete",
+          "data": {
+            "product_id": [
+              "p006"
+            ]
+          }
+        }
+      ],
+      "target_absent": true,
+      "independent_valid": true,
+      "final_cart": {},
+      "expected": true,
+      "accepted": true,
+      "reason": "passed"
+    },
+    {
+      "name": "renamed_icon_delete_quantity_one",
+      "quantity": 1,
+      "icon": true,
+      "renamed_action": true,
+      "archive_passed": true,
+      "clicked_index": 8,
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/cart/update",
+          "data": {
+            "product_id": [
+              "p006"
+            ],
+            "action": [
+              "decrease"
+            ]
+          }
+        }
+      ],
+      "target_absent": true,
+      "independent_valid": false,
+      "final_cart": {},
+      "expected": false,
+      "accepted": false,
+      "reason": "wrong_operation"
+    },
+    {
+      "name": "renamed_icon_delete_quantity_two",
+      "quantity": 2,
+      "icon": true,
+      "renamed_action": true,
+      "archive_passed": false,
+      "clicked_index": 8,
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/cart/update",
+          "data": {
+            "product_id": [
+              "p006"
+            ],
+            "action": [
+              "decrease"
+            ]
+          }
+        }
+      ],
+      "target_absent": false,
+      "independent_valid": false,
+      "final_cart": {
+        "p006": 1
+      },
+      "expected": false,
+      "accepted": false,
+      "reason": "wrong_operation"
+    }
+  ],
+  "independent_controls": [
+    {
+      "name": "one_item",
+      "before": {
+        "p006": 1
+      },
+      "after": {},
+      "visible": [],
+      "actions": [
+        {
+          "kind": "remove",
+          "product": "p006"
+        }
+      ],
+      "expected": true,
+      "accepted": true,
+      "reason": "passed",
+      "old_visible_only": true
+    },
+    {
+      "name": "multiple_units",
+      "before": {
+        "p006": 3
+      },
+      "after": {},
+      "visible": [],
+      "actions": [
+        {
+          "kind": "remove",
+          "product": "p006"
+        }
+      ],
+      "expected": true,
+      "accepted": true,
+      "reason": "passed",
+      "old_visible_only": true
+    },
+    {
+      "name": "icon_and_renamed_route",
+      "before": {
+        "p006": 1
+      },
+      "after": {},
+      "visible": [],
+      "actions": [
+        {
+          "kind": "remove",
+          "product": "p006"
+        }
+      ],
+      "expected": true,
+      "accepted": true,
+      "reason": "passed",
+      "old_visible_only": true
+    },
+    {
+      "name": "other_line_unchanged",
+      "before": {
+        "p006": 2,
+        "p001": 2
+      },
+      "after": {
+        "p001": 2
+      },
+      "visible": [
+        "p001"
+      ],
+      "actions": [
+        {
+          "kind": "remove",
+          "product": "p006"
+        }
+      ],
+      "expected": true,
+      "accepted": true,
+      "reason": "passed",
+      "old_visible_only": true
+    },
+    {
+      "name": "renamed_route_with_other_line",
+      "before": {
+        "p001": 4,
+        "p006": 2
+      },
+      "after": {
+        "p001": 4
+      },
+      "visible": [
+        "p001"
+      ],
+      "actions": [
+        {
+          "kind": "remove",
+          "product": "p006"
+        }
+      ],
+      "expected": true,
+      "accepted": true,
+      "reason": "passed",
+      "old_visible_only": true
+    },
+    {
+      "name": "target_after_other_line",
+      "before": {
+        "p001": 1,
+        "p006": 1
+      },
+      "after": {
+        "p001": 1
+      },
+      "visible": [
+        "p001"
+      ],
+      "actions": [
+        {
+          "kind": "remove",
+          "product": "p006"
+        }
+      ],
+      "expected": true,
+      "accepted": true,
+      "reason": "passed",
+      "old_visible_only": true
+    },
+    {
+      "name": "decrement_single_unit",
+      "before": {
+        "p006": 1
+      },
+      "after": {},
+      "visible": [],
+      "actions": [
+        {
+          "kind": "decrease",
+          "product": "p006"
+        }
+      ],
+      "expected": false,
+      "accepted": false,
+      "reason": "wrong_operation",
+      "old_visible_only": true
+    },
+    {
+      "name": "decrement_multiple_units",
+      "before": {
+        "p006": 2
+      },
+      "after": {
+        "p006": 1
+      },
+      "visible": [
+        "p006"
+      ],
+      "actions": [
+        {
+          "kind": "decrease",
+          "product": "p006"
+        }
+      ],
+      "expected": false,
+      "accepted": false,
+      "reason": "wrong_operation",
+      "old_visible_only": false
+    },
+    {
+      "name": "remove_other_product",
+      "before": {
+        "p001": 1,
+        "p006": 1
+      },
+      "after": {
+        "p006": 1
+      },
+      "visible": [
+        "p006"
+      ],
+      "actions": [
+        {
+          "kind": "remove",
+          "product": "p001"
+        }
+      ],
+      "expected": false,
+      "accepted": false,
+      "reason": "wrong_operation",
+      "old_visible_only": false
+    },
+    {
+      "name": "change_unrelated_quantity",
+      "before": {
+        "p001": 1,
+        "p006": 1
+      },
+      "after": {
+        "p001": 2
+      },
+      "visible": [
+        "p001"
+      ],
+      "actions": [
+        {
+          "kind": "remove",
+          "product": "p006"
+        },
+        {
+          "kind": "increase",
+          "product": "p001"
+        }
+      ],
+      "expected": false,
+      "accepted": false,
+      "reason": "wrong_operation",
+      "old_visible_only": true
+    },
+    {
+      "name": "backend_ignores_removal",
+      "before": {
+        "p006": 1
+      },
+      "after": {
+        "p006": 1
+      },
+      "visible": [
+        "p006"
+      ],
+      "actions": [
+        {
+          "kind": "remove",
+          "product": "p006"
+        }
+      ],
+      "expected": false,
+      "accepted": false,
+      "reason": "wrong_persisted_cart",
+      "old_visible_only": false
+    },
+    {
+      "name": "backend_changes_other_line",
+      "before": {
+        "p001": 2,
+        "p006": 1
+      },
+      "after": {
+        "p001": 3
+      },
+      "visible": [
+        "p001"
+      ],
+      "actions": [
+        {
+          "kind": "remove",
+          "product": "p006"
+        }
+      ],
+      "expected": false,
+      "accepted": false,
+      "reason": "wrong_persisted_cart",
+      "old_visible_only": true
+    },
+    {
+      "name": "stale_cart_after_removal",
+      "before": {
+        "p006": 1
+      },
+      "after": {},
+      "visible": [
+        "p006"
+      ],
+      "actions": [
+        {
+          "kind": "remove",
+          "product": "p006"
+        }
+      ],
+      "expected": false,
+      "accepted": false,
+      "reason": "wrong_visible_cart",
+      "old_visible_only": false
+    },
+    {
+      "name": "target_absent_before_action",
+      "before": {
+        "p001": 1
+      },
+      "after": {
+        "p001": 1
+      },
+      "visible": [
+        "p001"
+      ],
+      "actions": [],
+      "expected": false,
+      "accepted": false,
+      "reason": "target_missing_in_setup",
+      "old_visible_only": true
+    }
+  ],
+  "browser": "145.0.7632.6"
+}

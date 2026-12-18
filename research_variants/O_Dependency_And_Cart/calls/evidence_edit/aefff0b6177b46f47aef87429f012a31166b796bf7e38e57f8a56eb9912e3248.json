@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 360,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "恢复商城测试用例的预期字段。参照提供的需求证据，结合前置和操作，输出 JSON {\"expected\":\"可观察、可验证的结果\"}。如果证据与操作无关、无法可靠推断业务预期，输出 {\"expected\":null}。不要假设隐藏需求。"
+      },
+      {
+        "role": "user",
+        "content": "{\"case\": {\"pre\": \"Spree 已加载 sample data，存在可售商品\", \"step\": \"从首页进入商品列表或集合页面 → 浏览商品卡片\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\"}, \"evidence\": {\"name\": \"浏览商品目录\", \"pre\": \"Spree 已加载 sample data，存在可售商品\", \"step\": \"从首页进入商品列表或集合页面 → 浏览商品卡片\", \"expected\": \"页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图\", \"kind\": \"正向\"}}"
+      }
+    ]
+  },
+  "request_id": "4d7c29bb-81cb-498d-9fb5-85ee70bd06a2",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":\"页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图\"}",
+  "result": {
+    "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 25,
+    "prompt_tokens": 217,
+    "total_tokens": 242,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 217
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "basket-02",
+  "block": 1,
+  "family": "basket",
+  "route": "/cart",
+  "items": [
+    "2-slice-toaster",
+    "digital-air-fryer-6l"
+  ],
+  "product": {
+    "name": "Digital Air Fryer 6.2L",
+    "slug": "digital-air-fryer-6l",
+    "price": "179.99"
+  },
+  "row": "main div.p-6.flex:has(button[aria-label=\"Remove Digital Air Fryer 6.2L\"])",
+  "gold": {
+    "name": "main div.p-6.flex:has(button[aria-label=\"Remove Digital Air Fryer 6.2L\"]) h3",
+    "price": "main div.p-6.flex:has(button[aria-label=\"Remove Digital Air Fryer 6.2L\"]) p.font-semibold"
+  },
+  "broken": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Digital Air Fryer 6.2L\"]) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Digital Air Fryer 6.2L (previous model)"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Digital Air Fryer 6.2L\"]) p.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "182.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "assertion",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Digital Air Fryer 6.2L (previous model)\", \"read\": \"text\", \"selector\": \"main div.p-6.flex:has(button[aria-label=\\\"Remove Digital Air Fryer 6.2L\\\"]) h3\"}, {\"assert\": \"exact\", \"expected\": \"182.50\", \"read\": \"money\", \"selector\": \"main div.p-6.flex:has(button[aria-label=\\\"Remove Digital Air Fryer 6.2L\\\"]) p.font-semibold\"}]",
+  "inventory": [
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Shopping Cart",
+      "div.container.mx-auto.px-4",
+      "main.flex-1"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "2-Slice Toaster",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "p.mt-2.text-lg.font-semibold",
+      "$39.99",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove 2-Slice Toaster",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Digital Air Fryer 6.2L",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "p.mt-2.text-lg.font-semibold",
+      "$179.99",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Digital Air Fryer 6.2L",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Order Summary",
+      "div.bg-white.rounded-xl.border",
+      "div."
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

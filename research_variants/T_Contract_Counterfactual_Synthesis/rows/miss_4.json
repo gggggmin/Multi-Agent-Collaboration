@@ -1,0 +1,812 @@
+{
+  "id": "miss_4",
+  "source": "Q",
+  "family": "miss",
+  "index": 4,
+  "task": "买家尝试在目录里检索完全不存在的货品名称。",
+  "total_mutants": 3,
+  "gold_requirement": "搜索不存在的关键词",
+  "lexical_top2": [
+    "关键词搜索商品",
+    "搜索不存在的关键词"
+  ],
+  "lexical_hit": true,
+  "rerank_top2": [
+    "搜索不存在的关键词",
+    "关键词搜索商品"
+  ],
+  "rerank_hit": true,
+  "rank8_hit": true,
+  "arms": {
+    "single": {
+      "pool": [
+        {
+          "field": "result_count",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "target_found",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "empty_message",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "unrelated_count",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "fac1f77d-3b4e-4f01-bd8d-ac5e729533a2",
+          "tokens": 408,
+          "stage": "single"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        }
+      }
+    },
+    "lexical_rag": {
+      "pool": [
+        {
+          "field": "result_count",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "target_found",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "empty_message",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "unrelated_count",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "b7b01417-76d6-4cdd-8dd7-6de31041c179",
+          "tokens": 554,
+          "stage": "lexical_rag"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        }
+      }
+    },
+    "rerank_c": {
+      "pool": [
+        {
+          "field": "result_count",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "empty_message",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target_found",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "unrelated_count",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "e221aca6-bc90-4613-947d-095d9e410982",
+          "tokens": 707,
+          "stage": "rerank"
+        },
+        {
+          "id": "952f7b3d-5f3b-4f9d-82a0-2b21ce50e944",
+          "tokens": 554,
+          "stage": "rerank_c"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        }
+      }
+    },
+    "generic_rev": {
+      "pool": [
+        {
+          "field": "result_count",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "target_found",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "empty_message",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "unrelated_count",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "target_price",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "calls": [
+        {
+          "id": "fac1f77d-3b4e-4f01-bd8d-ac5e729533a2",
+          "tokens": 408,
+          "stage": "single"
+        },
+        {
+          "id": "12b0efdd-2e57-4222-bff8-244ab7fe09f4",
+          "tokens": 340,
+          "stage": "generic_rev"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        }
+      }
+    },
+    "counterfactual_a": {
+      "pool": [
+        {
+          "field": "result_count",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "target_found",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "empty_message",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "unrelated_count",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "target_link",
+          "op": "eq",
+          "value": ""
+        },
+        {
+          "field": "target_price",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "calls": [
+        {
+          "id": "fac1f77d-3b4e-4f01-bd8d-ac5e729533a2",
+          "tokens": 408,
+          "stage": "single"
+        },
+        {
+          "id": "847f1824-2999-4121-83b3-140871d231a5",
+          "tokens": 582,
+          "stage": "counterfactual_a"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match"
+          ],
+          "total": 3
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_link",
+              "op": "eq",
+              "value": ""
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        }
+      }
+    },
+    "cg_cos": {
+      "pool": [
+        {
+          "field": "result_count",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "empty_message",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target_found",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "unrelated_count",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "target_link",
+          "op": "eq",
+          "value": ""
+        },
+        {
+          "field": "target_price",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "calls": [
+        {
+          "id": "e221aca6-bc90-4613-947d-095d9e410982",
+          "tokens": 707,
+          "stage": "rerank"
+        },
+        {
+          "id": "952f7b3d-5f3b-4f9d-82a0-2b21ce50e944",
+          "tokens": 554,
+          "stage": "rerank_c"
+        },
+        {
+          "id": "deff0d86-e7d3-4097-a98c-c16e3d3e8f86",
+          "tokens": 728,
+          "stage": "cg_cos"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "target_link",
+              "op": "eq",
+              "value": ""
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_notice_with_unrelated_row",
+            "incorrect_exact_match",
+            "blank_content_without_explanation"
+          ],
+          "total": 3
+        }
+      }
+    }
+  }
+}

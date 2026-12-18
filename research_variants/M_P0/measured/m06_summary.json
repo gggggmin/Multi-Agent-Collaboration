@@ -1,0 +1,71 @@
+{
+  "id": "m06_summary",
+  "request_id": "848bddb0-6bee-4e9c-88e4-8b6d8f729bd7",
+  "clean": true,
+  "bound": true,
+  "gate": true,
+  "independent": "supported",
+  "probes": {
+    "gate": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "$154.99",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "$154.99",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "gate",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      }
+    ],
+    "heldout": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "$154.95",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "$154.95",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "end",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      },
+      {
+        "mode": "move",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      },
+      {
+        "mode": "format",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      }
+    ]
+  },
+  "browser": "145.0.7632.6"
+}

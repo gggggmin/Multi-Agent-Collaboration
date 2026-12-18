@@ -1,0 +1,58 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair a test of one designated product in a three-product shopping cart. Only a flat list of visible elements is available [tag,first two classes,label or product link or text]. Other products can change positions or have the same quantity. Return JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"decimal USD string\"},{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"quantity string\"}]}. Use Playwright CSS only, optional zero-based index. Scope is main on page3 and [role=\"dialog\"] on drawer3. No Python or JS."
+      },
+      {
+        "role": "user",
+        "content": "{\"family\": \"drawer3\", \"target\": \"Dual Basket Air Fryer 8L\", \"slug\": \"dual-basket-air-fryer\", \"price\": \"249.99\", \"quantity\": \"1\", \"broken\": [{\"selector\": \"[role=\\\"dialog\\\"] li:nth-child(2) .amount\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"0.02\"}, {\"selector\": \"[role=\\\"dialog\\\"] li:nth-child(2) .count\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"5\"}], \"inventory\": [[\"button\", \"group/button.inline-flex\", \"Close cart\"], [\"a\", \"relative.w-24\", \"/us/en/products/dual-basket-air-fryer\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/dual-basket-air-fryer\"], [\"button\", \"group/button.inline-flex\", \"Remove Dual Basket Air Fryer 8L\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$249.99\"], [\"a\", \"relative.w-24\", \"/us/en/products/pedestal-fan\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/pedestal-fan\"], [\"button\", \"group/button.inline-flex\", \"Remove Pedestal Fan 40cm\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$59.99\"], [\"a\", \"relative.w-24\", \"/us/en/products/ionic-hair-dryer\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/ionic-hair-dryer\"], [\"button\", \"group/button.inline-flex\", \"Remove Ionic Hair Dryer 2000W\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$69.99\"], [\"span\", \"\", \"$379.97\"]]}"
+      }
+    ]
+  },
+  "request_id": "c3d66f97-2b59-409e-93e5-1e14e3708a75",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"[role=\\\"dialog\\\"] a[href=\\\"/us/en/products/dual-basket-air-fryer\\\"]\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"249.99\"},{\"selector\":\"[role=\\\"dialog\\\"] span.px-3.py-2\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"1\",\"index\":0}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "[role=\"dialog\"] a[href=\"/us/en/products/dual-basket-air-fryer\"]",
+        "read": "money",
+        "assert": "exact",
+        "expected": "249.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] span.px-3.py-2",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1",
+        "index": 0
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 82,
+    "prompt_tokens": 690,
+    "total_tokens": 772,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 690
+  }
+}

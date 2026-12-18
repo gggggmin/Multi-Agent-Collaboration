@@ -1,0 +1,21 @@
+{
+  "id": "m11_quantity",
+  "hash": "08b3b7e2e1cc32534ff0071cd95df06f87be34b7130fff9817e848309bc3c74d",
+  "request_id": "714b484a-5d3f-4c5c-bdc4-c4e7853df86c",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/ultrasonic-humidifier-2l\"]) a.font-medium.text-gray-900.line-clamp-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Ultrasonic Humidifier 2.0L"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/ultrasonic-humidifier-2l\"]) div.mt-3.flex.items-center span.px-3.py-2.text-sm",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 1118
+}

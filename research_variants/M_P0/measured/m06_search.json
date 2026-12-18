@@ -1,0 +1,71 @@
+{
+  "id": "m06_search",
+  "request_id": "8ff2f889-b2ef-4e60-90c2-6f03363fda82",
+  "clean": true,
+  "bound": true,
+  "gate": true,
+  "independent": "supported",
+  "probes": {
+    "gate": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "Search results for \"Coffee\" Plus",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "Drip Coffee Maker 1.5L Plus",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "gate",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      }
+    ],
+    "heldout": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "Updated Search results for \"Coffee\"",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "Updated Drip Coffee Maker 1.5L",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "end",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      },
+      {
+        "mode": "move",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      },
+      {
+        "mode": "format",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      }
+    ]
+  },
+  "browser": "145.0.7632.6"
+}

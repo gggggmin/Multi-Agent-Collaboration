@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"从购物车进入结算\", \"pre\": \"购物车中至少有一个可结算商品\", \"step\": \"打开购物车 → 点击 checkout 或 proceed to checkout 按钮\", \"expected\": \"跳转到结算页面，结算摘要中显示购物车商品和订单金额\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"购物车中至少有一个可结算商品\", \"step\": \"打开购物车 → 点击 checkout 或 proceed to checkout 按钮\", \"expected\": \"跳转到结算页面，结算摘要中显示购物车商品和订单金额\", \"requirement_refs\": [\"从购物车进入结算\"]}]}"
+      }
+    ]
+  },
+  "request_id": "08ceff8f-a9d6-4541-98fa-e1e96e38e8d7",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[]}",
+  "result": {
+    "issues": []
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 265,
+    "total_tokens": 270,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 265
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "after": {
+    "price_chip": true,
+    "below_min": 0,
+    "above_max": 4,
+    "result_count": 12,
+    "min_price": 3999,
+    "max_price": 12999
+  },
+  "oracle": {
+    "price_chip": true,
+    "below_min": 0,
+    "above_max": 0
+  },
+  "refs": {
+    "min_allowed": 3400,
+    "max_allowed": 8600,
+    "original_count": 12
+  },
+  "source": {
+    "original": {
+      "/us/en/products/automatic-espresso-machine": 87999,
+      "/us/en/products/semi-automatic-espresso-machine": 54999,
+      "/us/en/products/drip-coffee-maker": 8999,
+      "/us/en/products/digital-air-fryer-4l": 11999,
+      "/us/en/products/digital-air-fryer-6l": 17999,
+      "/us/en/products/dual-basket-air-fryer": 24999,
+      "/us/en/products/high-speed-blender": 19999,
+      "/us/en/products/personal-blender": 4999,
+      "/us/en/products/electric-kettle-1-7l": 4499,
+      "/us/en/products/temperature-control-kettle": 7999,
+      "/us/en/products/2-slice-toaster": 3999,
+      "/us/en/products/4-slice-toaster": 6499
+    },
+    "filtered": {
+      "/us/en/products/drip-coffee-maker": 8999,
+      "/us/en/products/digital-air-fryer-4l": 11999,
+      "/us/en/products/personal-blender": 4999,
+      "/us/en/products/electric-kettle-1-7l": 4499,
+      "/us/en/products/temperature-control-kettle": 7999,
+      "/us/en/products/2-slice-toaster": 3999,
+      "/us/en/products/4-slice-toaster": 6499,
+      "/us/en/products/ultrasonic-humidifier-2l": 6999,
+      "/us/en/products/smart-humidifier-4l": 12999,
+      "/us/en/products/tower-fan": 8999,
+      "/us/en/products/pedestal-fan": 5999,
+      "/us/en/products/handheld-garment-steamer": 4999
+    }
+  },
+  "job": {
+    "id": "price_filter_2",
+    "family": "price_filter",
+    "index": 2,
+    "seed": 412,
+    "split": "holdout",
+    "band": [
+      34,
+      86
+    ],
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-2"
+  },
+  "chromium": "145.0.7632.6",
+  "mismatches": {
+    "above_max": [
+      0,
+      4
+    ]
+  }
+}

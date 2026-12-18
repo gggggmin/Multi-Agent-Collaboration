@@ -1,0 +1,87 @@
+{
+  "name": "feedback",
+  "checks": [
+    {
+      "field": "result_count",
+      "op": "ge",
+      "value": 1
+    },
+    {
+      "field": "target_link",
+      "op": "eq",
+      "ref": "target_path"
+    }
+  ],
+  "heldout": {
+    "id": "hit_4",
+    "clean": true,
+    "mutants": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced",
+      "invalid_price_format"
+    ],
+    "detected": [
+      "wrong_link_destination",
+      "target_replaced"
+    ]
+  },
+  "development": [
+    {
+      "id": "hit_0",
+      "clean": true,
+      "mutants": [
+        "no_results",
+        "absent_price",
+        "broken_product_link"
+      ],
+      "detected": [
+        "no_results",
+        "broken_product_link"
+      ]
+    },
+    {
+      "id": "hit_1",
+      "clean": true,
+      "mutants": [
+        "no_results",
+        "absent_price",
+        "broken_product_link"
+      ],
+      "detected": [
+        "no_results",
+        "broken_product_link"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "c6e6a51e-9634-4c71-97ed-89e81aa01b21",
+      "model": "deepseek-flash",
+      "completion_tokens": 87,
+      "prompt_tokens": 289,
+      "total_tokens": 376,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 289
+    },
+    {
+      "id": "08037867-58b9-4959-8f25-82df4804fe92",
+      "model": "deepseek-flash",
+      "completion_tokens": 87,
+      "prompt_tokens": 397,
+      "total_tokens": 484,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 397
+    }
+  ]
+}

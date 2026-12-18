@@ -1,0 +1,50 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 2300,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"用户注册\", \"pre\": \"Storefront 正常访问，注册功能开启\", \"step\": \"进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册\", \"expected\": \"账户创建成功，用户进入登录状态或看到注册成功提示\", \"kind\": \"正向\"}, {\"name\": \"重复邮箱注册\", \"pre\": \"系统中已存在某个邮箱账户\", \"step\": \"使用同一邮箱再次注册\", \"expected\": \"系统阻止注册，提示邮箱已被使用或账户已存在\", \"kind\": \"逆向\"}, {\"name\": \"用户登录\", \"pre\": \"存在有效用户账户\", \"step\": \"进入登录页面 → 输入正确邮箱和密码 → 提交登录\", \"expected\": \"登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问\", \"kind\": \"正向\"}, {\"name\": \"错误密码登录\", \"pre\": \"存在有效用户账户\", \"step\": \"进入登录页面 → 输入正确邮箱和错误密码 → 提交登录\", \"expected\": \"登录失败，系统显示认证失败提示，不应进入账户页面\", \"kind\": \"逆向\"}, {\"name\": \"访问订单历史\", \"pre\": \"用户已登录，账户中存在历史订单或无订单状态\", \"step\": \"进入账户中心 → 打开订单历史页面\", \"expected\": \"若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态\", \"kind\": \"正向\"}, {\"name\": \"查看订单详情\", \"pre\": \"用户已登录且存在历史订单\", \"step\": \"在订单历史中点击某个订单\", \"expected\": \"页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态\", \"kind\": \"正向\"}, {\"name\": \"未登录访问账户页面\", \"pre\": \"用户未登录\", \"step\": \"直接访问账户中心、订单历史或地址簿页面\", \"expected\": \"系统重定向到登录页面或提示需要登录，不应泄露账户数据\", \"kind\": \"逆向\"}], \"cases\": [{\"pre\": \"Storefront 正常访问，注册功能开启\", \"step\": \"进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册\", \"expected\": \"账户创建成功，用户进入登录状态或看到注册成功提示\", \"requirement_refs\": [\"用户注册\"]}, {\"pre\": \"系统中已存在某个邮箱账户\", \"step\": \"使用同一邮箱再次注册\", \"expected\": \"系统阻止注册，提示邮箱已被使用或账户已存在\", \"requirement_refs\": [\"重复邮箱注册\"]}, {\"pre\": \"存在有效用户账户\", \"step\": \"进入登录页面 → 输入正确邮箱和密码 → 提交登录\", \"expected\": \"登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问\", \"requirement_refs\": [\"用户登录\"]}, {\"pre\": \"存在有效用户账户\", \"step\": \"进入登录页面 → 输入正确邮箱和错误密码 → 提交登录\", \"expected\": \"登录失败，系统显示认证失败提示，不应进入账户页面\", \"requirement_refs\": [\"错误密码登录\"]}, {\"pre\": \"用户已登录，账户中存在历史订单或无订单状态\", \"step\": \"进入账户中心 → 打开订单历史页面\", \"expected\": \"若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态\", \"requirement_refs\": [\"访问订单历史\"]}, {\"pre\": \"用户已登录且存在历史订单\", \"step\": \"在订单历史中点击某个订单\", \"expected\": \"页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态\", \"requirement_refs\": [\"查看订单详情\"]}, {\"pre\": \"用户未登录\", \"step\": \"直接访问账户中心、订单历史或地址簿页面\", \"expected\": \"系统重定向到登录页面或提示需要登录，不应泄露账户数据\", \"requirement_refs\": [\"旧版流程\"]}]}"
+      }
+    ]
+  },
+  "request_id": "7a932189-1474-4c10-9b91-27be5b54a56e",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[{\"severity\":\"error\",\"type\":\"reference\",\"message\":\"用例“未登录访问账户页面”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“未登录访问账户页面”。\"}]}",
+  "result": {
+    "issues": [
+      {
+        "severity": "error",
+        "type": "reference",
+        "message": "用例“未登录访问账户页面”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“未登录访问账户页面”。"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 50,
+    "prompt_tokens": 1003,
+    "total_tokens": 1053,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 640
+    },
+    "prompt_cache_hit_tokens": 640,
+    "prompt_cache_miss_tokens": 363
+  }
+}

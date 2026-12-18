@@ -1,0 +1,32 @@
+{
+  "system": "Spree Storefront",
+  "mode": "functional_browser_smoke",
+  "passed": 4,
+  "total": 4,
+  "cases": [
+    {
+      "case": "catalog",
+      "pass": true,
+      "route": "http://127.0.0.1:3001/us/en/products",
+      "seconds": 1.474
+    },
+    {
+      "case": "product_detail",
+      "pass": true,
+      "route": "/us/en/products/automatic-espresso-machine",
+      "seconds": 2.584
+    },
+    {
+      "case": "add_to_cart",
+      "pass": true,
+      "route": "/us/en/products/automatic-espresso-machine",
+      "seconds": 2.112
+    },
+    {
+      "case": "empty_cart",
+      "pass": true,
+      "route": "/us/en/cart",
+      "seconds": 1.419
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "module": "search",
+  "decision": {
+   "state": {
+    "current_iteration": 1,
+    "num_errors": 1,
+    "num_warnings": 9,
+    "num_hallucinations": 4,
+    "coverage": 1.0,
+    "coverage_delta": 0.0,
+    "evidence_consistency": 1.0,
+    "accumulated_cost": 0.0
+   },
+   "requested_action": "revise_consistency",
+   "action": "revise_consistency",
+   "gate_allows_accept": false,
+   "policy": "revision_ppo"
+  },
+  "local": false,
+  "case_count": 18,
+  "recommended_evidence": {}
+ },
+ {
+  "module": "cart",
+  "decision": {
+   "state": {
+    "current_iteration": 1,
+    "num_errors": 0,
+    "num_warnings": 9,
+    "num_hallucinations": 5,
+    "coverage": 1.0,
+    "coverage_delta": 0.0,
+    "evidence_consistency": 1.0,
+    "accumulated_cost": 0.0
+   },
+   "requested_action": "revise_consistency",
+   "action": "revise_consistency",
+   "gate_allows_accept": false,
+   "policy": "revision_ppo"
+  },
+  "local": false,
+  "case_count": 20,
+  "recommended_evidence": {}
+ }
+]

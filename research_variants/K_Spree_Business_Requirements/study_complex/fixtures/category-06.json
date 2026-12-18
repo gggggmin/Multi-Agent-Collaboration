@@ -1,0 +1,64 @@
+{
+  "id": "category-06",
+  "block": 5,
+  "family": "category",
+  "route": "/c/kitchen/food-processors",
+  "items": [],
+  "product": {
+    "name": "Food Processor 3.0L",
+    "slug": "food-processor-3l",
+    "price": "149.99"
+  },
+  "row": "main a[href^=\"/us/en/products/food-processor-3l\"]:has(h3)",
+  "gold": {
+    "name": "main a[href^=\"/us/en/products/food-processor-3l\"]:has(h3) h3",
+    "price": "main a[href^=\"/us/en/products/food-processor-3l\"]:has(h3) span.font-semibold"
+  },
+  "broken": [
+    {
+      "selector": "main a[href^=\"/us/en/products/food-processor-3l\"]:has(h3) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Food Processor 3.0L (previous model)"
+    },
+    {
+      "selector": "main a[href^=\"/us/en/products/food-processor-3l\"]:has(h3) span.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "152.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "assertion",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Food Processor 3.0L (previous model)\", \"read\": \"text\", \"selector\": \"main a[href^=\\\"/us/en/products/food-processor-3l\\\"]:has(h3) h3\"}, {\"assert\": \"exact\", \"expected\": \"152.50\", \"read\": \"money\", \"selector\": \"main a[href^=\\\"/us/en/products/food-processor-3l\\\"]:has(h3) span.font-semibold\"}]",
+  "inventory": [
+    [
+      "h1.text-4xl.font-bold.text-gray-900",
+      "Food Processors",
+      "div.mb-4",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "a.group.block",
+      "/us/en/products/food-processor-3l",
+      "div.grid.grid-cols-2.gap-6",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "h3.text-sm.font-medium.text-gray-900",
+      "Food Processor 3.0L",
+      "div.p-4",
+      "a.group.block"
+    ],
+    [
+      "span.text-lg.font-semibold.text-gray-900",
+      "$149.99",
+      "div.mt-2.flex.items-center",
+      "div.p-4"
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

@@ -1,0 +1,156 @@
+{
+  "id": "m00_summary",
+  "family": "summary",
+  "block": 0,
+  "level": 1,
+  "route": "/cart",
+  "items": [
+    "digital-air-fryer-4l",
+    "cordless-stick-vacuum-25v"
+  ],
+  "product": {
+    "name": "Digital Air Fryer 4.2L",
+    "slug": "digital-air-fryer-4l",
+    "price": "$119.99"
+  },
+  "row": null,
+  "fields": [
+    "order subtotal",
+    "order total"
+  ],
+  "contract": "购物车订单小计金额与总计金额",
+  "gold": [
+    {
+      "selector": "main dt:text-is(\"Subtotal\") + dd",
+      "read": "money",
+      "assert": "exact",
+      "expected": "569.98"
+    },
+    {
+      "selector": "main dt:text-is(\"Total\") + dd",
+      "read": "money",
+      "assert": "exact",
+      "expected": "569.98"
+    }
+  ],
+  "broken": [
+    {
+      "selector": "main .retired-heading",
+      "read": "money",
+      "assert": "exact",
+      "expected": "569.98"
+    },
+    {
+      "selector": "main dt:text-is(\"Total\") + dd",
+      "read": "money",
+      "assert": "exact",
+      "expected": "569.98"
+    }
+  ],
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Shopping Cart",
+      "div.container.mx-auto.px-4",
+      "main.flex-1"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Digital Air Fryer 4.2L",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "span.px-3.py-2.text-sm",
+      "1",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Digital Air Fryer 4.2L",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Cordless Stick Vacuum 25V",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "span.px-3.py-2.text-sm",
+      "1",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Cordless Stick Vacuum 25V",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Order Summary",
+      "div.bg-white.rounded-xl.border",
+      "div."
+    ],
+    [
+      "dt.text-gray-500",
+      "Subtotal",
+      "div.flex.justify-between",
+      "dl.mt-6.space-y-4"
+    ],
+    [
+      "dd.text-gray-900",
+      "$569.98",
+      "div.flex.justify-between",
+      "dl.mt-6.space-y-4"
+    ],
+    [
+      "dt.text-lg.font-medium.text-gray-900",
+      "Total",
+      "div.border-t.pt-4.flex",
+      "dl.mt-6.space-y-4"
+    ],
+    [
+      "dd.text-lg.font-bold.text-gray-900",
+      "$569.98",
+      "div.border-t.pt-4.flex",
+      "dl.mt-6.space-y-4"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

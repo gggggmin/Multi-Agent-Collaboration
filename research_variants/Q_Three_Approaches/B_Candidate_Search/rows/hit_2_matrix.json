@@ -1,0 +1,52 @@
+[
+  {
+    "assertion": {
+      "field": "result_count",
+      "op": "ge",
+      "value": 1
+    },
+    "coverage": [
+      [
+        "hit_0",
+        "no_results"
+      ],
+      [
+        "hit_1",
+        "no_results"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "target_link",
+      "op": "eq",
+      "ref": "target_path"
+    },
+    "coverage": [
+      [
+        "hit_0",
+        "broken_product_link"
+      ],
+      [
+        "hit_1",
+        "broken_product_link"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "unrelated_count",
+      "op": "eq",
+      "value": 0
+    },
+    "coverage": []
+  },
+  {
+    "assertion": {
+      "field": "unrelated_count",
+      "op": "le",
+      "value": 0
+    },
+    "coverage": []
+  }
+]

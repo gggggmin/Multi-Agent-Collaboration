@@ -1,0 +1,21 @@
+{
+  "id": "m13_purchase",
+  "hash": "66eb0b59aa48aaa44dd859fbe3f30b17d510c3cbc5b4f41701b0f4675dfdf9e9",
+  "request_id": "33d8b0f9-a66f-4fba-8b48-0080c902630e",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1:text-is(\"4-Slice Toaster\")",
+      "read": "text",
+      "assert": "exact",
+      "expected": "4-Slice Toaster"
+    },
+    {
+      "selector": "main button:has-text(\"Add to Cart\")",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "tokens": 1266
+}

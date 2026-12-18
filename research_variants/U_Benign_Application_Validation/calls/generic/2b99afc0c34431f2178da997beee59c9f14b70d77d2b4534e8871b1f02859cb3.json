@@ -1,0 +1,55 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 750,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "复核首批断言，从契约发现遗漏和可变字段上的过强或过弱断言。只返回新候选，格式 JSON {\"checks\":[]}。使用同一字段和参照量。"
+      },
+      {
+        "role": "user",
+        "content": "{\"contract\": \"最低价筛选应显示有效条件和非空商品列表。每个商品显示价格，均不低于下限，不出现重复商品链接。列表总数不得小于当前页商品数。可因目录调整而出现数量和价格变化。\", \"fixture\": {\"floor\": 71}, \"fields\": {\"filter_visible\": \"最低价标记是否显示\", \"visible_count\": \"实际可见商品条数\", \"minimum_price\": \"商品卡最小显示价格（美分），无商品时为0\", \"reported_count\": \"页面显示的商品总数\", \"missing_prices\": \"可见商品中缺失价格的条数\", \"duplicate_links\": \"重复商品链接数\"}, \"references\": {\"floor_cents\": \"最低价输入（美分）\", \"visible_count\": \"当前可见商品条数\"}, \"previous\": [[\"filter_visible\", \"eq\", true], [\"visible_count\", \"ge\", 1], [\"minimum_price\", \"ge\", \"@floor_cents\"], [\"missing_prices\", \"eq\", 0], [\"duplicate_links\", \"eq\", 0], [\"reported_count\", \"ge\", \"@visible_count\"]]}"
+      }
+    ]
+  },
+  "request_id": "6767a369-5b33-462c-9c2d-b4c635c45ab2",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[[\"minimum_price\",\"ge\",\"@floor_cents\"],[\"reported_count\",\"ge\",\"@visible_count\"]]}",
+  "result": {
+    "checks": [
+      [
+        "minimum_price",
+        "ge",
+        "@floor_cents"
+      ],
+      [
+        "reported_count",
+        "ge",
+        "@visible_count"
+      ]
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 27,
+    "prompt_tokens": 310,
+    "total_tokens": 337,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 310
+  }
+}

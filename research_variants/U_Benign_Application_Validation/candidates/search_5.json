@@ -1,0 +1,160 @@
+{
+  "initial": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ]
+  ],
+  "generic": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ]
+  ],
+  "feedback": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "467d58db-85a1-432a-9214-2f0fe1d27a70",
+      "tokens": 460
+    },
+    "generic": {
+      "id": "a67e51f7-921f-41af-a675-3fcd3f5e9815",
+      "tokens": 391
+    },
+    "feedback": {
+      "id": "61499817-408a-4074-a85a-79e80214751e",
+      "tokens": 674
+    }
+  },
+  "job": {
+    "id": "search_5",
+    "family": "search",
+    "i": 5,
+    "split": "holdout",
+    "floor": 104,
+    "term": "Iron",
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "basket-05",
+  "fixture_hash": "3953050726e63260c2526c6ce64935e1b57ad525550fabcde2479466f3715a82",
+  "patch": [
+    {
+      "selector": "h3.text-lg.font-medium.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "2-Slice Toaster",
+      "index": 0
+    },
+    {
+      "selector": "p.mt-2.text-lg.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "39.99",
+      "index": 0
+    }
+  ],
+  "request_id": "90f1d7a7-2e3a-4f37-8a3e-f7727d9f86f4",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 77,
+    "prompt_tokens": 757,
+    "total_tokens": 834,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 757
+  },
+  "response": "{\"type\":\"json_object\",\"checks\":[{\"selector\":\"h3.text-lg.font-medium.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"2-Slice Toaster\",\"index\":0},{\"selector\":\"p.mt-2.text-lg.font-semibold\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"39.99\",\"index\":0}]}"
+}

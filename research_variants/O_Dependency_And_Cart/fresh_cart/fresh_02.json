@@ -1,0 +1,94 @@
+{
+  "job": {
+    "id": "fresh_02",
+    "family": "page3",
+    "products": [
+      {
+        "name": "Dual Basket Air Fryer 8L",
+        "slug": "dual-basket-air-fryer",
+        "price": "$249.99"
+      },
+      {
+        "name": "2-Slice Toaster",
+        "slug": "2-slice-toaster",
+        "price": "$39.99"
+      },
+      {
+        "name": "Professional Garment Steamer",
+        "slug": "professional-garment-steamer",
+        "price": "$129.99"
+      }
+    ],
+    "target": {
+      "name": "2-Slice Toaster",
+      "slug": "2-slice-toaster",
+      "price": "$39.99"
+    },
+    "twin": {
+      "name": "Dual Basket Air Fryer 8L",
+      "slug": "dual-basket-air-fryer",
+      "price": "$249.99"
+    },
+    "quantity": "3",
+    "expected_price": "39.99"
+  },
+  "patch": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove 2-Slice Toaster\"]) p.font-semibold",
+      "read": "money",
+      "expected": "39.99",
+      "assert": "exact"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove 2-Slice Toaster\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "expected": "3",
+      "assert": "exact"
+    }
+  ],
+  "probes": [
+    {
+      "mode": "clean",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "bad",
+      "field": 0,
+      "expected": false,
+      "strong": false,
+      "crossed_row": false
+    },
+    {
+      "mode": "bad",
+      "field": 1,
+      "expected": false,
+      "strong": false,
+      "crossed_row": true
+    },
+    {
+      "mode": "move",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "end",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "format",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    }
+  ],
+  "browser": "145.0.7632.6"
+}

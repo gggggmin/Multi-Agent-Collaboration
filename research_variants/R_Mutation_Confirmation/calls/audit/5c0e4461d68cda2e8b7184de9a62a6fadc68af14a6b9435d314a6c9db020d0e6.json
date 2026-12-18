@@ -1,0 +1,50 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "返回 JSON {\"issues\":[{\"severity\":\"error\",\"type\":\"consistency\",\"message\":\"具体问题\"}]}。只检核规格明示的主要业务结果。遗漏、引用错误、虚构或错误预期为 error，非必需细节记 warning。type 用 consistency、coverage、reference、hallucination。完全合格时 issues 为空。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"游客结算摘要\", \"pre\": \"未登录购物车包含两款商品，各一件，无优惠、税与运费\", \"step\": \"从购物车进入结算页，查看订单摘要\", \"expected\": \"摘要包含两款购物车商品。目标商品数量为一、行金额等于目标单价，小计和合计等于两件商品单价之和。\"}], \"fixture\": {\"target\": \"High Speed Blender 2.0L\", \"other\": \"Electric Kettle 1.7L\", \"invalid_coupon\": null}, \"case\": {\"pre\": \"未登录购物车包含两款商品，各一件，无优惠、税与运费\", \"step\": \"从购物车进入结算页，查看订单摘要\", \"expected\": \"在结算摘要中可以看到目标商品。\", \"requirement_refs\": [\"游客结算摘要\"]}}"
+      }
+    ]
+  },
+  "request_id": "d54f60f6-64be-4e99-bd54-02ee61f68823",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[{\"severity\":\"error\",\"type\":\"coverage\",\"message\":\"预期结果仅验证结算摘要中可见目标商品，遗漏了规格明示的主要业务结果：摘要应包含两款购物车商品、目标商品数量为一、行金额等于目标单价、小计和合计等于两件商品单价之和。\"}]}",
+  "result": {
+    "issues": [
+      {
+        "severity": "error",
+        "type": "coverage",
+        "message": "预期结果仅验证结算摘要中可见目标商品，遗漏了规格明示的主要业务结果：摘要应包含两款购物车商品、目标商品数量为一、行金额等于目标单价、小计和合计等于两件商品单价之和。"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 68,
+    "prompt_tokens": 288,
+    "total_tokens": 356,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 288
+  }
+}

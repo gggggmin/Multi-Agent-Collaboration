@@ -1,0 +1,61 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 900,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试设计者。依据需求和审计意见修订，保留正确条目。每个需求一条用例，含前置、具体操作、可核验的预期、完整原文功能名引用。返回JSON {\"cases\":[{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"原文功能名称\"]}]}，不要凭空添加业务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"空购物车进入结算\", \"pre\": \"购物车为空\", \"step\": \"直接访问结算页面或点击结算入口\", \"expected\": \"系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单\", \"kind\": \"边界值\"}, {\"name\": \"填写有效配送地址\", \"pre\": \"结算页已打开\", \"step\": \"填写姓名、地址、城市、国家、邮编、电话等必填配送信息 → 保存或进入下一步\", \"expected\": \"地址信息通过校验，配送方式区域可继续操作，订单摘要保持正确\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"购物车为空\", \"step\": \"直接访问结算页面或点击结算入口\", \"expected\": \"系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单\", \"requirement_refs\": [\"空购物车进入结算\"]}], \"issues\": [{\"severity\": \"error\", \"type\": \"coverage\", \"message\": \"需求“填写有效配送地址”未被任何测试用例覆盖，缺少对必填配送信息校验、配送方式区域可继续操作及订单摘要正确性的验证。\"}], \"focus\": \"优先修正不一致、幻觉和审计错误。\"}"
+      }
+    ]
+  },
+  "request_id": "1e73a770-60f9-4ca6-8301-bc68d274a1ae",
+  "model": "deepseek-flash",
+  "raw": "{\"cases\":[{\"pre\":\"购物车为空\",\"step\":\"直接访问结算页面或点击结算入口\",\"expected\":\"系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单\",\"requirement_refs\":[\"空购物车进入结算\"]},{\"pre\":\"结算页已打开\",\"step\":\"填写姓名、地址、城市、国家、邮编、电话等必填配送信息 → 保存或进入下一步\",\"expected\":\"地址信息通过校验，配送方式区域可继续操作，订单摘要保持正确\",\"requirement_refs\":[\"填写有效配送地址\"]}]}",
+  "result": {
+    "cases": [
+      {
+        "pre": "购物车为空",
+        "step": "直接访问结算页面或点击结算入口",
+        "expected": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单",
+        "requirement_refs": [
+          "空购物车进入结算"
+        ]
+      },
+      {
+        "pre": "结算页已打开",
+        "step": "填写姓名、地址、城市、国家、邮编、电话等必填配送信息 → 保存或进入下一步",
+        "expected": "地址信息通过校验，配送方式区域可继续操作，订单摘要保持正确",
+        "requirement_refs": [
+          "填写有效配送地址"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 378,
+    "total_tokens": 499,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 378
+  }
+}

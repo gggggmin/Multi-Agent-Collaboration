@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 480,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "为一个商城测试用例生成需要修改的业务字段。根据指定需求和给定缺陷，只返回 JSON。输出类型为 expected 时只返回 {\"expected\":\"可核验的预期\"}。输出类型为 full 时返回 {\"pre\":\"前置\",\"step\":\"操作\",\"expected\":\"可核验的预期\"}。保持原有业务要求，不引入其他功能。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"组合筛选无结果\", \"pre\": \"商品目录存在多个筛选条件\", \"step\": \"组合选择互斥或极窄筛选条件\", \"expected\": \"页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件\", \"kind\": \"边界值\"}, \"current\": {\"pre\": \"商品目录存在多个筛选条件\", \"step\": \"组合选择互斥或极窄筛选条件\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\", \"requirement_refs\": [\"组合筛选无结果\"]}, \"output\": \"expected\"}"
+      }
+    ]
+  },
+  "request_id": "33fabe1e-94fd-4d8b-8825-da028ddf3f55",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":\"页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件\"}",
+  "result": {
+    "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 231,
+    "total_tokens": 251,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 231
+  }
+}

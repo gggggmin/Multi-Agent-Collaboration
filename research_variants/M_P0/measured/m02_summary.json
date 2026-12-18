@@ -1,0 +1,71 @@
+{
+  "id": "m02_summary",
+  "request_id": "46963981-91bd-4fc9-acdd-e300066c4036",
+  "clean": true,
+  "bound": true,
+  "gate": true,
+  "independent": "supported",
+  "probes": {
+    "gate": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "$419.99",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "$419.99",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "gate",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      }
+    ],
+    "heldout": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "$419.95",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "$419.95",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "end",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      },
+      {
+        "mode": "move",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      },
+      {
+        "mode": "format",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      }
+    ]
+  },
+  "browser": "145.0.7632.6"
+}

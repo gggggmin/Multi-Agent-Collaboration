@@ -1,0 +1,52 @@
+{
+  "after": {
+    "error_shown": true,
+    "invalid_control": true,
+    "applied_code": false,
+    "discount_shown": false,
+    "subtotal_cents": 16998,
+    "total_cents": 16998
+  },
+  "oracle": {
+    "error_shown": true,
+    "invalid_control": true,
+    "applied_code": false,
+    "discount_shown": false,
+    "subtotal_cents": 16998,
+    "total_cents": 16998
+  },
+  "refs": {
+    "expected_subtotal": 16998,
+    "unchanged_total": 16998
+  },
+  "source": {
+    "prices": [
+      7999,
+      8999
+    ]
+  },
+  "job": {
+    "id": "invalid_coupon_3",
+    "family": "invalid_coupon",
+    "index": 3,
+    "seed": 413,
+    "split": "holdout",
+    "band": [
+      58,
+      138
+    ],
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-3"
+  },
+  "chromium": "145.0.7632.6",
+  "mismatches": {}
+}

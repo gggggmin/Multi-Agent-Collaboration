@@ -1,0 +1,222 @@
+{
+  "job": {
+    "id": "detail_3",
+    "family": "detail",
+    "split": "holdout",
+    "category": "kitchen/toasters",
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ],
+    "index": 3
+  },
+  "initial": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "ge",
+      "right": 1
+    }
+  ],
+  "generic": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "ge",
+      "right": 1
+    }
+  ],
+  "guided": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "ge",
+      "right": 1
+    }
+  ],
+  "raw_guided": [
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "input",
+        "path"
+      ],
+      "op": "contains",
+      "right": [
+        "field",
+        "b",
+        "paths"
+      ]
+    }
+  ],
+  "admitted": [],
+  "gaps": 0,
+  "cost": {
+    "initial": {
+      "id": "51f856d9-abf3-45da-a980-128f80f31ffe",
+      "tokens": 1323
+    },
+    "generic": {
+      "id": "04ed980d-6ed6-40ed-95e8-3371ce0e1b89",
+      "tokens": 1398
+    },
+    "guided": {
+      "id": "4a0b4b3e-2cba-4840-a012-d11aa8bf4c6a",
+      "tokens": 1431
+    }
+  }
+}

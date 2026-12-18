@@ -1,0 +1,21 @@
+{
+  "id": "x04_page3",
+  "hash": "73022fe91cf91405af40acac6af1393226bb7dfbeb135a8644242337034198a9",
+  "request_id": "2e64ab8f-90d3-4cd2-97f3-0edf78d6930c",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main .grid > div:nth-child(3) p.mt-2",
+      "read": "money",
+      "assert": "exact",
+      "expected": "$149.99"
+    },
+    {
+      "selector": "main .grid > div:nth-child(3) span.px-3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 2418
+}

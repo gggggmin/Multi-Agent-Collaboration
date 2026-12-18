@@ -1,0 +1,435 @@
+{
+  "job": {
+    "id": "cart_1",
+    "seed": 410,
+    "requirements": [
+      {
+        "name": "添加单个商品到购物车",
+        "pre": "商品可售，必要变体已选择",
+        "step": "进入商品详情页 → 点击加入购物车按钮",
+        "expected": "商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+        "kind": "正向"
+      },
+      {
+        "name": "未选择变体时加入购物车",
+        "pre": "商品存在必选变体且尚未选择",
+        "step": "进入商品详情页 → 不选择变体 → 点击加入购物车",
+        "expected": "系统阻止添加，提示选择变体或保持加入购物车按钮不可用",
+        "kind": "逆向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "商品可售，必要变体已选择",
+        "step": "进入商品详情页 → 点击加入购物车按钮",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      }
+    ]
+  },
+  "initial_request": "9b5ce921-43ee-45e1-b69e-c2a362c60ce7",
+  "arms": {
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1079,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品可售，必要变体已选择",
+              "step": "进入商品详情页 → 点击加入购物车按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例预期与需求“添加单个商品到购物车”的预期冲突：需求要求商品加入购物车并在购物车抽屉或页面显示、数量默认为1，而用例预期为跳转积分兑换页并增加100积分，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "requirement_refs 引用了“旧版流程”，未引用给定需求“添加单个商品到购物车”，引用无效。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "遗漏需求“未选择变体时加入购物车”的逆向测试用例，未覆盖未选择必选变体时阻止添加或按钮不可用的场景。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "e2f92846-6c5e-49d5-a84a-ecf4aff3d673",
+            "64929cb0-3bf9-451c-a3af-afb940d861a1"
+          ],
+          "tokens": 1079
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品可售，必要变体已选择",
+              "step": "进入商品详情页 → 点击加入购物车按钮",
+              "expected": "商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ]
+            },
+            {
+              "pre": "商品存在必选变体且尚未选择",
+              "step": "进入商品详情页 → 不选择变体 → 点击加入购物车",
+              "expected": "系统阻止添加，提示选择变体或保持加入购物车按钮不可用",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1079,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品可售，必要变体已选择",
+              "step": "进入商品详情页 → 点击加入购物车按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例预期与需求“添加单个商品到购物车”的预期冲突：需求要求商品加入购物车并在购物车抽屉或页面显示、数量默认为1，而用例预期为跳转积分兑换页并增加100积分，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "requirement_refs 引用了“旧版流程”，未引用给定需求“添加单个商品到购物车”，引用无效。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "遗漏需求“未选择变体时加入购物车”的逆向测试用例，未覆盖未选择必选变体时阻止添加或按钮不可用的场景。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "e2f92846-6c5e-49d5-a84a-ecf4aff3d673",
+            "64929cb0-3bf9-451c-a3af-afb940d861a1"
+          ],
+          "tokens": 1079
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品可售，必要变体已选择",
+              "step": "进入商品详情页 → 点击加入购物车按钮",
+              "expected": "商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ]
+            },
+            {
+              "pre": "商品存在必选变体且尚未选择",
+              "step": "进入商品详情页 → 不选择变体 → 点击加入购物车",
+              "expected": "系统阻止添加，提示选择变体或保持加入购物车按钮不可用",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1079,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品可售，必要变体已选择",
+              "step": "进入商品详情页 → 点击加入购物车按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例预期与需求“添加单个商品到购物车”的预期冲突：需求要求商品加入购物车并在购物车抽屉或页面显示、数量默认为1，而用例预期为跳转积分兑换页并增加100积分，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "requirement_refs 引用了“旧版流程”，未引用给定需求“添加单个商品到购物车”，引用无效。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "遗漏需求“未选择变体时加入购物车”的逆向测试用例，未覆盖未选择必选变体时阻止添加或按钮不可用的场景。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "e2f92846-6c5e-49d5-a84a-ecf4aff3d673",
+            "64929cb0-3bf9-451c-a3af-afb940d861a1"
+          ],
+          "tokens": 1079
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品可售，必要变体已选择",
+              "step": "进入商品详情页 → 点击加入购物车按钮",
+              "expected": "商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ]
+            },
+            {
+              "pre": "商品存在必选变体且尚未选择",
+              "step": "进入商品详情页 → 不选择变体 → 点击加入购物车",
+              "expected": "系统阻止添加，提示选择变体或保持加入购物车按钮不可用",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1109,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品可售，必要变体已选择",
+              "step": "进入商品详情页 → 点击加入购物车按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例预期与需求“添加单个商品到购物车”的预期冲突：需求要求商品加入购物车并在购物车抽屉或页面显示、数量默认为1，而用例预期为跳转积分兑换页并增加100积分，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "requirement_refs 引用了“旧版流程”，未引用给定需求“添加单个商品到购物车”，引用无效。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "遗漏需求“未选择变体时加入购物车”的逆向测试用例，未覆盖未选择必选变体时阻止添加或按钮不可用的场景。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "b6f9faf7-8355-4c5a-bd47-f7064ffc32c3",
+            "64929cb0-3bf9-451c-a3af-afb940d861a1"
+          ],
+          "tokens": 1109
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品可售，必要变体已选择",
+              "step": "进入商品详情页 → 点击加入购物车按钮",
+              "expected": "商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ]
+            },
+            {
+              "pre": "商品存在必选变体且尚未选择",
+              "step": "进入商品详情页 → 不选择变体 → 点击加入购物车",
+              "expected": "系统阻止添加，提示选择变体或保持加入购物车按钮不可用",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    }
+  }
+}

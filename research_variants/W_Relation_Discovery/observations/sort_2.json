@@ -1,0 +1,251 @@
+{
+  "job": {
+    "id": "sort_2",
+    "family": "sort",
+    "split": "holdout",
+    "category": "kitchen/kettles",
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ],
+    "index": 2
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "electric-kettle-1-7l",
+          "name": "Electric Kettle 1.7L",
+          "price": 4499
+        },
+        {
+          "id": "temperature-control-kettle",
+          "name": "Temperature Control Kettle 1.7L",
+          "price": 7999
+        }
+      ]
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "temperature-control-kettle",
+          "name": "Temperature Control Kettle 1.7L",
+          "price": 7999
+        },
+        {
+          "id": "electric-kettle-1-7l",
+          "name": "Electric Kettle 1.7L",
+          "price": 4499
+        }
+      ]
+    },
+    "input": {
+      "path": "/us/en/c/kitchen/kettles"
+    }
+  },
+  "benign": {
+    "w-valid-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4499
+          },
+          {
+            "id": "temperature-control-kettle",
+            "name": "Temperature Control Kettle 1.7L",
+            "price": 7999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "temperature-control-kettle",
+            "name": "Temperature Control Kettle 1.7L",
+            "price": 7999
+          },
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4499
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/kettles"
+      }
+    },
+    "w-valid-ties": {
+      "a": {
+        "rows": [
+          {
+            "id": "temperature-control-kettle",
+            "name": "Temperature Control Kettle 1.7L",
+            "price": 4499
+          },
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4499
+          },
+          {
+            "id": "temperature-control-kettle",
+            "name": "Temperature Control Kettle 1.7L",
+            "price": 4499
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/kettles"
+      }
+    },
+    "w-valid-reprice": {
+      "a": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4999
+          },
+          {
+            "id": "temperature-control-kettle",
+            "name": "Temperature Control Kettle 1.7L",
+            "price": 8499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "temperature-control-kettle",
+            "name": "Temperature Control Kettle 1.7L",
+            "price": 8499
+          },
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/kettles"
+      }
+    }
+  },
+  "faults": {
+    "w-sort-exchange": {
+      "a": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4499
+          },
+          {
+            "id": "temperature-control-kettle",
+            "name": "Temperature Control Kettle 1.7L",
+            "price": 7999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 7999
+          },
+          {
+            "id": "temperature-control-kettle",
+            "name": "Temperature Control Kettle 1.7L",
+            "price": 4499
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/kettles"
+      }
+    },
+    "w-sort-duplicate": {
+      "a": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4499
+          },
+          {
+            "id": "temperature-control-kettle",
+            "name": "Temperature Control Kettle 1.7L",
+            "price": 7999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "temperature-control-kettle",
+            "name": "Temperature Control Kettle 1.7L",
+            "price": 7999
+          },
+          {
+            "id": "temperature-control-kettle",
+            "name": "Temperature Control Kettle 1.7L",
+            "price": 7999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/kettles"
+      }
+    },
+    "w-sort-drop": {
+      "a": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4499
+          },
+          {
+            "id": "temperature-control-kettle",
+            "name": "Temperature Control Kettle 1.7L",
+            "price": 7999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "temperature-control-kettle",
+            "name": "Temperature Control Kettle 1.7L",
+            "price": 7999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/kettles"
+      }
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

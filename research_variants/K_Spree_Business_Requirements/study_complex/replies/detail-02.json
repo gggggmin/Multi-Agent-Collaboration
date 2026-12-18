@@ -1,0 +1,33 @@
+{
+  "id": "detail-02",
+  "fixture_hash": "c969377cb9d49801bc0d8998dd196fb515062af18bf90485aab372f0653ac114",
+  "patch": [
+    {
+      "selector": "h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Digital Air Fryer 6.2L"
+    },
+    {
+      "selector": "span.text-3xl.font-bold.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "179.99"
+    }
+  ],
+  "request_id": "c0c60841-8128-47de-b20f-537133d62041",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 87,
+    "prompt_tokens": 694,
+    "total_tokens": 781,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 694
+  },
+  "response": "{\"checks\": [{\"selector\": \"h1.text-3xl.font-bold.text-gray-900\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"Digital Air Fryer 6.2L\"}, {\"selector\": \"span.text-3xl.font-bold.text-gray-900\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"179.99\"}]}"
+}

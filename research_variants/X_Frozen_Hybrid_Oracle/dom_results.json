@@ -1,0 +1,1132 @@
+{
+  "results": {
+    "rule": {
+      "metrics": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 48,
+        "doms": 144
+      },
+      "field_matches": {
+        "email": 144,
+        "first": 144,
+        "last": 144,
+        "street": 144,
+        "apt": 144,
+        "city": 144,
+        "zip": 144,
+        "phone": 144,
+        "country": 144,
+        "subtotal": 144,
+        "shipping": 144,
+        "discount": 144,
+        "tax": 144,
+        "total": 144,
+        "rows": 144
+      }
+    },
+    "model": {
+      "metrics": {
+        "clean": 0,
+        "benign": 0,
+        "killed": 0,
+        "doms": 144
+      },
+      "field_matches": {
+        "email": 144,
+        "first": 144,
+        "last": 144,
+        "street": 144,
+        "apt": 144,
+        "city": 144,
+        "zip": 144,
+        "phone": 144,
+        "country": 144,
+        "subtotal": 144,
+        "shipping": 144,
+        "discount": 144,
+        "tax": 144,
+        "total": 144,
+        "rows": 0
+      }
+    }
+  },
+  "rows": {
+    "contact_2": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-phone",
+            "x-good-email-domain",
+            "x-good-money"
+          ],
+          "detected": [
+            "x-contact-stale",
+            "x-contact-domain",
+            "x-contact-phone-short"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "contact_3": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-phone",
+            "x-good-email-domain",
+            "x-good-money"
+          ],
+          "detected": [
+            "x-contact-stale",
+            "x-contact-domain",
+            "x-contact-phone-short"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "contact_4": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-phone",
+            "x-good-email-domain",
+            "x-good-money"
+          ],
+          "detected": [
+            "x-contact-stale",
+            "x-contact-domain",
+            "x-contact-phone-short"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "contact_5": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-phone",
+            "x-good-email-domain",
+            "x-good-money"
+          ],
+          "detected": [
+            "x-contact-stale",
+            "x-contact-domain",
+            "x-contact-phone-short"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "contact_6": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-phone",
+            "x-good-email-domain",
+            "x-good-money"
+          ],
+          "detected": [
+            "x-contact-stale",
+            "x-contact-domain",
+            "x-contact-phone-short"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "contact_7": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-phone",
+            "x-good-email-domain",
+            "x-good-money"
+          ],
+          "detected": [
+            "x-contact-stale",
+            "x-contact-domain",
+            "x-contact-phone-short"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "address_2": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-phone",
+            "x-good-email-domain",
+            "x-good-rate-reorder"
+          ],
+          "detected": [
+            "x-address-zip-city"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "address_3": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-phone",
+            "x-good-email-domain",
+            "x-good-rate-reorder"
+          ],
+          "detected": [
+            "x-address-zip-city"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "address_4": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-phone",
+            "x-good-email-domain",
+            "x-good-rate-reorder"
+          ],
+          "detected": [
+            "x-address-zip-city"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "address_5": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-phone",
+            "x-good-email-domain",
+            "x-good-rate-reorder"
+          ],
+          "detected": [
+            "x-address-zip-city"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "address_6": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-phone",
+            "x-good-email-domain",
+            "x-good-rate-reorder"
+          ],
+          "detected": [
+            "x-address-zip-city"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "address_7": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-phone",
+            "x-good-email-domain",
+            "x-good-rate-reorder"
+          ],
+          "detected": [
+            "x-address-zip-city"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "rate_2": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-rate-reorder",
+            "x-good-money",
+            "x-good-rate-label"
+          ],
+          "detected": [
+            "x-rate-wrong-totals",
+            "x-rate-quoted-price",
+            "x-rate-double",
+            "x-rate-tax"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "rate_3": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-rate-reorder",
+            "x-good-money",
+            "x-good-rate-label"
+          ],
+          "detected": [
+            "x-rate-wrong-totals",
+            "x-rate-quoted-price",
+            "x-rate-double",
+            "x-rate-tax"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "rate_4": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-rate-reorder",
+            "x-good-money",
+            "x-good-rate-label"
+          ],
+          "detected": [
+            "x-rate-wrong-totals",
+            "x-rate-quoted-price",
+            "x-rate-double",
+            "x-rate-tax"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "rate_5": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-rate-reorder",
+            "x-good-money",
+            "x-good-rate-label"
+          ],
+          "detected": [
+            "x-rate-wrong-totals",
+            "x-rate-quoted-price",
+            "x-rate-double",
+            "x-rate-tax"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "rate_6": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-rate-reorder",
+            "x-good-money",
+            "x-good-rate-label"
+          ],
+          "detected": [
+            "x-rate-wrong-totals",
+            "x-rate-quoted-price",
+            "x-rate-double",
+            "x-rate-tax"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    },
+    "rate_7": {
+      "rule": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 8
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 1,
+          "benign": [
+            "x-good-rate-reorder",
+            "x-good-money",
+            "x-good-rate-label"
+          ],
+          "detected": [
+            "x-rate-wrong-totals",
+            "x-rate-quoted-price",
+            "x-rate-double",
+            "x-rate-tax"
+          ]
+        }
+      },
+      "model": {
+        "correct": {
+          "email": 8,
+          "first": 8,
+          "last": 8,
+          "street": 8,
+          "apt": 8,
+          "city": 8,
+          "zip": 8,
+          "phone": 8,
+          "country": 8,
+          "subtotal": 8,
+          "shipping": 8,
+          "discount": 8,
+          "tax": 8,
+          "total": 8,
+          "rows": 0
+        },
+        "observations": 8,
+        "evaluation": {
+          "clean": 0,
+          "benign": [],
+          "detected": []
+        }
+      }
+    }
+  },
+  "model_tokens": 1776,
+  "model_calls": 1
+}

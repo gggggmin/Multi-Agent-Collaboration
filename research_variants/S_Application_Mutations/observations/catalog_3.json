@@ -1,0 +1,63 @@
+{
+  "job": {
+    "id": "catalog_3",
+    "family": "catalog",
+    "i": 3,
+    "split": "holdout",
+    "floor": 59,
+    "term": "Air Fryer",
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ]
+  },
+  "control": {
+    "nonempty": true,
+    "all_prices": true,
+    "unique_links": true,
+    "filter_visible": true,
+    "under_floor": true,
+    "count_consistent": true
+  },
+  "mutants": {
+    "catalog-bad-count": {
+      "nonempty": true,
+      "all_prices": true,
+      "unique_links": true,
+      "filter_visible": true,
+      "under_floor": true,
+      "count_consistent": false
+    },
+    "catalog-duplicate": {
+      "nonempty": true,
+      "all_prices": true,
+      "unique_links": false,
+      "filter_visible": true,
+      "under_floor": true,
+      "count_consistent": true
+    },
+    "catalog-no-price": {
+      "nonempty": true,
+      "all_prices": false,
+      "unique_links": true,
+      "filter_visible": true,
+      "under_floor": true,
+      "count_consistent": true
+    }
+  },
+  "restoration": {
+    "nonempty": true,
+    "all_prices": true,
+    "unique_links": true,
+    "filter_visible": true,
+    "under_floor": true,
+    "count_consistent": true
+  },
+  "chromium": "145.0.7632.6"
+}

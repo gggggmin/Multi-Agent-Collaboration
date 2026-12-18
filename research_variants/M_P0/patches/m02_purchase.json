@@ -1,0 +1,21 @@
+{
+  "id": "m02_purchase",
+  "hash": "3165c0c78d541509a7073edeba287398f8a7b16fe45288529c3057eb8eb0858a",
+  "request_id": "0bd3d041-4d8b-4550-9454-c56b62c47e95",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Air Purifier Tower"
+    },
+    {
+      "selector": "main button.inline-flex.shrink-0.items-center:has-text(\"Add to Cart\"):visible",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "tokens": 1404
+}

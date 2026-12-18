@@ -1,0 +1,33 @@
+{
+  "id": "category-06",
+  "fixture_hash": "54cb5c84888f38c811ab36222865a7583e539a279744179fc28884df0c60b38a",
+  "patch": [
+    {
+      "selector": "main a[href^=\"/us/en/products/food-processor-3l\"]:has(h3) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Food Processor 3.0L"
+    },
+    {
+      "selector": "main a[href^=\"/us/en/products/food-processor-3l\"]:has(h3) span.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "149.99"
+    }
+  ],
+  "request_id": "21b0665e-fb72-4c3c-97cb-7753eb7d89b0",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 102,
+    "prompt_tokens": 489,
+    "total_tokens": 591,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 489
+  },
+  "response": "{\"checks\":[{\"selector\":\"main a[href^=\\\"/us/en/products/food-processor-3l\\\"]:has(h3) h3\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Food Processor 3.0L\"},{\"selector\":\"main a[href^=\\\"/us/en/products/food-processor-3l\\\"]:has(h3) span.font-semibold\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"149.99\"}]}"
+}

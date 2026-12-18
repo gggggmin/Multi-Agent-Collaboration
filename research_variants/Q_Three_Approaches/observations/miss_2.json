@@ -1,0 +1,42 @@
+{
+  "before": {},
+  "after": {
+    "result_count": 0,
+    "target_found": false,
+    "target_link": "",
+    "target_price": false,
+    "empty_message": true,
+    "unrelated_count": 0
+  },
+  "oracle": {
+    "target_found": false,
+    "empty_message": true,
+    "unrelated_count": 0,
+    "result_count": 0
+  },
+  "inputs": {
+    "keyword": "codex-missing-item-7792",
+    "target": "Steam Iron 2400W",
+    "target_path": "/us/en/products/steam-iron",
+    "known_product_in_catalog": true
+  },
+  "job": {
+    "id": "miss_2",
+    "family": "miss",
+    "target": [
+      "steam-iron",
+      "Steam Iron 2400W",
+      "Iron"
+    ],
+    "other": [
+      "bagless-upright-vacuum",
+      "Bagless Upright Vacuum",
+      "Vacuum"
+    ],
+    "split": "heldout",
+    "index": 2
+  },
+  "chromium": "145.0.7632.6",
+  "url": "http://127.0.0.1:3001/us/en/products?q=codex-missing-item-7792",
+  "mismatches": {}
+}

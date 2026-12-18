@@ -1,0 +1,64 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair a test of one designated product in a three-product shopping cart. Only a flat list of visible elements is available [tag,first two classes,label or product link or text]. Other products can change positions or have the same quantity. Return JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"decimal USD string\"},{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"quantity string\"}]}. Use Playwright CSS only, optional zero-based index. Scope is main on page3 and [role=\"dialog\"] on drawer3. No Python or JS."
+      },
+      {
+        "role": "user",
+        "content": "{\"family\": \"drawer3\", \"target\": \"4-Slice Toaster\", \"slug\": \"4-slice-toaster\", \"price\": \"64.99\", \"quantity\": \"1\", \"broken\": [{\"selector\": \"[data-sku=\\\"semi-automatic-espresso-machine\\\"] .amount\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"0.02\"}, {\"selector\": \"[data-sku=\\\"dual-basket-air-fryer\\\"] .quantity\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"5\"}], \"inventory\": [[\"button\", \"group/button.inline-flex\", \"Close cart\"], [\"a\", \"relative.w-24\", \"/us/en/products/4-slice-toaster\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/4-slice-toaster\"], [\"button\", \"group/button.inline-flex\", \"Remove 4-Slice Toaster\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$64.99\"], [\"a\", \"relative.w-24\", \"/us/en/products/semi-automatic-espresso-machine\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/semi-automatic-espresso-machine\"], [\"button\", \"group/button.inline-flex\", \"Remove Semi-Automatic Espresso Machine\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$549.99\"], [\"a\", \"relative.w-24\", \"/us/en/products/dual-basket-air-fryer\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/dual-basket-air-fryer\"], [\"button\", \"group/button.inline-flex\", \"Remove Dual Basket Air Fryer 8L\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$249.99\"], [\"span\", \"\", \"$864.97\"]]}"
+      }
+    ]
+  },
+  "request_id": "aafe63e4-9275-4e5c-8f8e-3e4e0cd7cc66",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"[role=\\\"dialog\\\"] a[href=\\\"/us/en/products/4-slice-toaster\\\"]\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"4-Slice Toaster\"},{\"selector\":\"[role=\\\"dialog\\\"] a[href=\\\"/us/en/products/4-slice-toaster\\\"]\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"64.99\"},{\"selector\":\"[role=\\\"dialog\\\"] span.px-3.py-2\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"1\",\"index\":0}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "[role=\"dialog\"] a[href=\"/us/en/products/4-slice-toaster\"]",
+        "read": "text",
+        "assert": "exact",
+        "expected": "4-Slice Toaster"
+      },
+      {
+        "selector": "[role=\"dialog\"] a[href=\"/us/en/products/4-slice-toaster\"]",
+        "read": "money",
+        "assert": "exact",
+        "expected": "64.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] span.px-3.py-2",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1",
+        "index": 0
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 123,
+    "prompt_tokens": 687,
+    "total_tokens": 810,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 687
+  }
+}

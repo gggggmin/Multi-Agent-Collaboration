@@ -1,0 +1,251 @@
+{
+  "job": {
+    "id": "sort_3",
+    "family": "sort",
+    "split": "holdout",
+    "category": "kitchen/toasters",
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ],
+    "index": 3
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "2-slice-toaster",
+          "name": "2-Slice Toaster",
+          "price": 3999
+        },
+        {
+          "id": "4-slice-toaster",
+          "name": "4-Slice Toaster",
+          "price": 6499
+        }
+      ]
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "4-slice-toaster",
+          "name": "4-Slice Toaster",
+          "price": 6499
+        },
+        {
+          "id": "2-slice-toaster",
+          "name": "2-Slice Toaster",
+          "price": 3999
+        }
+      ]
+    },
+    "input": {
+      "path": "/us/en/c/kitchen/toasters"
+    }
+  },
+  "benign": {
+    "w-valid-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 3999
+          },
+          {
+            "id": "4-slice-toaster",
+            "name": "4-Slice Toaster",
+            "price": 6499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "4-slice-toaster",
+            "name": "4-Slice Toaster",
+            "price": 6499
+          },
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 3999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/toasters"
+      }
+    },
+    "w-valid-ties": {
+      "a": {
+        "rows": [
+          {
+            "id": "4-slice-toaster",
+            "name": "4-Slice Toaster",
+            "price": 3999
+          },
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 3999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 3999
+          },
+          {
+            "id": "4-slice-toaster",
+            "name": "4-Slice Toaster",
+            "price": 3999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/toasters"
+      }
+    },
+    "w-valid-reprice": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 4499
+          },
+          {
+            "id": "4-slice-toaster",
+            "name": "4-Slice Toaster",
+            "price": 6999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "4-slice-toaster",
+            "name": "4-Slice Toaster",
+            "price": 6999
+          },
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 4499
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/toasters"
+      }
+    }
+  },
+  "faults": {
+    "w-sort-exchange": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 3999
+          },
+          {
+            "id": "4-slice-toaster",
+            "name": "4-Slice Toaster",
+            "price": 6499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 6499
+          },
+          {
+            "id": "4-slice-toaster",
+            "name": "4-Slice Toaster",
+            "price": 3999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/toasters"
+      }
+    },
+    "w-sort-duplicate": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 3999
+          },
+          {
+            "id": "4-slice-toaster",
+            "name": "4-Slice Toaster",
+            "price": 6499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "4-slice-toaster",
+            "name": "4-Slice Toaster",
+            "price": 6499
+          },
+          {
+            "id": "4-slice-toaster",
+            "name": "4-Slice Toaster",
+            "price": 6499
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/toasters"
+      }
+    },
+    "w-sort-drop": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 3999
+          },
+          {
+            "id": "4-slice-toaster",
+            "name": "4-Slice Toaster",
+            "price": 6499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "4-slice-toaster",
+            "name": "4-Slice Toaster",
+            "price": 6499
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/toasters"
+      }
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "detail-05",
+  "fixture_hash": "299419d3cf77100b5fdc2dc29b4b228f28fb489e3900670be364cf168302a121",
+  "patch": [
+    {
+      "selector": "h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "2-Slice Toaster"
+    },
+    {
+      "selector": "span.text-3xl.font-bold.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "39.99"
+    }
+  ],
+  "request_id": "36307b9b-d794-4f00-979f-6c7c438248cc",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 68,
+    "prompt_tokens": 651,
+    "total_tokens": 719,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 651
+  },
+  "response": "{\"checks\":[{\"selector\":\"h1.text-3xl.font-bold.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"2-Slice Toaster\"},{\"selector\":\"span.text-3xl.font-bold.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"39.99\"}]}"
+}

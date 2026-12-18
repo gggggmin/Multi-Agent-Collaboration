@@ -1,0 +1,380 @@
+{
+  "job": {
+    "id": "sort_2",
+    "family": "sort",
+    "split": "holdout",
+    "category": "kitchen/kettles",
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ],
+    "index": 2
+  },
+  "initial": [
+    {
+      "left": [
+        "asc",
+        [
+          "seq",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "desc",
+        [
+          "seq",
+          "b",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "seq",
+          "a",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "seq",
+          "b",
+          "id"
+        ]
+      ]
+    }
+  ],
+  "generic": [
+    {
+      "left": [
+        "asc",
+        [
+          "seq",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "desc",
+        [
+          "seq",
+          "b",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "seq",
+          "a",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "seq",
+          "b",
+          "id"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "path"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "path"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "path"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "path"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    }
+  ],
+  "guided": [
+    {
+      "left": [
+        "asc",
+        [
+          "seq",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "desc",
+        [
+          "seq",
+          "b",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "seq",
+          "a",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "seq",
+          "b",
+          "id"
+        ]
+      ]
+    }
+  ],
+  "raw_guided": [
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "qty"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "qty"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "amount"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "amount"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "subtotal"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "total"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "discount"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "discount"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "paths"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "paths"
+      ]
+    }
+  ],
+  "admitted": [],
+  "gaps": 0,
+  "cost": {
+    "initial": {
+      "id": "da5ea2e4-6fb2-4bd9-8982-1da5c7594808",
+      "tokens": 2180
+    },
+    "generic": {
+      "id": "510bb312-5110-4a2d-9ce5-a9936b52fcd1",
+      "tokens": 2298
+    },
+    "guided": {
+      "id": "1163d666-b83c-4d0e-bfbe-3e83d2e55714",
+      "tokens": 2458
+    }
+  }
+}

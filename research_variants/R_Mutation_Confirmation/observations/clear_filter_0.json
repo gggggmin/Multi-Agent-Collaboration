@@ -1,0 +1,75 @@
+{
+  "after": {
+    "price_chip": false,
+    "result_count": 12,
+    "missing_original": 0,
+    "unexpected_items": 0,
+    "prices_changed": 0
+  },
+  "oracle": {
+    "price_chip": false,
+    "result_count": 12,
+    "missing_original": 0,
+    "unexpected_items": 0,
+    "prices_changed": 0
+  },
+  "refs": {
+    "min_allowed": 3200,
+    "max_allowed": 7800,
+    "original_count": 12
+  },
+  "source": {
+    "original": {
+      "/us/en/products/automatic-espresso-machine": 87999,
+      "/us/en/products/semi-automatic-espresso-machine": 54999,
+      "/us/en/products/drip-coffee-maker": 8999,
+      "/us/en/products/digital-air-fryer-4l": 11999,
+      "/us/en/products/digital-air-fryer-6l": 17999,
+      "/us/en/products/dual-basket-air-fryer": 24999,
+      "/us/en/products/high-speed-blender": 19999,
+      "/us/en/products/personal-blender": 4999,
+      "/us/en/products/electric-kettle-1-7l": 4499,
+      "/us/en/products/temperature-control-kettle": 7999,
+      "/us/en/products/2-slice-toaster": 3999,
+      "/us/en/products/4-slice-toaster": 6499
+    },
+    "filtered": {
+      "/us/en/products/drip-coffee-maker": 8999,
+      "/us/en/products/digital-air-fryer-4l": 11999,
+      "/us/en/products/personal-blender": 4999,
+      "/us/en/products/electric-kettle-1-7l": 4499,
+      "/us/en/products/temperature-control-kettle": 7999,
+      "/us/en/products/2-slice-toaster": 3999,
+      "/us/en/products/4-slice-toaster": 6499,
+      "/us/en/products/ultrasonic-humidifier-2l": 6999,
+      "/us/en/products/smart-humidifier-4l": 12999,
+      "/us/en/products/tower-fan": 8999,
+      "/us/en/products/pedestal-fan": 5999,
+      "/us/en/products/handheld-garment-steamer": 4999
+    }
+  },
+  "job": {
+    "id": "clear_filter_0",
+    "family": "clear_filter",
+    "index": 0,
+    "seed": 410,
+    "split": "development",
+    "band": [
+      32,
+      78
+    ],
+    "products": [
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ],
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-0"
+  },
+  "chromium": "145.0.7632.6",
+  "mismatches": {}
+}

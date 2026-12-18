@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"未登录访问账户页面\", \"pre\": \"用户未登录\", \"step\": \"直接访问账户中心、订单历史或地址簿页面\", \"expected\": \"系统重定向到登录页面或提示需要登录，不应泄露账户数据\", \"kind\": \"逆向\"}, {\"name\": \"新增地址簿地址\", \"pre\": \"用户已登录\", \"step\": \"进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存\", \"expected\": \"地址保存成功并显示在地址列表中\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"用户未登录\", \"step\": \"直接访问账户中心、订单历史或地址簿页面\", \"expected\": \"系统重定向到登录页面或提示需要登录，不应泄露账户数据\", \"requirement_refs\": [\"未登录访问账户页面\"]}, {\"pre\": \"用户已登录\", \"step\": \"进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存\", \"expected\": \"地址保存成功并显示在地址列表中\", \"requirement_refs\": [\"新增地址簿地址\"]}]}"
+      }
+    ]
+  },
+  "request_id": "5c3c13b7-af9e-427c-81f4-e0c26f33f623",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[]}",
+  "result": {
+    "issues": []
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 365,
+    "total_tokens": 370,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 237
+  }
+}

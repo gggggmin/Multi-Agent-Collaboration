@@ -1,0 +1,248 @@
+{
+  "job": {
+    "id": "detail_7",
+    "family": "detail",
+    "split": "holdout",
+    "category": "personal-care/hair-dryers",
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ],
+    "index": 7
+  },
+  "initial": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "ge",
+      "right": 1
+    }
+  ],
+  "generic": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "ge",
+      "right": 1
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "input",
+        "path"
+      ],
+      "op": "contains",
+      "right": [
+        "field",
+        "b",
+        "paths"
+      ]
+    }
+  ],
+  "guided": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "ge",
+      "right": 1
+    }
+  ],
+  "raw_guided": [
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    }
+  ],
+  "admitted": [],
+  "gaps": 0,
+  "cost": {
+    "initial": {
+      "id": "0310c49f-282c-4b8a-b974-954e920c4cb0",
+      "tokens": 1316
+    },
+    "generic": {
+      "id": "eed300e1-ca96-4de4-b406-d60f04283976",
+      "tokens": 1452
+    },
+    "guided": {
+      "id": "b8a09330-15f6-4082-a927-ee7f27bf1144",
+      "tokens": 1410
+    }
+  }
+}

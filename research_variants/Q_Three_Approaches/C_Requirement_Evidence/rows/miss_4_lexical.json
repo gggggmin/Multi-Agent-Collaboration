@@ -1,0 +1,91 @@
+{
+  "name": "lexical",
+  "checks": [
+    {
+      "field": "result_count",
+      "op": "eq",
+      "value": 0
+    },
+    {
+      "field": "target_found",
+      "op": "eq",
+      "value": false
+    },
+    {
+      "field": "empty_message",
+      "op": "eq",
+      "value": true
+    }
+  ],
+  "heldout": {
+    "id": "miss_4",
+    "clean": true,
+    "mutants": [
+      "empty_notice_with_unrelated_row",
+      "incorrect_exact_match",
+      "blank_content_without_explanation"
+    ],
+    "detected": [
+      "empty_notice_with_unrelated_row",
+      "incorrect_exact_match",
+      "blank_content_without_explanation"
+    ]
+  },
+  "development": [
+    {
+      "id": "miss_0",
+      "clean": true,
+      "mutants": [
+        "missing_empty_state",
+        "catalog_fallback"
+      ],
+      "detected": [
+        "missing_empty_state",
+        "catalog_fallback"
+      ]
+    },
+    {
+      "id": "miss_1",
+      "clean": true,
+      "mutants": [
+        "missing_empty_state",
+        "catalog_fallback"
+      ],
+      "detected": [
+        "missing_empty_state",
+        "catalog_fallback"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "678ad145-16ae-47f6-a67a-5f9746a271d9",
+      "model": "deepseek-flash",
+      "completion_tokens": 85,
+      "prompt_tokens": 417,
+      "total_tokens": 502,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 161
+    }
+  ],
+  "retrieved": [
+    "重复邮箱注册",
+    "非法区域路径访问"
+  ],
+  "retrieved_gold": false,
+  "rank8": [
+    "重复邮箱注册",
+    "非法区域路径访问",
+    "清除筛选条件",
+    "已登录用户进入结算页",
+    "库存状态筛选",
+    "空关键词搜索",
+    "保存无效地址",
+    "错误密码登录"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "m14_quantity",
+  "hash": "cc6f349fba593937be0ba7b1c1dfa30da360380169bfec38c7eb5bb9dcbb5c4b",
+  "request_id": "0ca1c999-1e4d-4c49-8fcb-425cb1640ad2",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/bagless-upright-vacuum\"]) a.font-medium.text-gray-900.line-clamp-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Bagless Upright Vacuum"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/bagless-upright-vacuum\"]) div.mt-3.flex.items-center span.px-3.py-2.text-sm",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 1068
+}

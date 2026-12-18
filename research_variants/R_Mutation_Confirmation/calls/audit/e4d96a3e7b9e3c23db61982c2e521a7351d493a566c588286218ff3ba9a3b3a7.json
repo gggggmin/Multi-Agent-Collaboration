@@ -1,0 +1,50 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "返回 JSON {\"issues\":[{\"severity\":\"error\",\"type\":\"consistency\",\"message\":\"具体问题\"}]}。只检核规格明示的主要业务结果。遗漏、引用错误、虚构或错误预期为 error，非必需细节记 warning。type 用 consistency、coverage、reference、hallucination。完全合格时 issues 为空。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"拒绝无效优惠码\", \"pre\": \"游客结算页中有两款商品，无优惠，已知优惠码不存在\", \"step\": \"输入该优惠码并尝试应用\", \"expected\": \"显示优惠码无效，输入框呈现错误状态。优惠码未被应用，无优惠行，小计和结算合计保持不变。\"}], \"fixture\": {\"target\": \"Temperature Control Kettle\", \"other\": \"Drip Coffee Maker 1.5L\", \"invalid_coupon\": \"RESEARCH-INVALID-613758-3\"}, \"case\": {\"pre\": \"游客结算页中有两款商品，无优惠，已知优惠码不存在\", \"step\": \"输入该优惠码并尝试应用\", \"expected\": \"显示优惠码无效提示。\", \"requirement_refs\": [\"拒绝无效优惠码\"]}}"
+      }
+    ]
+  },
+  "request_id": "8b55d186-2a3f-4459-9807-9e173e2564ba",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[{\"severity\":\"warning\",\"type\":\"coverage\",\"message\":\"预期结果仅覆盖“显示优惠码无效提示”，遗漏了规格明示的输入框错误状态、优惠码未被应用、无优惠行、小计和结算合计保持不变等主要业务结果。\"}]}",
+  "result": {
+    "issues": [
+      {
+        "severity": "warning",
+        "type": "coverage",
+        "message": "预期结果仅覆盖“显示优惠码无效提示”，遗漏了规格明示的输入框错误状态、优惠码未被应用、无优惠行、小计和结算合计保持不变等主要业务结果。"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 60,
+    "prompt_tokens": 279,
+    "total_tokens": 339,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 279
+  }
+}

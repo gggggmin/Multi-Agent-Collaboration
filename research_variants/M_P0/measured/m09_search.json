@@ -1,0 +1,71 @@
+{
+  "id": "m09_search",
+  "request_id": "97be28d6-6961-4b42-8ee4-feb04e0fb516",
+  "clean": true,
+  "bound": true,
+  "gate": true,
+  "independent": "supported",
+  "probes": {
+    "gate": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "Search results for \"Ionic\" Plus",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "Ionic Hair Dryer 2000W Plus",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "gate",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      }
+    ],
+    "heldout": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "Updated Search results for \"Ionic\"",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "Updated Ionic Hair Dryer 2000W",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "end",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      },
+      {
+        "mode": "move",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      },
+      {
+        "mode": "format",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": true
+      }
+    ]
+  },
+  "browser": "145.0.7632.6"
+}

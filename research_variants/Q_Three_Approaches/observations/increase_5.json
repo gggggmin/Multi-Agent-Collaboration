@@ -1,0 +1,53 @@
+{
+  "before": {
+    "target_qty": 1,
+    "other_qty": 1,
+    "target_present": true,
+    "other_present": true,
+    "subtotal": 29999,
+    "total": 29999
+  },
+  "after": {
+    "target_qty": 2,
+    "other_qty": 1,
+    "target_present": true,
+    "other_present": true,
+    "subtotal": 39999,
+    "total": 39999
+  },
+  "oracle": {
+    "target_qty": 2,
+    "other_qty": 1,
+    "target_present": true,
+    "other_present": true,
+    "subtotal": 39999,
+    "total": 39999
+  },
+  "inputs": {
+    "target": "Professional Garment Steamer",
+    "other": "High Speed Blender 2.0L",
+    "target_unit_cents": 10000,
+    "other_unit_cents": 19999,
+    "target_start_qty": 1,
+    "other_start_qty": 1
+  },
+  "job": {
+    "id": "increase_5",
+    "family": "increase",
+    "target": [
+      "professional-garment-steamer",
+      "Professional Garment Steamer",
+      "Steamer"
+    ],
+    "other": [
+      "high-speed-blender",
+      "High Speed Blender 2.0L",
+      "Blender"
+    ],
+    "split": "heldout",
+    "index": 5
+  },
+  "chromium": "145.0.7632.6",
+  "url": "http://127.0.0.1:3001/us/en/cart",
+  "mismatches": {}
+}

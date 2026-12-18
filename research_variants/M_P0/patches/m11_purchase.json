@@ -1,0 +1,21 @@
+{
+  "id": "m11_purchase",
+  "hash": "5ddbef6f56449d2f426cd44636c9b23739c91319c3b006bbf0b83b0dac31e7f6",
+  "request_id": "2c1d4512-0a44-4630-b712-8aa0c363c950",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1:text-is(\"Ultrasonic Humidifier 2.0L\")",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Ultrasonic Humidifier 2.0L"
+    },
+    {
+      "selector": "main button:text-is(\"Add to Cart\"):visible",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "tokens": 1381
+}

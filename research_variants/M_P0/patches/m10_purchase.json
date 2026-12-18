@@ -1,0 +1,21 @@
+{
+  "id": "m10_purchase",
+  "hash": "edbc2cbabdb0a700ca86ea23964fb7041d9ff930e96a61a514e5dd5393e22418",
+  "request_id": "b58135d7-0ee9-4d22-b73f-6b698dc13380",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1:text-is(\"Professional Garment Steamer\")",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Professional Garment Steamer"
+    },
+    {
+      "selector": "main button:has-text(\"Add to Cart\")",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "tokens": 1276
+}

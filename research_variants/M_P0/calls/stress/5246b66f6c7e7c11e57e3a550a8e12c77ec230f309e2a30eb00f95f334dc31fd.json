@@ -1,0 +1,57 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair a test of one designated product in a three-product shopping cart. Only a flat list of visible elements is available [tag,first two classes,label or product link or text]. Other products can change positions or have the same quantity. Return JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"decimal USD string\"},{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"quantity string\"}]}. Use Playwright CSS only, optional zero-based index. Scope is main on page3 and [role=\"dialog\"] on drawer3. No Python or JS."
+      },
+      {
+        "role": "user",
+        "content": "{\"family\": \"page3\", \"target\": \"Professional Garment Steamer\", \"slug\": \"professional-garment-steamer\", \"price\": \"100.00\", \"quantity\": \"1\", \"broken\": [{\"selector\": \"[data-sku=\\\"pedestal-fan\\\"] .amount\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"0.02\"}, {\"selector\": \"[data-sku=\\\"ultrasonic-humidifier-2l\\\"] .quantity\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"5\"}], \"inventory\": [[\"h3\", \"text-lg.font-medium\", \"Pedestal Fan 40cm\"], [\"p\", \"mt-2.text-lg\", \"$59.99\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"button\", \"group/button.inline-flex\", \"Remove Pedestal Fan 40cm\"], [\"h3\", \"text-lg.font-medium\", \"Ultrasonic Humidifier 2.0L\"], [\"p\", \"mt-2.text-lg\", \"$69.99\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"button\", \"group/button.inline-flex\", \"Remove Ultrasonic Humidifier 2.0L\"], [\"h3\", \"text-lg.font-medium\", \"Professional Garment Steamer\"], [\"p\", \"mt-2.text-lg\", \"$100.00\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"button\", \"group/button.inline-flex\", \"Remove Professional Garment Steamer\"]]}"
+      }
+    ]
+  },
+  "request_id": "e38ba8b7-e461-4183-97d0-b9662f338956",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"main [data-sku=\\\"professional-garment-steamer\\\"] .amount\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"100.00\"},{\"selector\":\"main [data-sku=\\\"professional-garment-steamer\\\"] .quantity\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"1\"}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "main [data-sku=\"professional-garment-steamer\"] .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "100.00"
+      },
+      {
+        "selector": "main [data-sku=\"professional-garment-steamer\"] .quantity",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 73,
+    "prompt_tokens": 592,
+    "total_tokens": 665,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 592
+  }
+}

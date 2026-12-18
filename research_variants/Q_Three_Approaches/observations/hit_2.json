@@ -1,0 +1,43 @@
+{
+  "before": {},
+  "after": {
+    "result_count": 2,
+    "target_found": true,
+    "target_link": "/us/en/products/steam-iron",
+    "target_price": true,
+    "empty_message": false,
+    "unrelated_count": 0
+  },
+  "oracle": {
+    "target_found": true,
+    "empty_message": false,
+    "unrelated_count": 0,
+    "target_link": "/us/en/products/steam-iron",
+    "target_price": true
+  },
+  "inputs": {
+    "keyword": "Iron",
+    "target": "Steam Iron 2400W",
+    "target_path": "/us/en/products/steam-iron",
+    "known_product_in_catalog": true
+  },
+  "job": {
+    "id": "hit_2",
+    "family": "hit",
+    "target": [
+      "steam-iron",
+      "Steam Iron 2400W",
+      "Iron"
+    ],
+    "other": [
+      "bagless-upright-vacuum",
+      "Bagless Upright Vacuum",
+      "Vacuum"
+    ],
+    "split": "heldout",
+    "index": 2
+  },
+  "chromium": "145.0.7632.6",
+  "url": "http://127.0.0.1:3001/us/en/products?q=Iron",
+  "mismatches": {}
+}

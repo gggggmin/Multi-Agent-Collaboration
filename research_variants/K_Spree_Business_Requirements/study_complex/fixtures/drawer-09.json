@@ -1,0 +1,91 @@
+{
+  "id": "drawer-09",
+  "block": 8,
+  "family": "drawer",
+  "route": "/products/travel-hair-dryer",
+  "items": [
+    "tower-fan",
+    "travel-hair-dryer"
+  ],
+  "product": {
+    "name": "Tower Fan 100cm",
+    "slug": "tower-fan",
+    "price": "89.99"
+  },
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/tower-fan\"])",
+  "gold": {
+    "name": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/tower-fan\"]) a.font-medium",
+    "price": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/tower-fan\"]) div.text-sm.font-medium span.text-gray-900"
+  },
+  "broken": [
+    {
+      "selector": "main h2.old-title",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Tower Fan 100cm"
+    },
+    {
+      "selector": "main span.amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "92.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Tower Fan 100cm\", \"read\": \"text\", \"selector\": \"main h2.old-title\"}, {\"assert\": \"exact\", \"expected\": \"92.50\", \"read\": \"money\", \"selector\": \"main span.amount\"}]",
+  "inventory": [
+    [
+      "h2.text-base.font-medium.text-foreground",
+      "Cart\n(2 items)",
+      "div.p-4.flex.flex-row",
+      "div.fixed.z-50.bg-background"
+    ],
+    [
+      "a.relative.w-24.h-24",
+      "/us/en/products/tower-fan",
+      "div.flex.gap-4",
+      "li.p-4"
+    ],
+    [
+      "a.font-medium.text-gray-900.line-clamp-2",
+      "/us/en/products/tower-fan",
+      "div.flex.justify-between.items-start",
+      "div.flex-1.min-w-0"
+    ],
+    [
+      "span.text-gray-900",
+      "$89.99",
+      "div.text-sm.font-medium",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "a.relative.w-24.h-24",
+      "/us/en/products/travel-hair-dryer",
+      "div.flex.gap-4",
+      "li.p-4"
+    ],
+    [
+      "a.font-medium.text-gray-900.line-clamp-2",
+      "/us/en/products/travel-hair-dryer",
+      "div.flex.justify-between.items-start",
+      "div.flex-1.min-w-0"
+    ],
+    [
+      "span.text-gray-900",
+      "$34.99",
+      "div.text-sm.font-medium",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "span.",
+      "$124.98",
+      "div.flex.justify-between.items-center",
+      "div.space-y-2"
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

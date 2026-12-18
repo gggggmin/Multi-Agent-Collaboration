@@ -1,0 +1,33 @@
+{
+  "id": "category-02",
+  "fixture_hash": "50925702e59a73d90cc1c8686bd9e03433cd6b1e7749fb966a4c34ed1783e05b",
+  "patch": [
+    {
+      "selector": "main a[href^=\"/us/en/products/digital-air-fryer-6l\"]:has(h3) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Digital Air Fryer 6.2L"
+    },
+    {
+      "selector": "main a[href^=\"/us/en/products/digital-air-fryer-6l\"]:has(h3) span.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "179.99"
+    }
+  ],
+  "request_id": "83780a80-ea9a-4ce6-9cf5-add7b958d435",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 113,
+    "prompt_tokens": 727,
+    "total_tokens": 840,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 727
+  },
+  "response": "{\"type\":\"json_object\",\"checks\":[{\"selector\":\"main a[href^=\\\"/us/en/products/digital-air-fryer-6l\\\"]:has(h3) h3\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Digital Air Fryer 6.2L\"},{\"selector\":\"main a[href^=\\\"/us/en/products/digital-air-fryer-6l\\\"]:has(h3) span.font-semibold\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"179.99\"}]}"
+}

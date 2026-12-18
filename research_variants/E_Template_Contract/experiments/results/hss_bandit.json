@@ -1,0 +1,56 @@
+{
+  "q_values": {
+    "unknown": {
+      "llm_rewrite": 0.25,
+      "rule_locator": 0.25,
+      "rule_timeout": 0.25,
+      "fallback": -0.4062
+    },
+    "locator": {
+      "llm_rewrite": 1.0,
+      "rule_locator": 1.0,
+      "rule_timeout": 1.0,
+      "fallback": 1.0
+    },
+    "import": {
+      "llm_rewrite": 0.25,
+      "rule_locator": 0.25,
+      "rule_timeout": 1.0,
+      "fallback": 1.0
+    },
+    "none": {
+      "llm_rewrite": 0.25,
+      "rule_locator": 0.25,
+      "rule_timeout": 1.0,
+      "fallback": 1.0
+    }
+  },
+  "counts": {
+    "unknown": {
+      "llm_rewrite": 1,
+      "rule_locator": 1,
+      "rule_timeout": 1,
+      "fallback": 4
+    },
+    "locator": {
+      "llm_rewrite": 0,
+      "rule_locator": 2,
+      "rule_timeout": 0,
+      "fallback": 0
+    },
+    "import": {
+      "llm_rewrite": 1,
+      "rule_locator": 1,
+      "rule_timeout": 0,
+      "fallback": 0
+    },
+    "none": {
+      "llm_rewrite": 1,
+      "rule_locator": 1,
+      "rule_timeout": 0,
+      "fallback": 0
+    }
+  },
+  "total_trials": 13,
+  "total_successes": 2
+}

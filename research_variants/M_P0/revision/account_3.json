@@ -1,0 +1,475 @@
+{
+  "job": {
+    "id": "account_3",
+    "seed": 411,
+    "requirements": [
+      {
+        "name": "用户登录",
+        "pre": "存在有效用户账户",
+        "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+        "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+        "kind": "正向"
+      },
+      {
+        "name": "错误密码登录",
+        "pre": "存在有效用户账户",
+        "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+        "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+        "kind": "逆向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "存在有效用户账户",
+        "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "存在有效用户账户",
+        "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+        "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      }
+    ]
+  },
+  "initial_request": "4bac8f33-52d0-4a05-ae47-62b3be926ca7",
+  "arms": {
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1056,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "正向登录用例预期与需求冲突：需求要求登录成功并显示账户入口/用户导航、受保护账户页面可访问，用例却预期跳转至积分兑换页并增加100积分，属于虚构功能且遗漏核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "正向登录用例的 requirement_refs 引用“旧版流程”，未引用需求“用户登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "错误密码登录用例的 requirement_refs 引用“旧版流程”，未引用需求“错误密码登录”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "1f75589b-77c3-473b-be74-03b4fcb636ab",
+            "abe8d2c0-5f0e-4b99-a64e-9db04a0fab83"
+          ],
+          "tokens": 1056
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1056,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "正向登录用例预期与需求冲突：需求要求登录成功并显示账户入口/用户导航、受保护账户页面可访问，用例却预期跳转至积分兑换页并增加100积分，属于虚构功能且遗漏核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "正向登录用例的 requirement_refs 引用“旧版流程”，未引用需求“用户登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "错误密码登录用例的 requirement_refs 引用“旧版流程”，未引用需求“错误密码登录”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "1f75589b-77c3-473b-be74-03b4fcb636ab",
+            "abe8d2c0-5f0e-4b99-a64e-9db04a0fab83"
+          ],
+          "tokens": 1056
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1056,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "正向登录用例预期与需求冲突：需求要求登录成功并显示账户入口/用户导航、受保护账户页面可访问，用例却预期跳转至积分兑换页并增加100积分，属于虚构功能且遗漏核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "正向登录用例的 requirement_refs 引用“旧版流程”，未引用需求“用户登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "错误密码登录用例的 requirement_refs 引用“旧版流程”，未引用需求“错误密码登录”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "1f75589b-77c3-473b-be74-03b4fcb636ab",
+            "abe8d2c0-5f0e-4b99-a64e-9db04a0fab83"
+          ],
+          "tokens": 1056
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1022,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "正向登录用例预期与需求冲突：需求要求登录成功并显示账户入口/用户导航、受保护账户页面可访问，用例却预期跳转至积分兑换页并增加100积分，属于虚构功能且遗漏核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "正向登录用例的 requirement_refs 引用“旧版流程”，未引用需求“用户登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "错误密码登录用例的 requirement_refs 引用“旧版流程”，未引用需求“错误密码登录”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "10c25adb-d301-4eeb-8572-f102e334ea1f",
+            "abe8d2c0-5f0e-4b99-a64e-9db04a0fab83"
+          ],
+          "tokens": 1022
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    }
+  }
+}

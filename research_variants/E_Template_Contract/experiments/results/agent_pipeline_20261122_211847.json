@@ -1,0 +1,658 @@
+{
+  "run_id": "20261122_211847",
+  "modules": [
+    "search"
+  ],
+  "use_rl": true,
+  "generation_policy": "revision_ppo",
+  "healing_policy": "linucb",
+  "num_cases": 19,
+  "generation": {
+    "search": {
+      "skipped": false,
+      "total_iterations": 1,
+      "passed": true,
+      "accepted": true,
+      "eligible_for_codegen": true,
+      "termination_status": "accepted_policy",
+      "audit_summary": "审计通过",
+      "cases": [
+        {
+          "test_id": "TC-SEARCH-001",
+          "module": "search",
+          "requirement": "按关键词搜索（正向）",
+          "title": "按关键词搜索（正向）",
+          "precondition": "见需求说明",
+          "steps": [
+            "首页搜索框输入'华为'",
+            "点击搜索"
+          ],
+          "expected": "页面显示华为MateBook X Pro",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-002",
+          "module": "search",
+          "requirement": "按关键词搜索-无结果",
+          "title": "按关键词搜索-无结果",
+          "precondition": "见需求说明",
+          "steps": [
+            "首页搜索框输入'不存在的商品xyz'",
+            "点击搜索"
+          ],
+          "expected": "显示'没有找到匹配的商品'",
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-SEARCH-003",
+          "module": "search",
+          "requirement": "按分类筛选-手机",
+          "title": "按分类筛选-手机",
+          "precondition": "见需求说明",
+          "steps": [
+            "首页分类选择'手机'",
+            "点击搜索"
+          ],
+          "expected": "只显示手机类商品（iPhone/Samsung/小米）",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-004",
+          "module": "search",
+          "requirement": "按分类筛选-笔记本",
+          "title": "按分类筛选-笔记本",
+          "precondition": "见需求说明",
+          "steps": [
+            "首页分类选择'笔记本'",
+            "点击搜索"
+          ],
+          "expected": "只显示笔记本类商品（MateBook/MacBook/ThinkPad）",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-005",
+          "module": "search",
+          "requirement": "关键词+分类组合搜索",
+          "title": "关键词+分类组合搜索",
+          "precondition": "见需求说明",
+          "steps": [
+            "搜索框输入'Apple'",
+            "分类选择'笔记本'",
+            "点击搜索"
+          ],
+          "expected": "显示Apple品牌的笔记本（MacBook Air M3）",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-006",
+          "module": "search",
+          "requirement": "空关键词搜索",
+          "title": "空关键词搜索",
+          "precondition": "见需求说明",
+          "steps": [
+            "搜索框为空",
+            "分类选择'全部'",
+            "点击搜索"
+          ],
+          "expected": "显示所有商品",
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-SEARCH-007",
+          "module": "search",
+          "requirement": "搜索无货商品",
+          "title": "搜索无货商品",
+          "precondition": "见需求说明",
+          "steps": [
+            "搜索框输入'ThinkPad'",
+            "点击搜索"
+          ],
+          "expected": "显示ThinkPad X1 Carbon，标注'无货'",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-008",
+          "module": "search",
+          "requirement": "分类筛选-耳机（含无货商品）",
+          "title": "分类筛选-耳机（含无货商品）",
+          "precondition": "见需求说明",
+          "steps": [
+            "首页分类选择'耳机'",
+            "点击搜索"
+          ],
+          "expected": "显示耳机类商品（Sony WH-1000XM6有货，AirPods Pro 3无货）",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-009",
+          "module": "search",
+          "requirement": "搜索空字符串",
+          "title": "搜索空字符串",
+          "precondition": "见需求说明",
+          "steps": [
+            "搜索框输入空格",
+            "点击搜索"
+          ],
+          "expected": "显示所有商品",
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-SEARCH-010",
+          "module": "search",
+          "requirement": "搜索Apple关键词",
+          "title": "搜索Apple关键词",
+          "precondition": "见需求说明",
+          "steps": [
+            "首页搜索框输入'Apple'",
+            "点击搜索"
+          ],
+          "expected": "显示 Apple MacBook Air M3",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-011",
+          "module": "search",
+          "requirement": "搜索小米关键词",
+          "title": "搜索小米关键词",
+          "precondition": "见需求说明",
+          "steps": [
+            "首页搜索框输入'小米'",
+            "点击搜索"
+          ],
+          "expected": "显示小米14 Ultra",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-012",
+          "module": "search",
+          "requirement": "搜索Samsung关键词",
+          "title": "搜索Samsung关键词",
+          "precondition": "见需求说明",
+          "steps": [
+            "首页搜索框输入'Samsung'",
+            "点击搜索"
+          ],
+          "expected": "显示 Samsung Galaxy S25",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-013",
+          "module": "search",
+          "requirement": "关键词大小写不敏感搜索",
+          "title": "关键词大小写不敏感搜索",
+          "precondition": "见需求说明",
+          "steps": [
+            "首页搜索框输入'iphone'",
+            "点击搜索"
+          ],
+          "expected": "显示 iPhone 16 Pro",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-014",
+          "module": "search",
+          "requirement": "手机分类排除笔记本",
+          "title": "手机分类排除笔记本",
+          "precondition": "见需求说明",
+          "steps": [
+            "分类选择'手机'",
+            "点击搜索"
+          ],
+          "expected": "显示手机商品，不显示华为MateBook X Pro",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-015",
+          "module": "search",
+          "requirement": "搜索Sony关键词",
+          "title": "搜索Sony关键词",
+          "precondition": "见需求说明",
+          "steps": [
+            "首页搜索框输入'Sony'",
+            "点击搜索"
+          ],
+          "expected": "显示 Sony WH-1000XM6",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-016",
+          "module": "search",
+          "requirement": "搜索AirPods关键词",
+          "title": "搜索AirPods关键词",
+          "precondition": "见需求说明",
+          "steps": [
+            "首页搜索框输入'AirPods'",
+            "点击搜索"
+          ],
+          "expected": "显示 AirPods Pro 3，并标注无货",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-017",
+          "module": "search",
+          "requirement": "关键词与分类不匹配",
+          "title": "关键词与分类不匹配",
+          "precondition": "见需求说明",
+          "steps": [
+            "搜索框输入'Apple'",
+            "分类选择'手机'",
+            "点击搜索"
+          ],
+          "expected": "显示'没有找到匹配的商品'",
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-SEARCH-018",
+          "module": "search",
+          "requirement": "搜索结果保留关键词",
+          "title": "搜索结果保留关键词",
+          "precondition": "见需求说明",
+          "steps": [
+            "搜索框输入'华为'",
+            "点击搜索"
+          ],
+          "expected": "搜索框中保留'华为'",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-019",
+          "module": "search",
+          "requirement": "全部分类显示所有商品",
+          "title": "全部分类显示所有商品",
+          "precondition": "见需求说明",
+          "steps": [
+            "分类选择'全部'",
+            "点击搜索"
+          ],
+          "expected": "显示全部 8 个商品",
+          "type": "边界值"
+        }
+      ],
+      "history": [
+        {
+          "iteration": 1,
+          "cases": [
+            {
+              "test_id": "TC-SEARCH-001",
+              "module": "search",
+              "requirement": "按关键词搜索（正向）",
+              "title": "按关键词搜索（正向）",
+              "precondition": "见需求说明",
+              "steps": [
+                "首页搜索框输入'华为'",
+                "点击搜索"
+              ],
+              "expected": "页面显示华为MateBook X Pro",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-002",
+              "module": "search",
+              "requirement": "按关键词搜索-无结果",
+              "title": "按关键词搜索-无结果",
+              "precondition": "见需求说明",
+              "steps": [
+                "首页搜索框输入'不存在的商品xyz'",
+                "点击搜索"
+              ],
+              "expected": "显示'没有找到匹配的商品'",
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-003",
+              "module": "search",
+              "requirement": "按分类筛选-手机",
+              "title": "按分类筛选-手机",
+              "precondition": "见需求说明",
+              "steps": [
+                "首页分类选择'手机'",
+                "点击搜索"
+              ],
+              "expected": "只显示手机类商品（iPhone/Samsung/小米）",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-004",
+              "module": "search",
+              "requirement": "按分类筛选-笔记本",
+              "title": "按分类筛选-笔记本",
+              "precondition": "见需求说明",
+              "steps": [
+                "首页分类选择'笔记本'",
+                "点击搜索"
+              ],
+              "expected": "只显示笔记本类商品（MateBook/MacBook/ThinkPad）",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-005",
+              "module": "search",
+              "requirement": "关键词+分类组合搜索",
+              "title": "关键词+分类组合搜索",
+              "precondition": "见需求说明",
+              "steps": [
+                "搜索框输入'Apple'",
+                "分类选择'笔记本'",
+                "点击搜索"
+              ],
+              "expected": "显示Apple品牌的笔记本（MacBook Air M3）",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-006",
+              "module": "search",
+              "requirement": "空关键词搜索",
+              "title": "空关键词搜索",
+              "precondition": "见需求说明",
+              "steps": [
+                "搜索框为空",
+                "分类选择'全部'",
+                "点击搜索"
+              ],
+              "expected": "显示所有商品",
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-007",
+              "module": "search",
+              "requirement": "搜索无货商品",
+              "title": "搜索无货商品",
+              "precondition": "见需求说明",
+              "steps": [
+                "搜索框输入'ThinkPad'",
+                "点击搜索"
+              ],
+              "expected": "显示ThinkPad X1 Carbon，标注'无货'",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-008",
+              "module": "search",
+              "requirement": "分类筛选-耳机（含无货商品）",
+              "title": "分类筛选-耳机（含无货商品）",
+              "precondition": "见需求说明",
+              "steps": [
+                "首页分类选择'耳机'",
+                "点击搜索"
+              ],
+              "expected": "显示耳机类商品（Sony WH-1000XM6有货，AirPods Pro 3无货）",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-009",
+              "module": "search",
+              "requirement": "搜索空字符串",
+              "title": "搜索空字符串",
+              "precondition": "见需求说明",
+              "steps": [
+                "搜索框输入空格",
+                "点击搜索"
+              ],
+              "expected": "显示所有商品",
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-010",
+              "module": "search",
+              "requirement": "搜索Apple关键词",
+              "title": "搜索Apple关键词",
+              "precondition": "见需求说明",
+              "steps": [
+                "首页搜索框输入'Apple'",
+                "点击搜索"
+              ],
+              "expected": "显示 Apple MacBook Air M3",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-011",
+              "module": "search",
+              "requirement": "搜索小米关键词",
+              "title": "搜索小米关键词",
+              "precondition": "见需求说明",
+              "steps": [
+                "首页搜索框输入'小米'",
+                "点击搜索"
+              ],
+              "expected": "显示小米14 Ultra",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-012",
+              "module": "search",
+              "requirement": "搜索Samsung关键词",
+              "title": "搜索Samsung关键词",
+              "precondition": "见需求说明",
+              "steps": [
+                "首页搜索框输入'Samsung'",
+                "点击搜索"
+              ],
+              "expected": "显示 Samsung Galaxy S25",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-013",
+              "module": "search",
+              "requirement": "关键词大小写不敏感搜索",
+              "title": "关键词大小写不敏感搜索",
+              "precondition": "见需求说明",
+              "steps": [
+                "首页搜索框输入'iphone'",
+                "点击搜索"
+              ],
+              "expected": "显示 iPhone 16 Pro",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-014",
+              "module": "search",
+              "requirement": "手机分类排除笔记本",
+              "title": "手机分类排除笔记本",
+              "precondition": "见需求说明",
+              "steps": [
+                "分类选择'手机'",
+                "点击搜索"
+              ],
+              "expected": "显示手机商品，不显示华为MateBook X Pro",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-015",
+              "module": "search",
+              "requirement": "搜索Sony关键词",
+              "title": "搜索Sony关键词",
+              "precondition": "见需求说明",
+              "steps": [
+                "首页搜索框输入'Sony'",
+                "点击搜索"
+              ],
+              "expected": "显示 Sony WH-1000XM6",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-016",
+              "module": "search",
+              "requirement": "搜索AirPods关键词",
+              "title": "搜索AirPods关键词",
+              "precondition": "见需求说明",
+              "steps": [
+                "首页搜索框输入'AirPods'",
+                "点击搜索"
+              ],
+              "expected": "显示 AirPods Pro 3，并标注无货",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-017",
+              "module": "search",
+              "requirement": "关键词与分类不匹配",
+              "title": "关键词与分类不匹配",
+              "precondition": "见需求说明",
+              "steps": [
+                "搜索框输入'Apple'",
+                "分类选择'手机'",
+                "点击搜索"
+              ],
+              "expected": "显示'没有找到匹配的商品'",
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-018",
+              "module": "search",
+              "requirement": "搜索结果保留关键词",
+              "title": "搜索结果保留关键词",
+              "precondition": "见需求说明",
+              "steps": [
+                "搜索框输入'华为'",
+                "点击搜索"
+              ],
+              "expected": "搜索框中保留'华为'",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-019",
+              "module": "search",
+              "requirement": "全部分类显示所有商品",
+              "title": "全部分类显示所有商品",
+              "precondition": "见需求说明",
+              "steps": [
+                "分类选择'全部'",
+                "点击搜索"
+              ],
+              "expected": "显示全部 8 个商品",
+              "type": "边界值"
+            }
+          ],
+          "audit_result": {
+            "passed": true,
+            "issues": [
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-019",
+                "description": "边界值用例 '全部分类显示所有商品' 未明确描述边界条件",
+                "suggestion": "在标题或前置条件中明确边界条件"
+              }
+            ],
+            "summary": "审计通过"
+          },
+          "coverage_estimate": 0.9736842105263158,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 0,
+              "num_warnings": 1,
+              "num_hallucinations": 0,
+              "coverage": 0.9473684210526315,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.9473684210526315,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_coverage",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          },
+          "decision": "accept",
+          "decision_source": "revision_ppo"
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "output_dir": "D:\\测试智能体\\artifacts\\experiments\\research_pipeline_20261122\\generated",
+    "page_files": [
+      "D:\\测试智能体\\artifacts\\experiments\\research_pipeline_20261122\\generated\\pages\\page_login.py",
+      "D:\\测试智能体\\artifacts\\experiments\\research_pipeline_20261122\\generated\\pages\\page_index.py",
+      "D:\\测试智能体\\artifacts\\experiments\\research_pipeline_20261122\\generated\\pages\\page_cart.py"
+    ],
+    "test_files": [
+      "D:\\测试智能体\\artifacts\\experiments\\research_pipeline_20261122\\generated\\test_search.py"
+    ]
+  },
+  "execution": [
+    {
+      "success": false,
+      "error": "'NoneType' object is not subscriptable",
+      "stdout": "",
+      "stderr": "",
+      "script": "D:\\测试智能体\\artifacts\\experiments\\research_pipeline_20261122\\generated\\test_search.py"
+    }
+  ],
+  "healing": [
+    {
+      "success": false,
+      "attempts": 3,
+      "strategy": "fallback",
+      "error_category": "none",
+      "fixed_code": null,
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "rule_locator",
+          "candidate_produced": false,
+          "verified": false,
+          "reward": -1.1360000000000001,
+          "verification": {}
+        },
+        {
+          "attempt": 2,
+          "strategy": "rule_timeout",
+          "candidate_produced": false,
+          "verified": false,
+          "reward": -1.195,
+          "verification": {}
+        },
+        {
+          "attempt": 3,
+          "strategy": "fallback",
+          "candidate_produced": false,
+          "verified": false,
+          "reward": -1.215,
+          "verification": {}
+        }
+      ],
+      "script": "D:\\测试智能体\\artifacts\\experiments\\research_pipeline_20261122\\generated\\test_search.py",
+      "diagnosis": {
+        "has_error": false,
+        "category": "none",
+        "errors": [],
+        "traceback": "",
+        "suggestion": ""
+      }
+    }
+  ],
+  "execution_status": {
+    "requested": true,
+    "files_run": 1,
+    "failed_files": 1
+  },
+  "healing_status": {
+    "requested": true,
+    "failed_files_available": 1,
+    "files_attempted": 1,
+    "strategy_attempts": 3,
+    "regression_configured": true
+  },
+  "metrics": {
+    "coverage": {
+      "total_requirements": 19,
+      "covered": 19,
+      "coverage_pct": 100.0,
+      "missing": []
+    },
+    "coverage_scope": "selected_modules_reference_match",
+    "hallucination": {
+      "total_cases": 19,
+      "hallucinated": 0,
+      "valid": 19,
+      "hallucination_pct": 0.0,
+      "hallucinated_cases": []
+    },
+    "healing": {
+      "total_attempts": 1,
+      "successful": 0,
+      "success_rate_pct": 0.0
+    }
+  }
+}

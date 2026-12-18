@@ -1,0 +1,1894 @@
+{
+  "mode": "matched_single_live_revision_from_recorded_audit",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "checkpoint": "artifacts\\experiments\\ppo_20261120\\generation_ppo_seed_0.zip",
+  "selection": "Use the first blocked round per module where the frozen policies select different actions.",
+  "limitations": "One revision and one audit per branch. Selected disagreement states, not all Spree states.",
+  "starts": {
+    "search": {
+      "source": "artifacts\\experiments\\live_generation_20261121\\spree_search_normalized.json",
+      "source_arm": "safe_ppo_0",
+      "round": 4,
+      "start_state": {
+        "current_iteration": 4,
+        "num_errors": 0,
+        "num_warnings": 10,
+        "num_hallucinations": 0,
+        "coverage": 1.0,
+        "coverage_delta": 0.0,
+        "evidence_consistency": 1.0,
+        "accumulated_cost": 3.0
+      },
+      "actions": {
+        "defects_first_rule": "revise_consistency",
+        "revision_ppo": "revise_boundary"
+      },
+      "branches": {
+        "revision_ppo": {
+          "cases": [
+            {
+              "test_id": "TC-SEARCH-001",
+              "module": "search",
+              "title": "使用存在的商品关键词搜索商品并校验结果相关性与结果项信息",
+              "precondition": "Spree sample data 已加载，商品目录中存在可搜索商品",
+              "steps": [
+                "打开 Storefront 首页",
+                "在搜索框输入一个已存在的商品关键词",
+                "提交搜索",
+                "检查搜索结果列表非空",
+                "检查每个结果项的商品名称或描述是否包含所输入的关键词（相关性校验）",
+                "检查每个结果项是否包含商品名称、价格和可点击的商品链接"
+              ],
+              "expected": "搜索结果页展示与关键词相关的商品，结果列表非空，每个结果项的商品名称或描述包含所输入关键词，且每个结果项均包含商品名称、价格和可点击的商品链接",
+              "requirement_refs": [
+                "关键词搜索商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-002",
+              "module": "search",
+              "title": "搜索不存在的关键词",
+              "precondition": "Storefront 正常访问",
+              "steps": [
+                "在搜索框输入随机不存在关键词 zzzz-not-exist-product",
+                "提交搜索",
+                "检查搜索结果列表"
+              ],
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，结果项数量为 0，不展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-003",
+              "module": "search",
+              "title": "搜索包含特殊字符的关键词",
+              "precondition": "Storefront 正常访问",
+              "steps": [
+                "在搜索框输入包含特殊字符的关键词，例如 <script>alert(1)</script>",
+                "提交搜索",
+                "检查页面是否正常渲染且无脚本执行",
+                "检查搜索结果列表"
+              ],
+              "expected": "页面正常渲染，特殊字符被转义或安全处理，不执行脚本，不出现前端异常；结果列表为空或仅展示相关商品，不展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-004",
+              "module": "search",
+              "title": "搜索包含通配符字符的关键词",
+              "precondition": "Storefront 正常访问",
+              "steps": [
+                "在搜索框输入包含通配符的关键词，例如 % 或 *",
+                "提交搜索",
+                "检查搜索结果列表"
+              ],
+              "expected": "系统不报错，通配符不被当作全量匹配执行，结果列表为空或仅展示与字面关键词相关的商品，不展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-005",
+              "module": "search",
+              "title": "搜索超长关键词",
+              "precondition": "Storefront 正常访问",
+              "steps": [
+                "在搜索框输入超长关键词（例如 500 个字符的字符串）",
+                "提交搜索",
+                "检查页面响应与搜索结果列表"
+              ],
+              "expected": "系统不报错、不出现前端异常，页面正常返回；结果列表为空或仅展示相关商品，不展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-006",
+              "module": "search",
+              "title": "空关键词提交搜索",
+              "precondition": "Storefront 正常访问",
+              "steps": [
+                "保持搜索框为空",
+                "提交搜索"
+              ],
+              "expected": "系统展示默认商品列表、提示输入关键词，或保持当前页面，不出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-007",
+              "module": "search",
+              "title": "仅含空白字符的关键词提交搜索",
+              "precondition": "Storefront 正常访问",
+              "steps": [
+                "在搜索框仅输入空格或制表符",
+                "提交搜索",
+                "检查页面响应与搜索结果列表"
+              ],
+              "expected": "系统按空关键词处理，展示默认商品列表、提示输入关键词或保持当前页面，不出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-008",
+              "module": "search",
+              "title": "访问搜索页面（无关键词）",
+              "precondition": "Storefront 正常访问",
+              "steps": [
+                "访问搜索页面（无关键词输入）"
+              ],
+              "expected": "页面展示默认商品列表或提示输入关键词，不出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-009",
+              "module": "search",
+              "title": "按分类筛选商品",
+              "precondition": "商品目录存在多个分类或 taxonomy",
+              "steps": [
+                "进入商品目录",
+                "选择某个分类筛选项",
+                "检查商品列表内容",
+                "检查页面是否显示当前筛选条件"
+              ],
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-010",
+              "module": "search",
+              "title": "设置价格区间筛选商品并取消价格区间条件",
+              "precondition": "商品目录存在价格筛选功能和不同价格商品",
+              "steps": [
+                "进入商品目录",
+                "设置价格区间",
+                "应用筛选",
+                "验证商品列表仅展示价格位于指定区间内的商品",
+                "取消价格区间筛选条件",
+                "验证价格区间条件被移除"
+              ],
+              "expected": "应用筛选后商品列表只展示价格位于指定区间内的商品，价格区间条件在页面中可被识别；取消价格区间筛选后该价格区间条件被移除",
+              "requirement_refs": [
+                "价格区间筛选"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-011",
+              "module": "search",
+              "title": "价格区间下限大于上限的边界值筛选",
+              "precondition": "商品目录存在价格筛选功能和不同价格商品",
+              "steps": [
+                "进入商品目录",
+                "设置价格区间下限大于上限（例如 min=100, max=10）",
+                "应用筛选",
+                "检查页面响应与商品列表"
+              ],
+              "expected": "系统正确处理该非法区间，给出提示或展示空结果，不出现前端异常或崩溃",
+              "requirement_refs": [
+                "价格区间筛选"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-012",
+              "module": "search",
+              "title": "价格区间下限等于上限的边界值筛选",
+              "precondition": "商品目录存在价格筛选功能和不同价格商品",
+              "steps": [
+                "进入商品目录",
+                "设置价格区间下限等于上限（例如 min=max=某商品价格）",
+                "应用筛选",
+                "检查商品列表"
+              ],
+              "expected": "系统正确处理该区间，仅展示价格恰好等于该值的商品，或展示空结果，不出现前端异常",
+              "requirement_refs": [
+                "价格区间筛选"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-013",
+              "module": "search",
+              "title": "价格区间为 0 的边界值筛选",
+              "precondition": "商品目录存在价格筛选功能和不同价格商品",
+              "steps": [
+                "进入商品目录",
+                "设置价格区间为 0（例如 min=0, max=0）",
+                "应用筛选",
+                "检查商品列表"
+              ],
+              "expected": "系统正确处理该区间，仅展示价格为 0 的商品或展示空结果，不出现前端异常",
+              "requirement_refs": [
+                "价格区间筛选"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-014",
+              "module": "search",
+              "title": "价格恰好等于区间端点的边界值筛选",
+              "precondition": "商品目录存在价格筛选功能和不同价格商品，且存在价格恰好等于某区间端点的商品",
+              "steps": [
+                "进入商品目录",
+                "设置价格区间，使某商品价格恰好等于区间下限或上限",
+                "应用筛选",
+                "检查商品列表是否包含该端点价格商品"
+              ],
+              "expected": "价格恰好等于区间端点的商品被包含在筛选结果中，列表仅展示价格位于指定区间内（含端点）的商品",
+              "requirement_refs": [
+                "价格区间筛选"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-015",
+              "module": "search",
+              "title": "按可售库存状态筛选商品",
+              "precondition": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "steps": [
+                "进入商品目录",
+                "选择库存状态筛选项为可售",
+                "检查商品列表内容",
+                "检查列表中是否出现不可售商品"
+              ],
+              "expected": "商品列表仅展示可售商品，不可售商品不出现在列表中，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-016",
+              "module": "search",
+              "title": "按不可售库存状态筛选商品",
+              "precondition": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "steps": [
+                "进入商品目录",
+                "选择库存状态筛选项为不可售",
+                "检查商品列表内容",
+                "检查列表中是否出现可售商品"
+              ],
+              "expected": "商品列表仅展示不可售商品，可售商品不出现在列表中，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-017",
+              "module": "search",
+              "title": "按价格升序排序商品列表",
+              "precondition": "商品列表存在排序控件，且排序控件提供价格升序选项",
+              "steps": [
+                "进入商品列表",
+                "选择价格升序排序方式",
+                "逐个比较相邻商品的价格",
+                "检查排序控件显示状态"
+              ],
+              "expected": "商品列表按价格从低到高排列，相邻商品价格满足前项小于等于后项，排序控件显示当前选中项为价格升序",
+              "requirement_refs": [
+                "排序商品列表"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-018",
+              "module": "search",
+              "title": "按价格降序排序商品列表",
+              "precondition": "商品列表存在排序控件，且排序控件提供价格降序选项",
+              "steps": [
+                "进入商品列表",
+                "选择价格降序排序方式",
+                "逐个比较相邻商品的价格",
+                "检查排序控件显示状态"
+              ],
+              "expected": "商品列表按价格从高到低排列，相邻商品价格满足前项大于等于后项，排序控件显示当前选中项为价格降序",
+              "requirement_refs": [
+                "排序商品列表"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-019",
+              "module": "search",
+              "title": "按名称升序排序商品列表",
+              "precondition": "商品列表存在排序控件，且排序控件提供名称升序选项",
+              "steps": [
+                "进入商品列表",
+                "选择名称升序排序方式",
+                "逐个比较相邻商品的名称字母顺序",
+                "检查排序控件显示状态"
+              ],
+              "expected": "商品列表按名称字母顺序升序排列，相邻商品名称满足前项字母序小于等于后项，排序控件显示当前选中项为名称升序",
+              "requirement_refs": [
+                "排序商品列表"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-020",
+              "module": "search",
+              "title": "按名称降序排序商品列表",
+              "precondition": "商品列表存在排序控件，且排序控件提供名称降序选项",
+              "steps": [
+                "进入商品列表",
+                "选择名称降序排序方式",
+                "逐个比较相邻商品的名称字母顺序",
+                "检查排序控件显示状态"
+              ],
+              "expected": "商品列表按名称字母顺序降序排列，相邻商品名称满足前项字母序大于等于后项，排序控件显示当前选中项为名称降序",
+              "requirement_refs": [
+                "排序商品列表"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-021",
+              "module": "search",
+              "title": "使用默认排序方式",
+              "precondition": "商品列表存在排序控件",
+              "steps": [
+                "进入商品列表",
+                "选择默认排序方式"
+              ],
+              "expected": "商品列表按默认顺序排列，排序控件显示当前选中项为默认排序",
+              "requirement_refs": [
+                "排序商品列表"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-022",
+              "module": "search",
+              "title": "组合筛选有结果时过滤正确",
+              "precondition": "商品目录存在多个筛选条件，且存在同时满足多个筛选条件的商品",
+              "steps": [
+                "进入商品目录",
+                "组合选择有结果的多个筛选条件",
+                "应用筛选",
+                "检查商品列表内容"
+              ],
+              "expected": "商品列表仅展示同时满足所有已选筛选条件的商品，筛选条件在页面中可见，页面不出现错误",
+              "requirement_refs": [
+                "组合筛选无结果"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-023",
+              "module": "search",
+              "title": "组合互斥或极窄筛选条件导致无结果并清除筛选恢复",
+              "precondition": "商品目录存在多个筛选条件",
+              "steps": [
+                "进入商品目录",
+                "记录当前未筛选商品列表的数量与内容",
+                "组合选择互斥或极窄的筛选条件",
+                "应用筛选",
+                "验证页面显示无匹配结果或空状态",
+                "点击清除筛选条件",
+                "验证筛选条件被移除",
+                "对比清除后商品列表与步骤2记录的初始列表"
+              ],
+              "expected": "应用组合筛选后页面显示无匹配结果或空状态，不崩溃；点击清除筛选条件后筛选条件被移除，商品列表恢复到未筛选状态，且数量与内容与初始列表一致",
+              "requirement_refs": [
+                "组合筛选无结果",
+                "清除筛选条件"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-024",
+              "module": "search",
+              "title": "移除单个筛选标签后剩余筛选条件仍生效",
+              "precondition": "当前商品列表已应用多个筛选条件",
+              "steps": [
+                "记录当前已应用的多个筛选条件",
+                "移除其中某个筛选标签",
+                "检查剩余筛选条件是否仍显示在页面中",
+                "检查商品列表内容是否符合剩余筛选条件"
+              ],
+              "expected": "被移除的筛选条件不再生效，其余筛选条件仍显示并继续生效，商品列表符合剩余筛选条件",
+              "requirement_refs": [
+                "清除筛选条件"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-025",
+              "module": "search",
+              "title": "清除全部筛选条件后列表恢复初始状态",
+              "precondition": "当前商品列表已应用多个筛选条件",
+              "steps": [
+                "记录进入筛选前的初始商品列表数量与内容",
+                "点击清除筛选条件",
+                "检查页面筛选条件是否全部移除",
+                "对比清除后商品列表与初始列表"
+              ],
+              "expected": "所有筛选条件被移除，商品列表恢复到未筛选状态，数量与内容与进入筛选前的初始列表一致",
+              "requirement_refs": [
+                "清除筛选条件"
+              ],
+              "type": "正向"
+            }
+          ],
+          "audit": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-003",
+                "description": "需求[2]仅要求搜索不存在的关键词，未提及特殊字符/XSS 安全处理。用例测试 <script>alert(1)</script> 的转义与脚本执行，属于需求中不存在的功能行为，为幻觉。",
+                "suggestion": "删除该用例，或将其降级为可选的安全测试并明确标注为需求外扩展，不计入需求覆盖。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-004",
+                "description": "需求未提及通配符（% 或 *）处理逻辑，用例断言'通配符不被当作全量匹配执行'属于需求中不存在的行为，为幻觉。",
+                "suggestion": "删除该用例，或标注为需求外扩展测试。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-005",
+                "description": "需求未定义关键词长度上限或超长输入处理，用例断言超长关键词（500 字符）的系统行为属于需求外推测，为幻觉。",
+                "suggestion": "删除该用例，或标注为需求外扩展测试。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-011",
+                "description": "需求[5]仅要求设置价格区间并应用筛选，未定义下限大于上限的非法区间处理行为。用例断言'给出提示或展示空结果'为需求外推测，为幻觉。",
+                "suggestion": "删除该用例，或标注为需求外扩展测试。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-012",
+                "description": "需求未定义下限等于上限的区间行为，用例断言'仅展示价格恰好等于该值的商品'为需求外推测，为幻觉。",
+                "suggestion": "删除该用例，或标注为需求外扩展测试。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-013",
+                "description": "需求未定义价格为 0 的区间行为，用例断言'仅展示价格为 0 的商品'为需求外推测，为幻觉。",
+                "suggestion": "删除该用例，或标注为需求外扩展测试。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-014",
+                "description": "需求未定义价格区间是否包含端点（闭区间/开区间），用例断言'含端点'为需求外推测，为幻觉。",
+                "suggestion": "删除该用例，或改为验证'商品价格位于指定区间内'而不对端点包含性做断言。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-022",
+                "description": "需求[8]仅描述'组合筛选无结果'场景，用例测试'组合筛选有结果时过滤正确'属于需求未提及的正向组合筛选行为，为幻觉。",
+                "suggestion": "删除该用例，或标注为需求外扩展测试。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-001",
+                "description": "需求[1]预期结果为'展示与关键词相关的商品'，用例额外断言'每个结果项的商品名称或描述包含所输入关键词'，将'相关'收紧为'包含'，可能与实际搜索（如模糊匹配、同义词）不一致。",
+                "suggestion": "将相关性断言放宽为'结果与关键词相关'，或明确说明该断言为可选的严格校验。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-010",
+                "description": "需求[5]仅要求'价格区间条件可被识别或取消'，用例将'取消价格区间筛选'作为独立步骤并断言条件被移除，与需求[9]清除筛选功能存在重叠，且'取消'的具体交互方式需求未明确。",
+                "suggestion": "保留'条件可被识别'的断言，将'取消'步骤弱化为可选，或拆分到清除筛选用例中。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-015",
+                "description": "需求[6]库存状态筛选仅要求'根据库存状态过滤，筛选条件生效且页面不出现错误'，用例仅覆盖'可售'和'不可售'两个值，未覆盖'全部/不限'等可能的默认状态，但需求未明确枚举值，属轻微完备性提示。",
+                "suggestion": "可补充'不选择库存状态时展示全部商品'的默认状态校验（若页面存在该选项）。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-017",
+                "description": "需求[7]排序功能未覆盖'排序后翻页/分页保持排序'或'排序与筛选组合'场景，但需求未明确要求，属轻微完备性提示。",
+                "suggestion": "可选补充排序与筛选组合的用例，或标注为需求外扩展。"
+              }
+            ],
+            "summary": "存在多处需求外幻觉用例（特殊字符、通配符、超长关键词、价格区间非法/端点/零值、组合筛选有结果），且部分用例断言超出需求描述，需删除或标注为需求外扩展后重新生成。"
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 8,
+              "num_warnings": 4,
+              "num_hallucinations": 8,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "module": "search",
+          "revision_action": "revise_boundary",
+          "creator_usage": [
+            {
+              "input_tokens": 3747,
+              "output_tokens": 3805,
+              "total_tokens": 7552,
+              "finish_reason": "stop"
+            }
+          ],
+          "auditor_usage": [
+            {
+              "input_tokens": 4914,
+              "output_tokens": 1338,
+              "total_tokens": 6252,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "defects_first_rule": {
+          "cases": [
+            {
+              "test_id": "TC-SEARCH-001",
+              "module": "search",
+              "title": "使用存在的商品关键词搜索商品并校验结果相关性与结果项信息",
+              "precondition": "Spree sample data 已加载，商品目录中存在可搜索商品",
+              "steps": [
+                "打开 Storefront 首页",
+                "在搜索框输入一个已存在的商品关键词",
+                "提交搜索",
+                "检查搜索结果列表非空",
+                "检查每个结果项的商品名称或描述是否包含所输入的关键词（相关性校验）",
+                "检查每个结果项是否包含商品名称、价格和可点击的商品链接"
+              ],
+              "expected": "搜索结果页展示与关键词相关的商品，结果列表非空，每个结果项的商品名称或描述包含所输入关键词，且每个结果项均包含商品名称、价格和可点击的商品链接",
+              "requirement_refs": [
+                "关键词搜索商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-002",
+              "module": "search",
+              "title": "搜索不存在的关键词",
+              "precondition": "Storefront 正常访问",
+              "steps": [
+                "在搜索框输入随机不存在关键词 zzzz-not-exist-product",
+                "提交搜索",
+                "检查搜索结果列表"
+              ],
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，结果项数量为 0，不展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-003",
+              "module": "search",
+              "title": "搜索包含特殊字符的关键词",
+              "precondition": "Storefront 正常访问",
+              "steps": [
+                "在搜索框输入包含特殊字符的关键词，例如 <script>、%、*",
+                "提交搜索",
+                "检查页面响应与搜索结果列表"
+              ],
+              "expected": "系统不报错、不出现前端异常或脚本执行，页面正常渲染；搜索结果为空状态或仅展示与关键词相关的商品，不展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-004",
+              "module": "search",
+              "title": "搜索超长关键词",
+              "precondition": "Storefront 正常访问",
+              "steps": [
+                "在搜索框输入超长字符串关键词（例如 500 个字符）",
+                "提交搜索",
+                "检查页面响应与搜索结果列表"
+              ],
+              "expected": "系统不报错、不出现前端异常，页面正常渲染；搜索结果为空状态或仅展示与关键词相关的商品，不展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-005",
+              "module": "search",
+              "title": "空关键词提交搜索",
+              "precondition": "Storefront 正常访问",
+              "steps": [
+                "保持搜索框为空",
+                "提交搜索"
+              ],
+              "expected": "系统展示默认商品列表、提示输入关键词，或保持当前页面，不出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-006",
+              "module": "search",
+              "title": "仅含空白字符的关键词提交搜索",
+              "precondition": "Storefront 正常访问",
+              "steps": [
+                "在搜索框仅输入空格或制表符",
+                "提交搜索",
+                "检查页面响应与搜索结果列表"
+              ],
+              "expected": "系统按空关键词处理，展示默认商品列表、提示输入关键词或保持当前页面，不出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-007",
+              "module": "search",
+              "title": "访问搜索页面（无关键词）",
+              "precondition": "Storefront 正常访问",
+              "steps": [
+                "访问搜索页面（无关键词输入）"
+              ],
+              "expected": "页面展示默认商品列表或提示输入关键词，不出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-008",
+              "module": "search",
+              "title": "按分类筛选商品",
+              "precondition": "商品目录存在多个分类或 taxonomy",
+              "steps": [
+                "进入商品目录",
+                "选择某个分类筛选项",
+                "检查商品列表内容",
+                "检查页面中筛选条件展示"
+              ],
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-009",
+              "module": "search",
+              "title": "设置价格区间筛选商品并取消价格区间条件",
+              "precondition": "商品目录存在价格筛选功能和不同价格商品",
+              "steps": [
+                "进入商品目录",
+                "设置价格区间",
+                "应用筛选",
+                "验证商品列表仅展示价格位于指定区间内的商品",
+                "取消价格区间筛选条件",
+                "验证价格区间条件被移除"
+              ],
+              "expected": "应用筛选后商品列表只展示价格位于指定区间内的商品，价格区间条件在页面中可被识别；取消价格区间筛选后该价格区间条件被移除",
+              "requirement_refs": [
+                "价格区间筛选"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-010",
+              "module": "search",
+              "title": "价格区间下限大于上限",
+              "precondition": "商品目录存在价格筛选功能和不同价格商品",
+              "steps": [
+                "进入商品目录",
+                "设置价格区间下限大于上限（例如 min=100，max=10）",
+                "应用筛选",
+                "检查页面响应与商品列表"
+              ],
+              "expected": "系统正确处理该临界条件，给出提示或展示空结果，不出现前端异常或崩溃",
+              "requirement_refs": [
+                "价格区间筛选"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-011",
+              "module": "search",
+              "title": "价格区间下限等于上限",
+              "precondition": "商品目录存在价格筛选功能和不同价格商品",
+              "steps": [
+                "进入商品目录",
+                "设置价格区间下限等于上限（例如 min=max=某商品价格）",
+                "应用筛选",
+                "检查商品列表"
+              ],
+              "expected": "系统正确处理该临界条件，仅展示价格恰好等于该值的商品或展示空结果，不出现前端异常",
+              "requirement_refs": [
+                "价格区间筛选"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-012",
+              "module": "search",
+              "title": "价格区间为 0 及价格恰好等于区间端点",
+              "precondition": "商品目录存在价格筛选功能和不同价格商品",
+              "steps": [
+                "进入商品目录",
+                "设置价格区间为 0 到某值",
+                "应用筛选",
+                "检查商品列表",
+                "设置价格区间端点恰好等于某商品价格",
+                "应用筛选",
+                "检查商品列表"
+              ],
+              "expected": "价格为 0 的区间被正确处理；价格恰好等于区间端点的商品被包含在结果中，不出现前端异常",
+              "requirement_refs": [
+                "价格区间筛选"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-013",
+              "module": "search",
+              "title": "按可售库存状态筛选商品",
+              "precondition": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "steps": [
+                "进入商品目录",
+                "选择可售库存状态筛选项",
+                "检查商品列表内容"
+              ],
+              "expected": "商品列表仅展示可售商品，不可售商品不出现在列表中，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-014",
+              "module": "search",
+              "title": "按不可售库存状态筛选商品",
+              "precondition": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "steps": [
+                "进入商品目录",
+                "选择不可售库存状态筛选项",
+                "检查商品列表内容"
+              ],
+              "expected": "商品列表仅展示不可售商品，可售商品不出现在列表中，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-015",
+              "module": "search",
+              "title": "按价格升序排序商品列表",
+              "precondition": "商品列表存在排序控件，且排序控件提供价格排序选项",
+              "steps": [
+                "进入商品列表",
+                "选择价格升序排序方式",
+                "逐个比较相邻商品价格",
+                "检查排序控件显示状态"
+              ],
+              "expected": "商品列表按价格升序排列（相邻商品价格非递减），排序控件显示当前选中项为价格升序",
+              "requirement_refs": [
+                "排序商品列表"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-016",
+              "module": "search",
+              "title": "按价格降序排序商品列表",
+              "precondition": "商品列表存在排序控件，且排序控件提供价格排序选项",
+              "steps": [
+                "进入商品列表",
+                "选择价格降序排序方式",
+                "逐个比较相邻商品价格",
+                "检查排序控件显示状态"
+              ],
+              "expected": "商品列表按价格降序排列（相邻商品价格非递增），排序控件显示当前选中项为价格降序",
+              "requirement_refs": [
+                "排序商品列表"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-017",
+              "module": "search",
+              "title": "按名称升序排序商品列表",
+              "precondition": "商品列表存在排序控件，且排序控件提供名称排序选项",
+              "steps": [
+                "进入商品列表",
+                "选择名称升序排序方式",
+                "逐个比较相邻商品名称的字母顺序",
+                "检查排序控件显示状态"
+              ],
+              "expected": "商品列表按名称字母升序排列，排序控件显示当前选中项为名称升序",
+              "requirement_refs": [
+                "排序商品列表"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-018",
+              "module": "search",
+              "title": "按名称降序排序商品列表",
+              "precondition": "商品列表存在排序控件，且排序控件提供名称排序选项",
+              "steps": [
+                "进入商品列表",
+                "选择名称降序排序方式",
+                "逐个比较相邻商品名称的字母顺序",
+                "检查排序控件显示状态"
+              ],
+              "expected": "商品列表按名称字母降序排列，排序控件显示当前选中项为名称降序",
+              "requirement_refs": [
+                "排序商品列表"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-019",
+              "module": "search",
+              "title": "使用默认排序方式",
+              "precondition": "商品列表存在排序控件",
+              "steps": [
+                "进入商品列表",
+                "选择默认排序方式"
+              ],
+              "expected": "商品列表按默认顺序排列，排序控件显示当前选中项为默认排序",
+              "requirement_refs": [
+                "排序商品列表"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-020",
+              "module": "search",
+              "title": "组合筛选有结果时过滤正确（正向对照）",
+              "precondition": "商品目录存在多个筛选条件，且存在同时满足多个筛选条件的商品",
+              "steps": [
+                "进入商品目录",
+                "组合选择有结果的多个筛选条件",
+                "应用筛选",
+                "检查商品列表内容"
+              ],
+              "expected": "商品列表仅展示同时满足所有已选筛选条件的商品，筛选条件在页面中可见，页面不出现错误",
+              "requirement_refs": [
+                "组合筛选无结果"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-021",
+              "module": "search",
+              "title": "组合互斥或极窄筛选条件导致无结果并清除筛选恢复",
+              "precondition": "商品目录存在多个筛选条件",
+              "steps": [
+                "进入商品目录",
+                "记录当前未筛选商品列表的数量与内容",
+                "组合选择互斥或极窄的筛选条件",
+                "应用筛选",
+                "验证页面显示无匹配结果或空状态",
+                "点击清除筛选条件",
+                "验证筛选条件被移除",
+                "对比清除后列表与步骤2记录的初始列表"
+              ],
+              "expected": "应用组合筛选后页面显示无匹配结果或空状态，不崩溃；点击清除筛选条件后筛选条件被移除，商品列表恢复为未筛选状态，且数量与内容与初始列表一致",
+              "requirement_refs": [
+                "组合筛选无结果",
+                "清除筛选条件"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-022",
+              "module": "search",
+              "title": "移除单个筛选标签后剩余筛选条件仍生效",
+              "precondition": "当前商品列表已应用多个筛选条件",
+              "steps": [
+                "记录当前已应用的多个筛选条件",
+                "移除其中某个筛选标签",
+                "检查页面中剩余筛选条件展示",
+                "检查商品列表内容是否符合剩余筛选条件"
+              ],
+              "expected": "被移除的筛选条件不再生效，其余筛选条件仍然生效，商品列表符合剩余筛选条件，页面不出现错误",
+              "requirement_refs": [
+                "清除筛选条件"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-023",
+              "module": "search",
+              "title": "清除全部筛选条件后列表与初始列表一致",
+              "precondition": "当前商品列表已应用多个筛选条件，且已记录进入筛选前的初始列表",
+              "steps": [
+                "点击清除筛选条件",
+                "检查页面中筛选条件展示",
+                "对比清除后商品列表与初始未筛选列表的数量与内容"
+              ],
+              "expected": "所有筛选条件被移除，商品列表恢复为未筛选状态，且数量与内容与进入筛选前的初始列表一致",
+              "requirement_refs": [
+                "清除筛选条件"
+              ],
+              "type": "正向"
+            }
+          ],
+          "audit": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "warning",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-003",
+                "description": "需求[2]仅要求搜索不存在的关键词，未提及特殊字符（<script>、%、*）或 XSS/注入场景。该用例测试了需求中未描述的行为，属于对需求的扩展。",
+                "suggestion": "若需保留，应作为独立的安全/健壮性用例并注明为需求外扩展；否则删除或降级为可选补充用例，不纳入需求一致性范围。"
+              },
+              {
+                "severity": "warning",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-004",
+                "description": "需求[2]未提及超长关键词（500字符）场景，该边界值用例超出原始需求描述范围。",
+                "suggestion": "标注为需求外补充的边界用例，或从需求一致性用例集中移除。"
+              },
+              {
+                "severity": "warning",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-006",
+                "description": "需求[3]仅描述'搜索框为空'，未提及仅含空白字符（空格/制表符）的场景。该用例属于需求外扩展。",
+                "suggestion": "标注为补充边界用例，或与 TC-SEARCH-005 合并说明为扩展场景。"
+              },
+              {
+                "severity": "warning",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-010",
+                "description": "需求[5]未描述价格区间下限大于上限的临界场景，该用例为需求外扩展的边界值。",
+                "suggestion": "标注为补充边界用例，或从需求一致性用例集中移除。"
+              },
+              {
+                "severity": "warning",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-011",
+                "description": "需求[5]未描述下限等于上限的临界场景，属需求外扩展。",
+                "suggestion": "标注为补充边界用例。"
+              },
+              {
+                "severity": "warning",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-012",
+                "description": "需求[5]未描述价格为 0 或价格恰好等于区间端点的场景，属需求外扩展。",
+                "suggestion": "标注为补充边界用例。"
+              },
+              {
+                "severity": "warning",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-014",
+                "description": "需求[6]仅要求'选择库存状态筛选项'并验证过滤生效，未明确要求分别测试'不可售'筛选。该用例测试了需求未明确描述的具体筛选项。",
+                "suggestion": "可保留为补充用例，但应说明需求仅要求库存筛选生效，未强制区分可售/不可售两个方向。"
+              },
+              {
+                "severity": "warning",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-015",
+                "description": "需求[7]仅要求'选择价格、名称或默认排序方式'，未明确区分升序/降序。TC-SEARCH-015~018 将价格和名称拆分为升序、降序四个用例，超出需求明确描述。",
+                "suggestion": "可合并为价格排序、名称排序、默认排序三个用例，或标注升/降序为补充细化。"
+              },
+              {
+                "severity": "warning",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-016",
+                "description": "同 TC-SEARCH-015，价格降序为需求未明确描述的细化场景。",
+                "suggestion": "同上，合并或标注为补充细化。"
+              },
+              {
+                "severity": "warning",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-017",
+                "description": "同 TC-SEARCH-015，名称升序为需求未明确描述的细化场景。",
+                "suggestion": "同上。"
+              },
+              {
+                "severity": "warning",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-018",
+                "description": "同 TC-SEARCH-015，名称降序为需求未明确描述的细化场景。",
+                "suggestion": "同上。"
+              },
+              {
+                "severity": "warning",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-020",
+                "description": "需求[8]仅描述'组合筛选无结果'场景，未描述'组合筛选有结果'的正向对照场景。该用例为需求外扩展。",
+                "suggestion": "标注为补充正向对照用例，或从需求一致性用例集中移除。"
+              },
+              {
+                "severity": "error",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-001",
+                "description": "需求[1]预期结果为'展示与关键词相关的商品'，未要求'每个结果项的商品名称或描述必须包含所输入关键词'。用例将'相关性'强化为严格的字符串包含校验，可能超出需求定义（如搜索可能匹配标签、分类等）。",
+                "suggestion": "将相关性校验放宽为'结果与关键词相关'的定性判断，或明确说明包含校验为补充的严格校验。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-001",
+                "description": "需求[1]要求结果项包含'商品链接'，用例步骤校验了'可点击的商品链接'，但未明确验证链接可跳转至对应商品详情页。",
+                "suggestion": "补充点击商品链接并验证跳转到对应商品详情页的步骤。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-009",
+                "description": "需求[5]要求'价格区间条件可被识别或取消'，TC-SEARCH-009 覆盖了取消，但未单独验证'价格区间条件在页面中可被识别'的展示细节（如筛选标签文本）。",
+                "suggestion": "在步骤中明确检查价格区间筛选条件的展示形式（如筛选标签/输入框回显）。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-013",
+                "description": "需求[6]要求'筛选条件生效且页面不出现错误'，用例仅检查列表内容，未显式检查页面无错误提示/异常。",
+                "suggestion": "补充检查页面无错误提示、无前端异常的步骤。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-019",
+                "description": "需求[7]要求排序后'排序控件显示当前选中项'，TC-SEARCH-019 步骤仅'选择默认排序方式'，未显式校验控件显示状态。",
+                "suggestion": "补充检查排序控件显示当前选中项为默认排序的步骤。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-021",
+                "description": "需求[8]要求'用户可以清除筛选条件'，TC-SEARCH-021 已覆盖清除并恢复，但未验证清除后页面无错误提示。",
+                "suggestion": "补充清除后页面无错误提示/异常的检查。"
+              }
+            ],
+            "summary": "用例整体覆盖了需求的主要正向、逆向和边界场景，但存在多处需求外扩展（特殊字符、超长关键词、空白字符、价格临界值、升降序拆分、组合有结果对照）需标注为补充用例，且 TC-SEARCH-001 的相关性校验与需求描述不完全一致，部分用例缺少对'页面无错误'和'控件显示状态'的显式校验。"
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 1,
+              "num_warnings": 17,
+              "num_hallucinations": 12,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "module": "search",
+          "revision_action": "revise_consistency",
+          "creator_usage": [
+            {
+              "input_tokens": 3748,
+              "output_tokens": 3429,
+              "total_tokens": 7177,
+              "finish_reason": "stop"
+            }
+          ],
+          "auditor_usage": [
+            {
+              "input_tokens": 4538,
+              "output_tokens": 1813,
+              "total_tokens": 6351,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    },
+    "cart": {
+      "source": "artifacts\\experiments\\live_generation_20261121\\spree_cart_normalized.json",
+      "source_arm": "audit_threshold_rule",
+      "round": 1,
+      "start_state": {
+        "current_iteration": 1,
+        "num_errors": 0,
+        "num_warnings": 6,
+        "num_hallucinations": 0,
+        "coverage": 1.0,
+        "coverage_delta": 0.0,
+        "evidence_consistency": 1.0,
+        "accumulated_cost": 0.0
+      },
+      "actions": {
+        "defects_first_rule": "revise_consistency",
+        "revision_ppo": "revise_boundary"
+      },
+      "branches": {
+        "defects_first_rule": {
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "已选变体的可售商品成功加入购物车",
+              "precondition": "商品可售，商品详情页已选择所有必选变体",
+              "steps": [
+                "进入商品详情页",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "商品成功加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "未选择必选变体时点击加入购物车被阻止",
+              "precondition": "商品存在必选变体且尚未选择",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "点击加入购物车按钮"
+              ],
+              "expected": "系统阻止添加，提示选择变体，或加入购物车按钮保持不可用状态",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "商品不可售时加入购物车被阻止",
+              "precondition": "商品处于不可售状态（如已下架或售罄），必要变体已选择",
+              "steps": [
+                "进入商品详情页",
+                "选择所有必选变体",
+                "点击加入购物车按钮",
+                "查看页面提示与购物车内容"
+              ],
+              "expected": "系统阻止添加，商品未被加入购物车，页面显示不可售或无法加入购物车的提示",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-004",
+              "module": "cart",
+              "title": "购物车中商品数量增加后金额同步更新",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "点击增加数量按钮或修改数量为更大值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-005",
+              "module": "cart",
+              "title": "购物车中商品数量减少后金额同步更新",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "点击减少数量按钮或修改数量为更小值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-006",
+              "module": "cart",
+              "title": "商品数量为 1 时点击减少数量按钮的边界行为",
+              "precondition": "购物车中某商品数量为 1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的减少数量按钮",
+                "查看商品数量、购物车列表和页面提示"
+              ],
+              "expected": "系统阻止数量减少到 0，商品数量保持为 1，或提示用户通过删除按钮移除商品；商品不会被静默移除",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-007",
+              "module": "cart",
+              "title": "删除购物车中的商品后总价重新计算",
+              "precondition": "购物车中存在商品",
+              "steps": [
+                "打开购物车",
+                "点击删除或移除商品按钮",
+                "查看购物车商品列表和订单总价"
+              ],
+              "expected": "该商品从购物车中移除，总价重新计算",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-008",
+              "module": "cart",
+              "title": "多商品场景下删除其中一个商品其余商品保留",
+              "precondition": "购物车中存在至少两个不同商品",
+              "steps": [
+                "打开购物车",
+                "对其中一个商品点击删除或移除按钮",
+                "查看购物车商品列表和订单总价"
+              ],
+              "expected": "被删除商品从购物车中移除，其余商品仍保留在购物车中，总价按剩余商品重新计算",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-009",
+              "module": "cart",
+              "title": "删除购物车中唯一商品后显示空状态",
+              "precondition": "购物车中仅存在一个商品",
+              "steps": [
+                "打开购物车",
+                "点击删除或移除该商品按钮",
+                "查看购物车页面"
+              ],
+              "expected": "该商品从购物车中移除，购物车显示空状态",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-010",
+              "module": "cart",
+              "title": "购物车为空时打开购物车显示空状态",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-011",
+              "module": "cart",
+              "title": "购物车 token 不存在时打开购物车显示空状态",
+              "precondition": "购物车 token 不存在",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-012",
+              "module": "cart",
+              "title": "商品数量增加到恰好等于库存上限时成功",
+              "precondition": "商品库存有限，购物车中已有该商品且当前数量小于库存上限",
+              "steps": [
+                "打开购物车",
+                "将商品数量增加到恰好等于库存上限",
+                "查看商品数量、小计和订单总价"
+              ],
+              "expected": "数量成功更新为库存上限值，小计和订单总价同步更新，无错误提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-013",
+              "module": "cart",
+              "title": "商品数量超过库存上限时被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已等于库存上限",
+              "steps": [
+                "打开购物车",
+                "再次点击增加数量按钮或修改数量为库存上限加 1",
+                "查看商品数量和提示信息"
+              ],
+              "expected": "系统阻止超库存数量，商品数量保持为库存上限，显示库存不足、数量上限或操作失败提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-014",
+              "module": "cart",
+              "title": "刷新页面后购物车商品和数量保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "刷新页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-015",
+              "module": "cart",
+              "title": "跳转其他页面后返回购物车商品和数量保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "跳转到其他页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-016",
+              "module": "cart",
+              "title": "session/token 失效后打开购物车",
+              "precondition": "购物车中已有商品，随后 session/token 失效",
+              "steps": [
+                "使当前 session/token 失效",
+                "刷新页面或跳转后再次打开购物车"
+              ],
+              "expected": "购物车不再显示原有商品，页面显示空购物车状态或按需求预期重新初始化购物车",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-017",
+              "module": "cart",
+              "title": "从购物车进入结算页并显示结算摘要",
+              "precondition": "购物车中至少有一个可结算商品",
+              "steps": [
+                "打开购物车",
+                "点击 checkout 或 proceed to checkout 按钮"
+              ],
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-018",
+              "module": "cart",
+              "title": "购物车为空时结算按钮不可用",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面",
+                "查看 checkout 或 proceed to checkout 按钮状态",
+                "尝试点击结算按钮"
+              ],
+              "expected": "结算按钮不可用或不可点击，无法进入结算页面",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "逆向"
+            }
+          ],
+          "audit": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-003",
+                "description": "需求中未定义'商品不可售时加入购物车被阻止'这一功能。需求[1]仅将'商品可售'作为前置条件，并未描述不可售状态下的系统行为。该用例测试了需求中不存在的功能。",
+                "suggestion": "删除该用例，或将其降级为 warning 并明确标注为'需求未覆盖的补充场景'，需产品确认后再纳入。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-006",
+                "description": "需求[4]仅定义数量大于 1 时减少数量的行为，未定义数量为 1 时点击减少按钮的边界行为（阻止减到 0 或提示删除）。用例中'系统阻止数量减少到 0，商品数量保持为 1，或提示用户通过删除按钮移除商品'属于需求未描述的行为。",
+                "suggestion": "将该用例标注为需求未覆盖的边界补充场景，需产品确认预期行为；或从正式用例集中移除。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-018",
+                "description": "需求[9]仅定义购物车有可结算商品时进入结算的正向流程，未定义购物车为空时结算按钮的状态。用例中'结算按钮不可用或不可点击'属于需求未描述的行为。",
+                "suggestion": "标注为需求未覆盖的补充场景，需产品确认；或移除。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-016",
+                "description": "需求[8]预期结果中仅提及'session/token 失效'作为状态不保持的例外条件，但未定义失效后购物车的具体表现（显示空状态还是重新初始化）。用例预期'显示空购物车状态或按需求预期重新初始化购物车'表述含糊，且'重新初始化'为需求未描述的行为。",
+                "suggestion": "明确预期为'购物车不再显示原有商品'，删除'重新初始化'等需求未描述的表述，或标注需产品确认。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-001",
+                "description": "需求[1]前置条件为'商品可售，必要变体已选择'，但缺少对'商品无变体'场景的覆盖——需求未明确无变体商品是否可直接加入。此外正向用例未覆盖'同一商品重复加入购物车时数量累加'的常见场景（需求未明确，属潜在遗漏）。",
+                "suggestion": "建议补充无变体商品加入购物车的用例（需产品确认），并考虑重复添加同一商品的场景。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-013",
+                "description": "需求[7]描述'反复增加数量直到超过库存限制'，用例仅覆盖了从库存上限再加 1 的场景，未覆盖'直接输入远超库存的大数值'（如手动输入数量为库存的 10 倍）的边界。",
+                "suggestion": "补充直接输入超大数量值的边界用例，验证系统对非递增式超限输入的处理。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-010",
+                "description": "需求[6]前置条件包含'购物车为空或购物车 token 不存在'两种情况，TC-CART-010 和 TC-CART-011 已分别覆盖，但缺少'空购物车状态下继续购物入口可点击并跳转'的验证步骤，仅验证了入口存在。",
+                "suggestion": "在 TC-CART-010/011 中补充点击'继续购物'入口并验证跳转的步骤。"
+              }
+            ],
+            "summary": "存在 3 个需求未描述的幻觉用例（TC-CART-003/006/018）和若干边界/正向场景遗漏，需删除或标注幻觉用例并补充关键边界覆盖后重新提交。"
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 3,
+              "num_warnings": 4,
+              "num_hallucinations": 3,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "module": "cart",
+          "revision_action": "revise_consistency",
+          "creator_usage": [
+            {
+              "input_tokens": 3348,
+              "output_tokens": 2447,
+              "total_tokens": 5795,
+              "finish_reason": "stop"
+            }
+          ],
+          "auditor_usage": [
+            {
+              "input_tokens": 3602,
+              "output_tokens": 987,
+              "total_tokens": 4589,
+              "finish_reason": "stop"
+            }
+          ]
+        },
+        "revision_ppo": {
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "已选变体的可售商品成功加入购物车",
+              "precondition": "商品可售，商品详情页已选择所有必选变体",
+              "steps": [
+                "进入商品详情页",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "商品成功加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "商品不可售时加入购物车被阻止",
+              "precondition": "商品处于不可售状态（如已下架或售罄），商品详情页已选择所有必选变体",
+              "steps": [
+                "进入不可售商品的详情页",
+                "点击加入购物车按钮",
+                "查看页面提示信息与购物车内容"
+              ],
+              "expected": "系统阻止添加，显示商品不可售或操作失败提示，购物车中不出现该商品",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "未选择必选变体时点击加入购物车被阻止",
+              "precondition": "商品存在必选变体且尚未选择",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "点击加入购物车按钮"
+              ],
+              "expected": "系统阻止添加，提示选择变体，或加入购物车按钮保持不可用状态",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-004",
+              "module": "cart",
+              "title": "购物车中商品数量增加后金额同步更新",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "点击增加数量按钮或修改数量为更大值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-005",
+              "module": "cart",
+              "title": "购物车中商品数量减少后金额同步更新",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "点击减少数量按钮或修改数量为更小值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-006",
+              "module": "cart",
+              "title": "商品数量为 1 时点击减少数量按钮的边界行为",
+              "precondition": "购物车中某商品数量为 1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的减少数量按钮",
+                "查看商品数量、购物车列表和提示信息"
+              ],
+              "expected": "系统阻止数量减少到 0，商品数量保持为 1，或提示用户通过删除按钮移除商品；商品不会被静默移除",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-007",
+              "module": "cart",
+              "title": "多商品场景下删除其中一个商品其余商品保留",
+              "precondition": "购物车中存在至少两个商品",
+              "steps": [
+                "打开购物车",
+                "点击其中一个商品的删除或移除按钮",
+                "查看购物车商品列表和订单总价"
+              ],
+              "expected": "被删除商品从购物车中移除，其余商品仍保留在购物车中，总价按剩余商品重新计算",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-008",
+              "module": "cart",
+              "title": "删除购物车中唯一商品后显示空状态",
+              "precondition": "购物车中仅存在一个商品",
+              "steps": [
+                "打开购物车",
+                "点击删除或移除该商品按钮",
+                "查看购物车页面"
+              ],
+              "expected": "该商品从购物车中移除，购物车显示空状态",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-009",
+              "module": "cart",
+              "title": "购物车为空时打开购物车显示空状态",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-010",
+              "module": "cart",
+              "title": "购物车 token 不存在时打开购物车显示空状态",
+              "precondition": "购物车 token 不存在",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-011",
+              "module": "cart",
+              "title": "商品数量恰好等于库存上限时增加成功",
+              "precondition": "商品库存有限，购物车中已有该商品且当前数量小于库存上限",
+              "steps": [
+                "打开购物车",
+                "将商品数量增加到恰好等于库存上限",
+                "查看商品数量、小计和订单总价"
+              ],
+              "expected": "数量成功增加到等于库存上限，小计和订单总价同步更新，无错误提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-012",
+              "module": "cart",
+              "title": "商品数量超过库存上限时被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已等于库存上限",
+              "steps": [
+                "打开购物车",
+                "再次点击增加数量按钮或修改数量为库存上限加 1",
+                "查看商品数量和提示信息"
+              ],
+              "expected": "系统阻止超库存数量，商品数量保持为库存上限，显示库存不足、数量上限或操作失败提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-013",
+              "module": "cart",
+              "title": "刷新页面后购物车商品和数量保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "刷新页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-014",
+              "module": "cart",
+              "title": "跳转其他页面后返回购物车商品和数量保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "跳转到其他页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-015",
+              "module": "cart",
+              "title": "session/token 失效后打开购物车显示空状态",
+              "precondition": "购物车中已有商品，随后 session/token 失效（如清除 cookie 或 token 过期）",
+              "steps": [
+                "使当前 session/token 失效",
+                "刷新页面或重新打开购物车抽屉或购物车页面",
+                "查看购物车内容"
+              ],
+              "expected": "购物车不再显示原有商品，页面显示空购物车状态或按需求预期处理，不出现异常报错",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-016",
+              "module": "cart",
+              "title": "从购物车进入结算页并显示结算摘要",
+              "precondition": "购物车中至少有一个可结算商品",
+              "steps": [
+                "打开购物车",
+                "点击 checkout 或 proceed to checkout 按钮"
+              ],
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-017",
+              "module": "cart",
+              "title": "购物车为空时结算按钮不可用",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面",
+                "查看 checkout 或 proceed to checkout 按钮状态",
+                "尝试点击结算按钮（若可点击）"
+              ],
+              "expected": "结算按钮不可用或不可点击，或购物车中不展示结算入口，无法进入结算页面",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "逆向"
+            }
+          ],
+          "audit": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-002",
+                "description": "需求[1]的前置条件为'商品可售'，需求中并未定义'商品不可售时加入购物车'的行为（如已下架/售罄的提示文案、购物车不出现该商品等）。该用例测试了需求未描述的功能与预期结果，属于幻觉。",
+                "suggestion": "删除该用例，或将其降级为待确认项并标注需求未覆盖；若确需覆盖，应先补充需求。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-006",
+                "description": "需求[4]仅描述数量大于1时减少数量的正向行为，未定义数量为1时点击减少按钮的边界行为（阻止减到0/提示删除/不被静默移除等）。预期结果中的具体行为在需求中无依据，属于幻觉。",
+                "suggestion": "删除该用例或标注为需求待确认；如需保留，应先在需求中明确数量为1时的减少行为。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-011",
+                "description": "需求[7]仅描述'超过库存限制时被阻止'，未定义'数量恰好等于库存上限时增加成功'的行为。该用例的预期结果（等于上限时成功、无错误提示）在需求中无依据，属于幻觉。",
+                "suggestion": "删除该用例，或将其标注为需求待确认项；边界值应聚焦于需求明确描述的'超过库存'场景。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-015",
+                "description": "需求[8]仅说明'除非用户主动清空或 session/token 失效'作为状态保持的例外，但未定义 token 失效后打开购物车的具体表现（显示空状态/不报错等）。预期结果中的具体行为缺乏需求依据，属于幻觉。",
+                "suggestion": "删除该用例或标注为需求待确认；如需覆盖 token 失效场景，应先补充需求明确预期表现。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-017",
+                "description": "需求[9]仅描述购物车有可结算商品时进入结算的正向流程，未定义购物车为空时结算按钮的状态或不可点击行为。该用例测试了需求未描述的功能，属于幻觉。",
+                "suggestion": "删除该用例或标注为需求待确认；如需覆盖空购物车结算限制，应先补充需求。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-007",
+                "description": "需求[5]的删除场景已由 TC-CART-007（多商品删除）和 TC-CART-008（唯一商品删除后空状态）覆盖，但缺少'删除后总价重新计算'在单商品场景下的独立验证——TC-CART-008 未显式校验总价重算。整体删除场景覆盖基本充分，但总价重算断言可更明确。",
+                "suggestion": "在 TC-CART-008 的预期结果中补充'总价重新计算（归零）'的显式断言，或在 TC-CART-007 中强化总价重算校验。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-001",
+                "description": "需求[1]前置条件为'商品可售，必要变体已选择'，正向用例已覆盖。但需求[2]的逆向场景（未选变体）已由 TC-CART-003 覆盖，整体正向/逆向覆盖较完整。此条为提示：正向用例未覆盖'购物车抽屉与购物车页面两种展示形态'的分别验证，需求中两者为'或'关系，可接受。",
+                "suggestion": "可选：如需更严谨，可拆分抽屉展示与页面展示两种形态的验证，但非必须。"
+              }
+            ],
+            "summary": "用例对需求中明确描述的正向流程覆盖较好，但存在 5 处幻觉用例（TC-CART-002/006/011/015/017）测试了需求未定义的行为，需删除或标注为需求待确认后方可通过。"
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 5,
+              "num_warnings": 2,
+              "num_hallucinations": 5,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "module": "cart",
+          "revision_action": "revise_boundary",
+          "creator_usage": [
+            {
+              "input_tokens": 3347,
+              "output_tokens": 2356,
+              "total_tokens": 5703,
+              "finish_reason": "stop"
+            }
+          ],
+          "auditor_usage": [
+            {
+              "input_tokens": 3511,
+              "output_tokens": 1042,
+              "total_tokens": 4553,
+              "finish_reason": "stop"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

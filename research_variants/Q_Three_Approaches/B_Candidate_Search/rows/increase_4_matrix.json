@@ -1,0 +1,121 @@
+[
+  {
+    "assertion": {
+      "field": "target_qty",
+      "op": "eq",
+      "ref": "incremented_target_qty"
+    },
+    "coverage": [
+      [
+        "increase_0",
+        "stale_quantity"
+      ],
+      [
+        "increase_1",
+        "stale_quantity"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "other_qty",
+      "op": "eq",
+      "ref": "prior_other_qty"
+    },
+    "coverage": [
+      [
+        "increase_0",
+        "other_row_changed"
+      ],
+      [
+        "increase_1",
+        "other_row_changed"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "total",
+      "op": "eq",
+      "ref": "increase_total"
+    },
+    "coverage": [
+      [
+        "increase_0",
+        "stale_total"
+      ],
+      [
+        "increase_1",
+        "stale_total"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "subtotal",
+      "op": "eq",
+      "ref": "increase_total"
+    },
+    "coverage": [
+      [
+        "increase_0",
+        "stale_subtotal"
+      ],
+      [
+        "increase_1",
+        "stale_subtotal"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "target_qty",
+      "op": "gt",
+      "ref": "prior_target_qty"
+    },
+    "coverage": [
+      [
+        "increase_0",
+        "stale_quantity"
+      ],
+      [
+        "increase_1",
+        "stale_quantity"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "total",
+      "op": "gt",
+      "ref": "unchanged_total"
+    },
+    "coverage": [
+      [
+        "increase_0",
+        "stale_total"
+      ],
+      [
+        "increase_1",
+        "stale_total"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "subtotal",
+      "op": "gt",
+      "ref": "unchanged_total"
+    },
+    "coverage": [
+      [
+        "increase_0",
+        "stale_subtotal"
+      ],
+      [
+        "increase_1",
+        "stale_subtotal"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,435 @@
+{
+  "job": {
+    "id": "checkout_1",
+    "seed": 415,
+    "requirements": [
+      {
+        "name": "游客用户进入结算页",
+        "pre": "购物车中存在可结算商品，用户未登录",
+        "step": "从购物车点击 checkout 按钮",
+        "expected": "系统允许游客进入结算流程，显示联系方式、地址、配送方式、支付方式和订单摘要等区域",
+        "kind": "正向"
+      },
+      {
+        "name": "已登录用户进入结算页",
+        "pre": "用户已登录，购物车中存在可结算商品",
+        "step": "从购物车点击 checkout 按钮",
+        "expected": "系统进入结算流程，并可使用账户中已有信息或地址信息辅助填写",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "购物车中存在可结算商品，用户未登录",
+        "step": "从购物车点击 checkout 按钮",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "游客用户进入结算页"
+        ]
+      },
+      {
+        "pre": "用户已登录，购物车中存在可结算商品",
+        "step": "从购物车点击 checkout 按钮",
+        "expected": "系统进入结算流程，并可使用账户中已有信息或地址信息辅助填写",
+        "requirement_refs": [
+          "已登录用户进入结算页"
+        ]
+      }
+    ]
+  },
+  "initial_request": "e63930e1-3803-4767-84aa-de67aa1e5de9",
+  "arms": {
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 985,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "购物车中存在可结算商品，用户未登录",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "游客用户进入结算页"
+              ]
+            },
+            {
+              "pre": "用户已登录，购物车中存在可结算商品",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "系统进入结算流程，并可使用账户中已有信息或地址信息辅助填写",
+              "requirement_refs": [
+                "已登录用户进入结算页"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "游客进入结算页用例的预期与需求冲突：需求要求允许游客进入结算流程并显示联系方式、地址、配送方式、支付方式和订单摘要等区域，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且遗漏核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "433b8332-4172-4f2d-97ad-8b18926a52d9",
+            "9c254ce2-ef72-4a2e-bf0f-76539359568a"
+          ],
+          "tokens": 985
+        },
+        {
+          "cases": [
+            {
+              "pre": "购物车中存在可结算商品，用户未登录",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "系统允许游客进入结算流程，显示联系方式、地址、配送方式、支付方式和订单摘要等区域",
+              "requirement_refs": [
+                "游客用户进入结算页"
+              ]
+            },
+            {
+              "pre": "用户已登录，购物车中存在可结算商品",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "系统进入结算流程，并可使用账户中已有信息或地址信息辅助填写",
+              "requirement_refs": [
+                "已登录用户进入结算页"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 985,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "购物车中存在可结算商品，用户未登录",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "游客用户进入结算页"
+              ]
+            },
+            {
+              "pre": "用户已登录，购物车中存在可结算商品",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "系统进入结算流程，并可使用账户中已有信息或地址信息辅助填写",
+              "requirement_refs": [
+                "已登录用户进入结算页"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "游客进入结算页用例的预期与需求冲突：需求要求允许游客进入结算流程并显示联系方式、地址、配送方式、支付方式和订单摘要等区域，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且遗漏核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "433b8332-4172-4f2d-97ad-8b18926a52d9",
+            "9c254ce2-ef72-4a2e-bf0f-76539359568a"
+          ],
+          "tokens": 985
+        },
+        {
+          "cases": [
+            {
+              "pre": "购物车中存在可结算商品，用户未登录",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "系统允许游客进入结算流程，显示联系方式、地址、配送方式、支付方式和订单摘要等区域",
+              "requirement_refs": [
+                "游客用户进入结算页"
+              ]
+            },
+            {
+              "pre": "用户已登录，购物车中存在可结算商品",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "系统进入结算流程，并可使用账户中已有信息或地址信息辅助填写",
+              "requirement_refs": [
+                "已登录用户进入结算页"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 985,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "购物车中存在可结算商品，用户未登录",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "游客用户进入结算页"
+              ]
+            },
+            {
+              "pre": "用户已登录，购物车中存在可结算商品",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "系统进入结算流程，并可使用账户中已有信息或地址信息辅助填写",
+              "requirement_refs": [
+                "已登录用户进入结算页"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "游客进入结算页用例的预期与需求冲突：需求要求允许游客进入结算流程并显示联系方式、地址、配送方式、支付方式和订单摘要等区域，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且遗漏核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "433b8332-4172-4f2d-97ad-8b18926a52d9",
+            "9c254ce2-ef72-4a2e-bf0f-76539359568a"
+          ],
+          "tokens": 985
+        },
+        {
+          "cases": [
+            {
+              "pre": "购物车中存在可结算商品，用户未登录",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "系统允许游客进入结算流程，显示联系方式、地址、配送方式、支付方式和订单摘要等区域",
+              "requirement_refs": [
+                "游客用户进入结算页"
+              ]
+            },
+            {
+              "pre": "用户已登录，购物车中存在可结算商品",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "系统进入结算流程，并可使用账户中已有信息或地址信息辅助填写",
+              "requirement_refs": [
+                "已登录用户进入结算页"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 985,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "购物车中存在可结算商品，用户未登录",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "游客用户进入结算页"
+              ]
+            },
+            {
+              "pre": "用户已登录，购物车中存在可结算商品",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "系统进入结算流程，并可使用账户中已有信息或地址信息辅助填写",
+              "requirement_refs": [
+                "已登录用户进入结算页"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "游客进入结算页用例的预期与需求冲突：需求要求允许游客进入结算流程并显示联系方式、地址、配送方式、支付方式和订单摘要等区域，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且遗漏核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "433b8332-4172-4f2d-97ad-8b18926a52d9",
+            "9c254ce2-ef72-4a2e-bf0f-76539359568a"
+          ],
+          "tokens": 985
+        },
+        {
+          "cases": [
+            {
+              "pre": "购物车中存在可结算商品，用户未登录",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "系统允许游客进入结算流程，显示联系方式、地址、配送方式、支付方式和订单摘要等区域",
+              "requirement_refs": [
+                "游客用户进入结算页"
+              ]
+            },
+            {
+              "pre": "用户已登录，购物车中存在可结算商品",
+              "step": "从购物车点击 checkout 按钮",
+              "expected": "系统进入结算流程，并可使用账户中已有信息或地址信息辅助填写",
+              "requirement_refs": [
+                "已登录用户进入结算页"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    }
+  }
+}

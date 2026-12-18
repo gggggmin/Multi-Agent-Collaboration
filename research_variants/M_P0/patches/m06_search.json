@@ -1,0 +1,21 @@
+{
+  "id": "m06_search",
+  "hash": "3d6adc11f2c3724dea33fdaa76183c62373b5e5d924b5f019eabc968b402b0d2",
+  "request_id": "8ff2f889-b2ef-4e60-90c2-6f03363fda82",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Search results for \"Coffee\""
+    },
+    {
+      "selector": "main a.group.block[href^=\"/us/en/products/drip-coffee-maker\"] h3.text-sm.font-medium.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Drip Coffee Maker 1.5L"
+    }
+  ],
+  "tokens": 740
+}

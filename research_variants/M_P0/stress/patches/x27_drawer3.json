@@ -1,0 +1,21 @@
+{
+  "id": "x27_drawer3",
+  "hash": "0a42adeefbdbeea0a2131b1810e5c1f0b992433a9bb734904d488a99a242f6f7",
+  "request_id": "66fa1395-f676-488c-9518-97b9ff9742a3",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] a[href=\"/us/en/products/pedestal-fan\"] ~ span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "59.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] a[href=\"/us/en/products/pedestal-fan\"] ~ span.px-3.py-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 765
+}

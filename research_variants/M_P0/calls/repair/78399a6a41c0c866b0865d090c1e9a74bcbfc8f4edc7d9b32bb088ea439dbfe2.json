@@ -1,0 +1,57 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair both Playwright checks for a local Spree demo storefront. Return only JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"...\"}]} with exactly two checks in required order. Use Playwright CSS including :has, :has-text or :text-is as needed. Optional zero-based index. Select exactly the intended field. Other products may move or have identical quantities or prices. Do not relax assertions. Money expected is decimal USD string without $, quantity is a text string, enabled is boolean. Scope is main except quantity uses [role=\"dialog\"]. Inventory rows: tag.classes, visible text or product href or aria-label, parent, grandparent. Do not return executable code."
+      },
+      {
+        "role": "user",
+        "content": "{\"route\": \"/products?q=Toaster\", \"family\": \"search\", \"broken\": [{\"selector\": \"main h1\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"Search results for \\\"Toaster\\\"\"}, {\"selector\": \"main .retired-amount\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"legacy\"}], \"inventory\": [[\"h1.text-3xl.font-bold.text-gray-900\", \"Search results for \\\"Toaster\\\"\", \"div.mb-8\", \"div.container.mx-auto.px-4\"], [\"button.inline-flex.shrink-0.items-center\", \"Color\", \"div.flex.items-center.gap-3\", \"div.hidden.items-center.justify-between\"], [\"button.inline-flex.shrink-0.items-center\", \"Price\", \"div.flex.items-center.gap-3\", \"div.hidden.items-center.justify-between\"], [\"button.inline-flex.shrink-0.items-center\", \"Availability\", \"div.flex.items-center.gap-3\", \"div.hidden.items-center.justify-between\"], [\"button.inline-flex.shrink-0.items-center\", \"Sort\", \"div.flex.items-center.gap-3\", \"div.hidden.items-center.justify-between\"], [\"a.group.block\", \"/us/en/products/2-slice-toaster\", \"div.grid.grid-cols-2.gap-6\", \"div.container.mx-auto.px-4\"], [\"h3.text-sm.font-medium.text-gray-900\", \"2-Slice Toaster\", \"div.p-4\", \"a.group.block\"], [\"a.group.block\", \"/us/en/products/4-slice-toaster\", \"div.grid.grid-cols-2.gap-6\", \"div.container.mx-auto.px-4\"], [\"h3.text-sm.font-medium.text-gray-900\", \"4-Slice Toaster\", \"div.p-4\", \"a.group.block\"]], \"target\": \"4-Slice Toaster\", \"target_slug\": \"4-slice-toaster\", \"requirements\": [{\"field\": \"search heading\", \"read\": \"text\", \"expected\": \"Search results for \\\"Toaster\\\"\"}, {\"field\": \"target card title\", \"read\": \"text\", \"expected\": \"4-Slice Toaster\"}]}"
+      }
+    ]
+  },
+  "request_id": "cbf0c7e3-3acb-4d1e-b955-115e9b46ba63",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"main h1\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Search results for \\\"Toaster\\\"\"},{\"selector\":\"main a[href*=\\\"/products/4-slice-toaster\\\"] h3\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"4-Slice Toaster\"}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "main h1",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Search results for \"Toaster\""
+      },
+      {
+        "selector": "main a[href*=\"/products/4-slice-toaster\"] h3",
+        "read": "text",
+        "assert": "exact",
+        "expected": "4-Slice Toaster"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 70,
+    "prompt_tokens": 681,
+    "total_tokens": 751,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 681
+  }
+}

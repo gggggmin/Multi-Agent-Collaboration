@@ -1,0 +1,77 @@
+{
+  "injected_fault": "locator",
+  "before": [
+    {
+      "success": false,
+      "returncode": 1,
+      "stdout": "ap_api_call(\nD:\\python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py:559: in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nE   playwright._impl._errors.Error: Locator.click: Error: strict mode violation: locator(\"button[type='submit']\") resolved to 9 elements:\nE       1) <button type=\"submit\" class=\"btn btn-primary\">搜索</button> aka get_by_role(\"button\", name=\"搜索\")\nE       2) <button type=\"submit\" class=\"btn btn-primary\">↵                    加入购物车↵                </button> aka get_by_role(\"button\", name=\"加入购物车\").first\nE       3) <button type=\"submit\" class=\"btn btn-primary\">↵                    加入购物车↵                </button> aka get_by_role(\"button\", name=\"加入购物车\").nth(1)\nE       4) <button disabled type=\"submit\" class=\"btn btn-primary\">↵                    暂时缺货↵                </button> aka get_by_role(\"button\", name=\"暂时缺货\").first\nE       5) <button type=\"submit\" class=\"btn btn-primary\">↵                    加入购物车↵                </button> aka get_by_role(\"button\", name=\"加入购物车\").nth(2)\nE       6) <button type=\"submit\" class=\"btn btn-primary\">↵                    加入购物车↵                </button> aka get_by_role(\"button\", name=\"加入购物车\").nth(3)\nE       7) <button type=\"submit\" class=\"btn btn-primary\">↵                    加入购物车↵                </button> aka get_by_role(\"button\", name=\"加入购物车\").nth(4)\nE       8) <button type=\"submit\" class=\"btn btn-primary\">↵                    加入购物车↵                </button> aka get_by_role(\"button\", name=\"加入购物车\").nth(5)\nE       9) <button disabled type=\"submit\" class=\"btn btn-primary\">↵                    暂时缺货↵                </button> aka get_by_role(\"button\", name=\"暂时缺货\").nth(1)\nE   \nE   Call log:\nE     - waiting for locator(\"button[type='submit']\")\n=========================== short test summary info ===========================\nFAILED test_controlled.py::test_controlled_locator - playwright._impl._errors...\n============================== 1 failed in 1.25s ==============================\n",
+      "stderr": "",
+      "error": "",
+      "script": "D:\\测试智能体\\artifacts\\experiments\\research_pipeline_20261122\\controlled_locator\\test_controlled.py"
+    }
+  ],
+  "repairs": [
+    {
+      "success": true,
+      "attempts": 1,
+      "strategy": "rule_locator",
+      "error_category": "locator",
+      "fixed_code": "\nfrom urllib.parse import quote\n\ndef check(page):\n    sample = {\"query\": 'MateBook', \"expected\": '华为MateBook X Pro'}\n    page.goto('http://127.0.0.1:5000' + \"/?keyword=\" + quote(sample[\"query\"]))\n    page.goto('http://127.0.0.1:5000')\n    page.evaluate(\"\"\"() => setTimeout(() => {\n        const signal = document.createElement('span');\n        signal.id = 'test-ready';\n        signal.textContent = 'Ready';\n        document.body.appendChild(signal);\n    }, 180) && undefined\"\"\")\n    page.locator(\"#test-ready\").wait_for(timeout=1000)\n    page.locator(\"input[name='keyword']\").fill(sample[\"query\"])\n    page.get_by_role(\"button\", name=\"搜索\").click()\n    product = page.get_by_text(sample[\"expected\"], exact=True)\n    product.wait_for(timeout=1000)\n    assert product.is_visible()\n    assert page.locator(\"input[name='keyword']\").input_value() == sample[\"query\"]\n\n\ndef test_controlled_locator(page):\n    check(page)\n",
+      "history": [
+        {
+          "attempt": 1,
+          "strategy": "rule_locator",
+          "candidate_produced": true,
+          "verified": true,
+          "reward": 1.1139999999999999,
+          "verification": {
+            "success": true,
+            "returncode": 0,
+            "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.13.7, pytest-9.0.2, pluggy-1.6.0 -- D:\\python313\\python.exe\nrootdir: D:\\测试智能体\nconfigfile: pytest.ini\nplugins: anyio-4.12.1, base-url-2.1.0, playwright-0.7.2\ncollecting ... collected 1 item\n\ntest_repair__tj4_1rl.py::test_controlled_locator PASSED                  [100%]\n\n============================== 1 passed in 1.19s ==============================\n",
+            "stderr": "",
+            "error": "",
+            "target_passed": true,
+            "regression_passed": true,
+            "independent_regression": [
+              {
+                "success": true,
+                "returncode": 0,
+                "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.13.7, pytest-9.0.2, pluggy-1.6.0 -- D:\\python313\\python.exe\nrootdir: D:\\测试智能体\nconfigfile: pytest.ini\nplugins: anyio-4.12.1, base-url-2.1.0, playwright-0.7.2\ncollecting ... collected 1 item\n\n..\\..\\..\\generated\\historical\\output_agent_report_80_e2e\\test_search.py::test_search_001 PASSED [100%]\n\n============================== 1 passed in 3.16s ==============================\n",
+                "stderr": "",
+                "error": ""
+              }
+            ]
+          }
+        }
+      ],
+      "fixed_script": "D:\\测试智能体\\artifacts\\experiments\\research_pipeline_20261122\\controlled_locator\\test_controlled_healed.py",
+      "verification": {
+        "success": true,
+        "returncode": 0,
+        "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.13.7, pytest-9.0.2, pluggy-1.6.0 -- D:\\python313\\python.exe\nrootdir: D:\\测试智能体\nconfigfile: pytest.ini\nplugins: anyio-4.12.1, base-url-2.1.0, playwright-0.7.2\ncollecting ... collected 1 item\n\ntest_repair__tj4_1rl.py::test_controlled_locator PASSED                  [100%]\n\n============================== 1 passed in 1.19s ==============================\n",
+        "stderr": "",
+        "error": "",
+        "target_passed": true,
+        "regression_passed": true,
+        "independent_regression": [
+          {
+            "success": true,
+            "returncode": 0,
+            "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.13.7, pytest-9.0.2, pluggy-1.6.0 -- D:\\python313\\python.exe\nrootdir: D:\\测试智能体\nconfigfile: pytest.ini\nplugins: anyio-4.12.1, base-url-2.1.0, playwright-0.7.2\ncollecting ... collected 1 item\n\n..\\..\\..\\generated\\historical\\output_agent_report_80_e2e\\test_search.py::test_search_001 PASSED [100%]\n\n============================== 1 passed in 3.16s ==============================\n",
+            "stderr": "",
+            "error": ""
+          }
+        ]
+      },
+      "script": "D:\\测试智能体\\artifacts\\experiments\\research_pipeline_20261122\\controlled_locator\\test_controlled.py",
+      "diagnosis": {
+        "has_error": true,
+        "category": "locator",
+        "matched_keyword": "strict mode violation",
+        "traceback": "\nap_api_call(\nD:\\python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py:559: in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nE   playwright._impl._errors.Error: Locator.click: Error: strict mode violation: locator(\"button[type='submit']\") resolved to 9 elements:\nE       1) <button type=\"submit\" class=\"btn btn-primary\">搜索</button> aka get_by_role(\"button\", name=\"搜索\")\nE       2) <button type=\"submit\" class=\"btn btn-primary\">↵                    加入",
+        "errors": [],
+        "suggestion": "元素定位器可能已失效，请检查页面元素选择器是否正确\nTraceback:\n\nap_api_call(\nD:\\python313\\Lib\\site-packages\\playwright\\_impl\\_connection.py:559: in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nE   playwright._impl._errors.Error: Locator.click: Error: strict mode violation: locator(\"button[type='submit']\") resolved t"
+      }
+    }
+  ]
+}

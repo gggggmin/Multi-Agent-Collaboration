@@ -1,0 +1,151 @@
+{
+  "id": "x20_page3",
+  "block": 10,
+  "family": "page3",
+  "level": 4,
+  "product": {
+    "name": "Cordless Stick Vacuum 25V",
+    "slug": "cordless-stick-vacuum-25v",
+    "price": "$449.99"
+  },
+  "items": [
+    "bagless-upright-vacuum",
+    "cordless-stick-vacuum-25v",
+    "air-purifier-compact"
+  ],
+  "route": "/cart",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 25V\"]) p.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "449.99"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 25V\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 25V\"])",
+  "broken": [
+    {
+      "selector": "main .cart-line:nth-child(3) .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02"
+    },
+    {
+      "selector": "main .cart-line:nth-child(3) .count",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5"
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Bagless Upright Vacuum"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$150.00"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Bagless Upright Vacuum"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Cordless Stick Vacuum 25V"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$449.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Cordless Stick Vacuum 25V"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Air Purifier Compact"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$149.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Air Purifier Compact"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

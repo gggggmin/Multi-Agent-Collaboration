@@ -1,0 +1,33 @@
+{
+  "id": "basket-06",
+  "fixture_hash": "82d18b21a62de5ef73933b95458112301f0e62e0d10f4061ef79addf6089c1ff",
+  "patch": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"]) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Food Processor 3.0L"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"]) p.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "149.99"
+    }
+  ],
+  "request_id": "bb742820-cb19-4365-a68e-7e84c4e581d6",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 809,
+    "total_tokens": 913,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 809
+  },
+  "response": "{\"checks\":[{\"selector\":\"main div.p-6.flex:has(button[aria-label=\\\"Remove Food Processor 3.0L\\\"]) h3\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Food Processor 3.0L\"},{\"selector\":\"main div.p-6.flex:has(button[aria-label=\\\"Remove Food Processor 3.0L\\\"]) p.font-semibold\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"149.99\"}]}"
+}

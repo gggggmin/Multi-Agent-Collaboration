@@ -1,0 +1,398 @@
+[
+  {
+    "id": "fresh_00",
+    "family": "page3",
+    "products": [
+      {
+        "name": "Steam Iron 2400W",
+        "slug": "steam-iron",
+        "price": "$59.99"
+      },
+      {
+        "name": "Drip Coffee Maker 1.5L",
+        "slug": "drip-coffee-maker",
+        "price": "$89.99"
+      },
+      {
+        "name": "High Speed Blender 2.0L",
+        "slug": "high-speed-blender",
+        "price": "$199.99"
+      }
+    ],
+    "target": {
+      "name": "Drip Coffee Maker 1.5L",
+      "slug": "drip-coffee-maker",
+      "price": "$89.99"
+    },
+    "twin": {
+      "name": "Steam Iron 2400W",
+      "slug": "steam-iron",
+      "price": "$59.99"
+    },
+    "quantity": "2",
+    "expected_price": "89.99"
+  },
+  {
+    "id": "fresh_01",
+    "family": "drawer3",
+    "products": [
+      {
+        "name": "Automatic Espresso Machine",
+        "slug": "automatic-espresso-machine",
+        "price": "$879.99"
+      },
+      {
+        "name": "Cordless Stick Vacuum 25V",
+        "slug": "cordless-stick-vacuum-25v",
+        "price": "$449.99"
+      },
+      {
+        "name": "Temperature Control Kettle 1.7L",
+        "slug": "temperature-control-kettle",
+        "price": "$79.99"
+      }
+    ],
+    "target": {
+      "name": "Automatic Espresso Machine",
+      "slug": "automatic-espresso-machine",
+      "price": "$879.99"
+    },
+    "twin": {
+      "name": "Temperature Control Kettle 1.7L",
+      "slug": "temperature-control-kettle",
+      "price": "$79.99"
+    },
+    "quantity": "2",
+    "expected_price": "879.99"
+  },
+  {
+    "id": "fresh_02",
+    "family": "page3",
+    "products": [
+      {
+        "name": "Dual Basket Air Fryer 8L",
+        "slug": "dual-basket-air-fryer",
+        "price": "$249.99"
+      },
+      {
+        "name": "2-Slice Toaster",
+        "slug": "2-slice-toaster",
+        "price": "$39.99"
+      },
+      {
+        "name": "Professional Garment Steamer",
+        "slug": "professional-garment-steamer",
+        "price": "$129.99"
+      }
+    ],
+    "target": {
+      "name": "2-Slice Toaster",
+      "slug": "2-slice-toaster",
+      "price": "$39.99"
+    },
+    "twin": {
+      "name": "Dual Basket Air Fryer 8L",
+      "slug": "dual-basket-air-fryer",
+      "price": "$249.99"
+    },
+    "quantity": "3",
+    "expected_price": "39.99"
+  },
+  {
+    "id": "fresh_03",
+    "family": "drawer3",
+    "products": [
+      {
+        "name": "Steam Generator Iron",
+        "slug": "steam-generator-iron",
+        "price": "$249.99"
+      },
+      {
+        "name": "Professional Garment Steamer",
+        "slug": "professional-garment-steamer",
+        "price": "$129.99"
+      },
+      {
+        "name": "Temperature Control Kettle 1.7L",
+        "slug": "temperature-control-kettle",
+        "price": "$79.99"
+      }
+    ],
+    "target": {
+      "name": "Steam Generator Iron",
+      "slug": "steam-generator-iron",
+      "price": "$249.99"
+    },
+    "twin": {
+      "name": "Professional Garment Steamer",
+      "slug": "professional-garment-steamer",
+      "price": "$129.99"
+    },
+    "quantity": "3",
+    "expected_price": "249.99"
+  },
+  {
+    "id": "fresh_04",
+    "family": "page3",
+    "products": [
+      {
+        "name": "Food Processor 3.0L",
+        "slug": "food-processor-3l",
+        "price": "$149.99"
+      },
+      {
+        "name": "High Speed Blender 2.0L",
+        "slug": "high-speed-blender",
+        "price": "$199.99"
+      },
+      {
+        "name": "Robot Vacuum",
+        "slug": "robot-vacuum",
+        "price": "$349.99"
+      }
+    ],
+    "target": {
+      "name": "Food Processor 3.0L",
+      "slug": "food-processor-3l",
+      "price": "$149.99"
+    },
+    "twin": {
+      "name": "Robot Vacuum",
+      "slug": "robot-vacuum",
+      "price": "$349.99"
+    },
+    "quantity": "2",
+    "expected_price": "149.99"
+  },
+  {
+    "id": "fresh_05",
+    "family": "drawer3",
+    "products": [
+      {
+        "name": "Air Purifier Compact",
+        "slug": "air-purifier-compact",
+        "price": "$149.99"
+      },
+      {
+        "name": "Food Processor 3.0L",
+        "slug": "food-processor-3l",
+        "price": "$149.99"
+      },
+      {
+        "name": "Personal Blender 600ml",
+        "slug": "personal-blender",
+        "price": "$49.99"
+      }
+    ],
+    "target": {
+      "name": "Personal Blender 600ml",
+      "slug": "personal-blender",
+      "price": "$49.99"
+    },
+    "twin": {
+      "name": "Food Processor 3.0L",
+      "slug": "food-processor-3l",
+      "price": "$149.99"
+    },
+    "quantity": "2",
+    "expected_price": "49.99"
+  },
+  {
+    "id": "fresh_06",
+    "family": "page3",
+    "products": [
+      {
+        "name": "Steam Iron 2400W",
+        "slug": "steam-iron",
+        "price": "$59.99"
+      },
+      {
+        "name": "4-Slice Toaster",
+        "slug": "4-slice-toaster",
+        "price": "$64.99"
+      },
+      {
+        "name": "Drip Coffee Maker 1.5L",
+        "slug": "drip-coffee-maker",
+        "price": "$89.99"
+      }
+    ],
+    "target": {
+      "name": "Steam Iron 2400W",
+      "slug": "steam-iron",
+      "price": "$59.99"
+    },
+    "twin": {
+      "name": "Drip Coffee Maker 1.5L",
+      "slug": "drip-coffee-maker",
+      "price": "$89.99"
+    },
+    "quantity": "3",
+    "expected_price": "59.99"
+  },
+  {
+    "id": "fresh_07",
+    "family": "drawer3",
+    "products": [
+      {
+        "name": "Pedestal Fan 40cm",
+        "slug": "pedestal-fan",
+        "price": "$59.99"
+      },
+      {
+        "name": "Air Purifier Compact",
+        "slug": "air-purifier-compact",
+        "price": "$149.99"
+      },
+      {
+        "name": "Handheld Garment Steamer",
+        "slug": "handheld-garment-steamer",
+        "price": "$49.99"
+      }
+    ],
+    "target": {
+      "name": "Handheld Garment Steamer",
+      "slug": "handheld-garment-steamer",
+      "price": "$49.99"
+    },
+    "twin": {
+      "name": "Air Purifier Compact",
+      "slug": "air-purifier-compact",
+      "price": "$149.99"
+    },
+    "quantity": "3",
+    "expected_price": "49.99"
+  },
+  {
+    "id": "fresh_08",
+    "family": "page3",
+    "products": [
+      {
+        "name": "Digital Air Fryer 6.2L",
+        "slug": "digital-air-fryer-6l",
+        "price": "$179.99"
+      },
+      {
+        "name": "Pedestal Fan 40cm",
+        "slug": "pedestal-fan",
+        "price": "$59.99"
+      },
+      {
+        "name": "Temperature Control Kettle 1.7L",
+        "slug": "temperature-control-kettle",
+        "price": "$79.99"
+      }
+    ],
+    "target": {
+      "name": "Digital Air Fryer 6.2L",
+      "slug": "digital-air-fryer-6l",
+      "price": "$179.99"
+    },
+    "twin": {
+      "name": "Temperature Control Kettle 1.7L",
+      "slug": "temperature-control-kettle",
+      "price": "$79.99"
+    },
+    "quantity": "2",
+    "expected_price": "179.99"
+  },
+  {
+    "id": "fresh_09",
+    "family": "drawer3",
+    "products": [
+      {
+        "name": "Digital Air Fryer 4.2L",
+        "slug": "digital-air-fryer-4l",
+        "price": "$119.99"
+      },
+      {
+        "name": "Ionic Hair Dryer 2000W",
+        "slug": "ionic-hair-dryer",
+        "price": "$69.99"
+      },
+      {
+        "name": "High Speed Blender 2.0L",
+        "slug": "high-speed-blender",
+        "price": "$199.99"
+      }
+    ],
+    "target": {
+      "name": "Ionic Hair Dryer 2000W",
+      "slug": "ionic-hair-dryer",
+      "price": "$69.99"
+    },
+    "twin": {
+      "name": "High Speed Blender 2.0L",
+      "slug": "high-speed-blender",
+      "price": "$199.99"
+    },
+    "quantity": "2",
+    "expected_price": "69.99"
+  },
+  {
+    "id": "fresh_10",
+    "family": "page3",
+    "products": [
+      {
+        "name": "Cordless Stick Vacuum 25V",
+        "slug": "cordless-stick-vacuum-25v",
+        "price": "$449.99"
+      },
+      {
+        "name": "Robot Vacuum",
+        "slug": "robot-vacuum",
+        "price": "$349.99"
+      },
+      {
+        "name": "High Speed Blender 2.0L",
+        "slug": "high-speed-blender",
+        "price": "$199.99"
+      }
+    ],
+    "target": {
+      "name": "High Speed Blender 2.0L",
+      "slug": "high-speed-blender",
+      "price": "$199.99"
+    },
+    "twin": {
+      "name": "Cordless Stick Vacuum 25V",
+      "slug": "cordless-stick-vacuum-25v",
+      "price": "$449.99"
+    },
+    "quantity": "3",
+    "expected_price": "199.99"
+  },
+  {
+    "id": "fresh_11",
+    "family": "drawer3",
+    "products": [
+      {
+        "name": "Smart Humidifier 4.0L",
+        "slug": "smart-humidifier-4l",
+        "price": "$129.99"
+      },
+      {
+        "name": "Digital Air Fryer 4.2L",
+        "slug": "digital-air-fryer-4l",
+        "price": "$119.99"
+      },
+      {
+        "name": "Personal Blender 600ml",
+        "slug": "personal-blender",
+        "price": "$49.99"
+      }
+    ],
+    "target": {
+      "name": "Digital Air Fryer 4.2L",
+      "slug": "digital-air-fryer-4l",
+      "price": "$119.99"
+    },
+    "twin": {
+      "name": "Personal Blender 600ml",
+      "slug": "personal-blender",
+      "price": "$49.99"
+    },
+    "quantity": "3",
+    "expected_price": "119.99"
+  }
+]

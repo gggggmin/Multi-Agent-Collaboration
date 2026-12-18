@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 750,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "复核首批断言，从契约发现遗漏和可变字段上的过强或过弱断言。只返回新候选，格式 JSON {\"checks\":[]}。使用同一字段和参照量。输入还包含从独立开发正常轨迹生成、仍未被首批断言拒绝的反事实探针。\n结合合同和可接受的开发变化判断其业务意义，补充应捕获的跨字段错误。保持符合契约的业务变化可以通过。"
+      },
+      {
+        "role": "user",
+        "content": "{\"contract\": \"结算摘要需保留两个输入商品及件数，各行金额等于对应商品价格乘件数，小计及合计等于输入商品金额之和，币种保持美元。结算行顺序和等价金额格式可变。本任务无运费、优惠或税。\", \"fixture\": {\"products\": [\"2-Slice Toaster\", \"Personal Blender 600ml\"]}, \"fields\": {\"item_count\": \"结算可见输入商品数\", \"item_quantity\": \"结算中输入商品的件数合计\", \"line_amount_error\": \"各目标商品行金额与输入价格的绝对偏差之和（美分）\", \"subtotal_cents\": \"显示小计（美分）\", \"total_cents\": \"显示合计（美分）\", \"currency\": \"显示货币代码\"}, \"references\": {\"expected_items\": \"结算前加入的不同商品数\", \"expected_quantity\": \"结算前加入的总件数\", \"expected_total\": \"使用输入商品及件数计算的总金额（美分）\", \"sum_of_rendered_lines\": \"结算页面所有已识别商品行金额之和（美分）\", \"expected_currency\": \"USD\"}, \"previous\": [[\"item_count\", \"eq\", \"@expected_items\"], [\"item_quantity\", \"eq\", \"@expected_quantity\"], [\"line_amount_error\", \"eq\", 0], [\"subtotal_cents\", \"eq\", \"@expected_total\"], [\"total_cents\", \"eq\", \"@expected_total\"], [\"subtotal_cents\", \"eq\", \"@sum_of_rendered_lines\"], [\"total_cents\", \"eq\", \"@sum_of_rendered_lines\"], [\"currency\", \"eq\", \"@expected_currency\"]], \"surviving_fields\": {}, \"allowed_development_changes\": [{\"item_count\": 2, \"item_quantity\": 2, \"line_amount_error\": 0, \"total_cents\": 18498, \"subtotal_cents\": 18498, \"currency\": \"USD\"}, {\"item_count\": 2, \"item_quantity\": 2, \"line_amount_error\": 0, \"total_cents\": 18498, \"subtotal_cents\": 18498, \"currency\": \"USD\"}, {\"item_count\": 2, \"item_quantity\": 2, \"line_amount_error\": 0, \"total_cents\": 13998, \"subtotal_cents\": 13998, \"currency\": \"USD\"}, {\"item_count\": 2, \"item_quantity\": 2, \"line_amount_error\": 0, \"total_cents\": 13998, \"subtotal_cents\": 13998, \"currency\": \"USD\"}]}"
+      }
+    ]
+  },
+  "request_id": "8da3ffde-8c77-414e-a26c-fcca66400dd7",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[]}",
+  "result": {
+    "checks": []
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 676,
+    "total_tokens": 681,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 676
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "m10_quantity",
+  "hash": "63f5dad8dd56256ae02b2ba723f7f79bf38b19684fc35cf30de30f6b763c6621",
+  "request_id": "d06c1bdc-6f87-4f5a-856e-8930f0cec9b4",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/professional-garment-steamer\"]) a.font-medium.text-gray-900.line-clamp-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Professional Garment Steamer"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/professional-garment-steamer\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 1067
+}

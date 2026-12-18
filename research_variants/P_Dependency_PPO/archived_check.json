@@ -1,0 +1,6502 @@
+{
+  "aggregate": [
+    {
+      "seed": 510,
+      "results": [
+        {
+          "id": "account_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 25,
+      "rounds": 3.2
+    },
+    {
+      "seed": 511,
+      "results": [
+        {
+          "id": "account_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 25,
+      "rounds": 3.2
+    },
+    {
+      "seed": 512,
+      "results": [
+        {
+          "id": "account_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 25,
+      "rounds": 3.2
+    },
+    {
+      "seed": 513,
+      "results": [
+        {
+          "id": "account_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 25,
+      "rounds": 3.2
+    }
+  ],
+  "dependency": [
+    {
+      "seed": 510,
+      "results": [
+        {
+          "id": "account_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 25,
+      "rounds": 3.2
+    },
+    {
+      "seed": 511,
+      "results": [
+        {
+          "id": "account_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 25,
+      "rounds": 3.2
+    },
+    {
+      "seed": 512,
+      "results": [
+        {
+          "id": "account_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 25,
+      "rounds": 3.2
+    },
+    {
+      "seed": 513,
+      "results": [
+        {
+          "id": "account_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "account_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cart_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "checkout_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "product_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_evidence",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2,
+                3
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_consistency",
+          "passed": true,
+          "rounds": 3,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_disjoint",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0,
+                1
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                2
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                3,
+                4
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_mixed_overlap",
+          "passed": true,
+          "rounds": 4,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "refresh_evidence",
+              "executed": "refresh_evidence",
+              "indices": [
+                0
+              ]
+            },
+            {
+              "requested": "revise_consistency",
+              "executed": "revise_consistency",
+              "indices": [
+                1,
+                2
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "id": "search_coverage",
+          "passed": true,
+          "rounds": 2,
+          "projections": 0,
+          "edits": [
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                1,
+                3
+              ]
+            },
+            {
+              "requested": "revise_coverage",
+              "executed": "revise_coverage",
+              "indices": [
+                5
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 25,
+      "rounds": 3.2
+    }
+  ]
+}

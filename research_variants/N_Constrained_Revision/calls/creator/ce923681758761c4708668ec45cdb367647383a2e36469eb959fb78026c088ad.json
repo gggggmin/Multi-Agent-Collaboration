@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 480,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "为一个商城测试用例生成需要修改的业务字段。根据指定需求和给定缺陷，只返回 JSON。输出类型为 expected 时只返回 {\"expected\":\"可核验的预期\"}。输出类型为 full 时返回 {\"pre\":\"前置\",\"step\":\"操作\",\"expected\":\"可核验的预期\"}。保持原有业务要求，不引入其他功能。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"非法区域路径访问\", \"pre\": \"Storefront 正常启动\", \"step\": \"访问不存在的国家或语言路径，例如 `/xx/yy`\", \"expected\": \"系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常\", \"kind\": \"逆向\"}, \"current\": {\"pre\": \"Storefront 正常启动\", \"step\": \"访问不存在的国家或语言路径，例如 `/xx/yy`\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\", \"requirement_refs\": [\"非法区域路径访问\"]}, \"output\": \"expected\"}"
+      }
+    ]
+  },
+  "request_id": "f9b92982-7b11-4a50-8c08-7a0e9dc37dd8",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":\"系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常\"}",
+  "result": {
+    "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 28,
+    "prompt_tokens": 246,
+    "total_tokens": 274,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 246
+  }
+}

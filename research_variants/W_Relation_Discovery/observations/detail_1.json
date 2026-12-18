@@ -1,0 +1,160 @@
+{
+  "job": {
+    "id": "detail_1",
+    "family": "detail",
+    "split": "development",
+    "category": "kitchen/blenders",
+    "products": [
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ]
+    ],
+    "index": 1
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "personal-blender",
+          "name": "Personal Blender 600ml",
+          "price": 4999
+        }
+      ]
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "personal-blender",
+          "name": "Personal Blender 600ml",
+          "price": 4999
+        }
+      ],
+      "paths": [
+        "/us/en/c/kitchen",
+        "/us/en/c/kitchen/blenders"
+      ]
+    },
+    "input": {
+      "path": "/us/en/c/kitchen/blenders"
+    }
+  },
+  "benign": {
+    "w-valid-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 4999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 4999
+          }
+        ],
+        "paths": [
+          "/us/en/c/kitchen",
+          "/us/en/c/kitchen/blenders"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/blenders"
+      }
+    },
+    "w-valid-reprice": {
+      "a": {
+        "rows": [
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 5499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 5499
+          }
+        ],
+        "paths": [
+          "/us/en/c/kitchen",
+          "/us/en/c/kitchen/blenders"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/blenders"
+      }
+    }
+  },
+  "faults": {
+    "w-detail-price": {
+      "a": {
+        "rows": [
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 4999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 5848
+          }
+        ],
+        "paths": [
+          "/us/en/c/kitchen",
+          "/us/en/c/kitchen/blenders"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/blenders"
+      }
+    },
+    "w-detail-title": {
+      "a": {
+        "rows": [
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 4999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "personal-blender",
+            "name": "Different product · Personal Blender 600ml",
+            "price": 4999
+          }
+        ],
+        "paths": [
+          "/us/en/c/kitchen",
+          "/us/en/c/kitchen/blenders"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/blenders"
+      }
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

@@ -1,0 +1,42 @@
+{
+  "before": {},
+  "after": {
+    "result_count": 0,
+    "target_found": false,
+    "target_link": "",
+    "target_price": false,
+    "empty_message": true,
+    "unrelated_count": 0
+  },
+  "oracle": {
+    "target_found": false,
+    "empty_message": true,
+    "unrelated_count": 0,
+    "result_count": 0
+  },
+  "inputs": {
+    "keyword": "codex-missing-item-7795",
+    "target": "Professional Garment Steamer",
+    "target_path": "/us/en/products/professional-garment-steamer",
+    "known_product_in_catalog": true
+  },
+  "job": {
+    "id": "miss_5",
+    "family": "miss",
+    "target": [
+      "professional-garment-steamer",
+      "Professional Garment Steamer",
+      "Steamer"
+    ],
+    "other": [
+      "high-speed-blender",
+      "High Speed Blender 2.0L",
+      "Blender"
+    ],
+    "split": "heldout",
+    "index": 5
+  },
+  "chromium": "145.0.7632.6",
+  "url": "http://127.0.0.1:3001/us/en/products?q=codex-missing-item-7795",
+  "mismatches": {}
+}

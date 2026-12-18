@@ -1,0 +1,65 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 1300,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "为送货结算页生成可复用的 DOM 提取绑定。只输出 JSON {\"selectors\":{\"字段\":\"选择器\"},\"rates\":{\"rows\":\"选择器\",\"name\":\"相对选择器\",\"price\":\"相对选择器\",\"radio\":\"相对选择器\"}}。\n使用 Playwright CSS 选择器，可用 :has、:text-is。每个非空字段定位唯一节点，金额字段定位金额文本，联系人和地址字段定位输入框。rates.rows 选择每条运费报价的独立容器，另外三项在单条容器内定位名称、金额和 role=radio 控件。只给选择器，不生成脚本。页面片段已保留结构，省略下拉选项。不要写死数值或商品、客户数据。Tax、Discount 可能不出现，仍应基于同类汇总项定义定位方式。"
+      },
+      {
+        "role": "user",
+        "content": "{\"fields\": [\"email\", \"first\", \"last\", \"street\", \"apt\", \"city\", \"zip\", \"phone\", \"country\", \"subtotal\", \"shipping\", \"discount\", \"tax\", \"total\"], \"developer_markup\": [\"<div id=\\\"checkout-section-address\\\"><div><div><h2>Contact Information</h2><a>Sign in</a></div><input type=\\\"email\\\" id=\\\"email\\\" placeholder=\\\"Email address\\\" value=\\\"contact0-updated@example.test\\\"></div><div><div><h2>Shipping Address</h2></div><div><div><div><div><select id=\\\"ship-country\\\" aria-label=\\\"Country\\\" value=\\\"US\\\"></select></div></div><div><input type=\\\"text\\\" id=\\\"ship-first_name\\\" aria-label=\\\"First name\\\" placeholder=\\\"First name\\\" value=\\\"Test\\\"><input type=\\\"text\\\" id=\\\"ship-last_name\\\" aria-label=\\\"Last name\\\" placeholder=\\\"Last name\\\" value=\\\"Shopper\\\"></div><input type=\\\"text\\\" id=\\\"ship-company\\\" aria-label=\\\"Company (optional)\\\" placeholder=\\\"Company (optional)\\\" value=\\\"\\\"><input type=\\\"text\\\" id=\\\"ship-address1\\\" aria-label=\\\"Address\\\" placeholder=\\\"Address\\\" value=\\\"120 Example Street\\\"><input type=\\\"text\\\" id=\\\"ship-address2\\\" aria-label=\\\"Apartment, suite, etc. (optional)\\\" placeholder=\\\"Apartment, suite, etc. (optional)\\\" value=\\\"Apt 3\\\"><div><input type=\\\"text\\\" id=\\\"ship-city\\\" aria-label=\\\"City\\\" placeholder=\\\"City\\\" value=\\\"New York\\\"><div><select id=\\\"ship-state\\\" aria-label=\\\"State / Province\\\" value=\\\"\\\"></select></div><input type=\\\"text\\\" id=\\\"ship-postal_code\\\" aria-label=\\\"ZIP / Postal code\\\" placeholder=\\\"ZIP / Postal code\\\" value=\\\"10001\\\"></div><input type=\\\"tel\\\" id=\\\"ship-phone\\\" aria-label=\\\"Phone (optional)\\\" placeholder=\\\"Phone (optional)\\\" value=\\\"2125550100\\\"></div></div></div></div><div id=\\\"checkout-section-shipping\\\"><div><h2>Shipping Method</h2><div><div><div role=\\\"radiogroup\\\"><label><div><button type=\\\"button\\\" role=\\\"radio\\\" aria-checked=\\\"true\\\"><span><span></span></span></button><span>UPS Ground (USD)</span></div><span>$5.00</span></label><label><div><button type=\\\"button\\\" role=\\\"radio\\\" aria-checked=\\\"false\\\"></button><span>UPS Two Day (USD)</span></div><span>$10.00</span></label><label><div><button type=\\\"button\\\" role=\\\"radio\\\" aria-checked=\\\"false\\\"></button><span>UPS One Day (USD)</span></div><span>$15.00</span></label></div></div></div></div></div><div><span>Subtotal</span><span>$119.99</span></div><div><span>Shipping</span><span>$5.00</span></div><div><span>Total</span><div><span>USD</span><span>$124.99</span></div></div>\", \"<div id=\\\"checkout-section-address\\\"><div><div><h2>Contact Information</h2><a>Sign in</a></div><input type=\\\"email\\\" id=\\\"email\\\" placeholder=\\\"Email address\\\" value=\\\"rate0-old@example.test\\\"></div><div><div><h2>Shipping Address</h2></div><div><div><div><div><select id=\\\"ship-country\\\" aria-label=\\\"Country\\\" value=\\\"US\\\"></select></div></div><div><input type=\\\"text\\\" id=\\\"ship-first_name\\\" aria-label=\\\"First name\\\" placeholder=\\\"First name\\\" value=\\\"Test\\\"><input type=\\\"text\\\" id=\\\"ship-last_name\\\" aria-label=\\\"Last name\\\" placeholder=\\\"Last name\\\" value=\\\"Shopper\\\"></div><input type=\\\"text\\\" id=\\\"ship-company\\\" aria-label=\\\"Company (optional)\\\" placeholder=\\\"Company (optional)\\\" value=\\\"\\\"><input type=\\\"text\\\" id=\\\"ship-address1\\\" aria-label=\\\"Address\\\" placeholder=\\\"Address\\\" value=\\\"120 Example Street\\\"><input type=\\\"text\\\" id=\\\"ship-address2\\\" aria-label=\\\"Apartment, suite, etc. (optional)\\\" placeholder=\\\"Apartment, suite, etc. (optional)\\\" value=\\\"Apt 3\\\"><div><input type=\\\"text\\\" id=\\\"ship-city\\\" aria-label=\\\"City\\\" placeholder=\\\"City\\\" value=\\\"New York\\\"><div><select id=\\\"ship-state\\\" aria-label=\\\"State / Province\\\" value=\\\"\\\"></select></div><input type=\\\"text\\\" id=\\\"ship-postal_code\\\" aria-label=\\\"ZIP / Postal code\\\" placeholder=\\\"ZIP / Postal code\\\" value=\\\"10001\\\"></div><input type=\\\"tel\\\" id=\\\"ship-phone\\\" aria-label=\\\"Phone (optional)\\\" placeholder=\\\"Phone (optional)\\\" value=\\\"2125550100\\\"></div></div></div></div><div id=\\\"checkout-section-shipping\\\"><div><h2>Shipping Method</h2><div><div><div role=\\\"radiogroup\\\"><label><div><button type=\\\"button\\\" role=\\\"radio\\\" aria-checked=\\\"false\\\"></button><span>UPS Ground (USD)</span></div><span>$5.00</span></label><label><div><button type=\\\"button\\\" role=\\\"radio\\\" aria-checked=\\\"true\\\"><span><span></span></span></button><span>UPS Two Day (USD)</span></div><span>$10.00</span></label><label><div><button type=\\\"button\\\" role=\\\"radio\\\" aria-checked=\\\"false\\\"></button><span>UPS One Day (USD)</span></div><span>$15.00</span></label></div></div></div></div></div><div><span>Subtotal</span><span>$119.99</span></div><div><span>Shipping</span><span>$10.00</span></div><div><span>Total</span><div><span>USD</span><span>$129.99</span></div></div>\"]}"
+      }
+    ]
+  },
+  "request_id": "580b7c8b-1508-4418-8de5-4e464b94744d",
+  "model": "deepseek-flash",
+  "raw": "{\"selectors\":{\"email\":\"#email\",\"first\":\"#ship-first_name\",\"last\":\"#ship-last_name\",\"street\":\"#ship-address1\",\"apt\":\"#ship-address2\",\"city\":\"#ship-city\",\"zip\":\"#ship-postal_code\",\"phone\":\"#ship-phone\",\"country\":\"#ship-country\",\"subtotal\":\"div:has(> span:text-is(\\\"Subtotal\\\")) > span:last-child\",\"shipping\":\"div:has(> span:text-is(\\\"Shipping\\\")) > span:last-child\",\"discount\":\"div:has(> span:text-is(\\\"Discount\\\")) > span:last-child\",\"tax\":\"div:has(> span:text-is(\\\"Tax\\\")) > span:last-child\",\"total\":\"div:has(> span:text-is(\\\"Total\\\")) > div > span:last-child\"},\"rates\":{\"rows\":\"#checkout-section-shipping [role=\\\"radiogroup\\\"] > label\",\"name\":\"div > span:first-child\",\"price\":\"div > span:last-child\",\"radio\":\"button[role=\\\"radio\\\"]\"}}",
+  "result": {
+    "selectors": {
+      "email": "#email",
+      "first": "#ship-first_name",
+      "last": "#ship-last_name",
+      "street": "#ship-address1",
+      "apt": "#ship-address2",
+      "city": "#ship-city",
+      "zip": "#ship-postal_code",
+      "phone": "#ship-phone",
+      "country": "#ship-country",
+      "subtotal": "div:has(> span:text-is(\"Subtotal\")) > span:last-child",
+      "shipping": "div:has(> span:text-is(\"Shipping\")) > span:last-child",
+      "discount": "div:has(> span:text-is(\"Discount\")) > span:last-child",
+      "tax": "div:has(> span:text-is(\"Tax\")) > span:last-child",
+      "total": "div:has(> span:text-is(\"Total\")) > div > span:last-child"
+    },
+    "rates": {
+      "rows": "#checkout-section-shipping [role=\"radiogroup\"] > label",
+      "name": "div > span:first-child",
+      "price": "div > span:last-child",
+      "radio": "button[role=\"radio\"]"
+    }
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 230,
+    "prompt_tokens": 1546,
+    "total_tokens": 1776,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1546
+  }
+}

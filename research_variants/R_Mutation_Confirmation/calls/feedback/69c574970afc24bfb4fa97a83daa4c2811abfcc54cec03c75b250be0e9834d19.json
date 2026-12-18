@@ -1,0 +1,75 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "请输出 JSON {\"checks\":[{\"field\":\"字段\",\"op\":\"eq\",\"value\":1}]}，列出 5 至 10 条按重要性排列的业务断言，每条只查一个字段。field 必须取自字段字典。数字 op 可选 eq、lt、le、gt、ge，布尔值只允许 eq。绑定测试数据时用 ref 表达期望，取自引用字典，例如 {\"field\":\"total_cents\",\"op\":\"eq\",\"ref\":\"expected_subtotal\"}。从需求与现有用例推导；不要用当前浏览器结果当预期。 请针对开发变异尚未覆盖的行为提出遗漏断言。"
+      },
+      {
+        "role": "user",
+        "content": "{\"fields\": {\"error_shown\": \"无效优惠码提示是否可见\", \"invalid_control\": \"输入是否标记为错误\", \"applied_code\": \"优惠码是否显示为已应用\", \"discount_shown\": \"优惠行是否可见\", \"subtotal_cents\": \"商品小计（美分）\", \"total_cents\": \"订单合计（美分）\"}, \"refs\": {\"expected_subtotal\": \"按购物车已知商品单价与件数计算的小计（美分）\", \"unchanged_total\": \"尝试优惠码之前显示的订单合计（美分）\"}, \"requirement\": {\"name\": \"拒绝无效优惠码\", \"pre\": \"游客结算页中有两款商品，无优惠，已知优惠码不存在\", \"step\": \"输入该优惠码并尝试应用\", \"expected\": \"显示优惠码无效，输入框呈现错误状态。优惠码未被应用，无优惠行，小计和结算合计保持不变。\"}, \"draft\": {\"pre\": \"游客结算页中有两款商品，无优惠，已知优惠码不存在\", \"step\": \"输入该优惠码并尝试应用\", \"expected\": \"显示优惠码无效提示。\", \"requirement_refs\": [\"拒绝无效优惠码\"]}, \"fixture\": {\"target\": \"4-Slice Toaster\", \"other\": \"Digital Air Fryer 4.2L\", \"invalid_coupon\": \"RESEARCH-INVALID-613758-5\"}, \"existing\": [{\"field\": \"error_shown\", \"op\": \"eq\", \"value\": true}, {\"field\": \"invalid_control\", \"op\": \"eq\", \"value\": true}, {\"field\": \"applied_code\", \"op\": \"eq\", \"value\": false}, {\"field\": \"discount_shown\", \"op\": \"eq\", \"value\": false}, {\"field\": \"subtotal_cents\", \"op\": \"eq\", \"ref\": \"expected_subtotal\"}, {\"field\": \"total_cents\", \"op\": \"eq\", \"ref\": \"unchanged_total\"}], \"surviving\": []}"
+      }
+    ]
+  },
+  "request_id": "80794294-4bfb-4c92-acc2-9449113d4759",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"error_shown\",\"op\":\"eq\",\"value\":true},{\"field\":\"invalid_control\",\"op\":\"eq\",\"value\":true},{\"field\":\"applied_code\",\"op\":\"eq\",\"value\":false},{\"field\":\"discount_shown\",\"op\":\"eq\",\"value\":false},{\"field\":\"subtotal_cents\",\"op\":\"eq\",\"ref\":\"expected_subtotal\"},{\"field\":\"total_cents\",\"op\":\"eq\",\"ref\":\"unchanged_total\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "error_shown",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "invalid_control",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "applied_code",
+        "op": "eq",
+        "value": false
+      },
+      {
+        "field": "discount_shown",
+        "op": "eq",
+        "value": false
+      },
+      {
+        "field": "subtotal_cents",
+        "op": "eq",
+        "ref": "expected_subtotal"
+      },
+      {
+        "field": "total_cents",
+        "op": "eq",
+        "ref": "unchanged_total"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 97,
+    "prompt_tokens": 597,
+    "total_tokens": 694,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 341
+  }
+}

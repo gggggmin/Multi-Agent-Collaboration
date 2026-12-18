@@ -1,0 +1,165 @@
+{
+  "initial": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ]
+  ],
+  "generic": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ]
+  ],
+  "feedback": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ],
+    [
+      "first_listed_price",
+      "gt",
+      0
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "902cbf15-dbc8-4a26-83ae-6792f245e012",
+      "tokens": 461
+    },
+    "generic": {
+      "id": "e47c2543-9e7e-4477-891f-72719dabced5",
+      "tokens": 392
+    },
+    "feedback": {
+      "id": "a1df7667-a4d7-4d8e-bab0-7e7b0f2faebf",
+      "tokens": 780
+    }
+  },
+  "job": {
+    "id": "search_2",
+    "family": "search",
+    "i": 2,
+    "split": "holdout",
+    "floor": 36,
+    "term": "Blender",
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ]
+  }
+}

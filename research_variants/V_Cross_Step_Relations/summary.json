@@ -1,0 +1,482 @@
+{
+  "results": {
+    "1": {
+      "rule": {
+        "clean": 18,
+        "killed": 36,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 36,
+        "by_mechanism": {
+          "hold-price-swap": 18,
+          "hold-count-offset": 18
+        },
+        "vs_generic": {
+          "tie": 15,
+          "win": 3
+        }
+      },
+      "single": {
+        "clean": 18,
+        "killed": 12,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 12,
+        "by_mechanism": {
+          "hold-price-swap": 6,
+          "hold-count-offset": 6
+        },
+        "vs_generic": {
+          "loss": 10,
+          "tie": 8
+        }
+      },
+      "initial_greedy": {
+        "clean": 18,
+        "killed": 31,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 31,
+        "by_mechanism": {
+          "hold-price-swap": 15,
+          "hold-count-offset": 16
+        },
+        "vs_generic": {
+          "tie": 18
+        }
+      },
+      "generic": {
+        "clean": 18,
+        "killed": 31,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 31,
+        "by_mechanism": {
+          "hold-price-swap": 15,
+          "hold-count-offset": 16
+        },
+        "vs_generic": {
+          "tie": 18
+        }
+      },
+      "feedback": {
+        "clean": 18,
+        "killed": 32,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 32,
+        "by_mechanism": {
+          "hold-price-swap": 14,
+          "hold-count-offset": 16,
+          "hold-joint-summary": 1,
+          "hold-reload-stale": 1
+        },
+        "vs_generic": {
+          "tie": 17,
+          "win": 1
+        }
+      }
+    },
+    "2": {
+      "rule": {
+        "clean": 18,
+        "killed": 36,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 36,
+        "by_mechanism": {
+          "hold-price-swap": 18,
+          "hold-count-offset": 18
+        },
+        "vs_generic": {
+          "tie": 15,
+          "win": 2,
+          "loss": 1
+        }
+      },
+      "single": {
+        "clean": 18,
+        "killed": 13,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 13,
+        "by_mechanism": {
+          "hold-price-swap": 6,
+          "hold-count-offset": 7
+        },
+        "vs_generic": {
+          "loss": 10,
+          "tie": 8
+        }
+      },
+      "initial_greedy": {
+        "clean": 18,
+        "killed": 35,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 35,
+        "by_mechanism": {
+          "hold-price-swap": 16,
+          "hold-count-offset": 17,
+          "hold-joint-summary": 1,
+          "hold-reload-stale": 1
+        },
+        "vs_generic": {
+          "tie": 18
+        }
+      },
+      "generic": {
+        "clean": 18,
+        "killed": 35,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 35,
+        "by_mechanism": {
+          "hold-price-swap": 16,
+          "hold-count-offset": 17,
+          "hold-joint-summary": 1,
+          "hold-reload-stale": 1
+        },
+        "vs_generic": {
+          "tie": 18
+        }
+      },
+      "feedback": {
+        "clean": 18,
+        "killed": 37,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 37,
+        "by_mechanism": {
+          "hold-price-swap": 16,
+          "hold-count-offset": 17,
+          "hold-joint-summary": 2,
+          "hold-reload-stale": 2
+        },
+        "vs_generic": {
+          "tie": 17,
+          "win": 1
+        }
+      }
+    },
+    "3": {
+      "rule": {
+        "clean": 18,
+        "killed": 36,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 36,
+        "by_mechanism": {
+          "hold-price-swap": 18,
+          "hold-count-offset": 18
+        },
+        "vs_generic": {
+          "tie": 15,
+          "win": 2,
+          "loss": 1
+        }
+      },
+      "single": {
+        "clean": 18,
+        "killed": 26,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 26,
+        "by_mechanism": {
+          "hold-reload-stale": 7,
+          "hold-price-swap": 8,
+          "hold-count-offset": 9,
+          "hold-joint-summary": 2
+        },
+        "vs_generic": {
+          "loss": 8,
+          "tie": 9,
+          "win": 1
+        }
+      },
+      "initial_greedy": {
+        "clean": 18,
+        "killed": 35,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 35,
+        "by_mechanism": {
+          "hold-price-swap": 16,
+          "hold-count-offset": 17,
+          "hold-joint-summary": 1,
+          "hold-reload-stale": 1
+        },
+        "vs_generic": {
+          "tie": 18
+        }
+      },
+      "generic": {
+        "clean": 18,
+        "killed": 35,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 35,
+        "by_mechanism": {
+          "hold-price-swap": 16,
+          "hold-count-offset": 17,
+          "hold-joint-summary": 1,
+          "hold-reload-stale": 1
+        },
+        "vs_generic": {
+          "tie": 18
+        }
+      },
+      "feedback": {
+        "clean": 18,
+        "killed": 37,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 37,
+        "by_mechanism": {
+          "hold-price-swap": 16,
+          "hold-count-offset": 17,
+          "hold-joint-summary": 2,
+          "hold-reload-stale": 2
+        },
+        "vs_generic": {
+          "tie": 17,
+          "win": 1
+        }
+      }
+    },
+    "5": {
+      "rule": {
+        "clean": 18,
+        "killed": 36,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 36,
+        "by_mechanism": {
+          "hold-price-swap": 18,
+          "hold-count-offset": 18
+        },
+        "vs_generic": {
+          "loss": 16,
+          "win": 1,
+          "tie": 1
+        }
+      },
+      "single": {
+        "clean": 18,
+        "killed": 51,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 51,
+        "by_mechanism": {
+          "hold-price-swap": 17,
+          "hold-count-offset": 17,
+          "hold-reload-stale": 7,
+          "hold-joint-summary": 10
+        },
+        "vs_generic": {
+          "tie": 17,
+          "loss": 1
+        }
+      },
+      "initial_greedy": {
+        "clean": 18,
+        "killed": 52,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 52,
+        "by_mechanism": {
+          "hold-price-swap": 17,
+          "hold-count-offset": 17,
+          "hold-reload-stale": 7,
+          "hold-joint-summary": 11
+        },
+        "vs_generic": {
+          "tie": 18
+        }
+      },
+      "generic": {
+        "clean": 18,
+        "killed": 52,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 52,
+        "by_mechanism": {
+          "hold-price-swap": 17,
+          "hold-count-offset": 17,
+          "hold-reload-stale": 7,
+          "hold-joint-summary": 11
+        },
+        "vs_generic": {
+          "tie": 18
+        }
+      },
+      "feedback": {
+        "clean": 18,
+        "killed": 53,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 53,
+        "by_mechanism": {
+          "hold-price-swap": 17,
+          "hold-count-offset": 17,
+          "hold-reload-stale": 8,
+          "hold-joint-summary": 11
+        },
+        "vs_generic": {
+          "tie": 17,
+          "win": 1
+        }
+      }
+    },
+    "all": {
+      "rule": {
+        "clean": 18,
+        "killed": 72,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 3,
+        "effective_kills": 72,
+        "by_mechanism": {
+          "hold-joint-summary": 18,
+          "hold-price-swap": 18,
+          "hold-count-offset": 18,
+          "hold-reload-stale": 18
+        },
+        "vs_generic": {
+          "tie": 18
+        }
+      },
+      "single": {
+        "clean": 18,
+        "killed": 69,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 69,
+        "by_mechanism": {
+          "hold-joint-summary": 18,
+          "hold-price-swap": 18,
+          "hold-count-offset": 18,
+          "hold-reload-stale": 15
+        },
+        "vs_generic": {
+          "tie": 15,
+          "loss": 3
+        }
+      },
+      "initial_greedy": {
+        "clean": 18,
+        "killed": 69,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 0,
+        "effective_kills": 69,
+        "by_mechanism": {
+          "hold-joint-summary": 18,
+          "hold-price-swap": 18,
+          "hold-count-offset": 18,
+          "hold-reload-stale": 15
+        },
+        "vs_generic": {
+          "tie": 15,
+          "loss": 3
+        }
+      },
+      "generic": {
+        "clean": 18,
+        "killed": 72,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 3,
+        "effective_kills": 72,
+        "by_mechanism": {
+          "hold-joint-summary": 18,
+          "hold-price-swap": 18,
+          "hold-count-offset": 18,
+          "hold-reload-stale": 18
+        },
+        "vs_generic": {
+          "tie": 18
+        }
+      },
+      "feedback": {
+        "clean": 18,
+        "killed": 72,
+        "benign": 36,
+        "faults": 72,
+        "benign_total": 36,
+        "new_detected": 3,
+        "effective_kills": 72,
+        "by_mechanism": {
+          "hold-joint-summary": 18,
+          "hold-price-swap": 18,
+          "hold-count-offset": 18,
+          "hold-reload-stale": 18
+        },
+        "vs_generic": {
+          "tie": 18
+        }
+      }
+    }
+  },
+  "cost": {
+    "single": {
+      "calls": 18,
+      "tokens": 33894
+    },
+    "generic": {
+      "calls": 36,
+      "tokens": 77238
+    },
+    "feedback": {
+      "calls": 36,
+      "tokens": 120944
+    }
+  },
+  "unique_responses": 54,
+  "actual_tokens": 164288
+}

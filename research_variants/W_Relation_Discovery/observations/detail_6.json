@@ -1,0 +1,184 @@
+{
+  "job": {
+    "id": "detail_6",
+    "family": "detail",
+    "split": "holdout",
+    "category": "air-and-climate/humidifiers",
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ]
+    ],
+    "index": 6
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "ultrasonic-humidifier-2l",
+          "name": "Ultrasonic Humidifier 2.0L",
+          "price": 6999
+        }
+      ]
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "ultrasonic-humidifier-2l",
+          "name": "Ultrasonic Humidifier 2.0L",
+          "price": 6999
+        }
+      ],
+      "paths": [
+        "/us/en/c/air-and-climate",
+        "/us/en/c/air-and-climate/humidifiers"
+      ]
+    },
+    "input": {
+      "path": "/us/en/c/air-and-climate/humidifiers"
+    }
+  },
+  "benign": {
+    "w-valid-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 6999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 6999
+          }
+        ],
+        "paths": [
+          "/us/en/c/air-and-climate",
+          "/us/en/c/air-and-climate/humidifiers"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/humidifiers"
+      }
+    },
+    "w-valid-reprice": {
+      "a": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 7499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 7499
+          }
+        ],
+        "paths": [
+          "/us/en/c/air-and-climate",
+          "/us/en/c/air-and-climate/humidifiers"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/humidifiers"
+      }
+    }
+  },
+  "faults": {
+    "w-detail-joint": {
+      "a": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 6999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Mismatched · Ultrasonic Humidifier 2.0L",
+            "price": 7912
+          }
+        ],
+        "paths": [
+          "/us/en/c/air-and-climate",
+          "/us/en/c/air-and-climate/humidifiers"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/humidifiers"
+      }
+    },
+    "w-detail-missing-breadcrumb": {
+      "a": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 6999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 6999
+          }
+        ],
+        "paths": []
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/humidifiers"
+      }
+    },
+    "w-detail-wrong-category": {
+      "a": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 6999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 6999
+          }
+        ],
+        "paths": [
+          "/us/en/c/air-and-climate",
+          "/us/en/c/wrong-demo-category"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/humidifiers"
+      }
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

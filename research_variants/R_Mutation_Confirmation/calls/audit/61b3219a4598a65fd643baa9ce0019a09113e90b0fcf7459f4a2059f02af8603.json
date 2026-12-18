@@ -1,0 +1,55 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "返回 JSON {\"issues\":[{\"severity\":\"error\",\"type\":\"consistency\",\"message\":\"具体问题\"}]}。只检核规格明示的主要业务结果。遗漏、引用错误、虚构或错误预期为 error，非必需细节记 warning。type 用 consistency、coverage、reference、hallucination。完全合格时 issues 为空。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"最低价筛选\", \"pre\": \"商品目录存在多个价位的商品\", \"step\": \"在目录设置最低价并查看筛选结果\", \"expected\": \"筛选条件应可见。结果非空时每件商品的页面价格都不能低于设定下限。本次测试输入有已知符合的商品。\"}], \"fixture\": {\"price_band\": [34, null]}, \"case\": {\"pre\": \"商品目录存在多个价位的商品\", \"step\": \"在目录设置最低价并查看筛选结果\", \"expected\": \"页面显示价格筛选标记。\", \"requirement_refs\": [\"最低价筛选\"]}}"
+      }
+    ]
+  },
+  "request_id": "2e368681-e82c-4e72-a8b3-7b4f848b0f2d",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[{\"severity\":\"error\",\"type\":\"coverage\",\"message\":\"用例预期仅验证“页面显示价格筛选标记”，遗漏了需求明示的主要业务结果：结果非空时每件商品的页面价格都不能低于设定下限（本次输入有已知符合的商品，结果应非空并逐件校验价格≥下限）。\"},{\"severity\":\"warning\",\"type\":\"consistency\",\"message\":\"fixture 的 price_band 为 [34, null]，即仅设最低价 34、无上限，与需求“设置最低价”一致；但用例未说明具体设定值，建议在步骤中明确最低价为 34 以便复现。\"}]}",
+  "result": {
+    "issues": [
+      {
+        "severity": "error",
+        "type": "coverage",
+        "message": "用例预期仅验证“页面显示价格筛选标记”，遗漏了需求明示的主要业务结果：结果非空时每件商品的页面价格都不能低于设定下限（本次输入有已知符合的商品，结果应非空并逐件校验价格≥下限）。"
+      },
+      {
+        "severity": "warning",
+        "type": "consistency",
+        "message": "fixture 的 price_band 为 [34, null]，即仅设最低价 34、无上限，与需求“设置最低价”一致；但用例未说明具体设定值，建议在步骤中明确最低价为 34 以便复现。"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 141,
+    "prompt_tokens": 238,
+    "total_tokens": 379,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 238
+  }
+}

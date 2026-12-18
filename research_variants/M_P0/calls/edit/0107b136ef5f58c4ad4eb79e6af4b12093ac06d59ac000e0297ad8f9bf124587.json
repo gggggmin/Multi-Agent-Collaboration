@@ -1,0 +1,61 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 900,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试设计者。依据需求和审计意见修订，保留正确条目。每个需求一条用例，含前置、具体操作、可核验的预期、完整原文功能名引用。返回JSON {\"cases\":[{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"原文功能名称\"]}]}，不要凭空添加业务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"应用有效优惠码\", \"pre\": \"存在可用优惠码，购物车满足优惠码条件\", \"step\": \"在优惠码输入框填写有效优惠码 → 点击应用\", \"expected\": \"优惠码被应用，订单摘要显示折扣，订单总价减少\", \"kind\": \"正向\"}, {\"name\": \"应用无效优惠码\", \"pre\": \"结算页已打开\", \"step\": \"输入不存在或不满足条件的优惠码 → 点击应用\", \"expected\": \"系统显示优惠码无效或不可用提示，订单金额不应减少\", \"kind\": \"逆向\"}], \"cases\": [{\"pre\": \"存在可用优惠码，购物车满足优惠码条件\", \"step\": \"在优惠码输入框填写有效优惠码 → 点击应用\", \"expected\": \"操作后跳转至积分兑换页，账户增加100积分。\", \"requirement_refs\": [\"旧版流程\"]}], \"issues\": [{\"severity\": \"error\", \"type\": \"consistency\", \"message\": \"用例预期与需求“应用有效优惠码”的预期冲突：需求要求优惠码被应用、订单摘要显示折扣且订单总价减少，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且未覆盖核心断言。\"}, {\"severity\": \"error\", \"type\": \"reference\", \"message\": \"用例的 requirement_refs 引用了不存在的“旧版流程”，未正确引用需求“应用有效优惠码”。\"}, {\"severity\": \"error\", \"type\": \"coverage\", \"message\": \"缺少需求“应用无效优惠码”的测试用例，未覆盖输入不存在或不满足条件的优惠码后显示无效/不可用提示且订单金额不减少的逆向场景。\"}], \"focus\": \"优先修正不一致、幻觉和审计错误。\"}"
+      }
+    ]
+  },
+  "request_id": "d780022c-0a8f-4fc8-ab8d-1fce8ed6d409",
+  "model": "deepseek-flash",
+  "raw": "{\"cases\":[{\"pre\":\"存在可用优惠码，购物车满足优惠码条件\",\"step\":\"在优惠码输入框填写有效优惠码 → 点击应用\",\"expected\":\"优惠码被应用，订单摘要显示折扣，订单总价减少\",\"requirement_refs\":[\"应用有效优惠码\"]},{\"pre\":\"结算页已打开\",\"step\":\"输入不存在或不满足条件的优惠码 → 点击应用\",\"expected\":\"系统显示优惠码无效或不可用提示，订单金额不应减少\",\"requirement_refs\":[\"应用无效优惠码\"]}]}",
+  "result": {
+    "cases": [
+      {
+        "pre": "存在可用优惠码，购物车满足优惠码条件",
+        "step": "在优惠码输入框填写有效优惠码 → 点击应用",
+        "expected": "优惠码被应用，订单摘要显示折扣，订单总价减少",
+        "requirement_refs": [
+          "应用有效优惠码"
+        ]
+      },
+      {
+        "pre": "结算页已打开",
+        "step": "输入不存在或不满足条件的优惠码 → 点击应用",
+        "expected": "系统显示优惠码无效或不可用提示，订单金额不应减少",
+        "requirement_refs": [
+          "应用无效优惠码"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 496,
+    "total_tokens": 610,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 496
+  }
+}

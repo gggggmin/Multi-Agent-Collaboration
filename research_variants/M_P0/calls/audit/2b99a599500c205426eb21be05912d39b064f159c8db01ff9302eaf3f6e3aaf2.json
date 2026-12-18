@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"应用有效优惠码\", \"pre\": \"存在可用优惠码，购物车满足优惠码条件\", \"step\": \"在优惠码输入框填写有效优惠码 → 点击应用\", \"expected\": \"优惠码被应用，订单摘要显示折扣，订单总价减少\", \"kind\": \"正向\"}, {\"name\": \"应用无效优惠码\", \"pre\": \"结算页已打开\", \"step\": \"输入不存在或不满足条件的优惠码 → 点击应用\", \"expected\": \"系统显示优惠码无效或不可用提示，订单金额不应减少\", \"kind\": \"逆向\"}], \"cases\": [{\"pre\": \"存在可用优惠码，购物车满足优惠码条件\", \"step\": \"在优惠码输入框填写有效优惠码 → 点击应用\", \"expected\": \"优惠码被应用，订单摘要显示折扣，订单总价减少\", \"requirement_refs\": [\"应用有效优惠码\"]}, {\"pre\": \"结算页已打开\", \"step\": \"输入不存在或不满足条件的优惠码 → 点击应用\", \"expected\": \"系统显示优惠码无效或不可用提示，订单金额不应减少\", \"requirement_refs\": [\"应用无效优惠码\"]}]}"
+      }
+    ]
+  },
+  "request_id": "8f934982-ac39-4a61-b124-615100da0105",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[]}",
+  "result": {
+    "issues": []
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 381,
+    "total_tokens": 386,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 253
+  }
+}

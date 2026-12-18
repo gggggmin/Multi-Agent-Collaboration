@@ -1,0 +1,33 @@
+{
+  "id": "basket-07",
+  "fixture_hash": "5d4811389d4255748e242d8275817723226b84e8e89f81d30f6d00e5bd55d9de",
+  "patch": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Air Purifier Compact\"]) h3.text-lg.font-medium.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Air Purifier Compact"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Air Purifier Compact\"]) p.mt-2.text-lg.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "149.99"
+    }
+  ],
+  "request_id": "43ba6472-3450-4b41-95cb-9ad0bc72d055",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 771,
+    "total_tokens": 880,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 771
+  },
+  "response": "{\"checks\":[{\"selector\":\"main div.p-6.flex:has(button[aria-label=\\\"Remove Air Purifier Compact\\\"]) h3.text-lg.font-medium.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Air Purifier Compact\"},{\"selector\":\"main div.p-6.flex:has(button[aria-label=\\\"Remove Air Purifier Compact\\\"]) p.mt-2.text-lg.font-semibold\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"149.99\"}]}"
+}

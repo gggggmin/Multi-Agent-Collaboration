@@ -1,0 +1,55 @@
+{
+  "job": {
+    "id": "catalog_0",
+    "family": "catalog",
+    "i": 0,
+    "split": "development",
+    "floor": 41,
+    "term": "Kettle",
+    "products": [
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ]
+  },
+  "control": {
+    "nonempty": true,
+    "all_prices": true,
+    "unique_links": true,
+    "filter_visible": true,
+    "under_floor": true,
+    "count_consistent": true
+  },
+  "mutants": {
+    "catalog-empty": {
+      "nonempty": false,
+      "all_prices": false,
+      "unique_links": true,
+      "filter_visible": true,
+      "under_floor": true,
+      "count_consistent": false
+    },
+    "catalog-below-floor": {
+      "nonempty": true,
+      "all_prices": true,
+      "unique_links": true,
+      "filter_visible": true,
+      "under_floor": false,
+      "count_consistent": true
+    }
+  },
+  "restoration": {
+    "nonempty": true,
+    "all_prices": true,
+    "unique_links": true,
+    "filter_visible": true,
+    "under_floor": true,
+    "count_consistent": true
+  },
+  "chromium": "145.0.7632.6"
+}

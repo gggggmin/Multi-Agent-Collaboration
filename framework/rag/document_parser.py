@@ -73,6 +73,8 @@ class DocumentParser:
             "search": "search",
             "cart": "cart",
             "checkout": "checkout",
+            "product": "product",
+            "account": "account",
         }
         for key, value in mapping.items():
             if key in stem.lower():

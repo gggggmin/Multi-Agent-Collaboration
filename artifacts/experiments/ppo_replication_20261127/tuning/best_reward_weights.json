@@ -1,0 +1,32 @@
+{
+  "reward_weights": {
+    "success_reward": 10.06593048116817,
+    "accept_coverage": 12.80761939107597,
+    "accept_evidence": 2.6523998489828555,
+    "cost_weight": 0.3652526777521421,
+    "unsafe_accept_penalty": -10.918346217642714,
+    "unsafe_error": 4.0,
+    "unsafe_hallucination": 3.0,
+    "unsafe_coverage_gap": 5.0,
+    "step_coverage_gain": 3.680333924720303,
+    "step_error_fix": 1.4989581615359915,
+    "step_hallucination_fix": 2.0,
+    "step_warning_fix": 0.8,
+    "step_evidence_gain": 3.0,
+    "max_iter_penalty": 22.434114562606247,
+    "max_iter_error": 2.0,
+    "max_iter_hallucination": 1.0
+  },
+  "source": "optuna:safe_gen_reward_single_core_revision_ppo#trial10",
+  "validation": {
+    "accept_rate_pct": 88.0,
+    "avg_cost": 2.0907,
+    "avg_final_coverage": 0.9408,
+    "avg_iterations": 3.7043,
+    "avg_reward_default_weights": 27.4526,
+    "max_iteration_failure_rate_pct": 12.0,
+    "unsafe_accept_rate_pct": 0.0,
+    "utility_mean": 0.775464,
+    "utility_std": 0.001739
+  }
+}

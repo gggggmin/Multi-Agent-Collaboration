@@ -1,0 +1,559 @@
+{
+  "browser": "145.0.7632.6",
+  "summary": {
+    "green_only": {
+      "accepted": 48,
+      "fully_effective": 16,
+      "precision_pct": 33.33,
+      "mutations_detected": 56,
+      "mutation_opportunities": 96,
+      "mutation_score_pct": 58.33
+    },
+    "coarse_guard": {
+      "accepted": 24,
+      "fully_effective": 16,
+      "precision_pct": 66.67,
+      "mutations_detected": 40,
+      "mutation_opportunities": 48,
+      "mutation_score_pct": 83.33
+    },
+    "multi_granularity_guard": {
+      "accepted": 16,
+      "fully_effective": 16,
+      "precision_pct": 100.0,
+      "mutations_detected": 32,
+      "mutation_opportunities": 32,
+      "mutation_score_pct": 100.0
+    }
+  },
+  "rows": [
+    {
+      "product": "p001",
+      "patch": "exact",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p001",
+      "patch": "numeric",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p001",
+      "patch": "visible_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        false
+      ]
+    },
+    {
+      "product": "p001",
+      "patch": "name_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p001",
+      "patch": "price_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        true
+      ]
+    },
+    {
+      "product": "p001",
+      "patch": "rounded_down",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p002",
+      "patch": "exact",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p002",
+      "patch": "numeric",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p002",
+      "patch": "visible_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        false
+      ]
+    },
+    {
+      "product": "p002",
+      "patch": "name_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p002",
+      "patch": "price_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        true
+      ]
+    },
+    {
+      "product": "p002",
+      "patch": "rounded_down",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p003",
+      "patch": "exact",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p003",
+      "patch": "numeric",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p003",
+      "patch": "visible_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        false
+      ]
+    },
+    {
+      "product": "p003",
+      "patch": "name_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p003",
+      "patch": "price_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        true
+      ]
+    },
+    {
+      "product": "p003",
+      "patch": "rounded_down",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p004",
+      "patch": "exact",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p004",
+      "patch": "numeric",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p004",
+      "patch": "visible_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        false
+      ]
+    },
+    {
+      "product": "p004",
+      "patch": "name_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p004",
+      "patch": "price_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        true
+      ]
+    },
+    {
+      "product": "p004",
+      "patch": "rounded_down",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p005",
+      "patch": "exact",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p005",
+      "patch": "numeric",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p005",
+      "patch": "visible_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        false
+      ]
+    },
+    {
+      "product": "p005",
+      "patch": "name_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p005",
+      "patch": "price_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        true
+      ]
+    },
+    {
+      "product": "p005",
+      "patch": "rounded_down",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p006",
+      "patch": "exact",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p006",
+      "patch": "numeric",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p006",
+      "patch": "visible_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        false
+      ]
+    },
+    {
+      "product": "p006",
+      "patch": "name_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p006",
+      "patch": "price_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        true
+      ]
+    },
+    {
+      "product": "p006",
+      "patch": "rounded_down",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p007",
+      "patch": "exact",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p007",
+      "patch": "numeric",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p007",
+      "patch": "visible_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        false
+      ]
+    },
+    {
+      "product": "p007",
+      "patch": "name_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p007",
+      "patch": "price_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        true
+      ]
+    },
+    {
+      "product": "p007",
+      "patch": "rounded_down",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p008",
+      "patch": "exact",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p008",
+      "patch": "numeric",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": true,
+      "caught_heldout": [
+        true,
+        true
+      ]
+    },
+    {
+      "product": "p008",
+      "patch": "visible_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        false
+      ]
+    },
+    {
+      "product": "p008",
+      "patch": "name_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    },
+    {
+      "product": "p008",
+      "patch": "price_only",
+      "green_only": true,
+      "coarse_guard": false,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        false,
+        true
+      ]
+    },
+    {
+      "product": "p008",
+      "patch": "rounded_down",
+      "green_only": true,
+      "coarse_guard": true,
+      "multi_granularity_guard": false,
+      "caught_heldout": [
+        true,
+        false
+      ]
+    }
+  ]
+}

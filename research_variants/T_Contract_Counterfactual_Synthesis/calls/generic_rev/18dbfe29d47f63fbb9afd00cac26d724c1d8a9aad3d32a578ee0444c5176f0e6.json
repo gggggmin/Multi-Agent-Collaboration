@@ -1,0 +1,55 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 550,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是 Web 自动化测试审查专家。请审查已有候选断言，思考是否遗漏了重要的业务验收点或存在过于宽松的比较条件。\n只返回需要补充的新断言或更严格的断言（不要重复已有完全相同的断言），格式 JSON：{\"checks\":[...]}。\nfield 取自 allowed_fields，ref 取自 references，op 仅支持 eq、ne、gt、ge、lt、le。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"买家输入商品名称中的单词查找对应货品。\", \"allowed_fields\": {\"result_count\": \"搜索结果条目总数（整数）\", \"target_found\": \"目标商品是否出现在结果列表中（布尔）\", \"target_link\": \"目标商品卡片的链接路径（字符串）\", \"target_price\": \"目标商品卡片是否正常显示价格（布尔）\", \"empty_message\": \"页面是否显示无匹配结果提示（布尔）\", \"unrelated_count\": \"结果中与关键词无关的商品数（整数）\"}, \"references\": {\"target_path\": \"目标商品在目录中的标准链接路径\"}, \"existing_checks\": [{\"field\": \"target_found\", \"op\": \"eq\", \"value\": true}, {\"field\": \"target_link\", \"op\": \"eq\", \"ref\": \"target_path\"}, {\"field\": \"target_price\", \"op\": \"eq\", \"value\": true}, {\"field\": \"unrelated_count\", \"op\": \"eq\", \"value\": 0}]}"
+      }
+    ]
+  },
+  "request_id": "8d31b5af-09ca-4057-8922-51c86600cbf6",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"result_count\",\"op\":\"gt\",\"value\":0},{\"field\":\"empty_message\",\"op\":\"eq\",\"value\":false}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "result_count",
+        "op": "gt",
+        "value": 0
+      },
+      {
+        "field": "empty_message",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 323,
+    "total_tokens": 354,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 323
+  }
+}

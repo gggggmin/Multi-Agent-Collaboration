@@ -1,0 +1,182 @@
+{
+  "mode": "matched_revision_plan",
+  "provider": null,
+  "model": null,
+  "checkpoint": "artifacts\\experiments\\ppo_20261120\\generation_ppo_seed_0.zip",
+  "modules": [
+    "account",
+    "cart",
+    "checkout",
+    "product",
+    "search"
+  ],
+  "disagreements_only": false,
+  "selection": "Fresh initial blocked audits or the first eligible blocked round per distinct archived trajectory.",
+  "limitations": "One proposed revision and audit per branch. Attempts within a module share its requirements.",
+  "planned_start_attempts": [
+    {
+      "module": "account",
+      "repeat": 1
+    },
+    {
+      "module": "cart",
+      "repeat": 1
+    },
+    {
+      "module": "checkout",
+      "repeat": 1
+    },
+    {
+      "module": "product",
+      "repeat": 1
+    },
+    {
+      "module": "search",
+      "repeat": 1
+    },
+    {
+      "module": "account",
+      "repeat": 2
+    },
+    {
+      "module": "cart",
+      "repeat": 2
+    },
+    {
+      "module": "checkout",
+      "repeat": 2
+    },
+    {
+      "module": "product",
+      "repeat": 2
+    },
+    {
+      "module": "search",
+      "repeat": 2
+    },
+    {
+      "module": "account",
+      "repeat": 3
+    },
+    {
+      "module": "cart",
+      "repeat": 3
+    },
+    {
+      "module": "checkout",
+      "repeat": 3
+    },
+    {
+      "module": "product",
+      "repeat": 3
+    },
+    {
+      "module": "search",
+      "repeat": 3
+    },
+    {
+      "module": "account",
+      "repeat": 4
+    },
+    {
+      "module": "cart",
+      "repeat": 4
+    },
+    {
+      "module": "checkout",
+      "repeat": 4
+    },
+    {
+      "module": "product",
+      "repeat": 4
+    },
+    {
+      "module": "search",
+      "repeat": 4
+    },
+    {
+      "module": "account",
+      "repeat": 5
+    },
+    {
+      "module": "cart",
+      "repeat": 5
+    },
+    {
+      "module": "checkout",
+      "repeat": 5
+    },
+    {
+      "module": "product",
+      "repeat": 5
+    },
+    {
+      "module": "search",
+      "repeat": 5
+    },
+    {
+      "module": "account",
+      "repeat": 6
+    },
+    {
+      "module": "cart",
+      "repeat": 6
+    },
+    {
+      "module": "checkout",
+      "repeat": 6
+    },
+    {
+      "module": "product",
+      "repeat": 6
+    },
+    {
+      "module": "search",
+      "repeat": 6
+    },
+    {
+      "module": "account",
+      "repeat": 7
+    },
+    {
+      "module": "cart",
+      "repeat": 7
+    },
+    {
+      "module": "checkout",
+      "repeat": 7
+    },
+    {
+      "module": "product",
+      "repeat": 7
+    },
+    {
+      "module": "search",
+      "repeat": 7
+    },
+    {
+      "module": "account",
+      "repeat": 8
+    },
+    {
+      "module": "cart",
+      "repeat": 8
+    },
+    {
+      "module": "checkout",
+      "repeat": 8
+    },
+    {
+      "module": "product",
+      "repeat": 8
+    },
+    {
+      "module": "search",
+      "repeat": 8
+    }
+  ],
+  "maximum_initial_calls": 80,
+  "maximum_revision_calls": 160,
+  "screened_fresh_starts": [],
+  "starts": {}
+}

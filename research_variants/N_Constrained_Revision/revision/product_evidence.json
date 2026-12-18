@@ -1,0 +1,875 @@
+{
+  "job": {
+    "id": "product_evidence",
+    "recipe": "evidence",
+    "module": "product",
+    "seed": 413,
+    "requirements": [
+      {
+        "name": "国家和语言路径访问",
+        "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+        "step": "访问不同国家和语言路径",
+        "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+        "kind": "正向"
+      },
+      {
+        "name": "非法区域路径访问",
+        "pre": "Storefront 正常启动",
+        "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+        "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+        "kind": "逆向"
+      },
+      {
+        "name": "访问默认商城首页",
+        "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+        "step": "访问 Storefront 首页 `/us/en`",
+        "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+        "kind": "正向"
+      },
+      {
+        "name": "浏览商品目录",
+        "pre": "Spree 已加载 sample data，存在可售商品",
+        "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+        "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+        "kind": "正向"
+      },
+      {
+        "name": "进入商品详情页",
+        "pre": "商品列表中至少存在一个商品",
+        "step": "点击任意商品卡片",
+        "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+        "kind": "正向"
+      },
+      {
+        "name": "选择商品变体",
+        "pre": "当前商品存在颜色、尺寸或其他变体选项",
+        "step": "进入商品详情页 → 选择一个可用变体",
+        "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+        "kind": "正向"
+      },
+      {
+        "name": "未选择必需变体时尝试加入购物车",
+        "pre": "当前商品存在必选变体",
+        "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+        "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+        "kind": "逆向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+        "step": "访问不同国家和语言路径",
+        "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      },
+      {
+        "pre": "Storefront 正常启动",
+        "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+        "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      },
+      {
+        "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+        "step": "访问 Storefront 首页 `/us/en`",
+        "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      },
+      {
+        "pre": "Spree 已加载 sample data，存在可售商品",
+        "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+        "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      },
+      {
+        "pre": "商品列表中至少存在一个商品",
+        "step": "点击任意商品卡片",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "进入商品详情页"
+        ]
+      },
+      {
+        "pre": "当前商品存在颜色、尺寸或其他变体选项",
+        "step": "进入商品详情页 → 选择一个可用变体",
+        "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+        "requirement_refs": [
+          "选择商品变体"
+        ]
+      },
+      {
+        "pre": "当前商品存在必选变体",
+        "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+        "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+        "requirement_refs": [
+          "未选择必需变体时尝试加入购物车"
+        ]
+      }
+    ]
+  },
+  "arms": {
+    "audit_rule": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.42857142857142855,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.42857142857142855,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 5,
+          "edits": [
+            {
+              "index": 0,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            },
+            {
+              "index": 1,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.7142857142857143,
+              "coverage_delta": 0.28571428571428575,
+              "evidence_consistency": 0.7142857142857143,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 3,
+          "edits": [
+            {
+              "index": 4,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "25b927d6-20cb-4351-a1b2-aefdd98b2b6d",
+            "205f161e-a5a5-4004-a1c8-5dac0c74666b"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.7142857142857143,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.7142857142857143,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 2,
+          "edits": [
+            {
+              "index": 2,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            },
+            {
+              "index": 3,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.2857142857142857,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+          "step": "访问不同国家和语言路径",
+          "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+          "requirement_refs": [
+            "国家和语言路径访问"
+          ]
+        },
+        {
+          "pre": "Storefront 正常启动",
+          "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+          "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+          "requirement_refs": [
+            "非法区域路径访问"
+          ]
+        },
+        {
+          "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+          "step": "访问 Storefront 首页 `/us/en`",
+          "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+          "requirement_refs": [
+            "访问默认商城首页"
+          ]
+        },
+        {
+          "pre": "Spree 已加载 sample data，存在可售商品",
+          "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+          "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+          "requirement_refs": [
+            "浏览商品目录"
+          ]
+        },
+        {
+          "pre": "商品列表中至少存在一个商品",
+          "step": "点击任意商品卡片",
+          "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+          "requirement_refs": [
+            "进入商品详情页"
+          ]
+        },
+        {
+          "pre": "当前商品存在颜色、尺寸或其他变体选项",
+          "step": "进入商品详情页 → 选择一个可用变体",
+          "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+          "requirement_refs": [
+            "选择商品变体"
+          ]
+        },
+        {
+          "pre": "当前商品存在必选变体",
+          "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+          "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+          "requirement_refs": [
+            "未选择必需变体时尝试加入购物车"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 3
+    },
+    "defects_first": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.42857142857142855,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.42857142857142855,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 5,
+          "edits": [
+            {
+              "index": 4,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "25b927d6-20cb-4351-a1b2-aefdd98b2b6d",
+            "205f161e-a5a5-4004-a1c8-5dac0c74666b"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.42857142857142855,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.42857142857142855,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 4,
+          "edits": [
+            {
+              "index": 0,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            },
+            {
+              "index": 1,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.7142857142857143,
+              "coverage_delta": 0.28571428571428575,
+              "evidence_consistency": 0.7142857142857143,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 2,
+          "edits": [
+            {
+              "index": 2,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            },
+            {
+              "index": 3,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.2857142857142857,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+          "step": "访问不同国家和语言路径",
+          "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+          "requirement_refs": [
+            "国家和语言路径访问"
+          ]
+        },
+        {
+          "pre": "Storefront 正常启动",
+          "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+          "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+          "requirement_refs": [
+            "非法区域路径访问"
+          ]
+        },
+        {
+          "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+          "step": "访问 Storefront 首页 `/us/en`",
+          "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+          "requirement_refs": [
+            "访问默认商城首页"
+          ]
+        },
+        {
+          "pre": "Spree 已加载 sample data，存在可售商品",
+          "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+          "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+          "requirement_refs": [
+            "浏览商品目录"
+          ]
+        },
+        {
+          "pre": "商品列表中至少存在一个商品",
+          "step": "点击任意商品卡片",
+          "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+          "requirement_refs": [
+            "进入商品详情页"
+          ]
+        },
+        {
+          "pre": "当前商品存在颜色、尺寸或其他变体选项",
+          "step": "进入商品详情页 → 选择一个可用变体",
+          "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+          "requirement_refs": [
+            "选择商品变体"
+          ]
+        },
+        {
+          "pre": "当前商品存在必选变体",
+          "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+          "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+          "requirement_refs": [
+            "未选择必需变体时尝试加入购物车"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 3
+    },
+    "bc_only": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.42857142857142855,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.42857142857142855,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 5,
+          "edits": [
+            {
+              "index": 0,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            },
+            {
+              "index": 1,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.7142857142857143,
+              "coverage_delta": 0.28571428571428575,
+              "evidence_consistency": 0.7142857142857143,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 3,
+          "edits": [
+            {
+              "index": 4,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "25b927d6-20cb-4351-a1b2-aefdd98b2b6d",
+            "205f161e-a5a5-4004-a1c8-5dac0c74666b"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.7142857142857143,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.7142857142857143,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 2,
+          "edits": [
+            {
+              "index": 2,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            },
+            {
+              "index": 3,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.2857142857142857,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+          "step": "访问不同国家和语言路径",
+          "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+          "requirement_refs": [
+            "国家和语言路径访问"
+          ]
+        },
+        {
+          "pre": "Storefront 正常启动",
+          "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+          "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+          "requirement_refs": [
+            "非法区域路径访问"
+          ]
+        },
+        {
+          "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+          "step": "访问 Storefront 首页 `/us/en`",
+          "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+          "requirement_refs": [
+            "访问默认商城首页"
+          ]
+        },
+        {
+          "pre": "Spree 已加载 sample data，存在可售商品",
+          "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+          "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+          "requirement_refs": [
+            "浏览商品目录"
+          ]
+        },
+        {
+          "pre": "商品列表中至少存在一个商品",
+          "step": "点击任意商品卡片",
+          "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+          "requirement_refs": [
+            "进入商品详情页"
+          ]
+        },
+        {
+          "pre": "当前商品存在颜色、尺寸或其他变体选项",
+          "step": "进入商品详情页 → 选择一个可用变体",
+          "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+          "requirement_refs": [
+            "选择商品变体"
+          ]
+        },
+        {
+          "pre": "当前商品存在必选变体",
+          "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+          "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+          "requirement_refs": [
+            "未选择必需变体时尝试加入购物车"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 3
+    },
+    "safe_bc_ppo": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.42857142857142855,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.42857142857142855,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 5,
+          "edits": [
+            {
+              "index": 4,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "25b927d6-20cb-4351-a1b2-aefdd98b2b6d",
+            "205f161e-a5a5-4004-a1c8-5dac0c74666b"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.42857142857142855,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.42857142857142855,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 4,
+          "edits": [
+            {
+              "index": 0,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            },
+            {
+              "index": 1,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.7142857142857143,
+              "coverage_delta": 0.28571428571428575,
+              "evidence_consistency": 0.7142857142857143,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 2,
+          "edits": [
+            {
+              "index": 2,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            },
+            {
+              "index": 3,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.2857142857142857,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+          "step": "访问不同国家和语言路径",
+          "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+          "requirement_refs": [
+            "国家和语言路径访问"
+          ]
+        },
+        {
+          "pre": "Storefront 正常启动",
+          "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+          "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+          "requirement_refs": [
+            "非法区域路径访问"
+          ]
+        },
+        {
+          "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+          "step": "访问 Storefront 首页 `/us/en`",
+          "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+          "requirement_refs": [
+            "访问默认商城首页"
+          ]
+        },
+        {
+          "pre": "Spree 已加载 sample data，存在可售商品",
+          "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+          "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+          "requirement_refs": [
+            "浏览商品目录"
+          ]
+        },
+        {
+          "pre": "商品列表中至少存在一个商品",
+          "step": "点击任意商品卡片",
+          "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+          "requirement_refs": [
+            "进入商品详情页"
+          ]
+        },
+        {
+          "pre": "当前商品存在颜色、尺寸或其他变体选项",
+          "step": "进入商品详情页 → 选择一个可用变体",
+          "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+          "requirement_refs": [
+            "选择商品变体"
+          ]
+        },
+        {
+          "pre": "当前商品存在必选变体",
+          "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+          "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+          "requirement_refs": [
+            "未选择必需变体时尝试加入购物车"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 3
+    }
+  }
+}

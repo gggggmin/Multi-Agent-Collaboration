@@ -1,0 +1,21 @@
+{
+  "id": "x16_page3",
+  "hash": "02d5e0d7d682e5fe4cb8e5da93118084f1c425ce1516b30a326213335c859dff",
+  "request_id": "ecb8fff4-ba9b-495a-bc76-df52767c618f",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main .grid > div:nth-of-type(3) p.mt-2.text-lg",
+      "read": "money",
+      "assert": "exact",
+      "expected": "$100.00"
+    },
+    {
+      "selector": "main .grid > div:nth-of-type(3) span.px-3.py-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 2440
+}

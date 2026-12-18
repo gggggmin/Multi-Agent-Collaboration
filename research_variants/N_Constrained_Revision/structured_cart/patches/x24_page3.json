@@ -1,0 +1,23 @@
+{
+  "id": "x24_page3",
+  "hash": "f0e59ae8278bb6de03a1126c8896a4082cf70b2c5937ce13115122a8f67245a9",
+  "request_id": "2094a7d4-c89f-4742-9293-8788439bb455",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main div.p-6.flex.gap-6 p.mt-2.text-lg.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "$249.99",
+      "index": 0
+    },
+    {
+      "selector": "main div.p-6.flex.gap-6 span.px-3.py-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1",
+      "index": 0
+    }
+  ],
+  "tokens": 2459
+}

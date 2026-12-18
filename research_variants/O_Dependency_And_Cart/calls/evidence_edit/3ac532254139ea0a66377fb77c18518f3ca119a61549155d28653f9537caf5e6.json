@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 360,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "恢复商城测试用例的预期字段。参照提供的需求证据，结合前置和操作，输出 JSON {\"expected\":\"可观察、可验证的结果\"}。如果证据与操作无关、无法可靠推断业务预期，输出 {\"expected\":null}。不要假设隐藏需求。"
+      },
+      {
+        "role": "user",
+        "content": "{\"case\": {\"pre\": \"Spree sample data 已加载，商品目录中存在可搜索商品\", \"step\": \"在搜索框输入存在的商品关键词 → 提交搜索\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\"}, \"evidence\": {\"name\": \"分类筛选商品\", \"pre\": \"商品目录存在多个分类或 taxonomy\", \"step\": \"进入商品目录 → 选择某个分类筛选项\", \"expected\": \"商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见\", \"kind\": \"正向\"}}"
+      }
+    ]
+  },
+  "request_id": "59ba2a6d-ec1d-4a3f-8b3e-73faec05defa",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":\"搜索结果页展示与输入关键词匹配的商品列表，搜索关键词在页面中可见\"}",
+  "result": {
+    "expected": "搜索结果页展示与输入关键词匹配的商品列表，搜索关键词在页面中可见"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 206,
+    "total_tokens": 226,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 206
+  }
+}

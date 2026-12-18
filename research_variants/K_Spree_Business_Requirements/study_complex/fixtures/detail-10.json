@@ -1,0 +1,94 @@
+{
+  "id": "detail-10",
+  "block": 9,
+  "family": "detail",
+  "route": "/products/steam-generator-iron",
+  "items": [],
+  "product": {
+    "name": "Steam Generator Iron",
+    "slug": "steam-generator-iron",
+    "price": "249.99"
+  },
+  "row": "main h1",
+  "gold": {
+    "name": "main h1",
+    "price": "main span.text-3xl.font-bold"
+  },
+  "broken": [
+    {
+      "selector": "main h1",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Steam Generator Iron (previous model)"
+    },
+    {
+      "selector": "main span.text-3xl.font-bold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "252.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "assertion",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Steam Generator Iron (previous model)\", \"read\": \"text\", \"selector\": \"main h1\"}, {\"assert\": \"exact\", \"expected\": \"252.50\", \"read\": \"money\", \"selector\": \"main span.text-3xl.font-bold\"}]",
+  "inventory": [
+    [
+      "img.object-cover",
+      "Steam Generator Iron",
+      "button.relative.aspect-square.bg-gray-100",
+      "div.flex.flex-col.gap-4"
+    ],
+    [
+      "img.object-cover",
+      "Steam Generator Iron 1",
+      "button.relative.w-20.h-20",
+      "div.flex.gap-2.overflow-x-auto"
+    ],
+    [
+      "img.object-cover",
+      "Steam Generator Iron 2",
+      "button.relative.w-20.h-20",
+      "div.flex.gap-2.overflow-x-auto"
+    ],
+    [
+      "img.object-cover",
+      "Steam Generator Iron 3",
+      "button.relative.w-20.h-20",
+      "div.flex.gap-2.overflow-x-auto"
+    ],
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Steam Generator Iron",
+      "div.",
+      "div.grid.grid-cols-1.gap-12"
+    ],
+    [
+      "span.text-3xl.font-bold.text-gray-900",
+      "$249.99",
+      "div.mt-4.flex.items-center",
+      "div."
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Description",
+      "div.mt-10.border-t.pt-8",
+      "div."
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Properties",
+      "div.mt-8.border-t.pt-8",
+      "div."
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Details",
+      "div.mt-8.border-t.pt-8",
+      "div."
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

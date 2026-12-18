@@ -1,0 +1,785 @@
+{
+  "id": "x07_drawer3",
+  "block": 3,
+  "family": "drawer3",
+  "level": 4,
+  "product": {
+    "name": "Handheld Garment Steamer",
+    "slug": "handheld-garment-steamer",
+    "price": "$49.99"
+  },
+  "items": [
+    "handheld-garment-steamer",
+    "air-purifier-tower",
+    "electric-kettle-1-7l"
+  ],
+  "route": "/products/electric-kettle-1-7l",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"]) div.text-sm.font-medium span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "49.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"])",
+  "broken": [
+    {
+      "selector": "[role=\"dialog\"] li p",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02",
+      "index": 1
+    },
+    {
+      "selector": "[role=\"dialog\"] li span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5",
+      "index": 1
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "data",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "button",
+      "group/button.inline-flex",
+      "Close cart"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/handheld-garment-steamer"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/handheld-garment-steamer"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Handheld Garment Steamer"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$49.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/air-purifier-tower"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/air-purifier-tower"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Air Purifier Tower"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$349.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/electric-kettle-1-7l"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/electric-kettle-1-7l"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Electric Kettle 1.7L"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$44.99"
+    ],
+    [
+      "span",
+      "",
+      "$444.97"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  },
+  "hierarchy": [
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer",
+      "Close cart",
+      [
+        [
+          "div",
+          "p-4 flex flex-row gap-2 items-center justify-between border-b"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "relative w-24 h-24 bg-gray-100 rounded overflow-hidden flex-shrink-0",
+      "/us/en/products/handheld-garment-steamer",
+      [
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ],
+        [
+          "div",
+          "flex-1 overflow-y-auto"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "font-medium text-gray-900 line-clamp-2",
+      "/us/en/products/handheld-garment-steamer",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Remove Handheld Garment Steamer",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$49.99",
+      [
+        [
+          "div",
+          "text-sm font-medium"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "relative w-24 h-24 bg-gray-100 rounded overflow-hidden flex-shrink-0",
+      "/us/en/products/air-purifier-tower",
+      [
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ],
+        [
+          "div",
+          "flex-1 overflow-y-auto"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "font-medium text-gray-900 line-clamp-2",
+      "/us/en/products/air-purifier-tower",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Remove Air Purifier Tower",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$349.99",
+      [
+        [
+          "div",
+          "text-sm font-medium"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "relative w-24 h-24 bg-gray-100 rounded overflow-hidden flex-shrink-0",
+      "/us/en/products/electric-kettle-1-7l",
+      [
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ],
+        [
+          "div",
+          "flex-1 overflow-y-auto"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "font-medium text-gray-900 line-clamp-2",
+      "/us/en/products/electric-kettle-1-7l",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Remove Electric Kettle 1.7L",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$44.99",
+      [
+        [
+          "div",
+          "text-sm font-medium"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "",
+      "$444.97",
+      [
+        [
+          "div",
+          "flex justify-between items-center"
+        ],
+        [
+          "div",
+          "space-y-2"
+        ],
+        [
+          "div",
+          "mt-auto flex flex-col gap-2 border-t border-gray-200 p-4 space-y-4"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ]
+  ]
+}

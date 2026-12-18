@@ -1,0 +1,65 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 550,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是 Web 自动化测试工程师。根据给定的用户测试任务与页面可观测字段，编写该测试用例所需的关键结构化业务断言。\n只返回合法 JSON：{\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"value\":true}]} 或 {\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"ref\":\"参考量名\"}]}。\n要求：\n1. field 必须取自输入 allowed_fields；op 仅支持 eq、ne、gt、ge、lt、le（非整数字段仅支持 eq、ne）。\n2. 与输入数据或前置状态绑定的金额、数量、链接优先使用 ref（取自 references），不要同时写 ref 和 value。\n3. 请像编写实际回归测试一样，按重要性输出你认为必要的关键断言（通常 2 至 4 项），不要堆砌无关检查。\n4. 金额单位为美分；不要生成脚本代码。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"买家通过最低价格条件过滤商品目录。\", \"allowed_fields\": {\"price_chip\": \"价格筛选标记是否出现\", \"below_min\": \"低于输入下限的商品数\", \"result_count\": \"可见商品数\", \"min_price\": \"最低可见商品价（美分）\"}, \"references\": {\"min_allowed\": \"输入的价格下限（美分）\"}, \"requirements\": [{\"id\": \"R43\", \"name\": \"价格区间筛选\", \"body\": \"价格区间筛选\\n商品目录存在价格筛选功能和不同价格商品\\n进入商品目录 → 设置价格区间 → 应用筛选\\n商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消\"}, {\"id\": \"R44\", \"name\": \"库存状态筛选\", \"body\": \"库存状态筛选\\n商品目录存在可售和不可售商品，页面提供 Availability 筛选\\n进入商品目录 → 选择库存状态筛选项\\n商品列表根据库存状态过滤，筛选条件生效且页面不出现错误\"}]}"
+      }
+    ]
+  },
+  "request_id": "610156c0-c98f-4c82-a387-23de11838fca",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"price_chip\",\"op\":\"eq\",\"value\":true},{\"field\":\"below_min\",\"op\":\"eq\",\"value\":0},{\"field\":\"min_price\",\"op\":\"ge\",\"ref\":\"min_allowed\"},{\"field\":\"result_count\",\"op\":\"gt\",\"value\":0}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "price_chip",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "below_min",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "min_price",
+        "op": "ge",
+        "ref": "min_allowed"
+      },
+      {
+        "field": "result_count",
+        "op": "gt",
+        "value": 0
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 61,
+    "prompt_tokens": 438,
+    "total_tokens": 499,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 182
+  }
+}

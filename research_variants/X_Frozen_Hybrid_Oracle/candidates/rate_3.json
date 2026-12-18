@@ -1,0 +1,550 @@
+{
+  "job": {
+    "id": "rate_3",
+    "family": "rate",
+    "i": 3,
+    "split": "holdout",
+    "product": [
+      "temperature-control-kettle",
+      "Temperature Control Kettle 1.7L"
+    ]
+  },
+  "initial": [
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_rate"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "rate"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_count"
+      ],
+      "op": "eq",
+      "right": 1
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_cost"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "shipping"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "add",
+        [
+          "add",
+          [
+            "field",
+            "b",
+            "subtotal"
+          ],
+          [
+            "field",
+            "b",
+            "shipping"
+          ]
+        ],
+        [
+          "add",
+          [
+            "field",
+            "b",
+            "tax"
+          ],
+          [
+            "field",
+            "b",
+            "discount"
+          ]
+        ]
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "email"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "email"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "first"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "first"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "last"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "last"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "city"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "city"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "street"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "street"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "zip"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "zip"
+      ]
+    }
+  ],
+  "generic": [
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_rate"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "rate"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_count"
+      ],
+      "op": "eq",
+      "right": 1
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_cost"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "shipping"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "add",
+        [
+          "add",
+          [
+            "field",
+            "b",
+            "subtotal"
+          ],
+          [
+            "field",
+            "b",
+            "shipping"
+          ]
+        ],
+        [
+          "add",
+          [
+            "field",
+            "b",
+            "tax"
+          ],
+          [
+            "field",
+            "b",
+            "discount"
+          ]
+        ]
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "email"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "email"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "first"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "first"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "last"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "last"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "city"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "city"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "street"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "street"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "zip"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "zip"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "apt"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "apt"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "phone"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "phone"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "country"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "country"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_cost"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "shipping"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_cost"
+      ],
+      "op": "gt",
+      "right": 0
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_count"
+      ],
+      "op": "ge",
+      "right": 1
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_rate"
+      ],
+      "op": "contains",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_cost"
+      ],
+      "op": "contains",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "add",
+        [
+          "add",
+          [
+            "field",
+            "b",
+            "subtotal"
+          ],
+          [
+            "field",
+            "b",
+            "shipping"
+          ]
+        ],
+        [
+          "add",
+          [
+            "field",
+            "b",
+            "tax"
+          ],
+          [
+            "field",
+            "b",
+            "discount"
+          ]
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "subtotal"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "tax"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "tax"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "discount"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "discount"
+      ]
+    }
+  ],
+  "cost": {
+    "initial": {
+      "id": "821f4b66-1307-4aa6-b64a-3a9da07e5789",
+      "tokens": 2771
+    },
+    "generic": {
+      "id": "9db4e5c4-bee4-4551-8696-dca5a6034aac",
+      "tokens": 3214
+    }
+  }
+}

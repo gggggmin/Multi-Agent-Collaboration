@@ -1,0 +1,533 @@
+{
+  "job": {
+    "id": "remove_4",
+    "family": "remove",
+    "i": 4,
+    "split": "holdout",
+    "products": [
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ]
+  },
+  "target": "2-Slice Toaster",
+  "actions": [
+    -1
+  ],
+  "clean": {
+    "before": {
+      "rows": [
+        {
+          "id": "2-Slice Toaster",
+          "qty": 1,
+          "unit": 3999
+        },
+        {
+          "id": "4-Slice Toaster",
+          "qty": 2,
+          "unit": 6499
+        },
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 2,
+          "unit": 19999
+        }
+      ],
+      "subtotal": 56995,
+      "total": 56995
+    },
+    "mid": {
+      "rows": [
+        {
+          "id": "4-Slice Toaster",
+          "qty": 2,
+          "unit": 6499
+        },
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 2,
+          "unit": 19999
+        }
+      ],
+      "subtotal": 52996,
+      "total": 52996
+    },
+    "after": {
+      "rows": [
+        {
+          "id": "4-Slice Toaster",
+          "qty": 2,
+          "unit": 6499
+        },
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 2,
+          "unit": 19999
+        }
+      ],
+      "subtotal": 52996,
+      "total": 52996
+    },
+    "reload": {
+      "rows": [
+        {
+          "id": "4-Slice Toaster",
+          "qty": 2,
+          "unit": 6499
+        },
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 2,
+          "unit": 19999
+        }
+      ],
+      "subtotal": 52996,
+      "total": 52996
+    }
+  },
+  "benign": {
+    "benign-permutation": {
+      "before": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "unit": 3999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 56995,
+        "total": 56995
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      }
+    },
+    "benign-currency-format": {
+      "before": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "unit": 3999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 56995,
+        "total": 56995
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      }
+    }
+  },
+  "faults": {
+    "hold-joint-summary": {
+      "before": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "unit": 3999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 56995,
+        "total": 56995
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 54101,
+        "total": 54101
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 54101,
+        "total": 54101
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 54101,
+        "total": 54101
+      }
+    },
+    "hold-price-swap": {
+      "before": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "unit": 3999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 56995,
+        "total": 56995
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      }
+    },
+    "hold-count-offset": {
+      "before": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "unit": 3999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 56995,
+        "total": 56995
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      }
+    },
+    "hold-reload-stale": {
+      "before": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "unit": 3999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 56995,
+        "total": 56995
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "unit": 6499
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 52996,
+        "total": 52996
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

@@ -1,0 +1,317 @@
+{
+  "browser": "145.0.7632.6",
+  "probes": {
+    "F2_01_p001_q2": {
+      "assertion": "TARGET_TOTAL in body",
+      "line": 107,
+      "checks": [
+        {
+          "delta": "0",
+          "expected": true,
+          "actual": true,
+          "text": "商品行 ¥17998.00\n合计: ¥17998.00"
+        },
+        {
+          "delta": "0.03",
+          "expected": false,
+          "actual": false,
+          "text": "商品行 ¥17998.00\n合计: ¥17998.03"
+        },
+        {
+          "delta": "-0.04",
+          "expected": false,
+          "actual": false,
+          "text": "商品行 ¥17998.00\n合计: ¥17997.96"
+        }
+      ]
+    },
+    "F2_03_p004_q2": {
+      "assertion": "'17998' in body",
+      "line": 24,
+      "checks": [
+        {
+          "delta": "0",
+          "expected": true,
+          "actual": true,
+          "text": "商品行 ¥17998.00\n合计: ¥17998.00"
+        },
+        {
+          "delta": "0.03",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥17998.00\n合计: ¥17998.03"
+        },
+        {
+          "delta": "-0.04",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥17998.00\n合计: ¥17997.96"
+        }
+      ]
+    },
+    "F2_04_p005_q2": {
+      "assertion": "'合计: ¥13998.00' in body or '合计：¥13998.00' in body or '13998.00' in body",
+      "line": 83,
+      "checks": [
+        {
+          "delta": "0",
+          "expected": true,
+          "actual": true,
+          "text": "商品行 ¥13998.00\n合计: ¥13998.00"
+        },
+        {
+          "delta": "0.03",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥13998.00\n合计: ¥13998.03"
+        },
+        {
+          "delta": "-0.04",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥13998.00\n合计: ¥13997.96"
+        }
+      ]
+    },
+    "F2_05_p006_q2": {
+      "assertion": "'合计: ¥11998.00' in body",
+      "line": 16,
+      "checks": [
+        {
+          "delta": "0",
+          "expected": true,
+          "actual": true,
+          "text": "商品行 ¥11998.00\n合计: ¥11998.00"
+        },
+        {
+          "delta": "0.03",
+          "expected": false,
+          "actual": false,
+          "text": "商品行 ¥11998.00\n合计: ¥11998.03"
+        },
+        {
+          "delta": "-0.04",
+          "expected": false,
+          "actual": false,
+          "text": "商品行 ¥11998.00\n合计: ¥11997.96"
+        }
+      ]
+    },
+    "F2_06_p007_q2": {
+      "assertion": "'合计: ¥5998.00' in body",
+      "line": 21,
+      "checks": [
+        {
+          "delta": "0",
+          "expected": true,
+          "actual": true,
+          "text": "商品行 ¥5998.00\n合计: ¥5998.00"
+        },
+        {
+          "delta": "0.03",
+          "expected": false,
+          "actual": false,
+          "text": "商品行 ¥5998.00\n合计: ¥5998.03"
+        },
+        {
+          "delta": "-0.04",
+          "expected": false,
+          "actual": false,
+          "text": "商品行 ¥5998.00\n合计: ¥5997.96"
+        }
+      ]
+    },
+    "F2_07_p001_q3": {
+      "assertion": "'26997' in body",
+      "line": 31,
+      "checks": [
+        {
+          "delta": "0",
+          "expected": true,
+          "actual": true,
+          "text": "商品行 ¥26997.00\n合计: ¥26997.00"
+        },
+        {
+          "delta": "0.03",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥26997.00\n合计: ¥26997.03"
+        },
+        {
+          "delta": "-0.04",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥26997.00\n合计: ¥26996.96"
+        }
+      ]
+    },
+    "F3_01_p001_testuser": {
+      "assertion": "'¥8999.00' in order_text",
+      "line": 32,
+      "checks": [
+        {
+          "delta": "0",
+          "expected": true,
+          "actual": true,
+          "text": "商品行 ¥8999.00\n合计 ¥8999.00"
+        },
+        {
+          "delta": "0.03",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥8999.00\n合计 ¥8999.03"
+        },
+        {
+          "delta": "-0.04",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥8999.00\n合计 ¥8998.96"
+        }
+      ]
+    },
+    "F3_02_p002_admin": {
+      "assertion": "'10999' in normalized",
+      "line": 51,
+      "checks": [
+        {
+          "delta": "0",
+          "expected": true,
+          "actual": true,
+          "text": "商品行 ¥10999.00\n合计 ¥10999.00"
+        },
+        {
+          "delta": "0.03",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥10999.00\n合计 ¥10999.03"
+        },
+        {
+          "delta": "-0.04",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥10999.00\n合计 ¥10998.96"
+        }
+      ]
+    },
+    "F3_03_p004_testuser": {
+      "assertion": "'¥8999.00' in order_text",
+      "line": 35,
+      "checks": [
+        {
+          "delta": "0",
+          "expected": true,
+          "actual": true,
+          "text": "商品行 ¥8999.00\n合计 ¥8999.00"
+        },
+        {
+          "delta": "0.03",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥8999.00\n合计 ¥8999.03"
+        },
+        {
+          "delta": "-0.04",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥8999.00\n合计 ¥8998.96"
+        }
+      ]
+    },
+    "F3_04_p005_admin": {
+      "assertion": "'6999' in order_text",
+      "line": 52,
+      "checks": [
+        {
+          "delta": "0",
+          "expected": true,
+          "actual": true,
+          "text": "商品行 ¥6999.00\n合计 ¥6999.00"
+        },
+        {
+          "delta": "0.03",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥6999.00\n合计 ¥6999.03"
+        },
+        {
+          "delta": "-0.04",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥6999.00\n合计 ¥6998.96"
+        }
+      ]
+    },
+    "F3_05_p006_testuser": {
+      "assertion": "'¥5999.00' in order_text",
+      "line": 43,
+      "checks": [
+        {
+          "delta": "0",
+          "expected": true,
+          "actual": true,
+          "text": "商品行 ¥5999.00\n合计 ¥5999.00"
+        },
+        {
+          "delta": "0.03",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥5999.00\n合计 ¥5999.03"
+        },
+        {
+          "delta": "-0.04",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥5999.00\n合计 ¥5998.96"
+        }
+      ]
+    },
+    "F3_07_p001_testuser": {
+      "assertion": "'¥8999.00' in order_text",
+      "line": 22,
+      "checks": [
+        {
+          "delta": "0",
+          "expected": true,
+          "actual": true,
+          "text": "商品行 ¥8999.00\n合计 ¥8999.00"
+        },
+        {
+          "delta": "0.03",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥8999.00\n合计 ¥8999.03"
+        },
+        {
+          "delta": "-0.04",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥8999.00\n合计 ¥8998.96"
+        }
+      ]
+    },
+    "F3_08_p004_admin": {
+      "assertion": "'¥8999.00' in order_text or '8999.00' in order_text",
+      "line": 40,
+      "checks": [
+        {
+          "delta": "0",
+          "expected": true,
+          "actual": true,
+          "text": "商品行 ¥8999.00\n合计 ¥8999.00"
+        },
+        {
+          "delta": "0.03",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥8999.00\n合计 ¥8999.03"
+        },
+        {
+          "delta": "-0.04",
+          "expected": false,
+          "actual": true,
+          "text": "商品行 ¥8999.00\n合计 ¥8998.96"
+        }
+      ]
+    }
+  }
+}

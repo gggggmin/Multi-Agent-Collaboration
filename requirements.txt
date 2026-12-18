@@ -27,6 +27,7 @@ pyautogen>=0.4.0
 # 强化学习
 stable-baselines3>=2.4.0
 gymnasium>=1.0.0
+optuna>=3.6  # 奖励函数权重超参数调优 (experiments/tune_reward_weights.py)
 
 # 数据科学 & 可视化
 matplotlib>=3.9.0

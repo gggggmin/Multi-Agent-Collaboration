@@ -1,0 +1,661 @@
+{
+  "mode": "fault_fixture_plan",
+  "spree_suite": "expanded",
+  "planned_faults": 108,
+  "fault_plan": [
+    {
+      "system": "Spree",
+      "scenario": "home_catalog_link",
+      "category": "locator",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "home_catalog_link",
+      "category": "stale_dom_path",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "home_catalog_link",
+      "category": "timeout",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "home_catalog_link",
+      "category": "assertion",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "home_catalog_link",
+      "category": "data",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "home_catalog_link",
+      "category": "navigation",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "home_catalog_link",
+      "category": "syntax",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "home_catalog_link",
+      "category": "import",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "home_catalog_link",
+      "category": "locator_and_assertion",
+      "changed_lines": 2
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_espresso_card",
+      "category": "locator",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_espresso_card",
+      "category": "stale_dom_path",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_espresso_card",
+      "category": "timeout",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_espresso_card",
+      "category": "assertion",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_espresso_card",
+      "category": "data",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_espresso_card",
+      "category": "navigation",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_espresso_card",
+      "category": "syntax",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_espresso_card",
+      "category": "import",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_espresso_card",
+      "category": "locator_and_assertion",
+      "changed_lines": 2
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_search_button",
+      "category": "locator",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_search_button",
+      "category": "stale_dom_path",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_search_button",
+      "category": "timeout",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_search_button",
+      "category": "assertion",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_search_button",
+      "category": "data",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_search_button",
+      "category": "navigation",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_search_button",
+      "category": "syntax",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_search_button",
+      "category": "import",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "catalog_search_button",
+      "category": "locator_and_assertion",
+      "changed_lines": 2
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_matching_card",
+      "category": "locator",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_matching_card",
+      "category": "stale_dom_path",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_matching_card",
+      "category": "timeout",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_matching_card",
+      "category": "assertion",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_matching_card",
+      "category": "data",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_matching_card",
+      "category": "navigation",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_matching_card",
+      "category": "syntax",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_matching_card",
+      "category": "import",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_matching_card",
+      "category": "locator_and_assertion",
+      "changed_lines": 2
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_zero_results",
+      "category": "locator",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_zero_results",
+      "category": "stale_dom_path",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_zero_results",
+      "category": "timeout",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_zero_results",
+      "category": "assertion",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_zero_results",
+      "category": "data",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_zero_results",
+      "category": "navigation",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_zero_results",
+      "category": "syntax",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_zero_results",
+      "category": "import",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_zero_results",
+      "category": "locator_and_assertion",
+      "changed_lines": 2
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_empty_input",
+      "category": "locator",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_empty_input",
+      "category": "stale_dom_path",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_empty_input",
+      "category": "timeout",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_empty_input",
+      "category": "assertion",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_empty_input",
+      "category": "data",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_empty_input",
+      "category": "navigation",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_empty_input",
+      "category": "syntax",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_empty_input",
+      "category": "import",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "search_empty_input",
+      "category": "locator_and_assertion",
+      "changed_lines": 2
+    },
+    {
+      "system": "Spree",
+      "scenario": "empty_cart_continue_shopping",
+      "category": "locator",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "empty_cart_continue_shopping",
+      "category": "stale_dom_path",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "empty_cart_continue_shopping",
+      "category": "timeout",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "empty_cart_continue_shopping",
+      "category": "assertion",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "empty_cart_continue_shopping",
+      "category": "data",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "empty_cart_continue_shopping",
+      "category": "navigation",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "empty_cart_continue_shopping",
+      "category": "syntax",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "empty_cart_continue_shopping",
+      "category": "import",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "empty_cart_continue_shopping",
+      "category": "locator_and_assertion",
+      "changed_lines": 2
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_drawer_checkout_entry",
+      "category": "locator",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_drawer_checkout_entry",
+      "category": "stale_dom_path",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_drawer_checkout_entry",
+      "category": "timeout",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_drawer_checkout_entry",
+      "category": "assertion",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_drawer_checkout_entry",
+      "category": "data",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_drawer_checkout_entry",
+      "category": "navigation",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_drawer_checkout_entry",
+      "category": "syntax",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_drawer_checkout_entry",
+      "category": "import",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_drawer_checkout_entry",
+      "category": "locator_and_assertion",
+      "changed_lines": 2
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_increment",
+      "category": "locator",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_increment",
+      "category": "stale_dom_path",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_increment",
+      "category": "timeout",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_increment",
+      "category": "assertion",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_increment",
+      "category": "data",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_increment",
+      "category": "navigation",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_increment",
+      "category": "syntax",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_increment",
+      "category": "import",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_increment",
+      "category": "locator_and_assertion",
+      "changed_lines": 2
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_decrement",
+      "category": "locator",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_decrement",
+      "category": "stale_dom_path",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_decrement",
+      "category": "timeout",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_decrement",
+      "category": "assertion",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_decrement",
+      "category": "data",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_decrement",
+      "category": "navigation",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_decrement",
+      "category": "syntax",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_decrement",
+      "category": "import",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_quantity_decrement",
+      "category": "locator_and_assertion",
+      "changed_lines": 2
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_remove_product",
+      "category": "locator",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_remove_product",
+      "category": "stale_dom_path",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_remove_product",
+      "category": "timeout",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_remove_product",
+      "category": "assertion",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_remove_product",
+      "category": "data",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_remove_product",
+      "category": "navigation",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_remove_product",
+      "category": "syntax",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_remove_product",
+      "category": "import",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_remove_product",
+      "category": "locator_and_assertion",
+      "changed_lines": 2
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_refresh_preserves_item",
+      "category": "locator",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_refresh_preserves_item",
+      "category": "stale_dom_path",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_refresh_preserves_item",
+      "category": "timeout",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_refresh_preserves_item",
+      "category": "assertion",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_refresh_preserves_item",
+      "category": "data",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_refresh_preserves_item",
+      "category": "navigation",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_refresh_preserves_item",
+      "category": "syntax",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_refresh_preserves_item",
+      "category": "import",
+      "changed_lines": 1
+    },
+    {
+      "system": "Spree",
+      "scenario": "cart_refresh_preserves_item",
+      "category": "locator_and_assertion",
+      "changed_lines": 2
+    }
+  ],
+  "historical_flask_model": null,
+  "live_spree_provider": null,
+  "live_spree_model": null,
+  "valid_repair": "target_passed AND known_test_contract_preserved AND separate_browser_regression_passed",
+  "limits": "Synthetic script faults grouped by functional scenario and tested against known test structure. Stale DOM paths change the locator in the test script. Flask LLM outcomes reuse preverified proposals. Budgets count calls, not billing.",
+  "matrix": []
+}

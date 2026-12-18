@@ -713,12 +713,11 @@ class TestAgent(BaseAgent):
         print(f"[TestAgent] 已生成: {filepath}")
         return filepath
 
-    def _write_conftest(self, output_dir: str) -> str:
+    def _write_conftest(self, output_dir: str, *, reset_target=True) -> str:
         """生成 pytest/Playwright 运行所需的 fixture。"""
         os.makedirs(output_dir, exist_ok=True)
         code = '''"""Pytest fixtures for generated Playwright tests."""
 import pytest
-import urllib.request
 from playwright.sync_api import sync_playwright
 
 
@@ -732,10 +731,7 @@ def pytest_configure(config):
 
 @pytest.fixture
 def page():
-    try:
-        urllib.request.urlopen("http://localhost:5000/test/reset", timeout=2).read()
-    except Exception:
-        pass
+{target_reset}
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context()
@@ -746,6 +742,12 @@ def page():
             context.close()
             browser.close()
 '''
+        target_reset = """    import urllib.request
+    try:
+        urllib.request.urlopen("http://localhost:5000/test/reset", timeout=2).read()
+    except Exception:
+        pass""" if reset_target else ""
+        code = code.replace("{target_reset}\n", target_reset + "\n" if target_reset else "")
         filepath = str(Path(output_dir) / "conftest.py")
         Path(filepath).write_text(code, encoding="utf-8")
         print(f"[TestAgent] 已生成: {filepath}")

@@ -1,0 +1,42 @@
+{
+  "before": {},
+  "after": {
+    "result_count": 0,
+    "target_found": false,
+    "target_link": "",
+    "target_price": false,
+    "empty_message": true,
+    "unrelated_count": 0
+  },
+  "oracle": {
+    "target_found": false,
+    "empty_message": true,
+    "unrelated_count": 0,
+    "result_count": 0
+  },
+  "inputs": {
+    "keyword": "codex-missing-item-7794",
+    "target": "Bagless Upright Vacuum",
+    "target_path": "/us/en/products/bagless-upright-vacuum",
+    "known_product_in_catalog": true
+  },
+  "job": {
+    "id": "miss_4",
+    "family": "miss",
+    "target": [
+      "bagless-upright-vacuum",
+      "Bagless Upright Vacuum",
+      "Vacuum"
+    ],
+    "other": [
+      "drip-coffee-maker",
+      "Drip Coffee Maker 1.5L",
+      "Coffee"
+    ],
+    "split": "heldout",
+    "index": 4
+  },
+  "chromium": "145.0.7632.6",
+  "url": "http://127.0.0.1:3001/us/en/products?q=codex-missing-item-7794",
+  "mismatches": {}
+}

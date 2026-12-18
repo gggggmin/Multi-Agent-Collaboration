@@ -1,0 +1,82 @@
+{
+  "lexical": {
+    "clean": 16,
+    "killed": 42,
+    "mutants": 60,
+    "tokens": 9187,
+    "calls": 16,
+    "by_family": {
+      "increase": {
+        "control_pass": 4,
+        "killed": 12,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "remove": {
+        "control_pass": 4,
+        "killed": 10,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "hit": {
+        "control_pass": 4,
+        "killed": 9,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "miss": {
+        "control_pass": 4,
+        "killed": 11,
+        "mutants": 12,
+        "workflows": 4
+      }
+    },
+    "development_kills": 70,
+    "retrieval_hit": 6
+  },
+  "semantic_rerank": {
+    "clean": 16,
+    "killed": 44,
+    "mutants": 60,
+    "tokens": 19959,
+    "calls": 32,
+    "by_family": {
+      "increase": {
+        "control_pass": 4,
+        "killed": 11,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "remove": {
+        "control_pass": 4,
+        "killed": 10,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "hit": {
+        "control_pass": 4,
+        "killed": 11,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "miss": {
+        "control_pass": 4,
+        "killed": 12,
+        "mutants": 12,
+        "workflows": 4
+      }
+    },
+    "development_kills": 68,
+    "retrieval_hit": 12,
+    "paired_workflow_delta_mean_ci": [
+      0.0365,
+      -0.0469,
+      0.1146
+    ],
+    "win_tie_loss": [
+      4,
+      10,
+      2
+    ]
+  }
+}

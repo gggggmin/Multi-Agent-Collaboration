@@ -1,0 +1,21 @@
+{
+  "id": "m02_quantity",
+  "hash": "edfd974d50930b22c183f2340d77e3fc8549717edc4fbd559d660c1ac4b34bd2",
+  "request_id": "722d08c4-7b5b-4337-8a6f-6c48e376abdf",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/air-purifier-tower\"]) a.font-medium.text-gray-900.line-clamp-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Air Purifier Tower"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/air-purifier-tower\"]) div.mt-3.flex.items-center span.px-3.py-2.text-sm",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 1040
+}

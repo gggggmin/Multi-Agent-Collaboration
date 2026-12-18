@@ -1,0 +1,251 @@
+{
+  "job": {
+    "id": "sort_7",
+    "family": "sort",
+    "split": "holdout",
+    "category": "personal-care/hair-dryers",
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ],
+    "index": 7
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "travel-hair-dryer",
+          "name": "Compact Travel Hair Dryer",
+          "price": 3499
+        },
+        {
+          "id": "ionic-hair-dryer",
+          "name": "Ionic Hair Dryer 2000W",
+          "price": 6999
+        }
+      ]
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "ionic-hair-dryer",
+          "name": "Ionic Hair Dryer 2000W",
+          "price": 6999
+        },
+        {
+          "id": "travel-hair-dryer",
+          "name": "Compact Travel Hair Dryer",
+          "price": 3499
+        }
+      ]
+    },
+    "input": {
+      "path": "/us/en/c/personal-care/hair-dryers"
+    }
+  },
+  "benign": {
+    "w-valid-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3499
+          },
+          {
+            "id": "ionic-hair-dryer",
+            "name": "Ionic Hair Dryer 2000W",
+            "price": 6999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "ionic-hair-dryer",
+            "name": "Ionic Hair Dryer 2000W",
+            "price": 6999
+          },
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3499
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/personal-care/hair-dryers"
+      }
+    },
+    "w-valid-ties": {
+      "a": {
+        "rows": [
+          {
+            "id": "ionic-hair-dryer",
+            "name": "Ionic Hair Dryer 2000W",
+            "price": 3499
+          },
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3499
+          },
+          {
+            "id": "ionic-hair-dryer",
+            "name": "Ionic Hair Dryer 2000W",
+            "price": 3499
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/personal-care/hair-dryers"
+      }
+    },
+    "w-valid-reprice": {
+      "a": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3999
+          },
+          {
+            "id": "ionic-hair-dryer",
+            "name": "Ionic Hair Dryer 2000W",
+            "price": 7499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "ionic-hair-dryer",
+            "name": "Ionic Hair Dryer 2000W",
+            "price": 7499
+          },
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/personal-care/hair-dryers"
+      }
+    }
+  },
+  "faults": {
+    "w-sort-exchange": {
+      "a": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3499
+          },
+          {
+            "id": "ionic-hair-dryer",
+            "name": "Ionic Hair Dryer 2000W",
+            "price": 6999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 6999
+          },
+          {
+            "id": "ionic-hair-dryer",
+            "name": "Ionic Hair Dryer 2000W",
+            "price": 3499
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/personal-care/hair-dryers"
+      }
+    },
+    "w-sort-duplicate": {
+      "a": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3499
+          },
+          {
+            "id": "ionic-hair-dryer",
+            "name": "Ionic Hair Dryer 2000W",
+            "price": 6999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "ionic-hair-dryer",
+            "name": "Ionic Hair Dryer 2000W",
+            "price": 6999
+          },
+          {
+            "id": "ionic-hair-dryer",
+            "name": "Ionic Hair Dryer 2000W",
+            "price": 6999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/personal-care/hair-dryers"
+      }
+    },
+    "w-sort-drop": {
+      "a": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3499
+          },
+          {
+            "id": "ionic-hair-dryer",
+            "name": "Ionic Hair Dryer 2000W",
+            "price": 6999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "ionic-hair-dryer",
+            "name": "Ionic Hair Dryer 2000W",
+            "price": 6999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/personal-care/hair-dryers"
+      }
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

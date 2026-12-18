@@ -1,0 +1,130 @@
+{
+  "initial": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "generic": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "feedback": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "afe1c313-6e94-4c16-b3b3-03b91f1a6a06",
+      "tokens": 405
+    },
+    "generic": {
+      "id": "2a4f32aa-2df3-4262-94ec-8dcb710b424e",
+      "tokens": 337
+    },
+    "feedback": {
+      "id": "1379cc8c-5436-4de5-8d22-4852c33c3366",
+      "tokens": 597
+    }
+  },
+  "job": {
+    "id": "catalog_5",
+    "family": "catalog",
+    "i": 5,
+    "split": "holdout",
+    "floor": 104,
+    "term": "Iron",
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ]
+  }
+}

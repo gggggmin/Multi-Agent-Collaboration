@@ -1,0 +1,59 @@
+{
+  "job": {
+    "id": "search_7",
+    "family": "search",
+    "i": 7,
+    "split": "holdout",
+    "floor": 123,
+    "term": "Steamer",
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ]
+    ]
+  },
+  "control": {
+    "nonempty": true,
+    "all_prices": true,
+    "unique_links": true,
+    "query_heading": true,
+    "all_titles_relevant": true,
+    "first_link_matches": true,
+    "first_price_matches": true
+  },
+  "mutants": {
+    "search-wrong-link": {
+      "nonempty": true,
+      "all_prices": true,
+      "unique_links": true,
+      "query_heading": true,
+      "all_titles_relevant": true,
+      "first_link_matches": false,
+      "first_price_matches": false
+    },
+    "search-price": {
+      "nonempty": true,
+      "all_prices": true,
+      "unique_links": true,
+      "query_heading": true,
+      "all_titles_relevant": true,
+      "first_link_matches": true,
+      "first_price_matches": false
+    }
+  },
+  "restoration": {
+    "nonempty": true,
+    "all_prices": true,
+    "unique_links": true,
+    "query_heading": true,
+    "all_titles_relevant": true,
+    "first_link_matches": true,
+    "first_price_matches": true
+  },
+  "chromium": "145.0.7632.6"
+}

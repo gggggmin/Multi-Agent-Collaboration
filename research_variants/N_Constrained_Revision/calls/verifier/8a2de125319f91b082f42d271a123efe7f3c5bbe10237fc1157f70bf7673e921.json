@@ -1,0 +1,45 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 310,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核测试用例。输入为业务需求与候选用例。判断该用例是否完整体现前置条件、操作、关键预期，是否引入需求没有的功能。允许忠实改述，原文给出多种可选表现时可以选择一种。输出 JSON {\"pass\":true,\"reason\":\"理由\"} 或 {\"pass\":false,\"reason\":\"理由\"}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"从购物车进入结算\", \"pre\": \"购物车中至少有一个可结算商品\", \"step\": \"打开购物车 → 点击 checkout 或 proceed to checkout 按钮\", \"expected\": \"跳转到结算页面，结算摘要中显示购物车商品和订单金额\", \"kind\": \"正向\"}, \"case\": {\"pre\": \"购物车中至少有一个可结算商品\", \"step\": \"打开购物车 → 点击 checkout 或 proceed to checkout 按钮\", \"expected\": \"跳转到结算页面，结算摘要中显示购物车商品和订单金额\"}}"
+      }
+    ]
+  },
+  "request_id": "7088929e-b541-4ea9-ae51-7140c4a2cce7",
+  "model": "deepseek-flash",
+  "raw": "{\"pass\":true,\"reason\":\"用例完整且忠实体现了需求的前置条件、操作步骤和关键预期，未引入需求之外的功能。\"}",
+  "result": {
+    "pass": true,
+    "reason": "用例完整且忠实体现了需求的前置条件、操作步骤和关键预期，未引入需求之外的功能。"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 227,
+    "total_tokens": 257,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 227
+  }
+}

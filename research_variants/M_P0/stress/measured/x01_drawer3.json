@@ -1,0 +1,71 @@
+{
+  "id": "x01_drawer3",
+  "request_id": "3d3d4c36-8af1-428b-aebb-48eb2304cc55",
+  "clean": null,
+  "bound": false,
+  "gate": false,
+  "independent": "uncertain",
+  "probes": {
+    "gate": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "$880.00",
+        "expected": false,
+        "actual": null
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "2",
+        "expected": false,
+        "actual": null
+      },
+      {
+        "mode": "gate",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": null
+      }
+    ],
+    "heldout": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "$879.96",
+        "expected": false,
+        "actual": null
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "3",
+        "expected": false,
+        "actual": null
+      },
+      {
+        "mode": "end",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": null
+      },
+      {
+        "mode": "move",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": null
+      },
+      {
+        "mode": "format",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": null
+      }
+    ]
+  },
+  "browser": "145.0.7632.6"
+}

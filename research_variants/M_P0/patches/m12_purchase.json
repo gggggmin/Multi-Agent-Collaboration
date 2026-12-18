@@ -1,0 +1,21 @@
+{
+  "id": "m12_purchase",
+  "hash": "7418c5b5f72723fca01247056fdd575c1a6dea6d56095e6ec8b468c9931d5742",
+  "request_id": "ca81fcaf-6c0f-4828-99de-893ccb4b289a",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1:text-is(\"Electric Kettle 1.7L\")",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Electric Kettle 1.7L"
+    },
+    {
+      "selector": "main button:has-text(\"Add to Cart\")",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "tokens": 1350
+}

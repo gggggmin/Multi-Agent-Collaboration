@@ -1,0 +1,144 @@
+{
+  "id": "m05_quantity",
+  "family": "quantity",
+  "block": 5,
+  "level": 2,
+  "route": "/products/semi-automatic-espresso-machine",
+  "items": [
+    "ionic-hair-dryer",
+    "semi-automatic-espresso-machine"
+  ],
+  "product": {
+    "name": "Semi-Automatic Espresso Machine",
+    "slug": "semi-automatic-espresso-machine",
+    "price": "$549.99"
+  },
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/semi-automatic-espresso-machine\"])",
+  "fields": [
+    "target row title",
+    "target row quantity"
+  ],
+  "contract": "购物车侧栏指定商品的商品名和数量",
+  "gold": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/semi-automatic-espresso-machine\"]) a.font-medium",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Semi-Automatic Espresso Machine"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/semi-automatic-espresso-machine\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "broken": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/semi-automatic-espresso-machine\"]) a.font-medium",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Semi-Automatic Espresso Machine"
+    },
+    {
+      "selector": "main .retired-amount",
+      "read": "text",
+      "assert": "exact",
+      "expected": "legacy"
+    }
+  ],
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h2.text-base.font-medium.text-foreground",
+      "Cart\n(2 items)",
+      "div.p-4.flex.flex-row",
+      "div.fixed.z-50.bg-background"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Close cart",
+      "div.p-4.flex.flex-row",
+      "div.fixed.z-50.bg-background"
+    ],
+    [
+      "a.relative.w-24.h-24",
+      "/us/en/products/ionic-hair-dryer",
+      "div.flex.gap-4",
+      "li.p-4"
+    ],
+    [
+      "a.font-medium.text-gray-900.line-clamp-2",
+      "/us/en/products/ionic-hair-dryer",
+      "div.flex.justify-between.items-start",
+      "div.flex-1.min-w-0"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Ionic Hair Dryer 2000W",
+      "div.flex.justify-between.items-start",
+      "div.flex-1.min-w-0"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "span.px-3.py-2.text-sm",
+      "1",
+      "div.flex.items-center.border",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "a.relative.w-24.h-24",
+      "/us/en/products/semi-automatic-espresso-machine",
+      "div.flex.gap-4",
+      "li.p-4"
+    ],
+    [
+      "a.font-medium.text-gray-900.line-clamp-2",
+      "/us/en/products/semi-automatic-espresso-machine",
+      "div.flex.justify-between.items-start",
+      "div.flex-1.min-w-0"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Semi-Automatic Espresso Machine",
+      "div.flex.justify-between.items-start",
+      "div.flex-1.min-w-0"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "span.px-3.py-2.text-sm",
+      "1",
+      "div.flex.items-center.border",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.mt-3.flex.items-center"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

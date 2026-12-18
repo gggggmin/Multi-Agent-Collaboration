@@ -1,0 +1,184 @@
+{
+  "job": {
+    "id": "detail_3",
+    "family": "detail",
+    "split": "holdout",
+    "category": "kitchen/toasters",
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ],
+    "index": 3
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "2-slice-toaster",
+          "name": "2-Slice Toaster",
+          "price": 3999
+        }
+      ]
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "2-slice-toaster",
+          "name": "2-Slice Toaster",
+          "price": 3999
+        }
+      ],
+      "paths": [
+        "/us/en/c/kitchen",
+        "/us/en/c/kitchen/toasters"
+      ]
+    },
+    "input": {
+      "path": "/us/en/c/kitchen/toasters"
+    }
+  },
+  "benign": {
+    "w-valid-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 3999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 3999
+          }
+        ],
+        "paths": [
+          "/us/en/c/kitchen",
+          "/us/en/c/kitchen/toasters"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/toasters"
+      }
+    },
+    "w-valid-reprice": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 4499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 4499
+          }
+        ],
+        "paths": [
+          "/us/en/c/kitchen",
+          "/us/en/c/kitchen/toasters"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/toasters"
+      }
+    }
+  },
+  "faults": {
+    "w-detail-joint": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 3999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "Mismatched · 2-Slice Toaster",
+            "price": 4912
+          }
+        ],
+        "paths": [
+          "/us/en/c/kitchen",
+          "/us/en/c/kitchen/toasters"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/toasters"
+      }
+    },
+    "w-detail-missing-breadcrumb": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 3999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 3999
+          }
+        ],
+        "paths": []
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/toasters"
+      }
+    },
+    "w-detail-wrong-category": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 3999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-slice-toaster",
+            "name": "2-Slice Toaster",
+            "price": 3999
+          }
+        ],
+        "paths": [
+          "/us/en/c/kitchen",
+          "/us/en/c/wrong-demo-category"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/toasters"
+      }
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

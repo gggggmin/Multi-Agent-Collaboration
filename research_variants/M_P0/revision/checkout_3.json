@@ -1,0 +1,395 @@
+{
+  "job": {
+    "id": "checkout_3",
+    "seed": 410,
+    "requirements": [
+      {
+        "name": "空购物车进入结算",
+        "pre": "购物车为空",
+        "step": "直接访问结算页面或点击结算入口",
+        "expected": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单",
+        "kind": "边界值"
+      },
+      {
+        "name": "填写有效配送地址",
+        "pre": "结算页已打开",
+        "step": "填写姓名、地址、城市、国家、邮编、电话等必填配送信息 → 保存或进入下一步",
+        "expected": "地址信息通过校验，配送方式区域可继续操作，订单摘要保持正确",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "购物车为空",
+        "step": "直接访问结算页面或点击结算入口",
+        "expected": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单",
+        "requirement_refs": [
+          "空购物车进入结算"
+        ]
+      }
+    ]
+  },
+  "initial_request": "99d9386b-3bcf-43fa-937a-0dd796f5fac2",
+  "arms": {
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 900,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "购物车为空",
+              "step": "直接访问结算页面或点击结算入口",
+              "expected": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单",
+              "requirement_refs": [
+                "空购物车进入结算"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“填写有效配送地址”未被任何测试用例覆盖，缺少对必填配送信息校验、配送方式区域可继续操作及订单摘要正确性的验证。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "1e73a770-60f9-4ca6-8301-bc68d274a1ae",
+            "f320c696-bf7d-4898-b379-634c6f8c4b61"
+          ],
+          "tokens": 900
+        },
+        {
+          "cases": [
+            {
+              "pre": "购物车为空",
+              "step": "直接访问结算页面或点击结算入口",
+              "expected": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单",
+              "requirement_refs": [
+                "空购物车进入结算"
+              ]
+            },
+            {
+              "pre": "结算页已打开",
+              "step": "填写姓名、地址、城市、国家、邮编、电话等必填配送信息 → 保存或进入下一步",
+              "expected": "地址信息通过校验，配送方式区域可继续操作，订单摘要保持正确",
+              "requirement_refs": [
+                "填写有效配送地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 900,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "购物车为空",
+              "step": "直接访问结算页面或点击结算入口",
+              "expected": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单",
+              "requirement_refs": [
+                "空购物车进入结算"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“填写有效配送地址”未被任何测试用例覆盖，缺少对必填配送信息校验、配送方式区域可继续操作及订单摘要正确性的验证。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "1e73a770-60f9-4ca6-8301-bc68d274a1ae",
+            "f320c696-bf7d-4898-b379-634c6f8c4b61"
+          ],
+          "tokens": 900
+        },
+        {
+          "cases": [
+            {
+              "pre": "购物车为空",
+              "step": "直接访问结算页面或点击结算入口",
+              "expected": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单",
+              "requirement_refs": [
+                "空购物车进入结算"
+              ]
+            },
+            {
+              "pre": "结算页已打开",
+              "step": "填写姓名、地址、城市、国家、邮编、电话等必填配送信息 → 保存或进入下一步",
+              "expected": "地址信息通过校验，配送方式区域可继续操作，订单摘要保持正确",
+              "requirement_refs": [
+                "填写有效配送地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 900,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "购物车为空",
+              "step": "直接访问结算页面或点击结算入口",
+              "expected": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单",
+              "requirement_refs": [
+                "空购物车进入结算"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“填写有效配送地址”未被任何测试用例覆盖，缺少对必填配送信息校验、配送方式区域可继续操作及订单摘要正确性的验证。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "1e73a770-60f9-4ca6-8301-bc68d274a1ae",
+            "f320c696-bf7d-4898-b379-634c6f8c4b61"
+          ],
+          "tokens": 900
+        },
+        {
+          "cases": [
+            {
+              "pre": "购物车为空",
+              "step": "直接访问结算页面或点击结算入口",
+              "expected": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单",
+              "requirement_refs": [
+                "空购物车进入结算"
+              ]
+            },
+            {
+              "pre": "结算页已打开",
+              "step": "填写姓名、地址、城市、国家、邮编、电话等必填配送信息 → 保存或进入下一步",
+              "expected": "地址信息通过校验，配送方式区域可继续操作，订单摘要保持正确",
+              "requirement_refs": [
+                "填写有效配送地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 900,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "购物车为空",
+              "step": "直接访问结算页面或点击结算入口",
+              "expected": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单",
+              "requirement_refs": [
+                "空购物车进入结算"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“填写有效配送地址”未被任何测试用例覆盖，缺少对必填配送信息校验、配送方式区域可继续操作及订单摘要正确性的验证。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "1e73a770-60f9-4ca6-8301-bc68d274a1ae",
+            "f320c696-bf7d-4898-b379-634c6f8c4b61"
+          ],
+          "tokens": 900
+        },
+        {
+          "cases": [
+            {
+              "pre": "购物车为空",
+              "step": "直接访问结算页面或点击结算入口",
+              "expected": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单",
+              "requirement_refs": [
+                "空购物车进入结算"
+              ]
+            },
+            {
+              "pre": "结算页已打开",
+              "step": "填写姓名、地址、城市、国家、邮编、电话等必填配送信息 → 保存或进入下一步",
+              "expected": "地址信息通过校验，配送方式区域可继续操作，订单摘要保持正确",
+              "requirement_refs": [
+                "填写有效配送地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,903 @@
+{
+  "job": {
+    "id": "account_consistency",
+    "recipe": "consistency",
+    "module": "account",
+    "seed": 411,
+    "requirements": [
+      {
+        "name": "访问订单历史",
+        "pre": "用户已登录，账户中存在历史订单或无订单状态",
+        "step": "进入账户中心 → 打开订单历史页面",
+        "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+        "kind": "正向"
+      },
+      {
+        "name": "查看订单详情",
+        "pre": "用户已登录且存在历史订单",
+        "step": "在订单历史中点击某个订单",
+        "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+        "kind": "正向"
+      },
+      {
+        "name": "未登录访问账户页面",
+        "pre": "用户未登录",
+        "step": "直接访问账户中心、订单历史或地址簿页面",
+        "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+        "kind": "逆向"
+      },
+      {
+        "name": "新增地址簿地址",
+        "pre": "用户已登录",
+        "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+        "expected": "地址保存成功并显示在地址列表中",
+        "kind": "正向"
+      },
+      {
+        "name": "编辑地址簿地址",
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+        "expected": "地址信息更新成功，列表显示修改后的内容",
+        "kind": "正向"
+      },
+      {
+        "name": "删除地址簿地址",
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+        "expected": "地址从列表中移除，系统不再展示该地址",
+        "kind": "正向"
+      },
+      {
+        "name": "保存无效地址",
+        "pre": "用户已登录并进入新增或编辑地址页面",
+        "step": "留空必填地址字段或输入非法邮编 → 保存",
+        "expected": "系统提示字段校验错误，地址不应保存",
+        "kind": "边界值"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "用户已登录，账户中存在历史订单或无订单状态",
+        "step": "进入账户中心 → 打开订单历史页面",
+        "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      },
+      {
+        "pre": "用户已登录且存在历史订单",
+        "step": "在订单历史中点击某个订单",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "查看订单详情"
+        ]
+      },
+      {
+        "pre": "用户未登录",
+        "step": "直接访问账户中心、订单历史或地址簿页面",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "未登录访问账户页面"
+        ]
+      },
+      {
+        "pre": "用户已登录",
+        "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "新增地址簿地址"
+        ]
+      },
+      {
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "编辑地址簿地址"
+        ]
+      },
+      {
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+        "expected": "地址从列表中移除，系统不再展示该地址",
+        "requirement_refs": [
+          "删除地址簿地址"
+        ]
+      },
+      {
+        "pre": "用户已登录并进入新增或编辑地址页面",
+        "step": "留空必填地址字段或输入非法邮编 → 保存",
+        "expected": "系统提示字段校验错误，地址不应保存",
+        "requirement_refs": [
+          "保存无效地址"
+        ]
+      }
+    ]
+  },
+  "arms": {
+    "audit_rule": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 5,
+          "edits": [
+            {
+              "index": 1,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 2,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "9b70ec06-abdd-42af-ab18-1e42fe02cb60",
+            "574cc442-d6ea-45ed-8709-270e4774ce9d",
+            "8bc1ae14-cfa7-466d-a5c7-862e1e98f914",
+            "c9ac089a-25fb-4890-ab0c-d22e06eab537"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 3,
+          "edits": [
+            {
+              "index": 3,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 4,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "fa31f724-8195-4304-92fa-df3938323eb6",
+            "6f78dfa6-fda2-45f6-888c-cf0bac290312",
+            "3ea94168-7a42-4f0c-b05b-778d6cc03dd1",
+            "157ba686-2318-4076-82dd-6d4d09701b21"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 1,
+          "edits": [
+            {
+              "index": 0,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "用户已登录，账户中存在历史订单或无订单状态",
+          "step": "进入账户中心 → 打开订单历史页面",
+          "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+          "requirement_refs": [
+            "访问订单历史"
+          ]
+        },
+        {
+          "pre": "用户已登录且存在历史订单",
+          "step": "在订单历史中点击某个订单",
+          "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+          "requirement_refs": [
+            "查看订单详情"
+          ]
+        },
+        {
+          "pre": "用户未登录",
+          "step": "直接访问账户中心、订单历史或地址簿页面",
+          "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+          "requirement_refs": [
+            "未登录访问账户页面"
+          ]
+        },
+        {
+          "pre": "用户已登录",
+          "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+          "expected": "地址保存成功并显示在地址列表中",
+          "requirement_refs": [
+            "新增地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录且地址簿中已有地址",
+          "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+          "expected": "地址信息更新成功，列表显示修改后的内容",
+          "requirement_refs": [
+            "编辑地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录且地址簿中已有地址",
+          "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+          "expected": "地址从列表中移除，系统不再展示该地址",
+          "requirement_refs": [
+            "删除地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录并进入新增或编辑地址页面",
+          "step": "留空必填地址字段或输入非法邮编 → 保存",
+          "expected": "系统提示字段校验错误，地址不应保存",
+          "requirement_refs": [
+            "保存无效地址"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 3
+    },
+    "defects_first": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 5,
+          "edits": [
+            {
+              "index": 1,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 2,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "cc2f2cff-c19c-4c11-8d07-824a03bc18cd",
+            "574cc442-d6ea-45ed-8709-270e4774ce9d",
+            "8bc1ae14-cfa7-466d-a5c7-862e1e98f914",
+            "c9ac089a-25fb-4890-ab0c-d22e06eab537"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 3,
+          "edits": [
+            {
+              "index": 3,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 4,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "fa31f724-8195-4304-92fa-df3938323eb6",
+            "6f78dfa6-fda2-45f6-888c-cf0bac290312",
+            "3ea94168-7a42-4f0c-b05b-778d6cc03dd1",
+            "157ba686-2318-4076-82dd-6d4d09701b21"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 1,
+          "edits": [
+            {
+              "index": 0,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "用户已登录，账户中存在历史订单或无订单状态",
+          "step": "进入账户中心 → 打开订单历史页面",
+          "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+          "requirement_refs": [
+            "访问订单历史"
+          ]
+        },
+        {
+          "pre": "用户已登录且存在历史订单",
+          "step": "在订单历史中点击某个订单",
+          "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+          "requirement_refs": [
+            "查看订单详情"
+          ]
+        },
+        {
+          "pre": "用户未登录",
+          "step": "直接访问账户中心、订单历史或地址簿页面",
+          "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+          "requirement_refs": [
+            "未登录访问账户页面"
+          ]
+        },
+        {
+          "pre": "用户已登录",
+          "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+          "expected": "地址保存成功并显示在地址列表中",
+          "requirement_refs": [
+            "新增地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录且地址簿中已有地址",
+          "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+          "expected": "地址信息更新成功，列表显示修改后的内容",
+          "requirement_refs": [
+            "编辑地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录且地址簿中已有地址",
+          "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+          "expected": "地址从列表中移除，系统不再展示该地址",
+          "requirement_refs": [
+            "删除地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录并进入新增或编辑地址页面",
+          "step": "留空必填地址字段或输入非法邮编 → 保存",
+          "expected": "系统提示字段校验错误，地址不应保存",
+          "requirement_refs": [
+            "保存无效地址"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 3
+    },
+    "bc_only": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 5,
+          "edits": [
+            {
+              "index": 1,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 2,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "cc2f2cff-c19c-4c11-8d07-824a03bc18cd",
+            "574cc442-d6ea-45ed-8709-270e4774ce9d",
+            "8bc1ae14-cfa7-466d-a5c7-862e1e98f914",
+            "c9ac089a-25fb-4890-ab0c-d22e06eab537"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 3,
+          "edits": [
+            {
+              "index": 3,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 4,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "fa31f724-8195-4304-92fa-df3938323eb6",
+            "6f78dfa6-fda2-45f6-888c-cf0bac290312",
+            "3ea94168-7a42-4f0c-b05b-778d6cc03dd1",
+            "157ba686-2318-4076-82dd-6d4d09701b21"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 1,
+          "edits": [
+            {
+              "index": 0,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "用户已登录，账户中存在历史订单或无订单状态",
+          "step": "进入账户中心 → 打开订单历史页面",
+          "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+          "requirement_refs": [
+            "访问订单历史"
+          ]
+        },
+        {
+          "pre": "用户已登录且存在历史订单",
+          "step": "在订单历史中点击某个订单",
+          "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+          "requirement_refs": [
+            "查看订单详情"
+          ]
+        },
+        {
+          "pre": "用户未登录",
+          "step": "直接访问账户中心、订单历史或地址簿页面",
+          "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+          "requirement_refs": [
+            "未登录访问账户页面"
+          ]
+        },
+        {
+          "pre": "用户已登录",
+          "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+          "expected": "地址保存成功并显示在地址列表中",
+          "requirement_refs": [
+            "新增地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录且地址簿中已有地址",
+          "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+          "expected": "地址信息更新成功，列表显示修改后的内容",
+          "requirement_refs": [
+            "编辑地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录且地址簿中已有地址",
+          "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+          "expected": "地址从列表中移除，系统不再展示该地址",
+          "requirement_refs": [
+            "删除地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录并进入新增或编辑地址页面",
+          "step": "留空必填地址字段或输入非法邮编 → 保存",
+          "expected": "系统提示字段校验错误，地址不应保存",
+          "requirement_refs": [
+            "保存无效地址"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 3
+    },
+    "safe_bc_ppo": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 5,
+          "edits": [
+            {
+              "index": 1,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 2,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "cc2f2cff-c19c-4c11-8d07-824a03bc18cd",
+            "574cc442-d6ea-45ed-8709-270e4774ce9d",
+            "8bc1ae14-cfa7-466d-a5c7-862e1e98f914",
+            "c9ac089a-25fb-4890-ab0c-d22e06eab537"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 3,
+          "edits": [
+            {
+              "index": 3,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 4,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "fa31f724-8195-4304-92fa-df3938323eb6",
+            "6f78dfa6-fda2-45f6-888c-cf0bac290312",
+            "3ea94168-7a42-4f0c-b05b-778d6cc03dd1",
+            "157ba686-2318-4076-82dd-6d4d09701b21"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 1,
+          "edits": [
+            {
+              "index": 0,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "用户已登录，账户中存在历史订单或无订单状态",
+          "step": "进入账户中心 → 打开订单历史页面",
+          "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+          "requirement_refs": [
+            "访问订单历史"
+          ]
+        },
+        {
+          "pre": "用户已登录且存在历史订单",
+          "step": "在订单历史中点击某个订单",
+          "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+          "requirement_refs": [
+            "查看订单详情"
+          ]
+        },
+        {
+          "pre": "用户未登录",
+          "step": "直接访问账户中心、订单历史或地址簿页面",
+          "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+          "requirement_refs": [
+            "未登录访问账户页面"
+          ]
+        },
+        {
+          "pre": "用户已登录",
+          "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+          "expected": "地址保存成功并显示在地址列表中",
+          "requirement_refs": [
+            "新增地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录且地址簿中已有地址",
+          "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+          "expected": "地址信息更新成功，列表显示修改后的内容",
+          "requirement_refs": [
+            "编辑地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录且地址簿中已有地址",
+          "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+          "expected": "地址从列表中移除，系统不再展示该地址",
+          "requirement_refs": [
+            "删除地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录并进入新增或编辑地址页面",
+          "step": "留空必填地址字段或输入非法邮编 → 保存",
+          "expected": "系统提示字段校验错误，地址不应保存",
+          "requirement_refs": [
+            "保存无效地址"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 3
+    }
+  }
+}

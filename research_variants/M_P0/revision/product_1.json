@@ -1,0 +1,395 @@
+{
+  "job": {
+    "id": "product_1",
+    "seed": 414,
+    "requirements": [
+      {
+        "name": "访问默认商城首页",
+        "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+        "step": "访问 Storefront 首页 `/us/en`",
+        "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+        "kind": "正向"
+      },
+      {
+        "name": "浏览商品目录",
+        "pre": "Spree 已加载 sample data，存在可售商品",
+        "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+        "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+        "step": "访问 Storefront 首页 `/us/en`",
+        "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+        "requirement_refs": [
+          "访问默认商城首页"
+        ]
+      }
+    ]
+  },
+  "initial_request": "58416270-a1e2-47fb-89cd-2c5db0de4047",
+  "arms": {
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 997,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“浏览商品目录”未被任何测试用例覆盖：缺少从首页进入商品列表或集合页面并验证多个商品卡片（名称、价格、图片或占位图）的用例。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "84e4a85f-b65b-4a89-bb87-59c0b44a5c22",
+            "69c5d736-616e-4c1b-a43e-c994c3382d08"
+          ],
+          "tokens": 997
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 997,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“浏览商品目录”未被任何测试用例覆盖：缺少从首页进入商品列表或集合页面并验证多个商品卡片（名称、价格、图片或占位图）的用例。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "84e4a85f-b65b-4a89-bb87-59c0b44a5c22",
+            "69c5d736-616e-4c1b-a43e-c994c3382d08"
+          ],
+          "tokens": 997
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    },
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 997,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“浏览商品目录”未被任何测试用例覆盖：缺少从首页进入商品列表或集合页面并验证多个商品卡片（名称、价格、图片或占位图）的用例。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "84e4a85f-b65b-4a89-bb87-59c0b44a5c22",
+            "69c5d736-616e-4c1b-a43e-c994c3382d08"
+          ],
+          "tokens": 997
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 997,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“浏览商品目录”未被任何测试用例覆盖：缺少从首页进入商品列表或集合页面并验证多个商品卡片（名称、价格、图片或占位图）的用例。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "84e4a85f-b65b-4a89-bb87-59c0b44a5c22",
+            "69c5d736-616e-4c1b-a43e-c994c3382d08"
+          ],
+          "tokens": 997
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 900,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试设计者。依据需求和审计意见修订，保留正确条目。每个需求一条用例，含前置、具体操作、可核验的预期、完整原文功能名引用。返回JSON {\"cases\":[{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"原文功能名称\"]}]}，不要凭空添加业务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"缺失必填地址字段\", \"pre\": \"结算页已打开\", \"step\": \"留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算\", \"expected\": \"系统提示字段校验错误，阻止进入后续支付或提交订单步骤\", \"kind\": \"逆向\"}, {\"name\": \"选择配送方式\", \"pre\": \"地址信息已通过校验，系统返回可用配送方式\", \"step\": \"选择一个配送方式\", \"expected\": \"配送方式被选中，运费和订单总价随之更新\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"结算页已打开\", \"step\": \"留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算\", \"expected\": \"操作后跳转至积分兑换页，账户增加100积分。\", \"requirement_refs\": [\"旧版流程\"]}, {\"pre\": \"地址信息已通过校验，系统返回可用配送方式\", \"step\": \"选择一个配送方式\", \"expected\": \"配送方式被选中，运费和订单总价随之更新\", \"requirement_refs\": [\"旧版流程\"]}], \"issues\": [{\"severity\": \"error\", \"type\": \"consistency\", \"message\": \"用例1的预期结果“操作后跳转至积分兑换页，账户增加100积分”与需求“系统提示字段校验错误，阻止进入后续支付或提交订单步骤”冲突，且属于虚构功能。\"}, {\"severity\": \"error\", \"type\": \"reference\", \"message\": \"用例1的requirement_refs引用“旧版流程”，未引用对应需求“缺失必填地址字段”。\"}, {\"severity\": \"error\", \"type\": \"reference\", \"message\": \"用例2的requirement_refs引用“旧版流程”，未引用对应需求“选择配送方式”。\"}], \"focus\": \"优先修正不一致、幻觉和审计错误。\"}"
+      }
+    ]
+  },
+  "request_id": "3fd56ead-ed34-4958-a332-235634f60afd",
+  "model": "deepseek-flash",
+  "raw": "{\"cases\":[{\"pre\":\"结算页已打开\",\"step\":\"留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算\",\"expected\":\"系统提示字段校验错误，阻止进入后续支付或提交订单步骤\",\"requirement_refs\":[\"缺失必填地址字段\"]},{\"pre\":\"地址信息已通过校验，系统返回可用配送方式\",\"step\":\"选择一个配送方式\",\"expected\":\"配送方式被选中，运费和订单总价随之更新\",\"requirement_refs\":[\"选择配送方式\"]}]}",
+  "result": {
+    "cases": [
+      {
+        "pre": "结算页已打开",
+        "step": "留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算",
+        "expected": "系统提示字段校验错误，阻止进入后续支付或提交订单步骤",
+        "requirement_refs": [
+          "缺失必填地址字段"
+        ]
+      },
+      {
+        "pre": "地址信息已通过校验，系统返回可用配送方式",
+        "step": "选择一个配送方式",
+        "expected": "配送方式被选中，运费和订单总价随之更新",
+        "requirement_refs": [
+          "选择配送方式"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 515,
+    "total_tokens": 624,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 259
+  }
+}

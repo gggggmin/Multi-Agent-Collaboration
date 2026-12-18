@@ -1,0 +1,633 @@
+{
+  "job": {
+    "id": "increase_7",
+    "family": "increase",
+    "i": 7,
+    "split": "holdout",
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ]
+  },
+  "target": "High Speed Blender 2.0L",
+  "actions": [
+    1
+  ],
+  "clean": {
+    "before": {
+      "rows": [
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 2,
+          "unit": 19999
+        },
+        {
+          "id": "Digital Air Fryer 4.2L",
+          "qty": 2,
+          "unit": 11999
+        },
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 2,
+          "unit": 4499
+        }
+      ],
+      "subtotal": 72994,
+      "total": 72994
+    },
+    "mid": {
+      "rows": [
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 3,
+          "unit": 19999
+        },
+        {
+          "id": "Digital Air Fryer 4.2L",
+          "qty": 2,
+          "unit": 11999
+        },
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 2,
+          "unit": 4499
+        }
+      ],
+      "subtotal": 92993,
+      "total": 92993
+    },
+    "after": {
+      "rows": [
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 3,
+          "unit": 19999
+        },
+        {
+          "id": "Digital Air Fryer 4.2L",
+          "qty": 2,
+          "unit": 11999
+        },
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 2,
+          "unit": 4499
+        }
+      ],
+      "subtotal": 92993,
+      "total": 92993
+    },
+    "reload": {
+      "rows": [
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 3,
+          "unit": 19999
+        },
+        {
+          "id": "Digital Air Fryer 4.2L",
+          "qty": 2,
+          "unit": 11999
+        },
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 2,
+          "unit": 4499
+        }
+      ],
+      "subtotal": 92993,
+      "total": 92993
+    }
+  },
+  "benign": {
+    "benign-permutation": {
+      "before": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 72994,
+        "total": 72994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 92993,
+        "total": 92993
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 92993,
+        "total": 92993
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 92993,
+        "total": 92993
+      }
+    },
+    "benign-currency-format": {
+      "before": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 72994,
+        "total": 72994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 92993,
+        "total": 92993
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 92993,
+        "total": 92993
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 92993,
+        "total": 92993
+      }
+    }
+  },
+  "faults": {
+    "hold-joint-summary": {
+      "before": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 72994,
+        "total": 72994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 94098,
+        "total": 94098
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 94098,
+        "total": 94098
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 94098,
+        "total": 94098
+      }
+    },
+    "hold-price-swap": {
+      "before": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 72994,
+        "total": 72994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 92993,
+        "total": 92993
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 92993,
+        "total": 92993
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 92993,
+        "total": 92993
+      }
+    },
+    "hold-count-offset": {
+      "before": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 72994,
+        "total": 72994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 3,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 92993,
+        "total": 92993
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 3,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 92993,
+        "total": 92993
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 3,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 92993,
+        "total": 92993
+      }
+    },
+    "hold-reload-stale": {
+      "before": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 72994,
+        "total": 72994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 92993,
+        "total": 92993
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 92993,
+        "total": 92993
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 72994,
+        "total": 72994
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

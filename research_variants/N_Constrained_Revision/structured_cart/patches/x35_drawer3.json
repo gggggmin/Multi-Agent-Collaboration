@@ -1,0 +1,21 @@
+{
+  "id": "x35_drawer3",
+  "hash": "c213d9e7381259a996c22815559980e9e091ef657b34deb3e729e8add2526c7a",
+  "request_id": "d81ecf5f-7a1d-4cc9-8c7c-35adcfc985a3",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:nth-of-type(3) span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "$49.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:nth-of-type(3) span.px-3.py-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 2881
+}

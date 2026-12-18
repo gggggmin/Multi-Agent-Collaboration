@@ -1,0 +1,35 @@
+{
+  "id": "basket-13",
+  "fixture_hash": "f2a3d31ef92df1b49edd2a2de082e5a4ebe6c78f6aaeac8f484478698ddb21d9",
+  "patch": [
+    {
+      "selector": "h3.text-lg.font-medium.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Cordless Stick Vacuum 18V",
+      "index": 0
+    },
+    {
+      "selector": "p.mt-2.text-lg.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "249.99",
+      "index": 0
+    }
+  ],
+  "request_id": "94cfddf3-b6e5-4434-bbaa-6e59057d996d",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 76,
+    "prompt_tokens": 768,
+    "total_tokens": 844,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 768
+  },
+  "response": "{\"checks\":[{\"selector\":\"h3.text-lg.font-medium.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Cordless Stick Vacuum 18V\",\"index\":0},{\"selector\":\"p.mt-2.text-lg.font-semibold\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"249.99\",\"index\":0}]}"
+}

@@ -1,0 +1,61 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 900,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试设计者。依据需求和审计意见修订，保留正确条目。每个需求一条用例，含前置、具体操作、可核验的预期、完整原文功能名引用。返回JSON {\"cases\":[{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"原文功能名称\"]}]}，不要凭空添加业务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"用户注册\", \"pre\": \"Storefront 正常访问，注册功能开启\", \"step\": \"进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册\", \"expected\": \"账户创建成功，用户进入登录状态或看到注册成功提示\", \"kind\": \"正向\"}, {\"name\": \"重复邮箱注册\", \"pre\": \"系统中已存在某个邮箱账户\", \"step\": \"使用同一邮箱再次注册\", \"expected\": \"系统阻止注册，提示邮箱已被使用或账户已存在\", \"kind\": \"逆向\"}], \"cases\": [{\"pre\": \"Storefront 正常访问，注册功能开启\", \"step\": \"进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册\", \"expected\": \"账户创建成功，用户进入登录状态或看到注册成功提示\", \"requirement_refs\": [\"用户注册\"]}], \"issues\": [{\"severity\": \"error\", \"type\": \"coverage\", \"message\": \"缺少“重复邮箱注册”逆向场景的测试用例：需求要求系统已存在某邮箱账户时再次注册应被阻止并提示邮箱已被使用或账户已存在，但用例集中无任何覆盖该场景的用例。\"}], \"focus\": \"优先修正不一致、幻觉和审计错误。\"}"
+      }
+    ]
+  },
+  "request_id": "90f13dc6-12d0-4a04-abe1-8a2c37a3e421",
+  "model": "deepseek-flash",
+  "raw": "{\"cases\":[{\"pre\":\"Storefront 正常访问，注册功能开启\",\"step\":\"进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册\",\"expected\":\"账户创建成功，用户进入登录状态或看到注册成功提示\",\"requirement_refs\":[\"用户注册\"]},{\"pre\":\"Storefront 正常访问，注册功能开启，系统中已存在某个邮箱账户\",\"step\":\"进入注册页面 → 使用同一邮箱再次注册 → 提交注册\",\"expected\":\"系统阻止注册，提示邮箱已被使用或账户已存在\",\"requirement_refs\":[\"重复邮箱注册\"]}]}",
+  "result": {
+    "cases": [
+      {
+        "pre": "Storefront 正常访问，注册功能开启",
+        "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+        "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+        "requirement_refs": [
+          "用户注册"
+        ]
+      },
+      {
+        "pre": "Storefront 正常访问，注册功能开启，系统中已存在某个邮箱账户",
+        "step": "进入注册页面 → 使用同一邮箱再次注册 → 提交注册",
+        "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+        "requirement_refs": [
+          "重复邮箱注册"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 126,
+    "prompt_tokens": 383,
+    "total_tokens": 509,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 383
+  }
+}

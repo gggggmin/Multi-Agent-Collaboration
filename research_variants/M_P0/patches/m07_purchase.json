@@ -1,0 +1,21 @@
+{
+  "id": "m07_purchase",
+  "hash": "44ef7c6e585abb2ccb0ca1c1a43161cfb43d08e16da43d93fa41c00de9356fa5",
+  "request_id": "941c84e8-2039-40d7-8c68-617572f957a5",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Cordless Stick Vacuum 25V"
+    },
+    {
+      "selector": "main button.inline-flex.shrink-0.items-center:has-text(\"Add to Cart\")",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "tokens": 1368
+}

@@ -16,6 +16,7 @@ class ErrorDiagnoser:
         "syntax": ["SyntaxError", "IndentationError", "NameError"],
         "attribute": ["AttributeError", "has no attribute"],
         "import": ["ModuleNotFoundError", "ImportError"],
+        "data": ["KeyError", "IndexError"],
     }
 
     def diagnose(self, exec_result: Dict) -> Dict:
@@ -56,6 +57,20 @@ class ErrorDiagnoser:
 
     def _classify(self, text: str) -> tuple:
         """分类错误类型"""
+        failure_lines = [
+            line for line in text.splitlines()
+            if re.match(r"^\s*(?:E\s+)?(?:[\w.]+\.)?[\w]+(?:Error|Exception):", line)
+        ]
+        for category in ("syntax", "import", "data", "assertion", "attribute"):
+            for name in self.ERROR_CATEGORIES[category]:
+                if name.endswith("Error") and any(
+                    re.search(r"\b" + name + ":", line) for line in failure_lines
+                ):
+                    return category, name
+        if "strict mode violation" in text.lower():
+            return "locator", "strict mode violation"
+        if any("TimeoutError:" in line for line in failure_lines):
+            return "timeout", "TimeoutError"
         for category, keywords in self.ERROR_CATEGORIES.items():
             for kw in keywords:
                 if kw.lower() in text.lower():
@@ -71,6 +86,7 @@ class ErrorDiagnoser:
             "syntax": "代码存在语法错误，请检查代码格式",
             "attribute": "引用了不存在的属性或方法，请检查对象类型",
             "import": "缺少依赖包或导入路径错误",
+            "data": "检查测试数据的键名、下标和数据准备步骤",
             "unknown": "未知错误，请查看详细的错误信息",
         }
         base = suggestions.get(category, "请查看错误信息定位问题")

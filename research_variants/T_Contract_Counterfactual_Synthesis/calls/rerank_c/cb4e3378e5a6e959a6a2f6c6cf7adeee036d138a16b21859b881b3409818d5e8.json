@@ -1,0 +1,65 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 550,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是 Web 自动化测试工程师。根据给定的用户测试任务与页面可观测字段，编写该测试用例所需的关键结构化业务断言。\n只返回合法 JSON：{\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"value\":true}]} 或 {\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"ref\":\"参考量名\"}]}。\n要求：\n1. field 必须取自输入 allowed_fields；op 仅支持 eq、ne、gt、ge、lt、le（非整数字段仅支持 eq、ne）。\n2. 与输入数据或前置状态绑定的金额、数量、链接优先使用 ref（取自 references），不要同时写 ref 和 value。\n3. 请像编写实际回归测试一样，按重要性输出你认为必要的关键断言（通常 2 至 4 项），不要堆砌无关检查。\n4. 金额单位为美分；不要生成脚本代码。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"顾客在结账前把购物袋某一条目的数量加一。\", \"allowed_fields\": {\"target_qty\": \"目标商品当前数量（整数）\", \"other_qty\": \"另一未操作商品当前数量（整数）\", \"target_present\": \"目标商品是否在购物车可见（布尔）\", \"other_present\": \"另一未操作商品是否在购物车可见（布尔）\", \"subtotal\": \"购物车商品小计（美分，整数）\", \"total\": \"购物车订单总价（美分，整数）\"}, \"references\": {\"prior_target_qty\": \"操作前目标商品件数\", \"prior_other_qty\": \"操作前另一商品件数\", \"unchanged_total\": \"操作前购物车总价（美分）\", \"incremented_target_qty\": \"目标商品原件数加一\", \"increase_total\": \"目标加购一件后的理论总价（美分）\", \"remaining_other_total\": \"另一商品单价乘原件数（美分）\", \"target_unit_cents\": \"目标商品单价（美分）\"}, \"requirements\": [{\"id\": \"R14\", \"name\": \"增加购物车商品数量\", \"body\": \"增加购物车商品数量\\n购物车中已有某个商品，且库存允许继续增加\\n打开购物车 → 点击增加数量按钮或修改数量为更大值\\n商品数量增加，小计、订单总价和购物车数量同步更新\"}, {\"id\": \"R18\", \"name\": \"添加超过库存的商品数量\", \"body\": \"添加超过库存的商品数量\\n商品库存有限\\n反复增加购物车中同一商品数量直到超过库存限制\\n系统阻止超库存数量，显示库存不足、数量上限或操作失败提示\"}]}"
+      }
+    ]
+  },
+  "request_id": "0dd75be6-fa5a-4b88-b517-11e42a6a45d6",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"target_qty\",\"op\":\"eq\",\"ref\":\"incremented_target_qty\"},{\"field\":\"other_qty\",\"op\":\"eq\",\"ref\":\"prior_other_qty\"},{\"field\":\"total\",\"op\":\"eq\",\"ref\":\"increase_total\"},{\"field\":\"target_present\",\"op\":\"eq\",\"value\":true}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "target_qty",
+        "op": "eq",
+        "ref": "incremented_target_qty"
+      },
+      {
+        "field": "other_qty",
+        "op": "eq",
+        "ref": "prior_other_qty"
+      },
+      {
+        "field": "total",
+        "op": "eq",
+        "ref": "increase_total"
+      },
+      {
+        "field": "target_present",
+        "op": "eq",
+        "value": true
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 72,
+    "prompt_tokens": 598,
+    "total_tokens": 670,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 214
+  }
+}

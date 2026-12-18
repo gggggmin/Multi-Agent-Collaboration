@@ -1,0 +1,60 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "把最终用例明确要求检查的业务预期编译成最多三条断言，保持原意和顺序。仅使用公共字段和数据引用。不要补入最终用例没有明确要求的检查。只返回 JSON {\"checks\":[{\"field\":\"字段\",\"op\":\"eq\",\"value\":1}]}。op 可选 eq、gt、ge、lt、le，布尔值用 eq。测试数据引用用 ref 字段取代 value。"
+      },
+      {
+        "role": "user",
+        "content": "{\"fields\": {\"error_shown\": \"无效优惠码提示是否可见\", \"invalid_control\": \"输入是否标记为错误\", \"applied_code\": \"优惠码是否显示为已应用\", \"discount_shown\": \"优惠行是否可见\", \"subtotal_cents\": \"商品小计（美分）\", \"total_cents\": \"订单合计（美分）\"}, \"refs\": {\"expected_subtotal\": \"按购物车已知商品单价与件数计算的小计（美分）\", \"unchanged_total\": \"尝试优惠码之前显示的订单合计（美分）\"}, \"case\": {\"pre\": \"游客结算页中有两款商品：Drip Coffee Maker 1.5L 和 Personal Blender 600ml，当前无优惠，已知优惠码 RESEARCH-INVALID-613758-6 不存在。\", \"step\": \"在优惠码输入框输入 RESEARCH-INVALID-613758-6，并点击应用优惠码。\", \"expected\": \"显示优惠码无效提示，输入框呈现错误状态；优惠码未被应用，页面无优惠行，小计和结算合计保持不变。\", \"requirement_refs\": [\"拒绝无效优惠码\"]}, \"fixture\": {\"target\": \"Drip Coffee Maker 1.5L\", \"other\": \"Personal Blender 600ml\", \"invalid_coupon\": \"RESEARCH-INVALID-613758-6\"}}"
+      }
+    ]
+  },
+  "request_id": "ef5c9381-be56-48b8-8391-6356dd28bab2",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"error_shown\",\"op\":\"eq\",\"value\":true},{\"field\":\"invalid_control\",\"op\":\"eq\",\"value\":true},{\"field\":\"applied_code\",\"op\":\"eq\",\"value\":false}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "error_shown",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "invalid_control",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "applied_code",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 47,
+    "prompt_tokens": 411,
+    "total_tokens": 458,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 411
+  }
+}

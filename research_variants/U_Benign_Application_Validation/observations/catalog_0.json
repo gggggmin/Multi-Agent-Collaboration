@@ -1,0 +1,115 @@
+{
+  "job": {
+    "id": "catalog_0",
+    "family": "catalog",
+    "i": 0,
+    "split": "development",
+    "floor": 41,
+    "term": "Kettle",
+    "products": [
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ]
+  },
+  "control": {
+    "obs": {
+      "visible_count": 12,
+      "missing_prices": 0,
+      "duplicate_links": 0,
+      "reported_count": 34,
+      "filter_visible": true,
+      "minimum_price": 4499
+    },
+    "refs": {
+      "visible_count": 12,
+      "floor_cents": 4100
+    },
+    "changes": {
+      "card_count": 12,
+      "first_price": "$879.99"
+    }
+  },
+  "benign": {
+    "benign-catalog-subset": {
+      "obs": {
+        "visible_count": 9,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "reported_count": 9,
+        "filter_visible": true,
+        "minimum_price": 4499
+      },
+      "refs": {
+        "visible_count": 9,
+        "floor_cents": 4100
+      },
+      "changes": {
+        "card_count": 9,
+        "first_price": "$879.99"
+      }
+    },
+    "benign-catalog-reprice": {
+      "obs": {
+        "visible_count": 12,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "reported_count": 34,
+        "filter_visible": true,
+        "minimum_price": 4499
+      },
+      "refs": {
+        "visible_count": 12,
+        "floor_cents": 4100
+      },
+      "changes": {
+        "card_count": 12,
+        "first_price": "$883.56"
+      }
+    }
+  },
+  "faults": {
+    "catalog-empty": {
+      "obs": {
+        "visible_count": 0,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "reported_count": 34,
+        "filter_visible": true,
+        "minimum_price": 0
+      },
+      "refs": {
+        "visible_count": 0,
+        "floor_cents": 4100
+      },
+      "changes": {
+        "card_count": 0,
+        "first_price": null
+      }
+    },
+    "catalog-below-floor": {
+      "obs": {
+        "visible_count": 12,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "reported_count": 34,
+        "filter_visible": true,
+        "minimum_price": 4099
+      },
+      "refs": {
+        "visible_count": 12,
+        "floor_cents": 4100
+      },
+      "changes": {
+        "card_count": 12,
+        "first_price": "$40.99"
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

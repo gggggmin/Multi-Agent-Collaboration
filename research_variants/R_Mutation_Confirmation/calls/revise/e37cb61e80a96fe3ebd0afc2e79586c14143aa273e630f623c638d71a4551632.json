@@ -1,0 +1,51 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "按审计问题和指定修订重点改写一个业务测试用例。必须给出前置、操作、可核验业务预期与准确功能名引用。仅返回 JSON {\"case\":{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"...\"]}}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"拒绝无效优惠码\", \"pre\": \"游客结算页中有两款商品，无优惠，已知优惠码不存在\", \"step\": \"输入该优惠码并尝试应用\", \"expected\": \"显示优惠码无效，输入框呈现错误状态。优惠码未被应用，无优惠行，小计和结算合计保持不变。\"}], \"fixture\": {\"target\": \"2-Slice Toaster\", \"other\": \"High Speed Blender 2.0L\", \"invalid_coupon\": \"RESEARCH-INVALID-613758-4\"}, \"case\": {\"pre\": \"游客结算页中有两款商品，无优惠，已知优惠码不存在\", \"step\": \"输入该优惠码并尝试应用\", \"expected\": \"显示优惠码无效提示。\", \"requirement_refs\": [\"拒绝无效优惠码\"]}, \"issues\": [{\"severity\": \"error\", \"type\": \"coverage\", \"message\": \"预期结果遗漏了规格明示的主要业务结果：输入框呈现错误状态、优惠码未被应用、无优惠行、小计和结算合计保持不变。当前仅覆盖“显示优惠码无效提示”。\"}], \"focus\": \"修正一致性与审计错误\"}"
+      }
+    ]
+  },
+  "request_id": "b1c66b41-8cb9-4ee5-84a8-7d13c9205066",
+  "model": "deepseek-flash",
+  "raw": "{\"case\":{\"pre\":\"游客结算页中有两款商品（2-Slice Toaster、High Speed Blender 2.0L），无优惠，已知优惠码 RESEARCH-INVALID-613758-4 不存在\",\"step\":\"在优惠码输入框输入 RESEARCH-INVALID-613758-4 并尝试应用\",\"expected\":\"显示优惠码无效提示，输入框呈现错误状态。优惠码未被应用，无优惠行，小计和结算合计保持不变。\",\"requirement_refs\":[\"拒绝无效优惠码\"]}}",
+  "result": {
+    "case": {
+      "pre": "游客结算页中有两款商品（2-Slice Toaster、High Speed Blender 2.0L），无优惠，已知优惠码 RESEARCH-INVALID-613758-4 不存在",
+      "step": "在优惠码输入框输入 RESEARCH-INVALID-613758-4 并尝试应用",
+      "expected": "显示优惠码无效提示，输入框呈现错误状态。优惠码未被应用，无优惠行，小计和结算合计保持不变。",
+      "requirement_refs": [
+        "拒绝无效优惠码"
+      ]
+    }
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 341,
+    "total_tokens": 450,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 341
+  }
+}

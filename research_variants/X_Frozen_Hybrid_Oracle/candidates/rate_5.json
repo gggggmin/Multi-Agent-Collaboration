@@ -1,0 +1,523 @@
+{
+  "job": {
+    "id": "rate_5",
+    "family": "rate",
+    "i": 5,
+    "split": "holdout",
+    "product": [
+      "4-slice-toaster",
+      "4-Slice Toaster"
+    ]
+  },
+  "initial": [
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_rate"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "rate"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_count"
+      ],
+      "op": "eq",
+      "right": 1
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_cost"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "shipping"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "add",
+        [
+          "add",
+          [
+            "field",
+            "b",
+            "subtotal"
+          ],
+          [
+            "field",
+            "b",
+            "shipping"
+          ]
+        ],
+        [
+          "add",
+          [
+            "field",
+            "b",
+            "tax"
+          ],
+          [
+            "field",
+            "b",
+            "discount"
+          ]
+        ]
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "email"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "email"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "first"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "first"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "last"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "last"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "city"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "city"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "street"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "street"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "zip"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "zip"
+      ]
+    }
+  ],
+  "generic": [
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_rate"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "rate"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_count"
+      ],
+      "op": "eq",
+      "right": 1
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_cost"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "shipping"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "add",
+        [
+          "add",
+          [
+            "field",
+            "b",
+            "subtotal"
+          ],
+          [
+            "field",
+            "b",
+            "shipping"
+          ]
+        ],
+        [
+          "add",
+          [
+            "field",
+            "b",
+            "tax"
+          ],
+          [
+            "field",
+            "b",
+            "discount"
+          ]
+        ]
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "email"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "email"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "first"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "first"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "last"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "last"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "city"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "city"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "street"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "street"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "zip"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "zip"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "apt"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "apt"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "phone"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "phone"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "country"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "country"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_cost"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "shipping"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_count"
+      ],
+      "op": "ge",
+      "right": 1
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_count"
+      ],
+      "op": "le",
+      "right": 1
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "add",
+        [
+          "add",
+          [
+            "field",
+            "b",
+            "subtotal"
+          ],
+          [
+            "field",
+            "b",
+            "shipping"
+          ]
+        ],
+        [
+          "add",
+          [
+            "field",
+            "b",
+            "tax"
+          ],
+          [
+            "field",
+            "b",
+            "discount"
+          ]
+        ]
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "map",
+          "b",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "map",
+          "a",
+          "id"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "map",
+          "b",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "map",
+          "a",
+          "price"
+        ]
+      ]
+    }
+  ],
+  "cost": {
+    "initial": {
+      "id": "82b5ca9c-7da0-46c1-987d-8809fa1093b4",
+      "tokens": 2771
+    },
+    "generic": {
+      "id": "210872de-e435-476e-a9d3-ee878a65f67b",
+      "tokens": 3199
+    }
+  }
+}

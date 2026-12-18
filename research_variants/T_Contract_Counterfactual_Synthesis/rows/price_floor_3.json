@@ -1,0 +1,788 @@
+{
+  "id": "price_floor_3",
+  "source": "R",
+  "family": "price_floor",
+  "index": 3,
+  "task": "顾客启用最低价过滤，只看高于该价格的商品。",
+  "total_mutants": 3,
+  "gold_requirement": "价格区间筛选",
+  "lexical_top2": [
+    "价格区间筛选",
+    "库存状态筛选"
+  ],
+  "lexical_hit": true,
+  "rerank_top2": [
+    "价格区间筛选",
+    "分类筛选商品"
+  ],
+  "rerank_hit": true,
+  "rank8_hit": true,
+  "arms": {
+    "single": {
+      "pool": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "min_price",
+          "op": "ge",
+          "ref": "min_allowed"
+        },
+        {
+          "field": "result_count",
+          "op": "gt",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "72eb370e-ab3b-4f04-8f03-8b4d56f962bb",
+          "tokens": 365,
+          "stage": "single"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            },
+            {
+              "field": "result_count",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            },
+            {
+              "field": "result_count",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        }
+      }
+    },
+    "lexical_rag": {
+      "pool": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "min_price",
+          "op": "ge",
+          "ref": "min_allowed"
+        },
+        {
+          "field": "result_count",
+          "op": "gt",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "fc92fc41-15c6-40f1-9548-52cd7fbc2109",
+          "tokens": 502,
+          "stage": "lexical_rag"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            },
+            {
+              "field": "result_count",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            },
+            {
+              "field": "result_count",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        }
+      }
+    },
+    "rerank_c": {
+      "pool": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "min_price",
+          "op": "ge",
+          "ref": "min_allowed"
+        },
+        {
+          "field": "result_count",
+          "op": "gt",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "773ece06-2b27-4f35-bcb5-1c3b341cd36f",
+          "tokens": 679,
+          "stage": "rerank"
+        },
+        {
+          "id": "7adc550d-dbc1-4d49-a381-aae2eb952188",
+          "tokens": 497,
+          "stage": "rerank_c"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            },
+            {
+              "field": "result_count",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            },
+            {
+              "field": "result_count",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        }
+      }
+    },
+    "generic_rev": {
+      "pool": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "min_price",
+          "op": "ge",
+          "ref": "min_allowed"
+        },
+        {
+          "field": "result_count",
+          "op": "gt",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "72eb370e-ab3b-4f04-8f03-8b4d56f962bb",
+          "tokens": 365,
+          "stage": "single"
+        },
+        {
+          "id": "9965d651-914a-4a82-99a6-060d9f3cdd77",
+          "tokens": 313,
+          "stage": "generic_rev"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            },
+            {
+              "field": "result_count",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            },
+            {
+              "field": "result_count",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        }
+      }
+    },
+    "counterfactual_a": {
+      "pool": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "min_price",
+          "op": "ge",
+          "ref": "min_allowed"
+        },
+        {
+          "field": "result_count",
+          "op": "gt",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "72eb370e-ab3b-4f04-8f03-8b4d56f962bb",
+          "tokens": 365,
+          "stage": "single"
+        },
+        {
+          "id": "1db974c7-41f4-4698-9c92-f05cb2a811b0",
+          "tokens": 534,
+          "stage": "counterfactual_a"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            },
+            {
+              "field": "result_count",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            },
+            {
+              "field": "result_count",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        }
+      }
+    },
+    "cg_cos": {
+      "pool": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "min_price",
+          "op": "ge",
+          "ref": "min_allowed"
+        },
+        {
+          "field": "result_count",
+          "op": "gt",
+          "value": 0
+        },
+        {
+          "field": "min_price",
+          "op": "eq",
+          "ref": "min_allowed"
+        },
+        {
+          "field": "result_count",
+          "op": "eq",
+          "value": 12
+        }
+      ],
+      "calls": [
+        {
+          "id": "773ece06-2b27-4f35-bcb5-1c3b341cd36f",
+          "tokens": 679,
+          "stage": "rerank"
+        },
+        {
+          "id": "7adc550d-dbc1-4d49-a381-aae2eb952188",
+          "tokens": 497,
+          "stage": "rerank_c"
+        },
+        {
+          "id": "b2d8a30f-4bc2-459f-a18c-21251fdfb6fb",
+          "tokens": 665,
+          "stage": "cg_cos"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 12
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 12
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "value": 12
+            },
+            {
+              "field": "below_min",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "min_price",
+              "op": "ge",
+              "ref": "min_allowed"
+            },
+            {
+              "field": "result_count",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "empty_with_active_filter",
+            "one_below_boundary",
+            "missing_filter_indicator"
+          ],
+          "total": 3
+        }
+      }
+    }
+  }
+}

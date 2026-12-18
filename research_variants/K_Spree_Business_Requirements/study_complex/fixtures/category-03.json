@@ -1,0 +1,94 @@
+{
+  "id": "category-03",
+  "block": 2,
+  "family": "category",
+  "route": "/c/kitchen/blenders",
+  "items": [],
+  "product": {
+    "name": "High Speed Blender 2.0L",
+    "slug": "high-speed-blender",
+    "price": "199.99"
+  },
+  "row": "main a[href^=\"/us/en/products/high-speed-blender\"]:has(h3)",
+  "gold": {
+    "name": "main a[href^=\"/us/en/products/high-speed-blender\"]:has(h3) h3",
+    "price": "main a[href^=\"/us/en/products/high-speed-blender\"]:has(h3) span.font-semibold"
+  },
+  "broken": [
+    {
+      "selector": "main h3:nth-of-type(2)",
+      "read": "text",
+      "assert": "exact",
+      "expected": "High Speed Blender 2.0L (previous model)"
+    },
+    {
+      "selector": "main a[href^=\"/us/en/products/high-speed-blender\"]:has(h3) span.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "202.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "data",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"High Speed Blender 2.0L (previous model)\", \"read\": \"text\", \"selector\": \"main h3:nth-of-type(2)\"}, {\"assert\": \"exact\", \"expected\": \"202.50\", \"read\": \"money\", \"selector\": \"main a[href^=\\\"/us/en/products/high-speed-blender\\\"]:has(h3) span.font-semibold\"}]",
+  "inventory": [
+    [
+      "h1.text-4xl.font-bold.text-gray-900",
+      "Blenders",
+      "div.mb-4",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "a.group.block",
+      "/us/en/products/high-speed-blender",
+      "div.grid.grid-cols-2.gap-6",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "img.object-cover.transition-transform.duration-300",
+      "High Speed Blender 2.0L",
+      "div.relative.aspect-square.bg-gray-100",
+      "a.group.block"
+    ],
+    [
+      "h3.text-sm.font-medium.text-gray-900",
+      "High Speed Blender 2.0L",
+      "div.p-4",
+      "a.group.block"
+    ],
+    [
+      "span.text-lg.font-semibold.text-gray-900",
+      "$199.99",
+      "div.mt-2.flex.items-center",
+      "div.p-4"
+    ],
+    [
+      "a.group.block",
+      "/us/en/products/personal-blender",
+      "div.grid.grid-cols-2.gap-6",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "img.object-cover.transition-transform.duration-300",
+      "Personal Blender 600ml",
+      "div.relative.aspect-square.bg-gray-100",
+      "a.group.block"
+    ],
+    [
+      "h3.text-sm.font-medium.text-gray-900",
+      "Personal Blender 600ml",
+      "div.p-4",
+      "a.group.block"
+    ],
+    [
+      "span.text-lg.font-semibold.text-gray-900",
+      "$49.99",
+      "div.mt-2.flex.items-center",
+      "div.p-4"
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

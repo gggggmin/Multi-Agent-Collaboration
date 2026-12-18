@@ -1,0 +1,395 @@
+{
+  "job": {
+    "id": "account_9",
+    "seed": 414,
+    "requirements": [
+      {
+        "name": "编辑地址簿地址",
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+        "expected": "地址信息更新成功，列表显示修改后的内容",
+        "kind": "正向"
+      },
+      {
+        "name": "删除地址簿地址",
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+        "expected": "地址从列表中移除，系统不再展示该地址",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+        "expected": "地址信息更新成功，列表显示修改后的内容",
+        "requirement_refs": [
+          "编辑地址簿地址"
+        ]
+      }
+    ]
+  },
+  "initial_request": "fd3753e3-8d0a-4fbf-8030-ee5afbaf49ce",
+  "arms": {
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 872,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少“删除地址簿地址”需求的测试用例，未覆盖进入地址簿页面→点击删除地址→确认删除及地址从列表移除的预期。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "8978ef52-febd-4119-93cc-60d363336a71",
+            "70ae4fce-315e-4e90-a87f-9fa0fdd82037"
+          ],
+          "tokens": 872
+        },
+        {
+          "cases": [
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "删除地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 872,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少“删除地址簿地址”需求的测试用例，未覆盖进入地址簿页面→点击删除地址→确认删除及地址从列表移除的预期。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "8978ef52-febd-4119-93cc-60d363336a71",
+            "70ae4fce-315e-4e90-a87f-9fa0fdd82037"
+          ],
+          "tokens": 872
+        },
+        {
+          "cases": [
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "删除地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 872,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少“删除地址簿地址”需求的测试用例，未覆盖进入地址簿页面→点击删除地址→确认删除及地址从列表移除的预期。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "8978ef52-febd-4119-93cc-60d363336a71",
+            "70ae4fce-315e-4e90-a87f-9fa0fdd82037"
+          ],
+          "tokens": 872
+        },
+        {
+          "cases": [
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "删除地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 872,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少“删除地址簿地址”需求的测试用例，未覆盖进入地址簿页面→点击删除地址→确认删除及地址从列表移除的预期。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "8978ef52-febd-4119-93cc-60d363336a71",
+            "70ae4fce-315e-4e90-a87f-9fa0fdd82037"
+          ],
+          "tokens": 872
+        },
+        {
+          "cases": [
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "删除地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    }
+  }
+}

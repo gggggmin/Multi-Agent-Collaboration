@@ -133,11 +133,11 @@ def _regression_probability(strategy: str, context: Dict) -> float:
     return _clip(0.985 - 0.05 * complexity)
 
 
-def _expected_reward(success_p: float, regression_p: float, strategy: str) -> float:
+def _expected_reward(success_p: float, regression_p: float, strategy: str, cost_weight: float) -> float:
     success_and_safe = success_p * regression_p
     success_and_regression = success_p * (1.0 - regression_p)
     failed = 1.0 - success_p
-    cost_penalty = 0.3 * COSTS[strategy]
+    cost_penalty = cost_weight * COSTS[strategy]
     return (
         success_and_safe * (1.0 + 0.15 - cost_penalty)
         + success_and_regression * (1.0 - 0.5 - cost_penalty)
@@ -145,7 +145,9 @@ def _expected_reward(success_p: float, regression_p: float, strategy: str) -> fl
     )
 
 
-def build_fault_sequence(seed: int, trials: int, encoder: HealingContextEncoder) -> List[FaultEvent]:
+def build_fault_sequence(
+    seed: int, trials: int, encoder: HealingContextEncoder, cost_weight: float = 0.3
+) -> List[FaultEvent]:
     rng = random.Random(seed)
     events: List[FaultEvent] = []
     locator_types = ("css", "text", "role", "xpath")
@@ -181,7 +183,7 @@ def build_fault_sequence(seed: int, trials: int, encoder: HealingContextEncoder)
                 "regression_passed": regression_passed,
             }
             expected_rewards[strategy] = _expected_reward(
-                probabilities[strategy], regression_probabilities[strategy], strategy
+                probabilities[strategy], regression_probabilities[strategy], strategy, cost_weight
             )
         events.append(
             FaultEvent(
@@ -304,7 +306,7 @@ def _policy_factories(seed: int, dimension: int):
     }
 
 
-def evaluate_policy(policy: Policy, events: Iterable[FaultEvent]) -> Dict:
+def evaluate_policy(policy: Policy, events: Iterable[FaultEvent], cost_weight: float = 0.3) -> Dict:
     total_reward = 0.0
     expected_regret = 0.0
     successes = 0
@@ -323,6 +325,7 @@ def evaluate_policy(policy: Policy, events: Iterable[FaultEvent]) -> Dict:
             success=outcome["success"],
             regression_passed=outcome["regression_passed"],
             normalized_cost=COSTS[strategy],
+            cost_weight=cost_weight,
         )
         policy.update(event, strategy, reward, outcome["success"])
 
@@ -422,14 +425,17 @@ def _paired_comparisons(per_policy: Dict[str, List[Dict]], target: str) -> Dict:
     return comparisons
 
 
-def run(trials: int = 2000, seeds: int = 10) -> Dict:
+def run(
+    trials: int = 2000, seeds: int = 10, cost_weight: float = 0.3,
+    output_dir: Path = RESULTS_DIR,
+) -> Dict:
     encoder = HealingContextEncoder()
     per_policy: Dict[str, List[Dict]] = {}
 
     for seed in range(seeds):
-        events = build_fault_sequence(seed, trials, encoder)
+        events = build_fault_sequence(seed, trials, encoder, cost_weight)
         for name, factory in _policy_factories(seed, encoder.dimension).items():
-            per_policy.setdefault(name, []).append(evaluate_policy(factory(), events))
+            per_policy.setdefault(name, []).append(evaluate_policy(factory(), events, cost_weight))
 
     report = {
         "run_id": datetime.now().strftime("%Y%m%d_%H%M%S"),
@@ -441,6 +447,7 @@ def run(trials: int = 2000, seeds: int = 10) -> Dict:
         "settings": {
             "trials_per_seed": trials,
             "num_seeds": seeds,
+            "cost_weight": cost_weight,
             "fault_categories": list(CATEGORIES),
             "strategies": list(STRATEGIES),
             "paired_potential_outcomes": True,
@@ -454,9 +461,9 @@ def run(trials: int = 2000, seeds: int = 10) -> Dict:
         "per_seed": per_policy,
     }
 
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    timestamped = RESULTS_DIR / f"healing_strategy_benchmark_{report['run_id']}.json"
-    latest = RESULTS_DIR / "healing_strategy_benchmark_latest.json"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    timestamped = output_dir / f"healing_strategy_benchmark_{report['run_id']}.json"
+    latest = output_dir / "healing_strategy_benchmark_latest.json"
     payload = json.dumps(report, ensure_ascii=False, indent=2)
     timestamped.write_text(payload, encoding="utf-8")
     latest.write_text(payload, encoding="utf-8")
@@ -478,8 +485,12 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--trials", type=int, default=2000)
     parser.add_argument("--seeds", type=int, default=10)
+    parser.add_argument("--cost-weight", type=float, default=0.3)
+    parser.add_argument("--output-dir", type=Path, default=RESULTS_DIR)
     args = parser.parse_args()
-    run(trials=args.trials, seeds=args.seeds)
+    if args.trials < 1 or args.seeds < 1 or not math.isfinite(args.cost_weight) or args.cost_weight < 0:
+        parser.error("Use positive trial and seed counts and a finite, nonnegative cost weight")
+    run(args.trials, args.seeds, args.cost_weight, args.output_dir)
 
 
 if __name__ == "__main__":

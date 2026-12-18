@@ -1,0 +1,88 @@
+{
+  "patch": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Robot Vacuum\"]) p.font-semibold",
+      "read": "money",
+      "expected": "349.99",
+      "assert": "exact"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Robot Vacuum\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "expected": "1",
+      "assert": "exact"
+    }
+  ],
+  "fixture_hash": "c05b6cfc885cb8fd614a73241885003524e701e782334d35fd5d2eba107e5a1e",
+  "result": {
+    "id": "x12_page3",
+    "request_id": "field-binding-x12_page3",
+    "clean": true,
+    "bound": true,
+    "gate": true,
+    "independent": "supported",
+    "probes": {
+      "gate": [
+        {
+          "mode": "bad",
+          "field": 0,
+          "value": "$350.00",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "bad",
+          "field": 1,
+          "value": "2",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "gate",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "heldout": [
+        {
+          "mode": "bad",
+          "field": 0,
+          "value": "$349.96",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "bad",
+          "field": 1,
+          "value": "3",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "end",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "mode": "move",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "mode": "format",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    "browser": "145.0.7632.6"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 480,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "为一个商城测试用例生成需要修改的业务字段。根据指定需求和给定缺陷，只返回 JSON。输出类型为 expected 时只返回 {\"expected\":\"可核验的预期\"}。输出类型为 full 时返回 {\"pre\":\"前置\",\"step\":\"操作\",\"expected\":\"可核验的预期\"}。保持原有业务要求，不引入其他功能。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"购物车状态刷新后保持\", \"pre\": \"购物车中已有商品\", \"step\": \"刷新页面或跳转到其他页面后再次打开购物车\", \"expected\": \"购物车商品和数量仍然保持，除非用户主动清空或 session/token 失效\", \"kind\": \"正向\"}, \"current\": {\"pre\": \"购物车中已有商品\", \"step\": \"刷新页面或跳转到其他页面后再次打开购物车\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\", \"requirement_refs\": [\"购物车状态刷新后保持\"]}, \"output\": \"expected\"}"
+      }
+    ]
+  },
+  "request_id": "e372f87d-ebc3-4657-8260-3787778f3b6c",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":\"刷新页面或跳转到其他页面后再次打开购物车，购物车商品和数量仍然保持，除非用户主动清空或 session/token 失效\"}",
+  "result": {
+    "expected": "刷新页面或跳转到其他页面后再次打开购物车，购物车商品和数量仍然保持，除非用户主动清空或 session/token 失效"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 36,
+    "prompt_tokens": 241,
+    "total_tokens": 277,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 241
+  }
+}

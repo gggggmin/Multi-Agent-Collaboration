@@ -1,0 +1,57 @@
+{
+  "revision": {
+    "jobs": 25,
+    "shortest_rounds": {
+      "audit_rule": 25,
+      "defects_first": 25,
+      "bc_only": 25,
+      "safe_bc_ppo": 25
+    }
+  },
+  "cart": {
+    "flat": [
+      1,
+      {
+        "failure": 22,
+        "uncertain": 13,
+        "supported": 1
+      },
+      0
+    ],
+    "structured": [
+      1,
+      {
+        "failure": 13,
+        "uncertain": 13,
+        "invalid": 9,
+        "supported": 1
+      },
+      0
+    ],
+    "bound": [
+      36,
+      {
+        "supported": 36
+      },
+      0
+    ]
+  },
+  "history": {
+    "verified": 3180,
+    "changed": []
+  },
+  "usage": {
+    "cart": {
+      "responses": 36,
+      "tokens": 96725
+    },
+    "creator": {
+      "responses": 65,
+      "tokens": 16175
+    },
+    "verifier": {
+      "responses": 40,
+      "tokens": 10382
+    }
+  }
+}

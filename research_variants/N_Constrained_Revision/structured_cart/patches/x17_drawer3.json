@@ -1,0 +1,21 @@
+{
+  "id": "x17_drawer3",
+  "hash": "b3a1b5d89352181e42bb440f0e4cfbd0d05ce863b040a049729b86d102c9efbe",
+  "request_id": "deb1f022-d31a-4c6b-8af3-65871500d931",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:nth-of-type(3) span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "$349.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:nth-of-type(3) span.px-3.py-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 3006
+}

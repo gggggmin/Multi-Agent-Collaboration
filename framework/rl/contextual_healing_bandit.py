@@ -211,3 +211,39 @@ def cost_sensitive_healing_reward(
     reward -= cost_weight * max(0.0, float(normalized_cost))
     reward -= retry_weight * max(0, int(attempts) - 1)
     return float(reward)
+
+
+class HealingStrategySelector:
+    """Select among the repair actions implemented by the live agent."""
+
+    COSTS = {"rule_locator": 0.12, "rule_timeout": 0.15, "llm_rewrite": 0.90, "fallback": 0.05}
+
+    def __init__(self, allow_llm=False):
+        self.encoder = HealingContextEncoder()
+        self.strategies = tuple(s for s in self.COSTS if allow_llm or s != "llm_rewrite")
+        self.bandit = ContextualHealingBandit(self.strategies, self.encoder.dimension)
+
+    def context(self, diagnosis, code, attempt):
+        locator_type = diagnosis.get("locator_type")
+        if locator_type is None:
+            locator_type = "none"
+            evidence = str(diagnosis.get("traceback", ""))
+            for marker, kind in (("get_by_role", "role"), ("xpath=", "xpath"),
+                                 ("text=", "text"), ("locator(", "css")):
+                if marker in evidence:
+                    locator_type = kind
+                    break
+        return self.encoder.encode({
+            "error_category": diagnosis.get("category", "unknown"),
+            "locator_type": locator_type,
+            "attempt": attempt,
+            "script_complexity": min(len(code.splitlines()) / 100, 1),
+        })
+
+    def observe(self, strategy, vector, passed, attempts=1, *, regression_passed=None):
+        reward = cost_sensitive_healing_reward(
+            success=passed, regression_passed=passed if regression_passed is None else regression_passed,
+            normalized_cost=self.COSTS[strategy], attempts=attempts,
+        )
+        self.bandit.update(strategy, vector, reward)
+        return reward

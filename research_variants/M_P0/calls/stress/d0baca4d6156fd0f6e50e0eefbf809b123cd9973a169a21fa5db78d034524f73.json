@@ -1,0 +1,63 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair a test of one designated product in a three-product shopping cart. Only a flat list of visible elements is available [tag,first two classes,label or product link or text]. Other products can change positions or have the same quantity. Return JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"decimal USD string\"},{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"quantity string\"}]}. Use Playwright CSS only, optional zero-based index. Scope is main on page3 and [role=\"dialog\"] on drawer3. No Python or JS."
+      },
+      {
+        "role": "user",
+        "content": "{\"family\": \"drawer3\", \"target\": \"Semi-Automatic Espresso Machine\", \"slug\": \"semi-automatic-espresso-machine\", \"price\": \"549.99\", \"quantity\": \"1\", \"broken\": [{\"selector\": \"[role=\\\"dialog\\\"] li:nth-child(1) .amount\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"0.02\"}, {\"selector\": \"[role=\\\"dialog\\\"] li:nth-child(1) .count\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"5\"}], \"inventory\": [[\"button\", \"group/button.inline-flex\", \"Close cart\"], [\"a\", \"relative.w-24\", \"/us/en/products/pedestal-fan\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/pedestal-fan\"], [\"button\", \"group/button.inline-flex\", \"Remove Pedestal Fan 40cm\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$59.99\"], [\"a\", \"relative.w-24\", \"/us/en/products/food-processor-3l\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/food-processor-3l\"], [\"button\", \"group/button.inline-flex\", \"Remove Food Processor 3.0L\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$149.99\"], [\"a\", \"relative.w-24\", \"/us/en/products/semi-automatic-espresso-machine\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/semi-automatic-espresso-machine\"], [\"button\", \"group/button.inline-flex\", \"Remove Semi-Automatic Espresso Machine\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$549.99\"], [\"span\", \"\", \"$759.97\"]]}"
+      }
+    ]
+  },
+  "request_id": "d46a1818-02f7-4d8c-8e1d-29d4e9b58acc",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"[role=\\\"dialog\\\"] a[href=\\\"/us/en/products/semi-automatic-espresso-machine\\\"]:nth-of-type(2)\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Semi-Automatic Espresso Machine\"},{\"selector\":\"[role=\\\"dialog\\\"] a[href=\\\"/us/en/products/semi-automatic-espresso-machine\\\"]:nth-of-type(2) ~ span.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"$549.99\"},{\"selector\":\"[role=\\\"dialog\\\"] a[href=\\\"/us/en/products/semi-automatic-espresso-machine\\\"]:nth-of-type(2) ~ button[aria-label=\\\"Decrease quantity\\\"] + span.px-3.py-2\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"1\"}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "[role=\"dialog\"] a[href=\"/us/en/products/semi-automatic-espresso-machine\"]:nth-of-type(2)",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Semi-Automatic Espresso Machine"
+      },
+      {
+        "selector": "[role=\"dialog\"] a[href=\"/us/en/products/semi-automatic-espresso-machine\"]:nth-of-type(2) ~ span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "$549.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] a[href=\"/us/en/products/semi-automatic-espresso-machine\"]:nth-of-type(2) ~ button[aria-label=\"Decrease quantity\"] + span.px-3.py-2",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 188,
+    "prompt_tokens": 688,
+    "total_tokens": 876,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 688
+  }
+}

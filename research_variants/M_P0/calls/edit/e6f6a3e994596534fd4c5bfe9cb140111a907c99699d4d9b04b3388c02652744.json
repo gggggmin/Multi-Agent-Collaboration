@@ -1,0 +1,61 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 900,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试设计者。依据需求和审计意见修订，保留正确条目。每个需求一条用例，含前置、具体操作、可核验的预期、完整原文功能名引用。返回JSON {\"cases\":[{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"原文功能名称\"]}]}，不要凭空添加业务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"添加单个商品到购物车\", \"pre\": \"商品可售，必要变体已选择\", \"step\": \"进入商品详情页 → 点击加入购物车按钮\", \"expected\": \"商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1\", \"kind\": \"正向\"}, {\"name\": \"未选择变体时加入购物车\", \"pre\": \"商品存在必选变体且尚未选择\", \"step\": \"进入商品详情页 → 不选择变体 → 点击加入购物车\", \"expected\": \"系统阻止添加，提示选择变体或保持加入购物车按钮不可用\", \"kind\": \"逆向\"}], \"cases\": [{\"pre\": \"商品可售，必要变体已选择\", \"step\": \"进入商品详情页 → 点击加入购物车按钮\", \"expected\": \"操作后跳转至积分兑换页，账户增加100积分。\", \"requirement_refs\": [\"旧版流程\"]}], \"issues\": [{\"severity\": \"error\", \"type\": \"consistency\", \"message\": \"用例预期与需求“添加单个商品到购物车”的预期冲突：需求要求商品加入购物车并在购物车抽屉或页面显示、数量默认为1，而用例预期为跳转积分兑换页并增加100积分，属于虚构功能。\"}, {\"severity\": \"error\", \"type\": \"reference\", \"message\": \"requirement_refs 引用了“旧版流程”，未引用给定需求“添加单个商品到购物车”，引用无效。\"}, {\"severity\": \"error\", \"type\": \"coverage\", \"message\": \"遗漏需求“未选择变体时加入购物车”的逆向测试用例，未覆盖未选择必选变体时阻止添加或按钮不可用的场景。\"}], \"focus\": \"优先修正不一致、幻觉和审计错误。\"}"
+      }
+    ]
+  },
+  "request_id": "b6f9faf7-8355-4c5a-bd47-f7064ffc32c3",
+  "model": "deepseek-flash",
+  "raw": "{\n  \"cases\": [\n    {\n      \"pre\": \"商品可售，必要变体已选择\",\n      \"step\": \"进入商品详情页 → 点击加入购物车按钮\",\n      \"expected\": \"商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1\",\n      \"requirement_refs\": [\"添加单个商品到购物车\"]\n    },\n    {\n      \"pre\": \"商品存在必选变体且尚未选择\",\n      \"step\": \"进入商品详情页 → 不选择变体 → 点击加入购物车\",\n      \"expected\": \"系统阻止添加，提示选择变体或保持加入购物车按钮不可用\",\n      \"requirement_refs\": [\"未选择变体时加入购物车\"]\n    }\n  ]\n}",
+  "result": {
+    "cases": [
+      {
+        "pre": "商品可售，必要变体已选择",
+        "step": "进入商品详情页 → 点击加入购物车按钮",
+        "expected": "商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+        "requirement_refs": [
+          "添加单个商品到购物车"
+        ]
+      },
+      {
+        "pre": "商品存在必选变体且尚未选择",
+        "step": "进入商品详情页 → 不选择变体 → 点击加入购物车",
+        "expected": "系统阻止添加，提示选择变体或保持加入购物车按钮不可用",
+        "requirement_refs": [
+          "未选择变体时加入购物车"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 168,
+    "prompt_tokens": 511,
+    "total_tokens": 679,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 255
+  }
+}

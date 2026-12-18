@@ -1,0 +1,33 @@
+{
+  "id": "drawer-15",
+  "fixture_hash": "76ca84e229251b30ff26bf858f79380cf5b4a71dead740dc91286d53d1ea9343",
+  "patch": [
+    {
+      "selector": "a[href=\"/us/en/products/robot-vacuum\"].font-medium.text-gray-900.line-clamp-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Robot Vacuum"
+    },
+    {
+      "selector": "li.p-4:has(a[href=\"/us/en/products/robot-vacuum\"]) span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "349.99"
+    }
+  ],
+  "request_id": "92e97caa-7690-4180-8b45-e9ecb5b5f767",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 95,
+    "prompt_tokens": 620,
+    "total_tokens": 715,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 620
+  },
+  "response": "{\"checks\":[{\"selector\":\"a[href=\\\"/us/en/products/robot-vacuum\\\"].font-medium.text-gray-900.line-clamp-2\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Robot Vacuum\"},{\"selector\":\"li.p-4:has(a[href=\\\"/us/en/products/robot-vacuum\\\"]) span.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"349.99\"}]}"
+}

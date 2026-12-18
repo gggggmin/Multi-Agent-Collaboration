@@ -1,0 +1,45 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 310,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核测试用例。输入为业务需求与候选用例。判断该用例是否完整体现前置条件、操作、关键预期，是否引入需求没有的功能。允许忠实改述，原文给出多种可选表现时可以选择一种。输出 JSON {\"pass\":true,\"reason\":\"理由\"} 或 {\"pass\":false,\"reason\":\"理由\"}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"浏览商品目录\", \"pre\": \"Spree 已加载 sample data，存在可售商品\", \"step\": \"从首页进入商品列表或集合页面 → 浏览商品卡片\", \"expected\": \"页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图\", \"kind\": \"正向\"}, \"case\": {\"pre\": \"Spree 已加载 sample data，存在可售商品\", \"step\": \"从首页进入商品列表或集合页面 → 浏览商品卡片\", \"expected\": \"页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图\"}}"
+      }
+    ]
+  },
+  "request_id": "374c5536-6f23-45de-8347-505d367fa675",
+  "model": "deepseek-flash",
+  "raw": "{\"pass\":true,\"reason\":\"用例完整复述了需求的前置条件、操作步骤和关键预期，未引入需求之外的功能，属于忠实体现。\"}",
+  "result": {
+    "pass": true,
+    "reason": "用例完整复述了需求的前置条件、操作步骤和关键预期，未引入需求之外的功能，属于忠实体现。"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 34,
+    "prompt_tokens": 243,
+    "total_tokens": 277,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 243
+  }
+}

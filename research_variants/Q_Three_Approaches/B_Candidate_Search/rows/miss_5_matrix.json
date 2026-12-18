@@ -1,0 +1,111 @@
+[
+  {
+    "assertion": {
+      "field": "result_count",
+      "op": "eq",
+      "value": 0
+    },
+    "coverage": [
+      [
+        "miss_0",
+        "catalog_fallback"
+      ],
+      [
+        "miss_1",
+        "catalog_fallback"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "target_found",
+      "op": "eq",
+      "value": false
+    },
+    "coverage": []
+  },
+  {
+    "assertion": {
+      "field": "empty_message",
+      "op": "eq",
+      "value": true
+    },
+    "coverage": [
+      [
+        "miss_0",
+        "catalog_fallback"
+      ],
+      [
+        "miss_0",
+        "missing_empty_state"
+      ],
+      [
+        "miss_1",
+        "catalog_fallback"
+      ],
+      [
+        "miss_1",
+        "missing_empty_state"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "unrelated_count",
+      "op": "eq",
+      "value": 0
+    },
+    "coverage": [
+      [
+        "miss_0",
+        "catalog_fallback"
+      ],
+      [
+        "miss_1",
+        "catalog_fallback"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "result_count",
+      "op": "le",
+      "value": 0
+    },
+    "coverage": [
+      [
+        "miss_0",
+        "catalog_fallback"
+      ],
+      [
+        "miss_1",
+        "catalog_fallback"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "unrelated_count",
+      "op": "le",
+      "value": 0
+    },
+    "coverage": [
+      [
+        "miss_0",
+        "catalog_fallback"
+      ],
+      [
+        "miss_1",
+        "catalog_fallback"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "target_link",
+      "op": "eq",
+      "value": ""
+    },
+    "coverage": []
+  }
+]

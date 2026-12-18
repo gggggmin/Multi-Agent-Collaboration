@@ -1,0 +1,313 @@
+{
+  "job": {
+    "id": "handoff_6",
+    "family": "handoff",
+    "split": "holdout",
+    "category": "air-and-climate/humidifiers",
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ]
+    ],
+    "index": 6
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 2,
+          "price": 8999
+        },
+        {
+          "id": "Personal Blender 600ml",
+          "qty": 1,
+          "price": 4999
+        }
+      ],
+      "subtotal": 22997,
+      "total": 22997
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 2,
+          "amount": 17998
+        },
+        {
+          "id": "Personal Blender 600ml",
+          "qty": 1,
+          "amount": 4999
+        }
+      ],
+      "subtotal": 22997,
+      "total": 22997,
+      "discount": 0
+    },
+    "input": {}
+  },
+  "benign": {
+    "w-valid-checkout-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "price": 8999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "price": 4999
+          }
+        ],
+        "subtotal": 22997,
+        "total": 22997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "amount": 17998
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "amount": 4999
+          }
+        ],
+        "subtotal": 22997,
+        "total": 22997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-valid-checkout-reorder": {
+      "a": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "price": 8999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "price": 4999
+          }
+        ],
+        "subtotal": 22997,
+        "total": 22997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "amount": 4999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "amount": 17998
+          }
+        ],
+        "subtotal": 22997,
+        "total": 22997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-discount": {
+      "a": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "price": 8999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "price": 4999
+          }
+        ],
+        "subtotal": 22997,
+        "total": 22997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "amount": 17998
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "amount": 4999
+          }
+        ],
+        "subtotal": 22997,
+        "total": 22272,
+        "discount": -725
+      },
+      "input": {}
+    }
+  },
+  "faults": {
+    "w-checkout-overcharge": {
+      "a": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "price": 8999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "price": 4999
+          }
+        ],
+        "subtotal": 22997,
+        "total": 22997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "amount": 17998
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "amount": 4999
+          }
+        ],
+        "subtotal": 22997,
+        "total": 23722,
+        "discount": -725
+      },
+      "input": {}
+    },
+    "w-checkout-shuffle-amount": {
+      "a": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "price": 8999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "price": 4999
+          }
+        ],
+        "subtotal": 22997,
+        "total": 22997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "amount": 4999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "amount": 17998
+          }
+        ],
+        "subtotal": 22997,
+        "total": 22997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-quantity-transfer": {
+      "a": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "price": 8999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "price": 4999
+          }
+        ],
+        "subtotal": 22997,
+        "total": 22997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "amount": 17998
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "amount": 4999
+          }
+        ],
+        "subtotal": 22997,
+        "total": 22997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-detached-subtotal": {
+      "a": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "price": 8999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "price": 4999
+          }
+        ],
+        "subtotal": 22997,
+        "total": 22997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "amount": 17998
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "amount": 4999
+          }
+        ],
+        "subtotal": 22463,
+        "total": 22997,
+        "discount": 0
+      },
+      "input": {}
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

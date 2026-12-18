@@ -1,0 +1,78 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 1400,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "复核已有候选，补充当前缺少的有效关系，特别留意关系成立的业务条件。只返回额外候选 JSON。 给出的开发探针是完整零模型模板与首轮候选都放过的变动。先判断变化是否真违反契约，再提出能隔离问题且不误报良性变化的关系。你可以写前后跨字段、逐商品匹配的表达式。\n输入 a、b 为流程两个阶段，input.path 是测试的分类路由（若适用）。rows 为原始项，每条可有 id、name、price（单价）、qty、amount（行金额）。subtotal,total,discount 为整数美分，discount 为负数或0；paths 为可见导航路径。\n输出 JSON {\"checks\":[{\"left\":表达式,\"op\":\"eq\",\"right\":表达式}]}。\n表达式允许整数、布尔值、作用于 map 或 seq 的行字段 \"id\",\"name\",\"price\",\"qty\",\"amount\"。\n[\"field\",\"a或b或input\",\"subtotal或total或discount或paths或path\"] 读标量或路径列表。\n[\"seq\",\"a或b\",表达式] 保留原行顺序的列，例如 [\"seq\",\"b\",\"price\"]。\n[\"map\",\"a或b\",表达式] 将表达式作用于每行，返回按商品身份排序的 (id,value) 多重集，例如 [\"map\",\"a\",[\"mul\",\"qty\",\"price\"]]。\n[\"asc\",表达式] 和 [\"desc\",表达式] 判断列表是否单调，允许相等。\n[\"sum\",表达式]，[\"len\",表达式]，[\"mul\",表达式,表达式]，[\"add\",表达式,表达式]，[\"sub\",表达式,表达式]。\n比较 op 支持 eq,ne,lt,le,gt,ge,contains（左边为列表）。不允许执行脚本。只写在任意合法样本上成立的要求，禁止固定商品名、价格、顺序等非必要细节。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"购物车数量修改后进入结算预览，商品身份、件数和各商品金额应准确传递。购物车行有单价，结算行有行金额。没有税费和运费，结算可显示一项有效优惠。允许行重排和等价显示格式。\", \"workflow\": \"handoff\", \"scenario\": [\"Electric Kettle 1.7L\", \"4-Slice Toaster\"], \"development\": [{\"normal\": {\"a\": {\"rows\": [{\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 2, \"price\": 11999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 1, \"price\": 7999}], \"subtotal\": 31997, \"total\": 31997}, \"b\": {\"rows\": [{\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 2, \"amount\": 23998}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 1, \"amount\": 7999}], \"subtotal\": 31997, \"total\": 31997, \"discount\": 0}, \"input\": {}}, \"benign\": [{\"a\": {\"rows\": [{\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 2, \"price\": 11999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 1, \"price\": 7999}], \"subtotal\": 31997, \"total\": 31997}, \"b\": {\"rows\": [{\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 2, \"amount\": 23998}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 1, \"amount\": 7999}], \"subtotal\": 31997, \"total\": 31997, \"discount\": 0}, \"input\": {}}, {\"a\": {\"rows\": [{\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 2, \"price\": 11999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 1, \"price\": 7999}], \"subtotal\": 31997, \"total\": 31997}, \"b\": {\"rows\": [{\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 1, \"amount\": 7999}, {\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 2, \"amount\": 23998}], \"subtotal\": 31997, \"total\": 31997, \"discount\": 0}, \"input\": {}}, {\"a\": {\"rows\": [{\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 2, \"price\": 11999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 1, \"price\": 7999}], \"subtotal\": 31997, \"total\": 31997}, \"b\": {\"rows\": [{\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 2, \"amount\": 23998}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 1, \"amount\": 7999}], \"subtotal\": 31997, \"total\": 31272, \"discount\": -725}, \"input\": {}}]}, {\"normal\": {\"a\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"price\": 4999}, {\"id\": \"2-Slice Toaster\", \"qty\": 1, \"price\": 3999}], \"subtotal\": 13997, \"total\": 13997}, \"b\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"amount\": 9998}, {\"id\": \"2-Slice Toaster\", \"qty\": 1, \"amount\": 3999}], \"subtotal\": 13997, \"total\": 13997, \"discount\": 0}, \"input\": {}}, \"benign\": [{\"a\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"price\": 4999}, {\"id\": \"2-Slice Toaster\", \"qty\": 1, \"price\": 3999}], \"subtotal\": 13997, \"total\": 13997}, \"b\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"amount\": 9998}, {\"id\": \"2-Slice Toaster\", \"qty\": 1, \"amount\": 3999}], \"subtotal\": 13997, \"total\": 13997, \"discount\": 0}, \"input\": {}}, {\"a\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"price\": 4999}, {\"id\": \"2-Slice Toaster\", \"qty\": 1, \"price\": 3999}], \"subtotal\": 13997, \"total\": 13997}, \"b\": {\"rows\": [{\"id\": \"2-Slice Toaster\", \"qty\": 1, \"amount\": 3999}, {\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"amount\": 9998}], \"subtotal\": 13997, \"total\": 13997, \"discount\": 0}, \"input\": {}}, {\"a\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"price\": 4999}, {\"id\": \"2-Slice Toaster\", \"qty\": 1, \"price\": 3999}], \"subtotal\": 13997, \"total\": 13997}, \"b\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"amount\": 9998}, {\"id\": \"2-Slice Toaster\", \"qty\": 1, \"amount\": 3999}], \"subtotal\": 13997, \"total\": 13272, \"discount\": -725}, \"input\": {}}]}], \"previous\": [{\"left\": [\"map\", \"b\", \"id\"], \"op\": \"eq\", \"right\": [\"map\", \"a\", \"id\"]}, {\"left\": [\"map\", \"b\", \"qty\"], \"op\": \"eq\", \"right\": [\"map\", \"a\", \"qty\"]}, {\"left\": [\"map\", \"b\", \"amount\"], \"op\": \"eq\", \"right\": [\"map\", \"a\", [\"mul\", \"qty\", \"price\"]]}, {\"left\": [\"field\", \"b\", \"subtotal\"], \"op\": \"eq\", \"right\": [\"field\", \"a\", \"subtotal\"]}, {\"left\": [\"field\", \"b\", \"total\"], \"op\": \"eq\", \"right\": [\"add\", [\"field\", \"b\", \"subtotal\"], [\"field\", \"b\", \"discount\"]]}, {\"left\": [\"field\", \"b\", \"discount\"], \"op\": \"le\", \"right\": 0}, {\"left\": [\"field\", \"b\", \"subtotal\"], \"op\": \"eq\", \"right\": [\"sum\", [\"seq\", \"b\", \"amount\"]]}], \"uncovered\": [{\"case\": \"a.total\", \"development_example\": 0, \"changed\": {\"a\": {\"rows\": [{\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 2, \"price\": 11999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 1, \"price\": 7999}], \"subtotal\": 31997, \"total\": 32124}}}, {\"case\": \"a.order\", \"development_example\": 0, \"changed\": {\"a\": {\"rows\": [{\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 1, \"price\": 7999}, {\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 2, \"price\": 11999}], \"subtotal\": 31997, \"total\": 31997}}}]}"
+      }
+    ]
+  },
+  "request_id": "ea4b4244-5076-4c1c-94d1-4b22aeca90eb",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"left\":[\"field\",\"a\",\"total\"],\"op\":\"eq\",\"right\":[\"field\",\"a\",\"subtotal\"]},{\"left\":[\"field\",\"a\",\"subtotal\"],\"op\":\"eq\",\"right\":[\"sum\",[\"seq\",\"a\",[\"mul\",\"qty\",\"price\"]]]}]}",
+  "result": {
+    "checks": [
+      {
+        "left": [
+          "field",
+          "a",
+          "total"
+        ],
+        "op": "eq",
+        "right": [
+          "field",
+          "a",
+          "subtotal"
+        ]
+      },
+      {
+        "left": [
+          "field",
+          "a",
+          "subtotal"
+        ],
+        "op": "eq",
+        "right": [
+          "sum",
+          [
+            "seq",
+            "a",
+            [
+              "mul",
+              "qty",
+              "price"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 66,
+    "prompt_tokens": 2291,
+    "total_tokens": 2357,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2035
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "job": {
+    "id": "sort_1",
+    "family": "sort",
+    "split": "development",
+    "category": "kitchen/blenders",
+    "products": [
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ]
+    ],
+    "index": 1
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "personal-blender",
+          "name": "Personal Blender 600ml",
+          "price": 4999
+        },
+        {
+          "id": "high-speed-blender",
+          "name": "High Speed Blender 2.0L",
+          "price": 19999
+        }
+      ]
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "high-speed-blender",
+          "name": "High Speed Blender 2.0L",
+          "price": 19999
+        },
+        {
+          "id": "personal-blender",
+          "name": "Personal Blender 600ml",
+          "price": 4999
+        }
+      ]
+    },
+    "input": {
+      "path": "/us/en/c/kitchen/blenders"
+    }
+  },
+  "benign": {
+    "w-valid-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 4999
+          },
+          {
+            "id": "high-speed-blender",
+            "name": "High Speed Blender 2.0L",
+            "price": 19999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "high-speed-blender",
+            "name": "High Speed Blender 2.0L",
+            "price": 19999
+          },
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 4999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/blenders"
+      }
+    },
+    "w-valid-ties": {
+      "a": {
+        "rows": [
+          {
+            "id": "high-speed-blender",
+            "name": "High Speed Blender 2.0L",
+            "price": 4999
+          },
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 4999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 4999
+          },
+          {
+            "id": "high-speed-blender",
+            "name": "High Speed Blender 2.0L",
+            "price": 4999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/blenders"
+      }
+    },
+    "w-valid-reprice": {
+      "a": {
+        "rows": [
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 5499
+          },
+          {
+            "id": "high-speed-blender",
+            "name": "High Speed Blender 2.0L",
+            "price": 20499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "high-speed-blender",
+            "name": "High Speed Blender 2.0L",
+            "price": 20499
+          },
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 5499
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/blenders"
+      }
+    }
+  },
+  "faults": {
+    "w-sort-rotate": {
+      "a": {
+        "rows": [
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 4999
+          },
+          {
+            "id": "high-speed-blender",
+            "name": "High Speed Blender 2.0L",
+            "price": 19999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 4999
+          },
+          {
+            "id": "high-speed-blender",
+            "name": "High Speed Blender 2.0L",
+            "price": 19999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/blenders"
+      }
+    },
+    "w-sort-price-shift": {
+      "a": {
+        "rows": [
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 4999
+          },
+          {
+            "id": "high-speed-blender",
+            "name": "High Speed Blender 2.0L",
+            "price": 19999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "high-speed-blender",
+            "name": "High Speed Blender 2.0L",
+            "price": 20346
+          },
+          {
+            "id": "personal-blender",
+            "name": "Personal Blender 600ml",
+            "price": 5346
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/blenders"
+      }
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

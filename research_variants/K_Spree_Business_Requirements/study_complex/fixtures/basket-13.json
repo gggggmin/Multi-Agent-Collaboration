@@ -1,0 +1,115 @@
+{
+  "id": "basket-13",
+  "block": 12,
+  "family": "basket",
+  "route": "/cart",
+  "items": [
+    "cordless-stick-vacuum-18v",
+    "travel-hair-dryer"
+  ],
+  "product": {
+    "name": "Cordless Stick Vacuum 18V",
+    "slug": "cordless-stick-vacuum-18v",
+    "price": "249.99"
+  },
+  "row": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 18V\"])",
+  "gold": {
+    "name": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 18V\"]) h3",
+    "price": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 18V\"]) p.font-semibold"
+  },
+  "broken": [
+    {
+      "selector": "main h2.old-title",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Cordless Stick Vacuum 18V"
+    },
+    {
+      "selector": "main span.amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "252.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Cordless Stick Vacuum 18V\", \"read\": \"text\", \"selector\": \"main h2.old-title\"}, {\"assert\": \"exact\", \"expected\": \"252.50\", \"read\": \"money\", \"selector\": \"main span.amount\"}]",
+  "inventory": [
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Shopping Cart",
+      "div.container.mx-auto.px-4",
+      "main.flex-1"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Cordless Stick Vacuum 18V",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "p.mt-2.text-lg.font-semibold",
+      "$249.99",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Cordless Stick Vacuum 18V",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Compact Travel Hair Dryer",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "p.mt-2.text-lg.font-semibold",
+      "$34.99",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Compact Travel Hair Dryer",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Order Summary",
+      "div.bg-white.rounded-xl.border",
+      "div."
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

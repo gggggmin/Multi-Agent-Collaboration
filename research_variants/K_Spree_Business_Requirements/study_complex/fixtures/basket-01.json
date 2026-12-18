@@ -1,0 +1,115 @@
+{
+  "id": "basket-01",
+  "block": 0,
+  "family": "basket",
+  "route": "/cart",
+  "items": [
+    "automatic-espresso-machine",
+    "temperature-control-kettle"
+  ],
+  "product": {
+    "name": "Automatic Espresso Machine",
+    "slug": "automatic-espresso-machine",
+    "price": "879.99"
+  },
+  "row": "main div.p-6.flex:has(button[aria-label=\"Remove Automatic Espresso Machine\"])",
+  "gold": {
+    "name": "main div.p-6.flex:has(button[aria-label=\"Remove Automatic Espresso Machine\"]) h3",
+    "price": "main div.p-6.flex:has(button[aria-label=\"Remove Automatic Espresso Machine\"]) p.font-semibold"
+  },
+  "broken": [
+    {
+      "selector": "main h2.old-title",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Automatic Espresso Machine"
+    },
+    {
+      "selector": "main span.amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "882.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Automatic Espresso Machine\", \"read\": \"text\", \"selector\": \"main h2.old-title\"}, {\"assert\": \"exact\", \"expected\": \"882.50\", \"read\": \"money\", \"selector\": \"main span.amount\"}]",
+  "inventory": [
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Shopping Cart",
+      "div.container.mx-auto.px-4",
+      "main.flex-1"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Automatic Espresso Machine",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "p.mt-2.text-lg.font-semibold",
+      "$879.99",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Automatic Espresso Machine",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Temperature Control Kettle 1.7L",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "p.mt-2.text-lg.font-semibold",
+      "$79.99",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Temperature Control Kettle 1.7L",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Order Summary",
+      "div.bg-white.rounded-xl.border",
+      "div."
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

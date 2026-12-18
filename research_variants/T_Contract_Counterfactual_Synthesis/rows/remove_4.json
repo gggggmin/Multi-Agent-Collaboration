@@ -1,0 +1,825 @@
+{
+  "id": "remove_4",
+  "source": "Q",
+  "family": "remove",
+  "index": 4,
+  "task": "结账前买家从待购清单里去掉其中一种货品。",
+  "total_mutants": 4,
+  "gold_requirement": "删除购物车商品",
+  "lexical_top2": [
+    "查看订单详情",
+    "从购物车进入结算"
+  ],
+  "lexical_hit": false,
+  "rerank_top2": [
+    "删除购物车商品",
+    "从购物车进入结算"
+  ],
+  "rerank_hit": true,
+  "rank8_hit": true,
+  "arms": {
+    "single": {
+      "pool": [
+        {
+          "field": "target_present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "other_present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "other_qty",
+          "op": "eq",
+          "ref": "prior_other_qty"
+        },
+        {
+          "field": "total",
+          "op": "eq",
+          "ref": "remaining_other_total"
+        }
+      ],
+      "calls": [
+        {
+          "id": "07f3588b-746d-4e57-8d72-7d77afe11dfc",
+          "tokens": 527,
+          "stage": "single"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "target_present",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "other_present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "target_present",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "other_present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            },
+            {
+              "field": "total",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed",
+            "total_excludes_remaining_item"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "target_present",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "other_present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            },
+            {
+              "field": "total",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed",
+            "total_excludes_remaining_item"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "lexical_rag": {
+      "pool": [
+        {
+          "field": "target_present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "other_present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "other_qty",
+          "op": "eq",
+          "ref": "prior_other_qty"
+        },
+        {
+          "field": "total",
+          "op": "eq",
+          "ref": "remaining_other_total"
+        }
+      ],
+      "calls": [
+        {
+          "id": "11949e0c-e634-4481-9a75-d5ed7f80cb73",
+          "tokens": 662,
+          "stage": "lexical_rag"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "target_present",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "other_present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "target_present",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "other_present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            },
+            {
+              "field": "total",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed",
+            "total_excludes_remaining_item"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "target_present",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "other_present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            },
+            {
+              "field": "total",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed",
+            "total_excludes_remaining_item"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "rerank_c": {
+      "pool": [
+        {
+          "field": "target_present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "other_present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "other_qty",
+          "op": "eq",
+          "ref": "prior_other_qty"
+        },
+        {
+          "field": "total",
+          "op": "eq",
+          "ref": "remaining_other_total"
+        }
+      ],
+      "calls": [
+        {
+          "id": "bcc9c9cd-14b6-40c6-a5c7-3889591c0dbc",
+          "tokens": 677,
+          "stage": "rerank"
+        },
+        {
+          "id": "d9c337e6-41a2-4e72-9a6e-381e3c2ba796",
+          "tokens": 664,
+          "stage": "rerank_c"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "target_present",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "other_present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "target_present",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "other_present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            },
+            {
+              "field": "total",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed",
+            "total_excludes_remaining_item"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "target_present",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "other_present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            },
+            {
+              "field": "total",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed",
+            "total_excludes_remaining_item"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "generic_rev": {
+      "pool": [
+        {
+          "field": "target_present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "other_present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "other_qty",
+          "op": "eq",
+          "ref": "prior_other_qty"
+        },
+        {
+          "field": "total",
+          "op": "eq",
+          "ref": "remaining_other_total"
+        },
+        {
+          "field": "target_qty",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "subtotal",
+          "op": "eq",
+          "ref": "remaining_other_total"
+        },
+        {
+          "field": "total",
+          "op": "lt",
+          "ref": "unchanged_total"
+        }
+      ],
+      "calls": [
+        {
+          "id": "07f3588b-746d-4e57-8d72-7d77afe11dfc",
+          "tokens": 527,
+          "stage": "single"
+        },
+        {
+          "id": "9e9d8ec7-9e0f-42ae-90ae-dc13e07c0c4e",
+          "tokens": 491,
+          "stage": "generic_rev"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "target_present",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "other_present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "target_present",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "other_present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            },
+            {
+              "field": "total",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed",
+            "total_excludes_remaining_item"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "target_present",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "other_present",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            },
+            {
+              "field": "total",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            },
+            {
+              "field": "target_qty",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed",
+            "total_excludes_remaining_item"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "counterfactual_a": {
+      "pool": [
+        {
+          "field": "target_present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "other_present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "other_qty",
+          "op": "eq",
+          "ref": "prior_other_qty"
+        },
+        {
+          "field": "total",
+          "op": "eq",
+          "ref": "remaining_other_total"
+        },
+        {
+          "field": "target_qty",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "subtotal",
+          "op": "eq",
+          "ref": "remaining_other_total"
+        }
+      ],
+      "calls": [
+        {
+          "id": "07f3588b-746d-4e57-8d72-7d77afe11dfc",
+          "tokens": 527,
+          "stage": "single"
+        },
+        {
+          "id": "2009a9af-d535-46f1-ad60-8e8ca69ba4db",
+          "tokens": 697,
+          "stage": "counterfactual_a"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "total",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            },
+            {
+              "field": "subtotal",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed",
+            "total_excludes_remaining_item",
+            "subtotal_counts_deleted_item"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "total",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            },
+            {
+              "field": "subtotal",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            },
+            {
+              "field": "target_qty",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed",
+            "total_excludes_remaining_item",
+            "subtotal_counts_deleted_item"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "total",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            },
+            {
+              "field": "subtotal",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            },
+            {
+              "field": "target_qty",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_present",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed",
+            "total_excludes_remaining_item",
+            "subtotal_counts_deleted_item"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "cg_cos": {
+      "pool": [
+        {
+          "field": "target_present",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "other_present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "other_qty",
+          "op": "eq",
+          "ref": "prior_other_qty"
+        },
+        {
+          "field": "total",
+          "op": "eq",
+          "ref": "remaining_other_total"
+        },
+        {
+          "field": "target_qty",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "subtotal",
+          "op": "eq",
+          "ref": "remaining_other_total"
+        }
+      ],
+      "calls": [
+        {
+          "id": "bcc9c9cd-14b6-40c6-a5c7-3889591c0dbc",
+          "tokens": 677,
+          "stage": "rerank"
+        },
+        {
+          "id": "d9c337e6-41a2-4e72-9a6e-381e3c2ba796",
+          "tokens": 664,
+          "stage": "rerank_c"
+        },
+        {
+          "id": "34cc5226-4f00-4285-b2e6-479226eb5d70",
+          "tokens": 834,
+          "stage": "cg_cos"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "total",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            },
+            {
+              "field": "subtotal",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed",
+            "total_excludes_remaining_item",
+            "subtotal_counts_deleted_item"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "total",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            },
+            {
+              "field": "subtotal",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            },
+            {
+              "field": "target_qty",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed",
+            "total_excludes_remaining_item",
+            "subtotal_counts_deleted_item"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "total",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            },
+            {
+              "field": "subtotal",
+              "op": "eq",
+              "ref": "remaining_other_total"
+            },
+            {
+              "field": "other_qty",
+              "op": "eq",
+              "ref": "prior_other_qty"
+            },
+            {
+              "field": "target_qty",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_present",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "removed_wrong_item",
+            "all_items_removed",
+            "total_excludes_remaining_item",
+            "subtotal_counts_deleted_item"
+          ],
+          "total": 4
+        }
+      }
+    }
+  }
+}

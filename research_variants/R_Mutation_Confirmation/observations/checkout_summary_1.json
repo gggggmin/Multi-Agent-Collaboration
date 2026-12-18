@@ -1,0 +1,53 @@
+{
+  "after": {
+    "target_present": true,
+    "other_present": true,
+    "target_qty": 1,
+    "target_line_cents": 4999,
+    "subtotal_cents": 8998,
+    "total_cents": 8998
+  },
+  "oracle": {
+    "target_present": true,
+    "other_present": true,
+    "target_qty": 1,
+    "target_line_cents": 4999,
+    "subtotal_cents": 8998,
+    "total_cents": 8998
+  },
+  "refs": {
+    "target_unit_cents": 4999,
+    "expected_qty": 1,
+    "expected_subtotal": 8998
+  },
+  "source": {
+    "prices": [
+      4999,
+      3999
+    ]
+  },
+  "job": {
+    "id": "checkout_summary_1",
+    "family": "checkout_summary",
+    "index": 1,
+    "seed": 411,
+    "split": "development",
+    "band": [
+      71,
+      131
+    ],
+    "products": [
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-1"
+  },
+  "chromium": "145.0.7632.6",
+  "mismatches": {}
+}

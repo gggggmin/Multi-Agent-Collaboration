@@ -1,0 +1,33 @@
+{
+  "id": "drawer-12",
+  "fixture_hash": "4a18efdad3aac67c972d1ee6cb20127f8d61e9a3e9212669e6a554dbe2a096d2",
+  "patch": [
+    {
+      "selector": "a.font-medium.text-gray-900.line-clamp-2[href=\"/us/en/products/steam-iron\"]",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Steam Iron 2400W"
+    },
+    {
+      "selector": "li.p-4:has(a[href=\"/us/en/products/steam-iron\"]) span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "59.99"
+    }
+  ],
+  "request_id": "8a944f04-2396-4be3-8cc2-7808a087c014",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 99,
+    "prompt_tokens": 591,
+    "total_tokens": 690,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 591
+  },
+  "response": "{\"checks\":[{\"selector\":\"a.font-medium.text-gray-900.line-clamp-2[href=\\\"/us/en/products/steam-iron\\\"]\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Steam Iron 2400W\"},{\"selector\":\"li.p-4:has(a[href=\\\"/us/en/products/steam-iron\\\"]) span.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"59.99\"}]}"
+}

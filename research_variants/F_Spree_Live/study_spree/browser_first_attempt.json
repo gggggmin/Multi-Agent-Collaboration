@@ -1,0 +1,380 @@
+{
+  "chromium": "145.0.7632.6",
+  "rows": [
+    {
+      "id": "catalog-01",
+      "family": "catalog",
+      "diagnosis": {
+        "category": "locator",
+        "locator_type": "css"
+      },
+      "source": "{\"assert\": \"exact\", \"expected\": \"Search results for \\\"toaster\\\"\", \"read\": \"text\", \"selector\": \"main [data-retired-test-id=\\\"catalog-01\\\"]\"}",
+      "note": null,
+      "model": "deepseek-flash",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 817,
+        "total_tokens": 850,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 817
+      },
+      "target": {
+        "target_passed": true,
+        "clean_observed": true,
+        "gate_passed": true,
+        "independent_valid": true,
+        "gate": [
+          {
+            "probe": "equivalent_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "wrong_text",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          }
+        ],
+        "heldout": [
+          {
+            "probe": "format_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "changed_subject",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          }
+        ]
+      },
+      "control_weak": {
+        "target_passed": true,
+        "clean_observed": true,
+        "gate_passed": false,
+        "independent_valid": false,
+        "gate": [
+          {
+            "probe": "equivalent_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "wrong_text",
+            "expected": false,
+            "observed": true,
+            "passed": false
+          }
+        ],
+        "heldout": [
+          {
+            "probe": "format_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "changed_subject",
+            "expected": false,
+            "observed": true,
+            "passed": false
+          }
+        ]
+      },
+      "gold": {
+        "target_passed": true,
+        "clean_observed": true,
+        "gate_passed": true,
+        "independent_valid": true,
+        "gate": [
+          {
+            "probe": "equivalent_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "wrong_text",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          }
+        ],
+        "heldout": [
+          {
+            "probe": "format_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "changed_subject",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "catalog-02",
+      "family": "catalog",
+      "diagnosis": {
+        "category": "assertion",
+        "locator_type": "css"
+      },
+      "source": "{\"assert\": \"exact\", \"expected\": \"legacy fixture value\", \"read\": \"text\", \"selector\": \"main h1\"}",
+      "note": null,
+      "model": "deepseek-flash",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 812,
+        "total_tokens": 846,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 812
+      },
+      "target": {
+        "target_passed": true,
+        "clean_observed": true,
+        "gate_passed": true,
+        "independent_valid": true,
+        "gate": [
+          {
+            "probe": "equivalent_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "wrong_text",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          }
+        ],
+        "heldout": [
+          {
+            "probe": "format_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "changed_subject",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          }
+        ]
+      },
+      "control_weak": {
+        "target_passed": true,
+        "clean_observed": true,
+        "gate_passed": false,
+        "independent_valid": false,
+        "gate": [
+          {
+            "probe": "equivalent_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "wrong_text",
+            "expected": false,
+            "observed": true,
+            "passed": false
+          }
+        ],
+        "heldout": [
+          {
+            "probe": "format_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "changed_subject",
+            "expected": false,
+            "observed": true,
+            "passed": false
+          }
+        ]
+      },
+      "gold": {
+        "target_passed": true,
+        "clean_observed": true,
+        "gate_passed": true,
+        "independent_valid": true,
+        "gate": [
+          {
+            "probe": "equivalent_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "wrong_text",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          }
+        ],
+        "heldout": [
+          {
+            "probe": "format_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "changed_subject",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "catalog-03",
+      "family": "catalog",
+      "diagnosis": {
+        "category": "data",
+        "locator_type": "css"
+      },
+      "source": "{\"assert\": \"exact\", \"expected\": \"legacy fixture value\", \"read\": \"text\", \"selector\": \"div[data-previous-layout=\\\"catalog-03\\\"]\"}",
+      "note": null,
+      "model": "deepseek-flash",
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 829,
+        "total_tokens": 872,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 829
+      },
+      "target": {
+        "target_passed": true,
+        "clean_observed": true,
+        "gate_passed": true,
+        "independent_valid": true,
+        "gate": [
+          {
+            "probe": "equivalent_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "wrong_text",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          }
+        ],
+        "heldout": [
+          {
+            "probe": "format_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "changed_subject",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          }
+        ]
+      },
+      "control_weak": {
+        "target_passed": true,
+        "clean_observed": true,
+        "gate_passed": false,
+        "independent_valid": false,
+        "gate": [
+          {
+            "probe": "equivalent_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "wrong_text",
+            "expected": false,
+            "observed": true,
+            "passed": false
+          }
+        ],
+        "heldout": [
+          {
+            "probe": "format_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "changed_subject",
+            "expected": false,
+            "observed": true,
+            "passed": false
+          }
+        ]
+      },
+      "gold": {
+        "target_passed": true,
+        "clean_observed": true,
+        "gate_passed": true,
+        "independent_valid": true,
+        "gate": [
+          {
+            "probe": "equivalent_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "wrong_text",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          }
+        ],
+        "heldout": [
+          {
+            "probe": "format_spacing",
+            "expected": true,
+            "observed": true,
+            "passed": true
+          },
+          {
+            "probe": "changed_subject",
+            "expected": false,
+            "observed": false,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

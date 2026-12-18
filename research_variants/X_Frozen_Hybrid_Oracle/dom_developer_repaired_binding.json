@@ -1,0 +1,75 @@
+{
+  "model": {
+    "selectors": {
+      "email": "#email",
+      "first": "#ship-first_name",
+      "last": "#ship-last_name",
+      "street": "#ship-address1",
+      "apt": "#ship-address2",
+      "city": "#ship-city",
+      "zip": "#ship-postal_code",
+      "phone": "#ship-phone",
+      "country": "#ship-country",
+      "subtotal": "div:has(> span:text-is(\"Subtotal\")) > span:last-child",
+      "shipping": "div:has(> span:text-is(\"Shipping\")) > span:last-child",
+      "discount": "div:has(> span:text-is(\"Discount\")) > span:last-child",
+      "tax": "div:has(> span:text-is(\"Tax\")) > span:last-child",
+      "total": "div:has(> span:text-is(\"Total\")) > div > span:last-child"
+    },
+    "rates": {
+      "rows": "#checkout-section-shipping [role=\"radiogroup\"] > label",
+      "name": "div > span:last-child",
+      "price": ":scope > span:last-child",
+      "radio": "button[role=\"radio\"]"
+    }
+  },
+  "rule": {
+    "selectors": {
+      "email": "#checkout-section-address input[type=\"email\"]",
+      "first": "#checkout-section-address [id$=\"-first_name\"]",
+      "last": "#checkout-section-address [id$=\"-last_name\"]",
+      "street": "#checkout-section-address [id$=\"-address1\"]",
+      "apt": "#checkout-section-address [id$=\"-address2\"]",
+      "city": "#checkout-section-address [id$=\"-city\"]",
+      "zip": "#checkout-section-address [id$=\"-postal_code\"]",
+      "phone": "#checkout-section-address [id$=\"-phone\"]",
+      "country": "#checkout-section-address [id$=\"-country\"]",
+      "state": "#checkout-section-address [id$=\"-state\"]",
+      "subtotal": "div:has(> span:text-is(\"Subtotal\")) > span:last-child",
+      "shipping": "div:has(> span:text-is(\"Shipping\")) > span:last-child",
+      "discount": "div:has(> span:text-is(\"Discount\")) > span:last-child",
+      "tax": "div:has(> span:text-is(\"Tax\")) > span:last-child",
+      "total": "div:has(> span:text-is(\"Total\")) > div > span:last-child"
+    },
+    "rates": {
+      "rows": "#checkout-section-shipping label:has([role=\"radio\"])",
+      "name": ":scope > div > span:last-child",
+      "price": ":scope > span:last-child",
+      "radio": "[role=\"radio\"]"
+    }
+  },
+  "developer_errors": {
+    "rows": {
+      "observed": null,
+      "expected": [
+        {
+          "id": "UPS Ground (USD)",
+          "price": 500,
+          "selected": false
+        },
+        {
+          "id": "UPS Two Day (USD)",
+          "price": 1000,
+          "selected": true
+        },
+        {
+          "id": "UPS One Day (USD)",
+          "price": 1500,
+          "selected": false
+        }
+      ]
+    }
+  },
+  "id": "7eaa958e-bba5-45ea-a148-fc78636534af",
+  "tokens": 1435
+}

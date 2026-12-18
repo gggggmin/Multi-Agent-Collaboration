@@ -1,0 +1,27 @@
+{
+  "id": "x35_drawer3",
+  "hash": "c4823d67e8edda816cac14414e2da19e0c96b997e91e5304bd5d30d1aaa2f1ce",
+  "request_id": "273ca35f-f9a6-429e-b3c0-617683104df3",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] a[href=\"/us/en/products/personal-blender\"]",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Personal Blender 600ml"
+    },
+    {
+      "selector": "[role=\"dialog\"] a[href=\"/us/en/products/personal-blender\"] ~ span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "$49.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] a[href=\"/us/en/products/personal-blender\"] ~ span.px-3.py-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 794
+}

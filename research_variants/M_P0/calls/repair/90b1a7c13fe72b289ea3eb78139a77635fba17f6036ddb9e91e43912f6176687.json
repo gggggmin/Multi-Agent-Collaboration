@@ -1,0 +1,57 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair both Playwright checks for a local Spree demo storefront. Return only JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"...\"}]} with exactly two checks in required order. Use Playwright CSS including :has, :has-text or :text-is as needed. Optional zero-based index. Select exactly the intended field. Other products may move or have identical quantities or prices. Do not relax assertions. Money expected is decimal USD string without $, quantity is a text string, enabled is boolean. Scope is main except quantity uses [role=\"dialog\"]. Inventory rows: tag.classes, visible text or product href or aria-label, parent, grandparent. Do not return executable code."
+      },
+      {
+        "role": "user",
+        "content": "{\"route\": \"/products/electric-kettle-1-7l\", \"family\": \"purchase\", \"broken\": [{\"selector\": \"main h1\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"Electric Kettle 1.7L\"}, {\"selector\": \"main .retired-amount\", \"read\": \"enabled\", \"assert\": \"exact\", \"expected\": false}], \"inventory\": [[\"button.relative.aspect-square.bg-gray-100\", \"Open image zoom\", \"div.flex.flex-col.gap-4\", \"div.\"], [\"button.relative.w-20.h-20\", \"\", \"div.flex.gap-2.overflow-x-auto\", \"div.flex.flex-col.gap-4\"], [\"button.relative.w-20.h-20\", \"\", \"div.flex.gap-2.overflow-x-auto\", \"div.flex.flex-col.gap-4\"], [\"button.relative.w-20.h-20\", \"\", \"div.flex.gap-2.overflow-x-auto\", \"div.flex.flex-col.gap-4\"], [\"button.relative.w-20.h-20\", \"\", \"div.flex.gap-2.overflow-x-auto\", \"div.flex.flex-col.gap-4\"], [\"h1.text-3xl.font-bold.text-gray-900\", \"Electric Kettle 1.7L\", \"div.\", \"div.grid.grid-cols-1.gap-12\"], [\"button.w-10.h-10.rounded-lg\", \"\", \"div.flex.flex-wrap.gap-2\", \"div.\"], [\"button.w-10.h-10.rounded-lg\", \"\", \"div.flex.flex-wrap.gap-2\", \"div.\"], [\"button.w-10.h-10.rounded-lg\", \"\", \"div.flex.flex-wrap.gap-2\", \"div.\"], [\"button.inline-flex.shrink-0.items-center\", \"Decrease quantity\", \"div.flex.items-center.border\", \"div.flex.gap-4\"], [\"span.px-4.font-medium.text-center\", \"1\", \"div.flex.items-center.border\", \"div.flex.gap-4\"], [\"button.inline-flex.shrink-0.items-center\", \"Increase quantity\", \"div.flex.items-center.border\", \"div.flex.gap-4\"], [\"button.inline-flex.shrink-0.items-center\", \"Add to Cart\", \"div.flex.gap-4\", \"div.mt-8\"], [\"h2.text-lg.font-medium.text-gray-900\", \"Description\", \"div.mt-10.border-t.pt-8\", \"div.\"], [\"h2.text-lg.font-medium.text-gray-900\", \"Properties\", \"div.mt-8.border-t.pt-8\", \"div.\"], [\"dt.w-32.shrink-0.text-gray-500\", \"Warranty\", \"div.flex\", \"dl.space-y-3\"], [\"dd.text-gray-900.text-sm.min-w-0\", \"2 Years\", \"div.flex\", \"dl.space-y-3\"], [\"dt.w-32.shrink-0.text-gray-500\", \"Capacity\", \"div.flex\", \"dl.space-y-3\"], [\"dd.text-gray-900.text-sm.min-w-0\", \"1.7L\", \"div.flex\", \"dl.space-y-3\"], [\"dt.w-32.shrink-0.text-gray-500\", \"Voltage\", \"div.flex\", \"dl.space-y-3\"], [\"dd.text-gray-900.text-sm.min-w-0\", \"220-240V\", \"div.flex\", \"dl.space-y-3\"], [\"dt.w-32.shrink-0.text-gray-500\", \"Wattage\", \"div.flex\", \"dl.space-y-3\"], [\"dd.text-gray-900.text-sm.min-w-0\", \"2200W\", \"div.flex\", \"dl.space-y-3\"], [\"h2.text-lg.font-medium.text-gray-900\", \"Details\", \"div.mt-8.border-t.pt-8\", \"div.\"], [\"dt.w-32.text-gray-500.text-sm\", \"SKU\", \"div.flex\", \"dl.space-y-3\"], [\"dd.text-gray-900.text-sm\", \"ELECTRIC-KETTLE-1-7L-WHITE\", \"div.flex\", \"dl.space-y-3\"], [\"dt.w-32.text-gray-500.text-sm\", \"Options\", \"div.flex\", \"dl.space-y-3\"], [\"dd.text-gray-900.text-sm\", \"Color: White\", \"div.flex\", \"dl.space-y-3\"]], \"target\": \"Electric Kettle 1.7L\", \"target_slug\": \"electric-kettle-1-7l\", \"requirements\": [{\"field\": \"product title\", \"read\": \"text\", \"expected\": \"Electric Kettle 1.7L\"}, {\"field\": \"Add to Cart button\", \"read\": \"enabled\", \"expected\": true}]}"
+      }
+    ]
+  },
+  "request_id": "ca81fcaf-6c0f-4828-99de-893ccb4b289a",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"main h1:text-is(\\\"Electric Kettle 1.7L\\\")\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Electric Kettle 1.7L\"},{\"selector\":\"main button:has-text(\\\"Add to Cart\\\")\",\"read\":\"enabled\",\"assert\":\"exact\",\"expected\":true}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "main h1:text-is(\"Electric Kettle 1.7L\")",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Electric Kettle 1.7L"
+      },
+      {
+        "selector": "main button:has-text(\"Add to Cart\")",
+        "read": "enabled",
+        "assert": "exact",
+        "expected": true
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 75,
+    "prompt_tokens": 1275,
+    "total_tokens": 1350,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1275
+  }
+}

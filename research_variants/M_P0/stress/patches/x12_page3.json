@@ -1,0 +1,21 @@
+{
+  "id": "x12_page3",
+  "hash": "c05b6cfc885cb8fd614a73241885003524e701e782334d35fd5d2eba107e5a1e",
+  "request_id": "b4a1e9e9-8948-42ea-95c5-af88b6b1d01a",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main [data-sku=\"robot-vacuum\"] .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "349.99"
+    },
+    {
+      "selector": "main [data-sku=\"robot-vacuum\"] .quantity",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 634
+}

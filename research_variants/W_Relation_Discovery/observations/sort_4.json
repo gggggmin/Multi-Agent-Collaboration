@@ -1,0 +1,251 @@
+{
+  "job": {
+    "id": "sort_4",
+    "family": "sort",
+    "split": "holdout",
+    "category": "air-and-climate/fans",
+    "products": [
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ],
+    "index": 4
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "pedestal-fan",
+          "name": "Pedestal Fan 40cm",
+          "price": 5999
+        },
+        {
+          "id": "tower-fan",
+          "name": "Tower Fan 100cm",
+          "price": 8999
+        }
+      ]
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "tower-fan",
+          "name": "Tower Fan 100cm",
+          "price": 8999
+        },
+        {
+          "id": "pedestal-fan",
+          "name": "Pedestal Fan 40cm",
+          "price": 5999
+        }
+      ]
+    },
+    "input": {
+      "path": "/us/en/c/air-and-climate/fans"
+    }
+  },
+  "benign": {
+    "w-valid-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "pedestal-fan",
+            "name": "Pedestal Fan 40cm",
+            "price": 5999
+          },
+          {
+            "id": "tower-fan",
+            "name": "Tower Fan 100cm",
+            "price": 8999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "tower-fan",
+            "name": "Tower Fan 100cm",
+            "price": 8999
+          },
+          {
+            "id": "pedestal-fan",
+            "name": "Pedestal Fan 40cm",
+            "price": 5999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/fans"
+      }
+    },
+    "w-valid-ties": {
+      "a": {
+        "rows": [
+          {
+            "id": "tower-fan",
+            "name": "Tower Fan 100cm",
+            "price": 5999
+          },
+          {
+            "id": "pedestal-fan",
+            "name": "Pedestal Fan 40cm",
+            "price": 5999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "pedestal-fan",
+            "name": "Pedestal Fan 40cm",
+            "price": 5999
+          },
+          {
+            "id": "tower-fan",
+            "name": "Tower Fan 100cm",
+            "price": 5999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/fans"
+      }
+    },
+    "w-valid-reprice": {
+      "a": {
+        "rows": [
+          {
+            "id": "pedestal-fan",
+            "name": "Pedestal Fan 40cm",
+            "price": 6499
+          },
+          {
+            "id": "tower-fan",
+            "name": "Tower Fan 100cm",
+            "price": 9499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "tower-fan",
+            "name": "Tower Fan 100cm",
+            "price": 9499
+          },
+          {
+            "id": "pedestal-fan",
+            "name": "Pedestal Fan 40cm",
+            "price": 6499
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/fans"
+      }
+    }
+  },
+  "faults": {
+    "w-sort-exchange": {
+      "a": {
+        "rows": [
+          {
+            "id": "pedestal-fan",
+            "name": "Pedestal Fan 40cm",
+            "price": 5999
+          },
+          {
+            "id": "tower-fan",
+            "name": "Tower Fan 100cm",
+            "price": 8999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "pedestal-fan",
+            "name": "Pedestal Fan 40cm",
+            "price": 8999
+          },
+          {
+            "id": "tower-fan",
+            "name": "Tower Fan 100cm",
+            "price": 5999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/fans"
+      }
+    },
+    "w-sort-duplicate": {
+      "a": {
+        "rows": [
+          {
+            "id": "pedestal-fan",
+            "name": "Pedestal Fan 40cm",
+            "price": 5999
+          },
+          {
+            "id": "tower-fan",
+            "name": "Tower Fan 100cm",
+            "price": 8999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "tower-fan",
+            "name": "Tower Fan 100cm",
+            "price": 8999
+          },
+          {
+            "id": "tower-fan",
+            "name": "Tower Fan 100cm",
+            "price": 8999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/fans"
+      }
+    },
+    "w-sort-drop": {
+      "a": {
+        "rows": [
+          {
+            "id": "pedestal-fan",
+            "name": "Pedestal Fan 40cm",
+            "price": 5999
+          },
+          {
+            "id": "tower-fan",
+            "name": "Tower Fan 100cm",
+            "price": 8999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "tower-fan",
+            "name": "Tower Fan 100cm",
+            "price": 8999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/fans"
+      }
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

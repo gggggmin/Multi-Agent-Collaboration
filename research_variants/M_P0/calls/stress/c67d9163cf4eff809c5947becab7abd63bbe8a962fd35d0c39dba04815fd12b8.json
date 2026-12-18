@@ -1,0 +1,57 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair a test of one designated product in a three-product shopping cart. Only a flat list of visible elements is available [tag,first two classes,label or product link or text]. Other products can change positions or have the same quantity. Return JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"decimal USD string\"},{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"quantity string\"}]}. Use Playwright CSS only, optional zero-based index. Scope is main on page3 and [role=\"dialog\"] on drawer3. No Python or JS."
+      },
+      {
+        "role": "user",
+        "content": "{\"family\": \"page3\", \"target\": \"Food Processor 3.0L\", \"slug\": \"food-processor-3l\", \"price\": \"149.99\", \"quantity\": \"1\", \"broken\": [{\"selector\": \"[data-sku=\\\"temperature-control-kettle\\\"] .amount\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"0.02\"}, {\"selector\": \"[data-sku=\\\"robot-vacuum\\\"] .quantity\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"5\"}], \"inventory\": [[\"h3\", \"text-lg.font-medium\", \"Temperature Control Kettle 1.7L\"], [\"p\", \"mt-2.text-lg\", \"$79.99\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"button\", \"group/button.inline-flex\", \"Remove Temperature Control Kettle 1.7L\"], [\"h3\", \"text-lg.font-medium\", \"Robot Vacuum\"], [\"p\", \"mt-2.text-lg\", \"$349.99\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"button\", \"group/button.inline-flex\", \"Remove Robot Vacuum\"], [\"h3\", \"text-lg.font-medium\", \"Food Processor 3.0L\"], [\"p\", \"mt-2.text-lg\", \"$149.99\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"button\", \"group/button.inline-flex\", \"Remove Food Processor 3.0L\"]]}"
+      }
+    ]
+  },
+  "request_id": "c0622fb4-6739-4750-856c-cff9f9af4944",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"main [data-sku=\\\"food-processor-3l\\\"] .amount\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"149.99\"},{\"selector\":\"main [data-sku=\\\"food-processor-3l\\\"] .quantity\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"1\"}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "main [data-sku=\"food-processor-3l\"] .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "149.99"
+      },
+      {
+        "selector": "main [data-sku=\"food-processor-3l\"] .quantity",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 73,
+    "prompt_tokens": 580,
+    "total_tokens": 653,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 580
+  }
+}

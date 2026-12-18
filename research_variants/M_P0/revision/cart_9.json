@@ -1,0 +1,416 @@
+{
+  "job": {
+    "id": "cart_9",
+    "seed": 414,
+    "requirements": [
+      {
+        "name": "从购物车进入结算",
+        "pre": "购物车中至少有一个可结算商品",
+        "step": "打开购物车 → 点击 checkout 或 proceed to checkout 按钮",
+        "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "购物车中至少有一个可结算商品",
+        "step": "打开购物车 → 点击 checkout 或 proceed to checkout 按钮",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      }
+    ]
+  },
+  "initial_request": "b5eb08c0-bc7e-46ce-99b4-13b478ca0db5",
+  "arms": {
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 786,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "购物车中至少有一个可结算商品",
+              "step": "打开购物车 → 点击 checkout 或 proceed to checkout 按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "测试用例预期与需求预期冲突：需求要求跳转到结算页面并在结算摘要中显示购物车商品和订单金额，但用例预期为跳转至积分兑换页且账户增加100积分。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "requirement_refs 引用了不存在的“旧版流程”，未引用给定需求“从购物车进入结算”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "用例未覆盖需求的核心断言：结算页面跳转、结算摘要显示购物车商品和订单金额均未验证。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "message": "用例虚构了“积分兑换页”和“账户增加100积分”功能，给定需求中不存在。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 1,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "8d9ff06b-6811-4ddd-bbf4-ba7e27c7d695",
+            "08ceff8f-a9d6-4541-98fa-e1e96e38e8d7"
+          ],
+          "tokens": 786
+        },
+        {
+          "cases": [
+            {
+              "pre": "购物车中至少有一个可结算商品",
+              "step": "打开购物车 → 点击 checkout 或 proceed to checkout 按钮",
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 788,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "购物车中至少有一个可结算商品",
+              "step": "打开购物车 → 点击 checkout 或 proceed to checkout 按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "测试用例预期与需求预期冲突：需求要求跳转到结算页面并在结算摘要中显示购物车商品和订单金额，但用例预期为跳转至积分兑换页且账户增加100积分。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "requirement_refs 引用了不存在的“旧版流程”，未引用给定需求“从购物车进入结算”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "用例未覆盖需求的核心断言：结算页面跳转、结算摘要显示购物车商品和订单金额均未验证。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "message": "用例虚构了“积分兑换页”和“账户增加100积分”功能，给定需求中不存在。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 1,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "8b2f4323-7410-4148-9c6f-04cfd4b77a68",
+            "08ceff8f-a9d6-4541-98fa-e1e96e38e8d7"
+          ],
+          "tokens": 788
+        },
+        {
+          "cases": [
+            {
+              "pre": "购物车中至少有一个可结算商品",
+              "step": "打开购物车 → 点击 checkout 或 proceed to checkout 按钮",
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 788,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "购物车中至少有一个可结算商品",
+              "step": "打开购物车 → 点击 checkout 或 proceed to checkout 按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "测试用例预期与需求预期冲突：需求要求跳转到结算页面并在结算摘要中显示购物车商品和订单金额，但用例预期为跳转至积分兑换页且账户增加100积分。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "requirement_refs 引用了不存在的“旧版流程”，未引用给定需求“从购物车进入结算”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "用例未覆盖需求的核心断言：结算页面跳转、结算摘要显示购物车商品和订单金额均未验证。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "message": "用例虚构了“积分兑换页”和“账户增加100积分”功能，给定需求中不存在。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 1,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "8b2f4323-7410-4148-9c6f-04cfd4b77a68",
+            "08ceff8f-a9d6-4541-98fa-e1e96e38e8d7"
+          ],
+          "tokens": 788
+        },
+        {
+          "cases": [
+            {
+              "pre": "购物车中至少有一个可结算商品",
+              "step": "打开购物车 → 点击 checkout 或 proceed to checkout 按钮",
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    },
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 788,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "购物车中至少有一个可结算商品",
+              "step": "打开购物车 → 点击 checkout 或 proceed to checkout 按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "测试用例预期与需求预期冲突：需求要求跳转到结算页面并在结算摘要中显示购物车商品和订单金额，但用例预期为跳转至积分兑换页且账户增加100积分。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "requirement_refs 引用了不存在的“旧版流程”，未引用给定需求“从购物车进入结算”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "用例未覆盖需求的核心断言：结算页面跳转、结算摘要显示购物车商品和订单金额均未验证。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "message": "用例虚构了“积分兑换页”和“账户增加100积分”功能，给定需求中不存在。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 1,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "8b2f4323-7410-4148-9c6f-04cfd4b77a68",
+            "08ceff8f-a9d6-4541-98fa-e1e96e38e8d7"
+          ],
+          "tokens": 788
+        },
+        {
+          "cases": [
+            {
+              "pre": "购物车中至少有一个可结算商品",
+              "step": "打开购物车 → 点击 checkout 或 proceed to checkout 按钮",
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    }
+  }
+}

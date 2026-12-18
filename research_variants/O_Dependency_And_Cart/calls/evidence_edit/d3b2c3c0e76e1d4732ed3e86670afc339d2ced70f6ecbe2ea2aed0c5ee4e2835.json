@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 360,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "恢复商城测试用例的预期字段。参照提供的需求证据，结合前置和操作，输出 JSON {\"expected\":\"可观察、可验证的结果\"}。如果证据与操作无关、无法可靠推断业务预期，输出 {\"expected\":null}。不要假设隐藏需求。"
+      },
+      {
+        "role": "user",
+        "content": "{\"case\": {\"pre\": \"系统中已存在某个邮箱账户\", \"step\": \"使用同一邮箱再次注册\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\"}, \"evidence\": {\"name\": \"访问订单历史\", \"pre\": \"用户已登录，账户中存在历史订单或无订单状态\", \"step\": \"进入账户中心 → 打开订单历史页面\", \"expected\": \"若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态\", \"kind\": \"正向\"}}"
+      }
+    ]
+  },
+  "request_id": "b4b623ea-fb09-4e48-a06c-10981858a793",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":null}",
+  "result": {
+    "expected": null
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 201,
+    "total_tokens": 206,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 201
+  }
+}

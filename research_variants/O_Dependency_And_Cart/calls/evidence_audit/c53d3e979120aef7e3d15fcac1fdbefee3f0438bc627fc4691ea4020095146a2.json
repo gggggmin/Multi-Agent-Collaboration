@@ -1,0 +1,45 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 320,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "核对给定商城测试的预期是否准确覆盖规范写出的主要业务结果，并与当前操作相符。规范中的等价或选项可保留，禁止无依据的业务。输出 JSON {\"pass\":true,\"reason\":\"理由\"} 或 {\"pass\":false,\"reason\":\"理由\"}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"重复邮箱注册\", \"pre\": \"系统中已存在某个邮箱账户\", \"step\": \"使用同一邮箱再次注册\", \"expected\": \"系统阻止注册，提示邮箱已被使用或账户已存在\", \"kind\": \"逆向\"}, \"case\": {\"pre\": \"系统中已存在某个邮箱账户\", \"step\": \"使用同一邮箱再次注册\", \"expected\": \"系统阻止注册，提示邮箱已被使用或账户已存在\"}}"
+      }
+    ]
+  },
+  "request_id": "85a84b3a-f355-4d38-a3bb-209a5355de3e",
+  "model": "deepseek-flash",
+  "raw": "{\"pass\":true,\"reason\":\"测试用例的前置条件、操作步骤与预期结果均与规范完全一致，准确覆盖了重复邮箱注册被阻止并提示邮箱已被使用或账户已存在的主要业务结果，无额外无依据的业务假设。\"}",
+  "result": {
+    "pass": true,
+    "reason": "测试用例的前置条件、操作步骤与预期结果均与规范完全一致，准确覆盖了重复邮箱注册被阻止并提示邮箱已被使用或账户已存在的主要业务结果，无额外无依据的业务假设。"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 53,
+    "prompt_tokens": 182,
+    "total_tokens": 235,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 182
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "job": {
+    "id": "catalog_6",
+    "family": "catalog",
+    "i": 6,
+    "split": "holdout",
+    "floor": 47,
+    "term": "Vacuum",
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ]
+    ]
+  },
+  "control": {
+    "obs": {
+      "visible_count": 12,
+      "missing_prices": 0,
+      "duplicate_links": 0,
+      "reported_count": 33,
+      "filter_visible": true,
+      "minimum_price": 4999
+    },
+    "refs": {
+      "visible_count": 12,
+      "floor_cents": 4700
+    },
+    "changes": {
+      "card_count": 12,
+      "first_price": "$879.99"
+    }
+  },
+  "benign": {
+    "benign-catalog-subset": {
+      "obs": {
+        "visible_count": 9,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "reported_count": 9,
+        "filter_visible": true,
+        "minimum_price": 4999
+      },
+      "refs": {
+        "visible_count": 9,
+        "floor_cents": 4700
+      },
+      "changes": {
+        "card_count": 9,
+        "first_price": "$879.99"
+      }
+    },
+    "benign-catalog-reprice": {
+      "obs": {
+        "visible_count": 12,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "reported_count": 33,
+        "filter_visible": true,
+        "minimum_price": 4999
+      },
+      "refs": {
+        "visible_count": 12,
+        "floor_cents": 4700
+      },
+      "changes": {
+        "card_count": 12,
+        "first_price": "$883.56"
+      }
+    }
+  },
+  "faults": {
+    "catalog-bad-count": {
+      "obs": {
+        "visible_count": 12,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "reported_count": 0,
+        "filter_visible": true,
+        "minimum_price": 4999
+      },
+      "refs": {
+        "visible_count": 12,
+        "floor_cents": 4700
+      },
+      "changes": {
+        "card_count": 12,
+        "first_price": "$879.99"
+      }
+    },
+    "catalog-duplicate": {
+      "obs": {
+        "visible_count": 12,
+        "missing_prices": 0,
+        "duplicate_links": 1,
+        "reported_count": 33,
+        "filter_visible": true,
+        "minimum_price": 4999
+      },
+      "refs": {
+        "visible_count": 12,
+        "floor_cents": 4700
+      },
+      "changes": {
+        "card_count": 12,
+        "first_price": "$879.99"
+      }
+    },
+    "catalog-no-price": {
+      "obs": {
+        "visible_count": 12,
+        "missing_prices": 1,
+        "duplicate_links": 0,
+        "reported_count": 33,
+        "filter_visible": true,
+        "minimum_price": 4999
+      },
+      "refs": {
+        "visible_count": 12,
+        "floor_cents": 4700
+      },
+      "changes": {
+        "card_count": 12,
+        "first_price": "$879.99"
+      }
+    },
+    "catalog-joint-empty": {
+      "obs": {
+        "visible_count": 0,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "reported_count": 33,
+        "filter_visible": true,
+        "minimum_price": 0
+      },
+      "refs": {
+        "visible_count": 0,
+        "floor_cents": 4700
+      },
+      "changes": {
+        "card_count": 0,
+        "first_price": null
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

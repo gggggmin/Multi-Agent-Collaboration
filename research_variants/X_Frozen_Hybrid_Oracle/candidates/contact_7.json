@@ -1,0 +1,442 @@
+{
+  "job": {
+    "id": "contact_7",
+    "family": "contact",
+    "i": 7,
+    "split": "holdout",
+    "product": [
+      "high-speed-blender",
+      "High Speed Blender 2.0L"
+    ]
+  },
+  "initial": [
+    {
+      "left": [
+        "field",
+        "b",
+        "email"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "email"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "first"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "first"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "last"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "last"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "street"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "street"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "apt"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "apt"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "city"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "city"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "zip"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "zip"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "phone"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "phone"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "country"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "country"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_rate"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "selected_rate"
+      ]
+    }
+  ],
+  "generic": [
+    {
+      "left": [
+        "field",
+        "b",
+        "email"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "email"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "first"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "first"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "last"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "last"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "street"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "street"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "apt"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "apt"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "city"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "city"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "zip"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "zip"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "phone"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "phone"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "country"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "country"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_rate"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "selected_rate"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_cost"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "selected_cost"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_count"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "selected_count"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "subtotal"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "shipping"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "shipping"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "tax"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "tax"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "discount"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "discount"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "total"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "selected_rate"
+      ],
+      "op": "contains",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    }
+  ],
+  "cost": {
+    "initial": {
+      "id": "7d208a25-79a0-490a-aac0-41856aa95b76",
+      "tokens": 2722
+    },
+    "generic": {
+      "id": "d1290790-b5fb-4057-b0b0-56c5f1984d54",
+      "tokens": 3043
+    }
+  }
+}

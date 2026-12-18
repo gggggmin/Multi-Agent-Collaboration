@@ -1,0 +1,53 @@
+{
+  "before": {
+    "target_qty": 1,
+    "other_qty": 1,
+    "target_present": true,
+    "other_present": true,
+    "subtotal": 14998,
+    "total": 14998
+  },
+  "after": {
+    "target_qty": 0,
+    "other_qty": 1,
+    "target_present": false,
+    "other_present": true,
+    "subtotal": 5999,
+    "total": 5999
+  },
+  "oracle": {
+    "target_qty": 0,
+    "other_qty": 1,
+    "target_present": false,
+    "other_present": true,
+    "subtotal": 5999,
+    "total": 5999
+  },
+  "inputs": {
+    "target": "Drip Coffee Maker 1.5L",
+    "other": "Steam Iron 2400W",
+    "target_unit_cents": 8999,
+    "other_unit_cents": 5999,
+    "target_start_qty": 1,
+    "other_start_qty": 1
+  },
+  "job": {
+    "id": "remove_0",
+    "family": "remove",
+    "target": [
+      "drip-coffee-maker",
+      "Drip Coffee Maker 1.5L",
+      "Coffee"
+    ],
+    "other": [
+      "steam-iron",
+      "Steam Iron 2400W",
+      "Iron"
+    ],
+    "split": "development",
+    "index": 0
+  },
+  "chromium": "145.0.7632.6",
+  "url": "http://127.0.0.1:3001/us/en/cart",
+  "mismatches": {}
+}

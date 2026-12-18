@@ -110,6 +110,8 @@ class CaseAuditor(BaseAgent):
     def _mock_audit(self, cases: List[Dict],
                     requirement_chunks: List[Dict] = None) -> Dict:
         """降级审计：基于规则的一致性/完备性检查"""
+        if self.strict_llm:
+            raise ValueError("Auditor did not return a valid audit")
         issues = []
         requirement_chunks = requirement_chunks or []
         req_text = "\n".join(

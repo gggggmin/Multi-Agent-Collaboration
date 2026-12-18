@@ -1,0 +1,274 @@
+{
+  "runs": {
+    "random": [
+      {
+        "method": "random",
+        "seed": 3001,
+        "bugs": 2,
+        "bug_auc": 0.7733,
+        "states": 66,
+        "return_ratio_pct": 0.0,
+        "wall_sec": 18.16,
+        "bugs_found": {
+          "DOM_BUG_10_LOGIN_CLOBBER_QTY": 158,
+          "DOM_BUG_02_NEGATIVE_TOTAL": 212
+        }
+      },
+      {
+        "method": "random",
+        "seed": 3002,
+        "bugs": 1,
+        "bug_auc": 0.4133,
+        "states": 76,
+        "return_ratio_pct": 0.0,
+        "wall_sec": 17.56,
+        "bugs_found": {
+          "DOM_BUG_01_THRESHOLD_COUPON": 177
+        }
+      },
+      {
+        "method": "random",
+        "seed": 3003,
+        "bugs": 1,
+        "bug_auc": 0.8467,
+        "states": 73,
+        "return_ratio_pct": 0.0,
+        "wall_sec": 17.76,
+        "bugs_found": {
+          "DOM_BUG_10_LOGIN_CLOBBER_QTY": 47
+        }
+      },
+      {
+        "method": "random",
+        "seed": 3004,
+        "bugs": 2,
+        "bug_auc": 1.1133,
+        "states": 71,
+        "return_ratio_pct": 0.0,
+        "wall_sec": 18.16,
+        "bugs_found": {
+          "DOM_BUG_02_NEGATIVE_TOTAL": 71,
+          "DOM_BUG_12_BOOK_COUPON_RETAINED": 197
+        }
+      },
+      {
+        "method": "random",
+        "seed": 3005,
+        "bugs": 2,
+        "bug_auc": 1.6333,
+        "states": 71,
+        "return_ratio_pct": 0.0,
+        "wall_sec": 18.41,
+        "bugs_found": {
+          "DOM_BUG_04_VIP_AFTER_LOGOUT": 19,
+          "DOM_BUG_01_THRESHOLD_COUPON": 93
+        }
+      }
+    ],
+    "bfs_graph": [
+      {
+        "method": "bfs_graph",
+        "seed": 3001,
+        "bugs": 3,
+        "bug_auc": 0.94,
+        "states": 94,
+        "return_ratio_pct": 10.0,
+        "wall_sec": 18.79,
+        "bugs_found": {
+          "DOM_BUG_02_NEGATIVE_TOTAL": 170,
+          "DOM_BUG_01_THRESHOLD_COUPON": 174,
+          "DOM_BUG_10_LOGIN_CLOBBER_QTY": 277
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 3002,
+        "bugs": 3,
+        "bug_auc": 1.3833,
+        "states": 96,
+        "return_ratio_pct": 7.33,
+        "wall_sec": 18.61,
+        "bugs_found": {
+          "DOM_BUG_02_NEGATIVE_TOTAL": 94,
+          "DOM_BUG_10_LOGIN_CLOBBER_QTY": 136,
+          "DOM_BUG_04_VIP_AFTER_LOGOUT": 258
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 3003,
+        "bugs": 2,
+        "bug_auc": 0.7967,
+        "states": 91,
+        "return_ratio_pct": 11.67,
+        "wall_sec": 18.56,
+        "bugs_found": {
+          "DOM_BUG_10_LOGIN_CLOBBER_QTY": 93,
+          "DOM_BUG_04_VIP_AFTER_LOGOUT": 270
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 3004,
+        "bugs": 4,
+        "bug_auc": 1.9333,
+        "states": 96,
+        "return_ratio_pct": 9.0,
+        "wall_sec": 18.54,
+        "bugs_found": {
+          "DOM_BUG_02_NEGATIVE_TOTAL": 117,
+          "DOM_BUG_12_BOOK_COUPON_RETAINED": 140,
+          "DOM_BUG_04_VIP_AFTER_LOGOUT": 168,
+          "DOM_BUG_01_THRESHOLD_COUPON": 199
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 3005,
+        "bugs": 3,
+        "bug_auc": 2.5733,
+        "states": 92,
+        "return_ratio_pct": 8.67,
+        "wall_sec": 18.66,
+        "bugs_found": {
+          "DOM_BUG_10_LOGIN_CLOBBER_QTY": 20,
+          "DOM_BUG_01_THRESHOLD_COUPON": 53,
+          "DOM_BUG_02_NEGATIVE_TOTAL": 58
+        }
+      }
+    ],
+    "rb_go_explore_count": [
+      {
+        "method": "rb_go_explore_count",
+        "seed": 3001,
+        "bugs": 4,
+        "bug_auc": 1.6467,
+        "states": 88,
+        "return_ratio_pct": 20.0,
+        "wall_sec": 17.87,
+        "bugs_found": {
+          "DOM_BUG_01_THRESHOLD_COUPON": 97,
+          "DOM_BUG_02_NEGATIVE_TOTAL": 116,
+          "DOM_BUG_04_VIP_AFTER_LOGOUT": 237,
+          "DOM_BUG_10_LOGIN_CLOBBER_QTY": 260
+        }
+      },
+      {
+        "method": "rb_go_explore_count",
+        "seed": 3002,
+        "bugs": 0,
+        "bug_auc": 0.0,
+        "states": 72,
+        "return_ratio_pct": 28.0,
+        "wall_sec": 18.04,
+        "bugs_found": {}
+      },
+      {
+        "method": "rb_go_explore_count",
+        "seed": 3003,
+        "bugs": 1,
+        "bug_auc": 0.6033,
+        "states": 75,
+        "return_ratio_pct": 30.0,
+        "wall_sec": 18.21,
+        "bugs_found": {
+          "DOM_BUG_04_VIP_AFTER_LOGOUT": 120
+        }
+      },
+      {
+        "method": "rb_go_explore_count",
+        "seed": 3004,
+        "bugs": 3,
+        "bug_auc": 1.6433,
+        "states": 74,
+        "return_ratio_pct": 31.0,
+        "wall_sec": 17.94,
+        "bugs_found": {
+          "DOM_BUG_01_THRESHOLD_COUPON": 58,
+          "DOM_BUG_02_NEGATIVE_TOTAL": 59,
+          "DOM_BUG_08_EMPTY_ADDR_EXPRESS_500": 293
+        }
+      },
+      {
+        "method": "rb_go_explore_count",
+        "seed": 3005,
+        "bugs": 3,
+        "bug_auc": 0.93,
+        "states": 70,
+        "return_ratio_pct": 24.33,
+        "wall_sec": 18.24,
+        "bugs_found": {
+          "DOM_BUG_10_LOGIN_CLOBBER_QTY": 53,
+          "DOM_BUG_02_NEGATIVE_TOTAL": 284,
+          "DOM_BUG_12_BOOK_COUPON_RETAINED": 287
+        }
+      }
+    ],
+    "rb_go_explore_ctx_ucb": [
+      {
+        "method": "rb_go_explore_ctx_ucb",
+        "seed": 3001,
+        "bugs": 3,
+        "bug_auc": 1.34,
+        "states": 91,
+        "return_ratio_pct": 20.0,
+        "wall_sec": 18.71,
+        "bugs_found": {
+          "DOM_BUG_08_EMPTY_ADDR_EXPRESS_500": 112,
+          "DOM_BUG_10_LOGIN_CLOBBER_QTY": 167,
+          "DOM_BUG_05_EXPRESS_ZEROED": 222
+        }
+      },
+      {
+        "method": "rb_go_explore_ctx_ucb",
+        "seed": 3002,
+        "bugs": 3,
+        "bug_auc": 1.5267,
+        "states": 113,
+        "return_ratio_pct": 27.0,
+        "wall_sec": 19.32,
+        "bugs_found": {
+          "DOM_BUG_05_EXPRESS_ZEROED": 80,
+          "DOM_BUG_08_EMPTY_ADDR_EXPRESS_500": 94,
+          "DOM_BUG_07_REORDER_STOCK_BYPASS": 271
+        }
+      },
+      {
+        "method": "rb_go_explore_ctx_ucb",
+        "seed": 3003,
+        "bugs": 0,
+        "bug_auc": 0.0,
+        "states": 64,
+        "return_ratio_pct": 32.67,
+        "wall_sec": 17.73,
+        "bugs_found": {}
+      },
+      {
+        "method": "rb_go_explore_ctx_ucb",
+        "seed": 3004,
+        "bugs": 3,
+        "bug_auc": 0.2867,
+        "states": 72,
+        "return_ratio_pct": 20.67,
+        "wall_sec": 17.58,
+        "bugs_found": {
+          "DOM_BUG_05_EXPRESS_ZEROED": 240,
+          "DOM_BUG_08_EMPTY_ADDR_EXPRESS_500": 280,
+          "DOM_BUG_10_LOGIN_CLOBBER_QTY": 297
+        }
+      },
+      {
+        "method": "rb_go_explore_ctx_ucb",
+        "seed": 3005,
+        "bugs": 1,
+        "bug_auc": 0.7467,
+        "states": 65,
+        "return_ratio_pct": 22.67,
+        "wall_sec": 17.92,
+        "bugs_found": {
+          "DOM_BUG_10_LOGIN_CLOBBER_QTY": 77
+        }
+      }
+    ]
+  }
+}

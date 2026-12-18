@@ -1,0 +1,32 @@
+{
+  "regular": {
+    "expected_pct": {
+      "audit": 67.873,
+      "two_step": 67.873,
+      "success_oracle": 67.873
+    },
+    "oracle_minus_audit_pp": 0.0,
+    "oracle_better_than_audit": 0,
+    "best_available_zero": 32
+  },
+  "shift": {
+    "expected_pct": {
+      "audit": 18.301,
+      "two_step": 18.301,
+      "success_oracle": 18.301
+    },
+    "oracle_minus_audit_pp": 0.0,
+    "oracle_better_than_audit": 0,
+    "best_available_zero": 194
+  },
+  "short": {
+    "expected_pct": {
+      "audit": 17.889,
+      "two_step": 17.889,
+      "success_oracle": 17.889
+    },
+    "oracle_minus_audit_pp": 0.0,
+    "oracle_better_than_audit": 0,
+    "best_available_zero": 274
+  }
+}

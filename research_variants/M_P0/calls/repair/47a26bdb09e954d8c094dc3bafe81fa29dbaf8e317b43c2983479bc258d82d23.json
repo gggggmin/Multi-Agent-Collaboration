@@ -1,0 +1,57 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair both Playwright checks for a local Spree demo storefront. Return only JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"...\"}]} with exactly two checks in required order. Use Playwright CSS including :has, :has-text or :text-is as needed. Optional zero-based index. Select exactly the intended field. Other products may move or have identical quantities or prices. Do not relax assertions. Money expected is decimal USD string without $, quantity is a text string, enabled is boolean. Scope is main except quantity uses [role=\"dialog\"]. Inventory rows: tag.classes, visible text or product href or aria-label, parent, grandparent. Do not return executable code."
+      },
+      {
+        "role": "user",
+        "content": "{\"route\": \"/cart\", \"family\": \"summary\", \"broken\": [{\"selector\": \"main .retired-heading\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"154.98\"}, {\"selector\": \"main dt:text-is(\\\"Total\\\") + dd\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"154.98\"}], \"inventory\": [[\"h1.text-3xl.font-bold.text-gray-900\", \"Shopping Cart\", \"div.container.mx-auto.px-4\", \"main.flex-1\"], [\"h3.text-lg.font-medium.text-gray-900\", \"Drip Coffee Maker 1.5L\", \"div.flex-1.min-w-0\", \"div.p-6.flex.gap-6\"], [\"button.inline-flex.shrink-0.items-center\", \"Decrease quantity\", \"div.flex.items-center.border\", \"div.flex.flex-col.items-end\"], [\"span.px-3.py-2.text-sm\", \"1\", \"div.flex.items-center.border\", \"div.flex.flex-col.items-end\"], [\"button.inline-flex.shrink-0.items-center\", \"Increase quantity\", \"div.flex.items-center.border\", \"div.flex.flex-col.items-end\"], [\"button.inline-flex.shrink-0.items-center\", \"Remove Drip Coffee Maker 1.5L\", \"div.flex.flex-col.items-end\", \"div.p-6.flex.gap-6\"], [\"h3.text-lg.font-medium.text-gray-900\", \"4-Slice Toaster\", \"div.flex-1.min-w-0\", \"div.p-6.flex.gap-6\"], [\"button.inline-flex.shrink-0.items-center\", \"Decrease quantity\", \"div.flex.items-center.border\", \"div.flex.flex-col.items-end\"], [\"span.px-3.py-2.text-sm\", \"1\", \"div.flex.items-center.border\", \"div.flex.flex-col.items-end\"], [\"button.inline-flex.shrink-0.items-center\", \"Increase quantity\", \"div.flex.items-center.border\", \"div.flex.flex-col.items-end\"], [\"button.inline-flex.shrink-0.items-center\", \"Remove 4-Slice Toaster\", \"div.flex.flex-col.items-end\", \"div.p-6.flex.gap-6\"], [\"h2.text-lg.font-medium.text-gray-900\", \"Order Summary\", \"div.bg-white.rounded-xl.border\", \"div.\"], [\"dt.text-gray-500\", \"Subtotal\", \"div.flex.justify-between\", \"dl.mt-6.space-y-4\"], [\"dd.text-gray-900\", \"$154.98\", \"div.flex.justify-between\", \"dl.mt-6.space-y-4\"], [\"dt.text-lg.font-medium.text-gray-900\", \"Total\", \"div.border-t.pt-4.flex\", \"dl.mt-6.space-y-4\"], [\"dd.text-lg.font-bold.text-gray-900\", \"$154.98\", \"div.border-t.pt-4.flex\", \"dl.mt-6.space-y-4\"]], \"target\": \"Drip Coffee Maker 1.5L\", \"target_slug\": \"drip-coffee-maker\", \"requirements\": [{\"field\": \"order subtotal\", \"read\": \"money\", \"expected\": \"154.98\"}, {\"field\": \"order total\", \"read\": \"money\", \"expected\": \"154.98\"}]}"
+      }
+    ]
+  },
+  "request_id": "848bddb0-6bee-4e9c-88e4-8b6d8f729bd7",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"main dl.mt-6.space-y-4 div.flex.justify-between:has(dt:text-is(\\\"Subtotal\\\")) dd\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"154.98\"},{\"selector\":\"main dl.mt-6.space-y-4 div.border-t.pt-4.flex:has(dt:text-is(\\\"Total\\\")) dd\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"154.98\"}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "main dl.mt-6.space-y-4 div.flex.justify-between:has(dt:text-is(\"Subtotal\")) dd",
+        "read": "money",
+        "assert": "exact",
+        "expected": "154.98"
+      },
+      {
+        "selector": "main dl.mt-6.space-y-4 div.border-t.pt-4.flex:has(dt:text-is(\"Total\")) dd",
+        "read": "money",
+        "assert": "exact",
+        "expected": "154.98"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 947,
+    "total_tokens": 1054,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 947
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "name": "semantic_rerank",
+  "checks": [
+    {
+      "field": "target_present",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "other_present",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "target_qty",
+      "op": "eq",
+      "ref": "incremented_target_qty"
+    }
+  ],
+  "heldout": {
+    "id": "increase_3",
+    "clean": true,
+    "mutants": [
+      "wrong_item_increment",
+      "subtotal_uses_unit_price",
+      "total_uses_wrong_multiplier",
+      "lost_untouched_item"
+    ],
+    "detected": [
+      "wrong_item_increment",
+      "lost_untouched_item"
+    ]
+  },
+  "development": [
+    {
+      "id": "increase_0",
+      "clean": true,
+      "mutants": [
+        "stale_quantity",
+        "stale_subtotal",
+        "stale_total",
+        "other_row_changed"
+      ],
+      "detected": [
+        "stale_quantity"
+      ]
+    },
+    {
+      "id": "increase_1",
+      "clean": true,
+      "mutants": [
+        "stale_quantity",
+        "stale_subtotal",
+        "stale_total",
+        "other_row_changed"
+      ],
+      "detected": [
+        "stale_quantity"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "4f7196ec-659a-4854-80f4-6cf31c5fe245",
+      "model": "deepseek-flash",
+      "completion_tokens": 29,
+      "prompt_tokens": 627,
+      "total_tokens": 656,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 627
+    },
+    {
+      "id": "dac7dd0e-840b-4f6c-aa81-ad878144e4fd",
+      "model": "deepseek-flash",
+      "completion_tokens": 134,
+      "prompt_tokens": 531,
+      "total_tokens": 665,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 384
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 147
+    }
+  ],
+  "retrieved": [
+    "添加单个商品到购物车",
+    "购物车状态刷新后保持"
+  ],
+  "retrieved_gold": false,
+  "rank8": [
+    "选择配送方式",
+    "购物车状态刷新后保持",
+    "未登录访问账户页面",
+    "重复邮箱注册",
+    "未选择必需变体时尝试加入购物车",
+    "删除地址簿地址",
+    "添加单个商品到购物车",
+    "编辑地址簿地址"
+  ]
+}

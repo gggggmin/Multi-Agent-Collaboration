@@ -1,0 +1,814 @@
+{
+  "id": "clear_filter_7",
+  "source": "R",
+  "family": "clear_filter",
+  "index": 7,
+  "task": "买家关闭当前生效的价格筛选。",
+  "total_mutants": 4,
+  "gold_requirement": "清除筛选条件",
+  "lexical_top2": [
+    "价格区间筛选",
+    "清除筛选条件"
+  ],
+  "lexical_hit": true,
+  "rerank_top2": [
+    "清除筛选条件",
+    "价格区间筛选"
+  ],
+  "rerank_hit": true,
+  "rank8_hit": true,
+  "arms": {
+    "single": {
+      "pool": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "result_count",
+          "op": "eq",
+          "ref": "original_count"
+        },
+        {
+          "field": "missing_original",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "unexpected_items",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "7ac3edf4-cadb-4108-8d0c-a9e322b7d7ff",
+          "tokens": 375,
+          "stage": "single"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "result_count",
+              "op": "eq",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "silently_retains_filter",
+            "stale_marker_after_results_restore"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "result_count",
+              "op": "eq",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unexpected_items",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "silently_retains_filter",
+            "stale_marker_after_results_restore"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "result_count",
+              "op": "eq",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unexpected_items",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "silently_retains_filter",
+            "stale_marker_after_results_restore"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "lexical_rag": {
+      "pool": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "result_count",
+          "op": "ge",
+          "ref": "original_count"
+        },
+        {
+          "field": "missing_original",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "prices_changed",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "ab762a7e-616a-4ff5-a995-f1a1ef9f62c3",
+          "tokens": 504,
+          "stage": "lexical_rag"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "result_count",
+              "op": "ge",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "silently_retains_filter",
+            "stale_marker_after_results_restore"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "result_count",
+              "op": "ge",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "prices_changed",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "restored_products_wrong_price",
+            "silently_retains_filter",
+            "stale_marker_after_results_restore"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "result_count",
+              "op": "ge",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "prices_changed",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "restored_products_wrong_price",
+            "silently_retains_filter",
+            "stale_marker_after_results_restore"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "rerank_c": {
+      "pool": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "result_count",
+          "op": "ge",
+          "ref": "original_count"
+        },
+        {
+          "field": "missing_original",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "prices_changed",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "d0c8c27f-bc0c-44ae-b64b-be584ad6c295",
+          "tokens": 640,
+          "stage": "rerank"
+        },
+        {
+          "id": "0952116a-2682-4658-9c98-ca32c43e7504",
+          "tokens": 504,
+          "stage": "rerank_c"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "result_count",
+              "op": "ge",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "silently_retains_filter",
+            "stale_marker_after_results_restore"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "result_count",
+              "op": "ge",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "prices_changed",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "restored_products_wrong_price",
+            "silently_retains_filter",
+            "stale_marker_after_results_restore"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "result_count",
+              "op": "ge",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "prices_changed",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "restored_products_wrong_price",
+            "silently_retains_filter",
+            "stale_marker_after_results_restore"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "generic_rev": {
+      "pool": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "result_count",
+          "op": "eq",
+          "ref": "original_count"
+        },
+        {
+          "field": "missing_original",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "unexpected_items",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "prices_changed",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "7ac3edf4-cadb-4108-8d0c-a9e322b7d7ff",
+          "tokens": 375,
+          "stage": "single"
+        },
+        {
+          "id": "0f91ad48-b3de-4ba4-b07e-1af4edc7f9a3",
+          "tokens": 309,
+          "stage": "generic_rev"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "result_count",
+              "op": "eq",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "silently_retains_filter",
+            "stale_marker_after_results_restore"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "result_count",
+              "op": "eq",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unexpected_items",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "silently_retains_filter",
+            "stale_marker_after_results_restore"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "result_count",
+              "op": "eq",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unexpected_items",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "prices_changed",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "restored_products_wrong_price",
+            "silently_retains_filter",
+            "stale_marker_after_results_restore"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "counterfactual_a": {
+      "pool": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "result_count",
+          "op": "eq",
+          "ref": "original_count"
+        },
+        {
+          "field": "missing_original",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "unexpected_items",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "prices_changed",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "7ac3edf4-cadb-4108-8d0c-a9e322b7d7ff",
+          "tokens": 375,
+          "stage": "single"
+        },
+        {
+          "id": "5fa09fca-77c8-412a-a012-a9d1050b28ef",
+          "tokens": 483,
+          "stage": "counterfactual_a"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unexpected_items",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "silently_retains_filter"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unexpected_items",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "prices_changed",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "restored_products_wrong_price",
+            "silently_retains_filter"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unexpected_items",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "prices_changed",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "restored_products_wrong_price",
+            "silently_retains_filter",
+            "stale_marker_after_results_restore"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "cg_cos": {
+      "pool": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "result_count",
+          "op": "ge",
+          "ref": "original_count"
+        },
+        {
+          "field": "missing_original",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "prices_changed",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "unexpected_items",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "result_count",
+          "op": "eq",
+          "ref": "original_count"
+        }
+      ],
+      "calls": [
+        {
+          "id": "d0c8c27f-bc0c-44ae-b64b-be584ad6c295",
+          "tokens": 640,
+          "stage": "rerank"
+        },
+        {
+          "id": "0952116a-2682-4658-9c98-ca32c43e7504",
+          "tokens": 504,
+          "stage": "rerank_c"
+        },
+        {
+          "id": "f8916818-9156-4fda-a71f-73cbd32d6f23",
+          "tokens": 670,
+          "stage": "cg_cos"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "prices_changed",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "restored_products_wrong_price",
+            "silently_retains_filter"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "prices_changed",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unexpected_items",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "restored_products_wrong_price",
+            "silently_retains_filter"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "result_count",
+              "op": "eq",
+              "ref": "original_count"
+            },
+            {
+              "field": "missing_original",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "prices_changed",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "unexpected_items",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "price_chip",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "same_count_wrong_products",
+            "restored_products_wrong_price",
+            "silently_retains_filter",
+            "stale_marker_after_results_restore"
+          ],
+          "total": 4
+        }
+      }
+    }
+  }
+}

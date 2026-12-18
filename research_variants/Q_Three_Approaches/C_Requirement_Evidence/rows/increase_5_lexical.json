@@ -1,0 +1,98 @@
+{
+  "name": "lexical",
+  "checks": [
+    {
+      "field": "target_qty",
+      "op": "eq",
+      "ref": "incremented_target_qty"
+    },
+    {
+      "field": "other_qty",
+      "op": "eq",
+      "ref": "prior_other_qty"
+    },
+    {
+      "field": "total",
+      "op": "eq",
+      "ref": "increase_total"
+    }
+  ],
+  "heldout": {
+    "id": "increase_5",
+    "clean": true,
+    "mutants": [
+      "wrong_item_increment",
+      "subtotal_uses_unit_price",
+      "total_uses_wrong_multiplier",
+      "lost_untouched_item"
+    ],
+    "detected": [
+      "wrong_item_increment",
+      "total_uses_wrong_multiplier",
+      "lost_untouched_item"
+    ]
+  },
+  "development": [
+    {
+      "id": "increase_0",
+      "clean": true,
+      "mutants": [
+        "stale_quantity",
+        "stale_subtotal",
+        "stale_total",
+        "other_row_changed"
+      ],
+      "detected": [
+        "stale_quantity",
+        "stale_total",
+        "other_row_changed"
+      ]
+    },
+    {
+      "id": "increase_1",
+      "clean": true,
+      "mutants": [
+        "stale_quantity",
+        "stale_subtotal",
+        "stale_total",
+        "other_row_changed"
+      ],
+      "detected": [
+        "stale_quantity",
+        "stale_total",
+        "other_row_changed"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "7b117609-6469-420c-ab99-daeac441601e",
+      "model": "deepseek-flash",
+      "completion_tokens": 134,
+      "prompt_tokens": 510,
+      "total_tokens": 644,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 254
+    }
+  ],
+  "retrieved": [
+    "组合筛选无结果",
+    "应用有效优惠码"
+  ],
+  "retrieved_gold": false,
+  "rank8": [
+    "组合筛选无结果",
+    "应用有效优惠码",
+    "查看无库存或不可售商品",
+    "从购物车进入结算",
+    "关键词搜索商品",
+    "添加单个商品到购物车",
+    "增加购物车商品数量",
+    "空购物车进入结算"
+  ]
+}

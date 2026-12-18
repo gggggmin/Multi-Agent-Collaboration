@@ -1,0 +1,33 @@
+{
+  "id": "detail-06",
+  "fixture_hash": "08688b8bf4a43b53d913292eb1e6fec73cf94c4784112d28d2df0d5943f5b733",
+  "patch": [
+    {
+      "selector": "main h1",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Food Processor 3.0L"
+    },
+    {
+      "selector": "main span.text-3xl.font-bold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "149.99"
+    }
+  ],
+  "request_id": "2242ac87-bb44-4334-abf0-5244368f1529",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 58,
+    "prompt_tokens": 633,
+    "total_tokens": 691,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 633
+  },
+  "response": "{\"checks\":[{\"selector\":\"main h1\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Food Processor 3.0L\"},{\"selector\":\"main span.text-3xl.font-bold\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"149.99\"}]}"
+}

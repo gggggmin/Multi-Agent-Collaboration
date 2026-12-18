@@ -1,0 +1,115 @@
+{
+  "job": {
+    "id": "search_1",
+    "family": "search",
+    "i": 1,
+    "split": "development",
+    "floor": 71,
+    "term": "Toaster",
+    "products": [
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ]
+  },
+  "control": {
+    "obs": {
+      "visible_count": 2,
+      "missing_prices": 0,
+      "duplicate_links": 0,
+      "heading_mentions_query": true,
+      "irrelevant_titles": 0,
+      "first_link_ok": true,
+      "first_listed_price": 3999
+    },
+    "refs": {
+      "visible_count": 2,
+      "detail_price": 3999
+    },
+    "changes": {
+      "first_title_raw": "2-Slice Toaster"
+    }
+  },
+  "benign": {
+    "benign-search-subset": {
+      "obs": {
+        "visible_count": 1,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": true,
+        "first_listed_price": 3999
+      },
+      "refs": {
+        "visible_count": 1,
+        "detail_price": 3999
+      },
+      "changes": {
+        "first_title_raw": "2-Slice Toaster"
+      }
+    },
+    "benign-search-spaces": {
+      "obs": {
+        "visible_count": 2,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": true,
+        "first_listed_price": 3999
+      },
+      "refs": {
+        "visible_count": 2,
+        "detail_price": 3999
+      },
+      "changes": {
+        "first_title_raw": "2-Slice  Toaster"
+      }
+    }
+  },
+  "faults": {
+    "search-empty": {
+      "obs": {
+        "visible_count": 0,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": false,
+        "first_listed_price": 0
+      },
+      "refs": {
+        "visible_count": 0,
+        "detail_price": -1
+      },
+      "changes": {
+        "first_title_raw": null
+      }
+    },
+    "search-mismatch": {
+      "obs": {
+        "visible_count": 2,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 1,
+        "first_link_ok": false,
+        "first_listed_price": 3999
+      },
+      "refs": {
+        "visible_count": 2,
+        "detail_price": 3999
+      },
+      "changes": {
+        "first_title_raw": "Unrelated Demo Item"
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

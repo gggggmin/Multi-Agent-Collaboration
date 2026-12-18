@@ -1,0 +1,176 @@
+{
+  "id": "x01_drawer3",
+  "block": 0,
+  "family": "drawer3",
+  "level": 4,
+  "product": {
+    "name": "Automatic Espresso Machine",
+    "slug": "automatic-espresso-machine",
+    "price": "$879.99"
+  },
+  "items": [
+    "automatic-espresso-machine",
+    "handheld-garment-steamer",
+    "dual-basket-air-fryer"
+  ],
+  "route": "/products/dual-basket-air-fryer",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/automatic-espresso-machine\"]) div.text-sm.font-medium span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "879.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/automatic-espresso-machine\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/automatic-espresso-machine\"])",
+  "broken": [
+    {
+      "selector": "[role=\"dialog\"] li:nth-child(2) .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:nth-child(2) .count",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5"
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "button",
+      "group/button.inline-flex",
+      "Close cart"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/automatic-espresso-machine"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/automatic-espresso-machine"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Automatic Espresso Machine"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$879.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/handheld-garment-steamer"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/handheld-garment-steamer"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Handheld Garment Steamer"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$49.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/dual-basket-air-fryer"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/dual-basket-air-fryer"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Dual Basket Air Fryer 8L"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$249.99"
+    ],
+    [
+      "span",
+      "",
+      "$1,179.97"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

@@ -1,0 +1,639 @@
+{
+  "id": "x04_page3",
+  "block": 2,
+  "family": "page3",
+  "level": 4,
+  "product": {
+    "name": "Food Processor 3.0L",
+    "slug": "food-processor-3l",
+    "price": "$149.99"
+  },
+  "items": [
+    "air-purifier-tower",
+    "digital-air-fryer-4l",
+    "food-processor-3l"
+  ],
+  "route": "/cart",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"]) p.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "149.99"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"])",
+  "broken": [
+    {
+      "selector": "main .cart-line:nth-child(1) .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02"
+    },
+    {
+      "selector": "main .cart-line:nth-child(1) .count",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5"
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Air Purifier Tower"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$349.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Air Purifier Tower"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Digital Air Fryer 4.2L"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$119.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Digital Air Fryer 4.2L"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Food Processor 3.0L"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$149.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Food Processor 3.0L"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  },
+  "hierarchy": [
+    [
+      "h3",
+      "text-lg font-medium text-gray-900 truncate",
+      "Air Purifier Tower",
+      [
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "p",
+      "mt-2 text-lg font-semibold text-gray-900",
+      "$349.99",
+      [
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap cursor-pointer transition-all outline-none",
+      "Remove Air Purifier Tower",
+      [
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "h3",
+      "text-lg font-medium text-gray-900 truncate",
+      "Digital Air Fryer 4.2L",
+      [
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "p",
+      "mt-2 text-lg font-semibold text-gray-900",
+      "$119.99",
+      [
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap cursor-pointer transition-all outline-none",
+      "Remove Digital Air Fryer 4.2L",
+      [
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "h3",
+      "text-lg font-medium text-gray-900 truncate",
+      "Food Processor 3.0L",
+      [
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "p",
+      "mt-2 text-lg font-semibold text-gray-900",
+      "$149.99",
+      [
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap cursor-pointer transition-all outline-none",
+      "Remove Food Processor 3.0L",
+      [
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "before": {},
+  "after": {
+    "result_count": 0,
+    "target_found": false,
+    "target_link": "",
+    "target_price": false,
+    "empty_message": true,
+    "unrelated_count": 0
+  },
+  "oracle": {
+    "target_found": false,
+    "empty_message": true,
+    "unrelated_count": 0,
+    "result_count": 0
+  },
+  "inputs": {
+    "keyword": "codex-missing-item-7791",
+    "target": "High Speed Blender 2.0L",
+    "target_path": "/us/en/products/high-speed-blender",
+    "known_product_in_catalog": true
+  },
+  "job": {
+    "id": "miss_1",
+    "family": "miss",
+    "target": [
+      "high-speed-blender",
+      "High Speed Blender 2.0L",
+      "Blender"
+    ],
+    "other": [
+      "automatic-espresso-machine",
+      "Automatic Espresso Machine",
+      "Espresso"
+    ],
+    "split": "development",
+    "index": 1
+  },
+  "chromium": "145.0.7632.6",
+  "url": "http://127.0.0.1:3001/us/en/products?q=codex-missing-item-7791",
+  "mismatches": {}
+}

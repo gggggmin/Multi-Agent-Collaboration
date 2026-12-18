@@ -1,0 +1,21 @@
+{
+  "id": "m12_search",
+  "hash": "dc3e6b7e50e9afea56be9cf2c13eca601f59f7aafbb233947ca3e5016e1da57b",
+  "request_id": "3a580408-3b02-47eb-b186-8073aef19726",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Search results for \"Electric\""
+    },
+    {
+      "selector": "main a.group.block[href^=\"/us/en/products/electric-kettle-1-7l\"] h3.text-sm.font-medium.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Electric Kettle 1.7L"
+    }
+  ],
+  "tokens": 750
+}

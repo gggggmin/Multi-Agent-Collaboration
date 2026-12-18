@@ -140,12 +140,45 @@ def cmd_pipeline(args):
     print("  智能体实验流水线")
     print("=" * 50)
 
+    generation_controller = None
+    research = args.profile == "research"
+    target = args.target or ("spree" if research else "flask")
+    execute_tests = research if args.execute is None else args.execute
+    heal_failures = research if args.heal is None else args.heal
+    if args.heal and args.execute is False:
+        raise SystemExit("--heal requires browser execution. Enable --execute or use the research profile.")
+    model_path = args.safe_ppo_model
+    if research and not (args.audit_threshold or args.no_rl or model_path):
+        from config import ROOT_DIR
+
+        model_path = ROOT_DIR / "artifacts/experiments/ppo_20261120/generation_ppo_seed_0.zip"
+        if not model_path.is_file():
+            raise SystemExit("Research checkpoint is missing. Set --safe-ppo-model or --audit-threshold.")
+    if model_path or args.audit_threshold:
+        from framework.rl.generation_controller import GenerationController
+
+        generation_controller = GenerationController(model_path, first_safe_stop=research)
+    healing_selector = None
+    healing_policy = args.healing_policy or ("linucb" if research else "legacy")
+    if healing_policy == "linucb":
+        from config import LLM_API_KEY
+        from framework.rl.contextual_healing_bandit import HealingStrategySelector
+        from os import getenv
+
+        healing_selector = HealingStrategySelector(
+            allow_llm=not research and bool(LLM_API_KEY) and getenv("LLM_MOCK") != "1"
+        )
     pipeline = AgentPipeline(
         modules=args.module or None,
-        use_rl=not args.no_rl,
-        output_dir=args.output,
-        execute_tests=args.execute,
-        heal_failures=args.heal,
+        use_rl=not (args.no_rl or args.audit_threshold),
+        output_dir=args.output or ("artifacts/generated/output_spree" if target == "spree" else "artifacts/generated/output"),
+        execute_tests=execute_tests,
+        heal_failures=execute_tests and heal_failures,
+        generation_controller=generation_controller,
+        healing_selector=healing_selector,
+        regression_scripts=args.regression or (),
+        test_timeout=args.test_timeout if args.test_timeout is not None else (180 if research else 30),
+        target=target,
     )
     result = pipeline.run()
 
@@ -157,8 +190,14 @@ def cmd_pipeline(args):
     print("\n流水线完成")
     print(f"  用例数: {result.get('num_cases', 0)}")
     print(f"  覆盖率: {coverage.get('coverage_pct', 'N/A')}%")
+    code_generation = result["artifacts"]["code_generation"]
+    if code_generation is not None:
+        print(f"  浏览器用例绑定: {len(code_generation['mapped'])}/{result['num_cases']}")
     print(f"  幻觉率: {hallucination.get('hallucination_pct', 'N/A')}%")
-    print(f"  自愈成功率: {healing.get('success_rate_pct', 'N/A')}%")
+    if result["healing_status"]["strategy_attempts"]:
+        print(f"  自愈成功率: {healing.get('success_rate_pct', 'N/A')}%")
+    else:
+        print("  自愈成功率: 无有效分母（未尝试修复）")
     print(f"  结果文件: {result.get('result_path')}")
 
 def cmd_train_rl(args):
@@ -230,16 +269,24 @@ def main():
 
     # 智能体流水线
     p_pipeline = subparsers.add_parser("pipeline", help="运行完整智能体流水线")
+    p_pipeline.add_argument("--profile", choices=("legacy", "research"), default="research",
+                            help="默认 research，启用修订 PPO、浏览器执行和 LinUCB 本地自愈")
+    p_pipeline.add_argument("--target", choices=("spree", "flask"), help="研究模式默认 Spree，兼容模式默认 Flask")
     p_pipeline.add_argument("--module", "-m", action="append", help="模块名，可重复传入")
     p_pipeline.add_argument(
         "--output",
         "-o",
-        default="artifacts/generated/output",
-        help="输出目录",
+        help="输出目录，默认为所选系统的生成目录",
     )
-    p_pipeline.add_argument("--no-rl", action="store_true", help="禁用 RL-AGS")
-    p_pipeline.add_argument("--execute", action="store_true", help="执行生成的测试脚本")
-    p_pipeline.add_argument("--heal", action="store_true", help="对失败脚本启用自愈")
+    generation_group = p_pipeline.add_mutually_exclusive_group()
+    generation_group.add_argument("--no-rl", action="store_true", help="禁用 RL-AGS")
+    generation_group.add_argument("--safe-ppo-model", help="SafeGenerationEnv 训练的 PPO 模型路径")
+    generation_group.add_argument("--audit-threshold", action="store_true", help="使用与 PPO 同样的质量约束和阈值规则")
+    p_pipeline.add_argument("--execute", action=argparse.BooleanOptionalAction, help="执行生成的测试脚本")
+    p_pipeline.add_argument("--heal", action=argparse.BooleanOptionalAction, help="对失败脚本启用自愈")
+    p_pipeline.add_argument("--healing-policy", choices=("legacy", "linucb"))
+    p_pipeline.add_argument("--regression", action="append", help="候选修复复测之外的独立 pytest 脚本或节点")
+    p_pipeline.add_argument("--test-timeout", type=int, help="单个 pytest 子进程的超时秒数")
 
     # RL 训练
     p_rl = subparsers.add_parser("train-rl", help="训练 RL-AGS 模型")

@@ -1,0 +1,35 @@
+{
+  "id": "basket-08",
+  "fixture_hash": "8a8831244ede5323f74bc1d9291ff9d6f4af3078bd934359532dfdad9d8eed8b",
+  "patch": [
+    {
+      "selector": "h3.text-lg.font-medium.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Smart Humidifier 4.0L",
+      "index": 1
+    },
+    {
+      "selector": "p.mt-2.text-lg.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "129.99",
+      "index": 1
+    }
+  ],
+  "request_id": "626e4cf2-81f7-4682-a3d3-48eb3533df98",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 76,
+    "prompt_tokens": 774,
+    "total_tokens": 850,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 774
+  },
+  "response": "{\"checks\":[{\"selector\":\"h3.text-lg.font-medium.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Smart Humidifier 4.0L\",\"index\":1},{\"selector\":\"p.mt-2.text-lg.font-semibold\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"129.99\",\"index\":1}]}"
+}

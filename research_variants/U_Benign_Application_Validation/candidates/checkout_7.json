@@ -1,0 +1,160 @@
+{
+  "initial": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "generic": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "feedback": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "fe9af16e-66b6-4deb-9d5f-7c4403cdd5e6",
+      "tokens": 529
+    },
+    "generic": {
+      "id": "101818ff-6968-4225-96aa-c4a260c43ad7",
+      "tokens": 488
+    },
+    "feedback": {
+      "id": "48d693c5-9593-4cba-9095-45e15c3f042e",
+      "tokens": 684
+    }
+  },
+  "job": {
+    "id": "checkout_7",
+    "family": "checkout",
+    "i": 7,
+    "split": "holdout",
+    "floor": 123,
+    "term": "Steamer",
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ]
+    ]
+  }
+}

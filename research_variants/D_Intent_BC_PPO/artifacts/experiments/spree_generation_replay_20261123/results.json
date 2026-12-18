@@ -1,0 +1,433 @@
+{
+  "benchmark": "offline_decision_replay_from_recorded_spree_model_runs",
+  "limitations": [
+    "Actions replay on observed features. Future states and costs after a new action are unknown.",
+    "Rounds from the same trajectory are dependent. No new LLM calls are made."
+  ],
+  "checkpoints": [
+    "artifacts\\experiments\\ppo_20261120\\generation_ppo_seed_0.zip",
+    "artifacts\\experiments\\ppo_20261120\\generation_ppo_seed_1.zip",
+    "artifacts\\experiments\\ppo_20261120\\generation_ppo_seed_2.zip"
+  ],
+  "trajectory_count": 4,
+  "round_count": 24,
+  "gate_pass_rounds": 0,
+  "actions": {
+    "threshold_rule": {
+      "revise_consistency": 24
+    },
+    "defects_first_rule": {
+      "revise_consistency": 24
+    },
+    "generation_ppo_seed_0": {
+      "revise_consistency": 19,
+      "revise_boundary": 5
+    },
+    "generation_ppo_seed_1": {
+      "revise_consistency": 22,
+      "revise_boundary": 2
+    },
+    "generation_ppo_seed_2": {
+      "revise_consistency": 24
+    }
+  },
+  "difference_from_defects_first": {
+    "threshold_rule": 0,
+    "defects_first_rule": 0,
+    "generation_ppo_seed_0": 5,
+    "generation_ppo_seed_1": 2,
+    "generation_ppo_seed_2": 0
+  },
+  "trials": [
+    {
+      "source": "artifacts\\experiments\\live_generation_20261121\\spree_search_normalized.json",
+      "module": "search",
+      "recorded_policy": "safe_ppo_0",
+      "round_count": 6,
+      "first_action_differing_from_recorded": {
+        "threshold_rule": 4,
+        "defects_first_rule": 4,
+        "generation_ppo_seed_0": null,
+        "generation_ppo_seed_1": 4,
+        "generation_ppo_seed_2": 4
+      }
+    },
+    {
+      "source": "artifacts\\experiments\\live_generation_20261121\\spree_search_normalized.json",
+      "module": "search",
+      "recorded_policy": "audit_threshold_rule",
+      "round_count": 6,
+      "first_action_differing_from_recorded": {
+        "threshold_rule": null,
+        "defects_first_rule": null,
+        "generation_ppo_seed_0": 1,
+        "generation_ppo_seed_1": 1,
+        "generation_ppo_seed_2": null
+      }
+    },
+    {
+      "source": "artifacts\\experiments\\live_generation_20261121\\spree_cart_normalized.json",
+      "module": "cart",
+      "recorded_policy": "audit_threshold_rule",
+      "round_count": 6,
+      "first_action_differing_from_recorded": {
+        "threshold_rule": null,
+        "defects_first_rule": null,
+        "generation_ppo_seed_0": 1,
+        "generation_ppo_seed_1": 1,
+        "generation_ppo_seed_2": null
+      }
+    },
+    {
+      "source": "artifacts\\experiments\\live_generation_20261121\\spree_cart_normalized.json",
+      "module": "cart",
+      "recorded_policy": "safe_ppo_0",
+      "round_count": 6,
+      "first_action_differing_from_recorded": {
+        "threshold_rule": null,
+        "defects_first_rule": null,
+        "generation_ppo_seed_0": null,
+        "generation_ppo_seed_1": null,
+        "generation_ppo_seed_2": null
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "module": "search",
+      "recorded_policy": "safe_ppo_0",
+      "iteration": 1,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "search",
+      "recorded_policy": "safe_ppo_0",
+      "iteration": 2,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "search",
+      "recorded_policy": "safe_ppo_0",
+      "iteration": 3,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "search",
+      "recorded_policy": "safe_ppo_0",
+      "iteration": 4,
+      "gate_allows_accept": false,
+      "observed_action": "revise_boundary",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_boundary",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "search",
+      "recorded_policy": "safe_ppo_0",
+      "iteration": 5,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "search",
+      "recorded_policy": "safe_ppo_0",
+      "iteration": 6,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "search",
+      "recorded_policy": "audit_threshold_rule",
+      "iteration": 1,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_boundary",
+        "generation_ppo_seed_1": "revise_boundary",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "search",
+      "recorded_policy": "audit_threshold_rule",
+      "iteration": 2,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "search",
+      "recorded_policy": "audit_threshold_rule",
+      "iteration": 3,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "search",
+      "recorded_policy": "audit_threshold_rule",
+      "iteration": 4,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_boundary",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "search",
+      "recorded_policy": "audit_threshold_rule",
+      "iteration": 5,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "search",
+      "recorded_policy": "audit_threshold_rule",
+      "iteration": 6,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "cart",
+      "recorded_policy": "audit_threshold_rule",
+      "iteration": 1,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_boundary",
+        "generation_ppo_seed_1": "revise_boundary",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "cart",
+      "recorded_policy": "audit_threshold_rule",
+      "iteration": 2,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "cart",
+      "recorded_policy": "audit_threshold_rule",
+      "iteration": 3,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_boundary",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "cart",
+      "recorded_policy": "audit_threshold_rule",
+      "iteration": 4,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "cart",
+      "recorded_policy": "audit_threshold_rule",
+      "iteration": 5,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "cart",
+      "recorded_policy": "audit_threshold_rule",
+      "iteration": 6,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "cart",
+      "recorded_policy": "safe_ppo_0",
+      "iteration": 1,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "cart",
+      "recorded_policy": "safe_ppo_0",
+      "iteration": 2,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "cart",
+      "recorded_policy": "safe_ppo_0",
+      "iteration": 3,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "cart",
+      "recorded_policy": "safe_ppo_0",
+      "iteration": 4,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "cart",
+      "recorded_policy": "safe_ppo_0",
+      "iteration": 5,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    },
+    {
+      "module": "cart",
+      "recorded_policy": "safe_ppo_0",
+      "iteration": 6,
+      "gate_allows_accept": false,
+      "observed_action": "revise_consistency",
+      "replayed_actions": {
+        "threshold_rule": "revise_consistency",
+        "defects_first_rule": "revise_consistency",
+        "generation_ppo_seed_0": "revise_consistency",
+        "generation_ppo_seed_1": "revise_consistency",
+        "generation_ppo_seed_2": "revise_consistency"
+      }
+    }
+  ]
+}

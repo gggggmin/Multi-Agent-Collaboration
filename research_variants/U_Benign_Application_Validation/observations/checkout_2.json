@@ -1,0 +1,217 @@
+{
+  "job": {
+    "id": "checkout_2",
+    "family": "checkout",
+    "i": 2,
+    "split": "holdout",
+    "floor": 36,
+    "term": "Blender",
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ]
+  },
+  "control": {
+    "obs": {
+      "item_count": 2,
+      "item_quantity": 2,
+      "line_amount_error": 0,
+      "total_cents": 24498,
+      "subtotal_cents": 24498,
+      "currency": "USD"
+    },
+    "refs": {
+      "expected_items": 2,
+      "expected_quantity": 2,
+      "expected_total": 24498,
+      "sum_of_rendered_lines": 24498,
+      "expected_currency": "USD"
+    },
+    "changes": {
+      "raw_total": "$244.98",
+      "row_order": [
+        "Electric Kettle 1.7L",
+        "High Speed Blender 2.0L"
+      ]
+    }
+  },
+  "benign": {
+    "benign-summary-reorder": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 24498,
+        "subtotal_cents": 24498,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 24498,
+        "sum_of_rendered_lines": 24498,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$244.98",
+        "row_order": [
+          "High Speed Blender 2.0L",
+          "Electric Kettle 1.7L"
+        ]
+      }
+    },
+    "benign-summary-format": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 24498,
+        "subtotal_cents": 24498,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 24498,
+        "sum_of_rendered_lines": 24498,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "USD 244.98",
+        "row_order": [
+          "Electric Kettle 1.7L",
+          "High Speed Blender 2.0L"
+        ]
+      }
+    }
+  },
+  "faults": {
+    "summary-double-total": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 25621,
+        "subtotal_cents": 24498,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 24498,
+        "sum_of_rendered_lines": 24498,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$256.21",
+        "row_order": [
+          "Electric Kettle 1.7L",
+          "High Speed Blender 2.0L"
+        ]
+      }
+    },
+    "summary-crossed-amounts": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 31000,
+        "total_cents": 24498,
+        "subtotal_cents": 24498,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 24498,
+        "sum_of_rendered_lines": 24498,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$244.98",
+        "row_order": [
+          "Electric Kettle 1.7L",
+          "High Speed Blender 2.0L"
+        ]
+      }
+    },
+    "summary-subtotal-only": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 24498,
+        "subtotal_cents": 24819,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 24498,
+        "sum_of_rendered_lines": 24498,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$244.98",
+        "row_order": [
+          "Electric Kettle 1.7L",
+          "High Speed Blender 2.0L"
+        ]
+      }
+    },
+    "summary-wrong-currency": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 24498,
+        "subtotal_cents": 24498,
+        "currency": "EUR"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 24498,
+        "sum_of_rendered_lines": 24498,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$244.98",
+        "row_order": [
+          "Electric Kettle 1.7L",
+          "High Speed Blender 2.0L"
+        ]
+      }
+    },
+    "summary-joint-totals": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 25621,
+        "subtotal_cents": 25621,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 24498,
+        "sum_of_rendered_lines": 24498,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$256.21",
+        "row_order": [
+          "Electric Kettle 1.7L",
+          "High Speed Blender 2.0L"
+        ]
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

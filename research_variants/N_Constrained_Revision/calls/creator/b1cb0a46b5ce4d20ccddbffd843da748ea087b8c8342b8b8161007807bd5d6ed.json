@@ -1,0 +1,46 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 480,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "为一个商城测试用例生成需要修改的业务字段。根据指定需求和给定缺陷，只返回 JSON。输出类型为 expected 时只返回 {\"expected\":\"可核验的预期\"}。输出类型为 full 时返回 {\"pre\":\"前置\",\"step\":\"操作\",\"expected\":\"可核验的预期\"}。保持原有业务要求，不引入其他功能。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"删除购物车商品\", \"pre\": \"购物车中存在商品\", \"step\": \"打开购物车 → 点击删除或移除商品按钮\", \"expected\": \"该商品从购物车中移除，总价重新计算；若无其他商品，购物车显示空状态\", \"kind\": \"正向\"}, \"current\": null, \"output\": \"full\"}"
+      }
+    ]
+  },
+  "request_id": "f6bd4af4-ae05-45b4-95ff-e818a5c03d9f",
+  "model": "deepseek-flash",
+  "raw": "{\"pre\":\"购物车中存在商品\",\"step\":\"打开购物车 → 点击删除或移除商品按钮\",\"expected\":\"该商品从购物车中移除，总价重新计算；若无其他商品，购物车显示空状态\"}",
+  "result": {
+    "pre": "购物车中存在商品",
+    "step": "打开购物车 → 点击删除或移除商品按钮",
+    "expected": "该商品从购物车中移除，总价重新计算；若无其他商品，购物车显示空状态"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 47,
+    "prompt_tokens": 182,
+    "total_tokens": 229,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 182
+  }
+}

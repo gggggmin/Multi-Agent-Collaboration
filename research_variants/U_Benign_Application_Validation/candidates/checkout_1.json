@@ -1,0 +1,160 @@
+{
+  "initial": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "generic": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "feedback": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "46d198c4-98f9-4cf9-832d-acab9c094f10",
+      "tokens": 530
+    },
+    "generic": {
+      "id": "6caa5d58-6fdf-47d0-896c-bff53e6b23f8",
+      "tokens": 890
+    },
+    "feedback": {
+      "id": "ea93a604-8cb9-4eba-9082-be399bbba53b",
+      "tokens": 589
+    }
+  },
+  "job": {
+    "id": "checkout_1",
+    "family": "checkout",
+    "i": 1,
+    "split": "development",
+    "floor": 71,
+    "term": "Toaster",
+    "products": [
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "m03_search",
+  "hash": "911029a87a30b1e7f8250f82da4f0e9f822dedaf9a1dfb41e5df2e87b3aa541e",
+  "request_id": "7a783a07-23f2-4b87-b117-1ba6f5545946",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Search results for \"Purifier\""
+    },
+    {
+      "selector": "main a.group.block[href=\"/us/en/products/air-purifier-pro\"] h3.text-sm.font-medium.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Air Purifier Pro"
+    }
+  ],
+  "tokens": 856
+}

@@ -1,0 +1,94 @@
+{
+  "job": {
+    "id": "fresh_05",
+    "family": "drawer3",
+    "products": [
+      {
+        "name": "Air Purifier Compact",
+        "slug": "air-purifier-compact",
+        "price": "$149.99"
+      },
+      {
+        "name": "Food Processor 3.0L",
+        "slug": "food-processor-3l",
+        "price": "$149.99"
+      },
+      {
+        "name": "Personal Blender 600ml",
+        "slug": "personal-blender",
+        "price": "$49.99"
+      }
+    ],
+    "target": {
+      "name": "Personal Blender 600ml",
+      "slug": "personal-blender",
+      "price": "$49.99"
+    },
+    "twin": {
+      "name": "Food Processor 3.0L",
+      "slug": "food-processor-3l",
+      "price": "$149.99"
+    },
+    "quantity": "2",
+    "expected_price": "49.99"
+  },
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/personal-blender\"]) div.text-sm.font-medium span:is(.text-red-600,.text-gray-900)",
+      "read": "money",
+      "expected": "49.99",
+      "assert": "exact"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/personal-blender\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "expected": "2",
+      "assert": "exact"
+    }
+  ],
+  "probes": [
+    {
+      "mode": "clean",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "bad",
+      "field": 0,
+      "expected": false,
+      "strong": false,
+      "crossed_row": false
+    },
+    {
+      "mode": "bad",
+      "field": 1,
+      "expected": false,
+      "strong": false,
+      "crossed_row": true
+    },
+    {
+      "mode": "move",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "end",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "format",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    }
+  ],
+  "browser": "145.0.7632.6"
+}

@@ -1,0 +1,144 @@
+{
+  "id": "m08_quantity",
+  "family": "quantity",
+  "block": 8,
+  "level": 2,
+  "route": "/products/electric-kettle-1-7l",
+  "items": [
+    "pedestal-fan",
+    "electric-kettle-1-7l"
+  ],
+  "product": {
+    "name": "Pedestal Fan 40cm",
+    "slug": "pedestal-fan",
+    "price": "$59.99"
+  },
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/pedestal-fan\"])",
+  "fields": [
+    "target row title",
+    "target row quantity"
+  ],
+  "contract": "购物车侧栏指定商品的商品名和数量",
+  "gold": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/pedestal-fan\"]) a.font-medium",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Pedestal Fan 40cm"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/pedestal-fan\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "broken": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/pedestal-fan\"]) a.font-medium",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Pedestal Fan 40cm"
+    },
+    {
+      "selector": "main .retired-amount",
+      "read": "text",
+      "assert": "exact",
+      "expected": "legacy"
+    }
+  ],
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h2.text-base.font-medium.text-foreground",
+      "Cart\n(2 items)",
+      "div.p-4.flex.flex-row",
+      "div.fixed.z-50.bg-background"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Close cart",
+      "div.p-4.flex.flex-row",
+      "div.fixed.z-50.bg-background"
+    ],
+    [
+      "a.relative.w-24.h-24",
+      "/us/en/products/pedestal-fan",
+      "div.flex.gap-4",
+      "li.p-4"
+    ],
+    [
+      "a.font-medium.text-gray-900.line-clamp-2",
+      "/us/en/products/pedestal-fan",
+      "div.flex.justify-between.items-start",
+      "div.flex-1.min-w-0"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Pedestal Fan 40cm",
+      "div.flex.justify-between.items-start",
+      "div.flex-1.min-w-0"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "span.px-3.py-2.text-sm",
+      "1",
+      "div.flex.items-center.border",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "a.relative.w-24.h-24",
+      "/us/en/products/electric-kettle-1-7l",
+      "div.flex.gap-4",
+      "li.p-4"
+    ],
+    [
+      "a.font-medium.text-gray-900.line-clamp-2",
+      "/us/en/products/electric-kettle-1-7l",
+      "div.flex.justify-between.items-start",
+      "div.flex-1.min-w-0"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Electric Kettle 1.7L",
+      "div.flex.justify-between.items-start",
+      "div.flex-1.min-w-0"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "span.px-3.py-2.text-sm",
+      "1",
+      "div.flex.items-center.border",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.mt-3.flex.items-center"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

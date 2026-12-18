@@ -1,0 +1,169 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 1700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "归纳业务要求在多个阶段之间的关系。请按测试价值给出 4 到 9 个候选，每个候选只比较两个表达式。优先保证断言能在不同商品、单价与初始件数下复用。只返回 JSON。\n阶段 before（操作前）、mid（第一步后）、after（操作全部完成）、reload（刷新后）。\n每阶段原始字段 rows 为商品 id/qty/unit 数组（金额为整数美分），另有 subtotal、total。\n断言 JSON {\"checks\":[{\"left\":[\"表达式\", \"...\"],\"op\":\"eq\",\"right\":[\"表达式\",\"...\"]}]}。\n表达式可用整数，也可用数组：\n[\"rows\",阶段,范围] 按商品身份排序后的行元组 (id,qty,unit)。\n[\"ordered_rows\",阶段,范围] 按界面顺序的同样元组。\n[\"keys\",阶段,范围] 按身份排序的商品列表。\n[\"qty_sum\",阶段,范围] 数量之和；[\"value_sum\",阶段,范围] 单价乘数量后求和。\n[\"unit\",阶段,\"target\"] 单一目标商品单价，缺失返回不可比较。\n[\"subtotal\",阶段] 与 [\"total\",阶段] 读取页面字段。\n[\"delta\",阶段] 是由任务操作参数得到的目标商品数量累计变化，非页面读数。\n范围 \"all\"、\"target\"、\"other\" 分别为全部、操作对象、非操作对象。\n[\"add\",表达式,表达式]、[\"sub\",...,...]、[\"mul\",...,...] 可组合计算。\n比较 op 为 eq/ne/ge/gt/le/lt。不要输出 Python 或 JS。\n保持正确的行排序变化、金额等价格式。商品名、价格与起始数量会随输入变化。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"目标商品加一，确认中间状态，再减一。最终应恢复初始业务状态，刷新后保持。其他商品与单价不应改变，金额应反映每一步。无额外费用。\", \"operation\": \"undo\", \"target_product\": \"Drip Coffee Maker 1.5L\", \"development\": [{\"target\": \"Digital Air Fryer 4.2L\", \"actions\": [1, -1], \"clean\": {\"before\": {\"rows\": [{\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 1, \"unit\": 11999}, {\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 37995, \"total\": 37995}, \"mid\": {\"rows\": [{\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 2, \"unit\": 11999}, {\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 49994, \"total\": 49994}, \"after\": {\"rows\": [{\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 1, \"unit\": 11999}, {\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 37995, \"total\": 37995}, \"reload\": {\"rows\": [{\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 1, \"unit\": 11999}, {\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 37995, \"total\": 37995}}, \"benign_reload\": [{\"rows\": [{\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}, {\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 1, \"unit\": 11999}], \"subtotal\": 37995, \"total\": 37995}, {\"rows\": [{\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 1, \"unit\": 11999}, {\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 37995, \"total\": 37995}]}, {\"target\": \"Personal Blender 600ml\", \"actions\": [1, -1], \"clean\": {\"before\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 26994, \"total\": 26994}, \"mid\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 3, \"unit\": 4999}, {\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 31993, \"total\": 31993}, \"after\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 26994, \"total\": 26994}, \"reload\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 26994, \"total\": 26994}}, \"benign_reload\": [{\"rows\": [{\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}, {\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}], \"subtotal\": 26994, \"total\": 26994}, {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 26994, \"total\": 26994}]}]}"
+      }
+    ]
+  },
+  "request_id": "d780d6a5-61f9-4246-b5c6-a57d1c5cddb8",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"left\":[\"qty_sum\",\"mid\",\"target\"],\"op\":\"eq\",\"right\":[\"add\",[\"qty_sum\",\"before\",\"target\"],1]},{\"left\":[\"value_sum\",\"mid\",\"all\"],\"op\":\"eq\",\"right\":[\"add\",[\"value_sum\",\"before\",\"all\"],[\"unit\",\"before\",\"target\"]]},{\"left\":[\"subtotal\",\"mid\"],\"op\":\"eq\",\"right\":[\"value_sum\",\"mid\",\"all\"]},{\"left\":[\"total\",\"mid\"],\"op\":\"eq\",\"right\":[\"subtotal\",\"mid\"]},{\"left\":[\"rows\",\"mid\",\"other\"],\"op\":\"eq\",\"right\":[\"rows\",\"before\",\"other\"]},{\"left\":[\"qty_sum\",\"after\",\"target\"],\"op\":\"eq\",\"right\":[\"qty_sum\",\"before\",\"target\"]},{\"left\":[\"value_sum\",\"after\",\"all\"],\"op\":\"eq\",\"right\":[\"value_sum\",\"before\",\"all\"]},{\"left\":[\"rows\",\"reload\",\"all\"],\"op\":\"eq\",\"right\":[\"rows\",\"before\",\"all\"]},{\"left\":[\"total\",\"reload\"],\"op\":\"eq\",\"right\":[\"total\",\"before\"]}]}",
+  "result": {
+    "checks": [
+      {
+        "left": [
+          "qty_sum",
+          "mid",
+          "target"
+        ],
+        "op": "eq",
+        "right": [
+          "add",
+          [
+            "qty_sum",
+            "before",
+            "target"
+          ],
+          1
+        ]
+      },
+      {
+        "left": [
+          "value_sum",
+          "mid",
+          "all"
+        ],
+        "op": "eq",
+        "right": [
+          "add",
+          [
+            "value_sum",
+            "before",
+            "all"
+          ],
+          [
+            "unit",
+            "before",
+            "target"
+          ]
+        ]
+      },
+      {
+        "left": [
+          "subtotal",
+          "mid"
+        ],
+        "op": "eq",
+        "right": [
+          "value_sum",
+          "mid",
+          "all"
+        ]
+      },
+      {
+        "left": [
+          "total",
+          "mid"
+        ],
+        "op": "eq",
+        "right": [
+          "subtotal",
+          "mid"
+        ]
+      },
+      {
+        "left": [
+          "rows",
+          "mid",
+          "other"
+        ],
+        "op": "eq",
+        "right": [
+          "rows",
+          "before",
+          "other"
+        ]
+      },
+      {
+        "left": [
+          "qty_sum",
+          "after",
+          "target"
+        ],
+        "op": "eq",
+        "right": [
+          "qty_sum",
+          "before",
+          "target"
+        ]
+      },
+      {
+        "left": [
+          "value_sum",
+          "after",
+          "all"
+        ],
+        "op": "eq",
+        "right": [
+          "value_sum",
+          "before",
+          "all"
+        ]
+      },
+      {
+        "left": [
+          "rows",
+          "reload",
+          "all"
+        ],
+        "op": "eq",
+        "right": [
+          "rows",
+          "before",
+          "all"
+        ]
+      },
+      {
+        "left": [
+          "total",
+          "reload"
+        ],
+        "op": "eq",
+        "right": [
+          "total",
+          "before"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 244,
+    "prompt_tokens": 1736,
+    "total_tokens": 1980,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1480
+  }
+}

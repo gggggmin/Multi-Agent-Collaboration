@@ -1,0 +1,160 @@
+{
+  "initial": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "generic": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "feedback": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "50769a1b-f0b1-4812-a300-43d6ca1415c5",
+      "tokens": 532
+    },
+    "generic": {
+      "id": "0132ece5-59ed-4e50-b949-e6da87dfd77b",
+      "tokens": 469
+    },
+    "feedback": {
+      "id": "6aae72de-3a5a-4f85-83a5-58b7c055af7e",
+      "tokens": 687
+    }
+  },
+  "job": {
+    "id": "checkout_2",
+    "family": "checkout",
+    "i": 2,
+    "split": "holdout",
+    "floor": 36,
+    "term": "Blender",
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ]
+  }
+}

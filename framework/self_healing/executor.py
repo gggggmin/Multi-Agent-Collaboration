@@ -29,6 +29,7 @@ class SandboxExecutor:
         try:
             project_root = Path(__file__).resolve().parents[2]
             process_env = os.environ.copy()
+            process_env["PYTHONIOENCODING"] = "utf-8"
             existing_pythonpath = process_env.get("PYTHONPATH", "")
             process_env["PYTHONPATH"] = os.pathsep.join(
                 part for part in (str(project_root), existing_pythonpath) if part
@@ -44,7 +45,7 @@ class SandboxExecutor:
                     "-p",
                     "no:cacheprovider",
                 ],
-                capture_output=True, text=True, timeout=timeout,
+                capture_output=True, encoding="utf-8", errors="replace", timeout=timeout,
                 cwd=self.work_dir,
                 env=process_env,
             )

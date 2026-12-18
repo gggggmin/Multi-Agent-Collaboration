@@ -1,0 +1,225 @@
+{
+  "id": "m11_purchase",
+  "family": "purchase",
+  "block": 11,
+  "level": 1,
+  "route": "/products/ultrasonic-humidifier-2l",
+  "items": [],
+  "product": {
+    "name": "Ultrasonic Humidifier 2.0L",
+    "slug": "ultrasonic-humidifier-2l",
+    "price": "$69.99"
+  },
+  "row": null,
+  "fields": [
+    "product title",
+    "Add to Cart button"
+  ],
+  "contract": "商品详情的商品名和加入购物车按钮应可用",
+  "gold": [
+    {
+      "selector": "main h1",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Ultrasonic Humidifier 2.0L"
+    },
+    {
+      "selector": "main button:text-is(\"Add to Cart\"):visible",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "broken": [
+    {
+      "selector": "main .retired-heading",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Ultrasonic Humidifier 2.0L"
+    },
+    {
+      "selector": "main button:text-is(\"Add to Cart\"):visible",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "button.relative.aspect-square.bg-gray-100",
+      "Open image zoom",
+      "div.flex.flex-col.gap-4",
+      "div."
+    ],
+    [
+      "button.relative.w-20.h-20",
+      "",
+      "div.flex.gap-2.overflow-x-auto",
+      "div.flex.flex-col.gap-4"
+    ],
+    [
+      "button.relative.w-20.h-20",
+      "",
+      "div.flex.gap-2.overflow-x-auto",
+      "div.flex.flex-col.gap-4"
+    ],
+    [
+      "button.relative.w-20.h-20",
+      "",
+      "div.flex.gap-2.overflow-x-auto",
+      "div.flex.flex-col.gap-4"
+    ],
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Ultrasonic Humidifier 2.0L",
+      "div.",
+      "div.grid.grid-cols-1.gap-12"
+    ],
+    [
+      "button.w-10.h-10.rounded-lg",
+      "",
+      "div.flex.flex-wrap.gap-2",
+      "div."
+    ],
+    [
+      "button.w-10.h-10.rounded-lg",
+      "",
+      "div.flex.flex-wrap.gap-2",
+      "div."
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.gap-4"
+    ],
+    [
+      "span.px-4.font-medium.text-center",
+      "1",
+      "div.flex.items-center.border",
+      "div.flex.gap-4"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.gap-4"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Add to Cart",
+      "div.flex.gap-4",
+      "div.mt-8"
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Description",
+      "div.mt-10.border-t.pt-8",
+      "div."
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Properties",
+      "div.mt-8.border-t.pt-8",
+      "div."
+    ],
+    [
+      "dt.w-32.shrink-0.text-gray-500",
+      "Warranty",
+      "div.flex",
+      "dl.space-y-3"
+    ],
+    [
+      "dd.text-gray-900.text-sm.min-w-0",
+      "2 Years",
+      "div.flex",
+      "dl.space-y-3"
+    ],
+    [
+      "dt.w-32.shrink-0.text-gray-500",
+      "Capacity",
+      "div.flex",
+      "dl.space-y-3"
+    ],
+    [
+      "dd.text-gray-900.text-sm.min-w-0",
+      "2.0L",
+      "div.flex",
+      "dl.space-y-3"
+    ],
+    [
+      "dt.w-32.shrink-0.text-gray-500",
+      "Voltage",
+      "div.flex",
+      "dl.space-y-3"
+    ],
+    [
+      "dd.text-gray-900.text-sm.min-w-0",
+      "220-240V",
+      "div.flex",
+      "dl.space-y-3"
+    ],
+    [
+      "dt.w-32.shrink-0.text-gray-500",
+      "Wattage",
+      "div.flex",
+      "dl.space-y-3"
+    ],
+    [
+      "dd.text-gray-900.text-sm.min-w-0",
+      "25W",
+      "div.flex",
+      "dl.space-y-3"
+    ],
+    [
+      "dt.w-32.shrink-0.text-gray-500",
+      "Room Coverage",
+      "div.flex",
+      "dl.space-y-3"
+    ],
+    [
+      "dd.text-gray-900.text-sm.min-w-0",
+      "Up to 30m²",
+      "div.flex",
+      "dl.space-y-3"
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Details",
+      "div.mt-8.border-t.pt-8",
+      "div."
+    ],
+    [
+      "dt.w-32.text-gray-500.text-sm",
+      "SKU",
+      "div.flex",
+      "dl.space-y-3"
+    ],
+    [
+      "dd.text-gray-900.text-sm",
+      "ULTRASONIC-HUMIDIFIER-2L-WHITE",
+      "div.flex",
+      "dl.space-y-3"
+    ],
+    [
+      "dt.w-32.text-gray-500.text-sm",
+      "Options",
+      "div.flex",
+      "dl.space-y-3"
+    ],
+    [
+      "dd.text-gray-900.text-sm",
+      "Color: White",
+      "div.flex",
+      "dl.space-y-3"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

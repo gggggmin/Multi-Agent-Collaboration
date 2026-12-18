@@ -1,0 +1,634 @@
+{
+  "job": {
+    "id": "undo_6",
+    "family": "undo",
+    "i": 6,
+    "split": "holdout",
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ]
+    ]
+  },
+  "target": "Drip Coffee Maker 1.5L",
+  "actions": [
+    1,
+    -1
+  ],
+  "clean": {
+    "before": {
+      "rows": [
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 1,
+          "unit": 8999
+        },
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 2,
+          "unit": 19999
+        },
+        {
+          "id": "Personal Blender 600ml",
+          "qty": 2,
+          "unit": 4999
+        }
+      ],
+      "subtotal": 58995,
+      "total": 58995
+    },
+    "mid": {
+      "rows": [
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 2,
+          "unit": 8999
+        },
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 2,
+          "unit": 19999
+        },
+        {
+          "id": "Personal Blender 600ml",
+          "qty": 2,
+          "unit": 4999
+        }
+      ],
+      "subtotal": 67994,
+      "total": 67994
+    },
+    "after": {
+      "rows": [
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 1,
+          "unit": 8999
+        },
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 2,
+          "unit": 19999
+        },
+        {
+          "id": "Personal Blender 600ml",
+          "qty": 2,
+          "unit": 4999
+        }
+      ],
+      "subtotal": 58995,
+      "total": 58995
+    },
+    "reload": {
+      "rows": [
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 1,
+          "unit": 8999
+        },
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 2,
+          "unit": 19999
+        },
+        {
+          "id": "Personal Blender 600ml",
+          "qty": 2,
+          "unit": 4999
+        }
+      ],
+      "subtotal": 58995,
+      "total": 58995
+    }
+  },
+  "benign": {
+    "benign-permutation": {
+      "before": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 67994,
+        "total": 67994
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      }
+    },
+    "benign-currency-format": {
+      "before": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 67994,
+        "total": 67994
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      }
+    }
+  },
+  "faults": {
+    "hold-joint-summary": {
+      "before": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 69099,
+        "total": 69099
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 60100,
+        "total": 60100
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 60100,
+        "total": 60100
+      }
+    },
+    "hold-price-swap": {
+      "before": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 4999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 67994,
+        "total": 67994
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 4999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 4999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 19999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      }
+    },
+    "hold-count-offset": {
+      "before": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 67994,
+        "total": 67994
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 3,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 1,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      }
+    },
+    "hold-reload-stale": {
+      "before": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 67994,
+        "total": 67994
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 58995,
+        "total": 58995
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "unit": 19999
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 67994,
+        "total": 67994
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

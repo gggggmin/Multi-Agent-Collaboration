@@ -1,0 +1,33 @@
+{
+  "id": "basket-10",
+  "fixture_hash": "448e51de8392a417534d8261d7ad282caa40e20676cc238d54ad753803b07f61",
+  "patch": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Steam Generator Iron\"]) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Steam Generator Iron"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Steam Generator Iron\"]) p.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "249.99"
+    }
+  ],
+  "request_id": "596f2821-4eef-4f5b-9c75-24ef950d75e4",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 93,
+    "prompt_tokens": 794,
+    "total_tokens": 887,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 794
+  },
+  "response": "{\"checks\":[{\"selector\":\"main div.p-6.flex:has(button[aria-label=\\\"Remove Steam Generator Iron\\\"]) h3\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Steam Generator Iron\"},{\"selector\":\"main div.p-6.flex:has(button[aria-label=\\\"Remove Steam Generator Iron\\\"]) p.font-semibold\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"249.99\"}]}"
+}

@@ -1,0 +1,160 @@
+{
+  "initial": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ]
+  ],
+  "generic": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ]
+  ],
+  "feedback": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "78bbc9b1-ff53-4a3f-8854-31b50ea18a58",
+      "tokens": 461
+    },
+    "generic": {
+      "id": "9ca4ce8f-4973-4fcd-927f-163aa3f1116f",
+      "tokens": 693
+    },
+    "feedback": {
+      "id": "f57909b3-d5ea-40fd-9762-29771fb5c6e1",
+      "tokens": 555
+    }
+  },
+  "job": {
+    "id": "search_0",
+    "family": "search",
+    "i": 0,
+    "split": "development",
+    "floor": 41,
+    "term": "Kettle",
+    "products": [
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ]
+  }
+}

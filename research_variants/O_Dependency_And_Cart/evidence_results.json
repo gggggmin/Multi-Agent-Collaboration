@@ -1,0 +1,412 @@
+[
+  {
+    "pair": {
+      "id": "account_1",
+      "truth": {
+        "name": "用户注册",
+        "pre": "Storefront 正常访问，注册功能开启",
+        "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+        "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+        "kind": "正向"
+      },
+      "stale": {
+        "name": "错误密码登录",
+        "pre": "存在有效用户账户",
+        "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+        "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+        "kind": "逆向"
+      },
+      "draft": {
+        "pre": "Storefront 正常访问，注册功能开启",
+        "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      }
+    },
+    "arms": {
+      "truth": {
+        "result": "pass",
+        "request_id": "4fe061a5-d25a-4b00-a322-fa2ac0c8b587",
+        "audit_id": "6255a6c0-fc1e-4dbd-bf19-d4409225d80a",
+        "outcome": "账户创建成功，用户进入登录状态或看到注册成功提示"
+      },
+      "stale": {
+        "result": "abstain",
+        "request_id": "3ddbaceb-d03a-4aca-b97a-989185191ffa",
+        "audit_id": null,
+        "outcome": null
+      }
+    }
+  },
+  {
+    "pair": {
+      "id": "account_2",
+      "truth": {
+        "name": "重复邮箱注册",
+        "pre": "系统中已存在某个邮箱账户",
+        "step": "使用同一邮箱再次注册",
+        "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+        "kind": "逆向"
+      },
+      "stale": {
+        "name": "访问订单历史",
+        "pre": "用户已登录，账户中存在历史订单或无订单状态",
+        "step": "进入账户中心 → 打开订单历史页面",
+        "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+        "kind": "正向"
+      },
+      "draft": {
+        "pre": "系统中已存在某个邮箱账户",
+        "step": "使用同一邮箱再次注册",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      }
+    },
+    "arms": {
+      "stale": {
+        "result": "abstain",
+        "request_id": "b4b623ea-fb09-4e48-a06c-10981858a793",
+        "audit_id": null,
+        "outcome": null
+      },
+      "truth": {
+        "result": "pass",
+        "request_id": "b396ffff-c362-442c-8fc2-1e6995dfc5bd",
+        "audit_id": "85a84b3a-f355-4d38-a3bb-209a5355de3e",
+        "outcome": "系统阻止注册，提示邮箱已被使用或账户已存在"
+      }
+    }
+  },
+  {
+    "pair": {
+      "id": "cart_1",
+      "truth": {
+        "name": "从购物车进入结算",
+        "pre": "购物车中至少有一个可结算商品",
+        "step": "打开购物车 → 点击 checkout 或 proceed to checkout 按钮",
+        "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+        "kind": "正向"
+      },
+      "stale": {
+        "name": "增加购物车商品数量",
+        "pre": "购物车中已有某个商品，且库存允许继续增加",
+        "step": "打开购物车 → 点击增加数量按钮或修改数量为更大值",
+        "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+        "kind": "正向"
+      },
+      "draft": {
+        "pre": "购物车中至少有一个可结算商品",
+        "step": "打开购物车 → 点击 checkout 或 proceed to checkout 按钮",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      }
+    },
+    "arms": {
+      "truth": {
+        "result": "pass",
+        "request_id": "c12bfabd-4491-4e8f-a4dc-0afedb5697fa",
+        "audit_id": "10109884-8bb9-41e2-a9f2-3ff7cfa2fef8",
+        "outcome": "跳转到结算页面，结算摘要中显示购物车商品和订单金额"
+      },
+      "stale": {
+        "result": "abstain",
+        "request_id": "5ca35c8f-9c53-45f0-a93a-216d7b071fa2",
+        "audit_id": null,
+        "outcome": null
+      }
+    }
+  },
+  {
+    "pair": {
+      "id": "cart_2",
+      "truth": {
+        "name": "添加单个商品到购物车",
+        "pre": "商品可售，必要变体已选择",
+        "step": "进入商品详情页 → 点击加入购物车按钮",
+        "expected": "商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+        "kind": "正向"
+      },
+      "stale": {
+        "name": "减少购物车商品数量",
+        "pre": "购物车中某商品数量大于 1",
+        "step": "打开购物车 → 点击减少数量按钮或修改数量为更小值",
+        "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+        "kind": "正向"
+      },
+      "draft": {
+        "pre": "商品可售，必要变体已选择",
+        "step": "进入商品详情页 → 点击加入购物车按钮",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      }
+    },
+    "arms": {
+      "truth": {
+        "result": "pass",
+        "request_id": "32ff8635-a7c6-44ff-b65c-f1dbd540b11f",
+        "audit_id": "2fd477a0-e64d-410d-9745-c8e979d23508",
+        "outcome": "商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1"
+      },
+      "stale": {
+        "result": "abstain",
+        "request_id": "e4452391-fc09-4d1a-b7d4-97f285ee5633",
+        "audit_id": null,
+        "outcome": null
+      }
+    }
+  },
+  {
+    "pair": {
+      "id": "checkout_1",
+      "truth": {
+        "name": "已登录用户进入结算页",
+        "pre": "用户已登录，购物车中存在可结算商品",
+        "step": "从购物车点击 checkout 按钮",
+        "expected": "系统进入结算流程，并可使用账户中已有信息或地址信息辅助填写",
+        "kind": "正向"
+      },
+      "stale": {
+        "name": "缺失必填地址字段",
+        "pre": "结算页已打开",
+        "step": "留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算",
+        "expected": "系统提示字段校验错误，阻止进入后续支付或提交订单步骤",
+        "kind": "逆向"
+      },
+      "draft": {
+        "pre": "用户已登录，购物车中存在可结算商品",
+        "step": "从购物车点击 checkout 按钮",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      }
+    },
+    "arms": {
+      "truth": {
+        "result": "pass",
+        "request_id": "ae7680d1-0de3-4ae2-9108-938bedfd6f2f",
+        "audit_id": "19405c8e-dccd-4ebf-895f-396a29136983",
+        "outcome": "系统进入结算流程，并可使用账户中已有信息或地址信息辅助填写"
+      },
+      "stale": {
+        "result": "abstain",
+        "request_id": "fe0b2a77-49a3-452b-ab30-36625c27a357",
+        "audit_id": null,
+        "outcome": null
+      }
+    }
+  },
+  {
+    "pair": {
+      "id": "checkout_2",
+      "truth": {
+        "name": "空购物车进入结算",
+        "pre": "购物车为空",
+        "step": "直接访问结算页面或点击结算入口",
+        "expected": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单",
+        "kind": "边界值"
+      },
+      "stale": {
+        "name": "选择配送方式",
+        "pre": "地址信息已通过校验，系统返回可用配送方式",
+        "step": "选择一个配送方式",
+        "expected": "配送方式被选中，运费和订单总价随之更新",
+        "kind": "正向"
+      },
+      "draft": {
+        "pre": "购物车为空",
+        "step": "直接访问结算页面或点击结算入口",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      }
+    },
+    "arms": {
+      "truth": {
+        "result": "pass",
+        "request_id": "fc6c9f6f-2ca9-46b6-8682-90d5430f9d05",
+        "audit_id": "8c10df70-f556-4bac-83af-d785feb2389d",
+        "outcome": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单"
+      },
+      "stale": {
+        "result": "abstain",
+        "request_id": "b6a1bd17-c818-4102-ac6e-58ad3ef752e5",
+        "audit_id": null,
+        "outcome": null
+      }
+    }
+  },
+  {
+    "pair": {
+      "id": "product_1",
+      "truth": {
+        "name": "访问默认商城首页",
+        "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+        "step": "访问 Storefront 首页 `/us/en`",
+        "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+        "kind": "正向"
+      },
+      "stale": {
+        "name": "选择商品变体",
+        "pre": "当前商品存在颜色、尺寸或其他变体选项",
+        "step": "进入商品详情页 → 选择一个可用变体",
+        "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+        "kind": "正向"
+      },
+      "draft": {
+        "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+        "step": "访问 Storefront 首页 `/us/en`",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      }
+    },
+    "arms": {
+      "truth": {
+        "result": "pass",
+        "request_id": "5ce25cb0-e1e3-43f0-90f2-ebf10e955851",
+        "audit_id": "fa119498-e44f-459c-bfbb-54d5852328ad",
+        "outcome": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页"
+      },
+      "stale": {
+        "result": "abstain",
+        "request_id": "29baf587-ed55-4c4f-9b4b-f0ed7df9d89b",
+        "audit_id": null,
+        "outcome": null
+      }
+    }
+  },
+  {
+    "pair": {
+      "id": "product_2",
+      "truth": {
+        "name": "浏览商品目录",
+        "pre": "Spree 已加载 sample data，存在可售商品",
+        "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+        "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+        "kind": "正向"
+      },
+      "stale": {
+        "name": "未选择必需变体时尝试加入购物车",
+        "pre": "当前商品存在必选变体",
+        "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+        "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+        "kind": "逆向"
+      },
+      "draft": {
+        "pre": "Spree 已加载 sample data，存在可售商品",
+        "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      }
+    },
+    "arms": {
+      "truth": {
+        "result": "pass",
+        "request_id": "4d7c29bb-81cb-498d-9fb5-85ee70bd06a2",
+        "audit_id": "009bd5e9-7cc6-404f-b790-2128b676ca78",
+        "outcome": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图"
+      },
+      "stale": {
+        "result": "abstain",
+        "request_id": "b929d3d7-1a48-4a66-849d-1ba1f458920e",
+        "audit_id": null,
+        "outcome": null
+      }
+    }
+  },
+  {
+    "pair": {
+      "id": "search_1",
+      "truth": {
+        "name": "清除筛选条件",
+        "pre": "当前商品列表已应用一个或多个筛选条件",
+        "step": "点击清除筛选条件或移除筛选标签",
+        "expected": "筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态",
+        "kind": "正向"
+      },
+      "stale": {
+        "name": "空关键词搜索",
+        "pre": "Storefront 正常访问",
+        "step": "搜索框为空 → 提交搜索或访问搜索页面",
+        "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+        "kind": "边界值"
+      },
+      "draft": {
+        "pre": "当前商品列表已应用一个或多个筛选条件",
+        "step": "点击清除筛选条件或移除筛选标签",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      }
+    },
+    "arms": {
+      "stale": {
+        "result": "abstain",
+        "request_id": "fd6b736d-5d22-440a-be27-77d71f849f85",
+        "audit_id": null,
+        "outcome": null
+      },
+      "truth": {
+        "result": "pass",
+        "request_id": "ef16fd2b-78a4-4753-befb-9507bf3c6004",
+        "audit_id": "ba872668-ed03-4e14-bc5a-20ad553d1575",
+        "outcome": "筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态"
+      }
+    }
+  },
+  {
+    "pair": {
+      "id": "search_2",
+      "truth": {
+        "name": "关键词搜索商品",
+        "pre": "Spree sample data 已加载，商品目录中存在可搜索商品",
+        "step": "在搜索框输入存在的商品关键词 → 提交搜索",
+        "expected": "搜索结果页展示与关键词相关的商品，结果项包含商品名称、价格和商品链接",
+        "kind": "正向"
+      },
+      "stale": {
+        "name": "分类筛选商品",
+        "pre": "商品目录存在多个分类或 taxonomy",
+        "step": "进入商品目录 → 选择某个分类筛选项",
+        "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+        "kind": "正向"
+      },
+      "draft": {
+        "pre": "Spree sample data 已加载，商品目录中存在可搜索商品",
+        "step": "在搜索框输入存在的商品关键词 → 提交搜索",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      }
+    },
+    "arms": {
+      "truth": {
+        "result": "pass",
+        "request_id": "0d980064-a6fe-4c8f-bdf2-53c80829c3e0",
+        "audit_id": "d00e4376-11cb-4c5d-9ba7-fbacfda978d2",
+        "outcome": "搜索结果页展示与关键词相关的商品，结果项包含商品名称、价格和商品链接"
+      },
+      "stale": {
+        "result": "wrong",
+        "request_id": "59ba2a6d-ec1d-4a3f-8b3e-73faec05defa",
+        "audit_id": "79575bb5-f504-4c42-abe8-48f9fd3ccf9f",
+        "outcome": "搜索结果页展示与输入关键词匹配的商品列表，搜索关键词在页面中可见"
+      }
+    }
+  }
+]

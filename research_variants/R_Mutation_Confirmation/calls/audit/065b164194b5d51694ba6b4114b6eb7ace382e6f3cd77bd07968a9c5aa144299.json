@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "返回 JSON {\"issues\":[{\"severity\":\"error\",\"type\":\"consistency\",\"message\":\"具体问题\"}]}。只检核规格明示的主要业务结果。遗漏、引用错误、虚构或错误预期为 error，非必需细节记 warning。type 用 consistency、coverage、reference、hallucination。完全合格时 issues 为空。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"游客结算摘要\", \"pre\": \"未登录购物车包含两款商品，各一件，无优惠、税与运费\", \"step\": \"从购物车进入结算页，查看订单摘要\", \"expected\": \"摘要包含两款购物车商品。目标商品数量为一、行金额等于目标单价，小计和合计等于两件商品单价之和。\"}], \"fixture\": {\"target\": \"2-Slice Toaster\", \"other\": \"High Speed Blender 2.0L\", \"invalid_coupon\": null}, \"case\": {\"pre\": \"未登录购物车包含两款商品，各一件，无优惠、税与运费\", \"step\": \"从购物车进入结算页，查看订单摘要\", \"expected\": \"摘要包含两款购物车商品；目标商品数量为一，行金额等于目标单价；小计和合计等于两件商品单价之和。\", \"requirement_refs\": [\"游客结算摘要\"]}}"
+      }
+    ]
+  },
+  "request_id": "4bc9d594-b9bc-4b49-8df7-5b4ab2badb8a",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[]}",
+  "result": {
+    "issues": []
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 306,
+    "total_tokens": 311,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 178
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "before": {
+    "target_qty": 1,
+    "other_qty": 1,
+    "target_present": true,
+    "other_present": true,
+    "subtotal": 20999,
+    "total": 20999
+  },
+  "after": {
+    "target_qty": 0,
+    "other_qty": 1,
+    "target_present": false,
+    "other_present": true,
+    "subtotal": 15000,
+    "total": 15000
+  },
+  "oracle": {
+    "target_qty": 0,
+    "other_qty": 1,
+    "target_present": false,
+    "other_present": true,
+    "subtotal": 15000,
+    "total": 15000
+  },
+  "inputs": {
+    "target": "Steam Iron 2400W",
+    "other": "Bagless Upright Vacuum",
+    "target_unit_cents": 5999,
+    "other_unit_cents": 15000,
+    "target_start_qty": 1,
+    "other_start_qty": 1
+  },
+  "job": {
+    "id": "remove_2",
+    "family": "remove",
+    "target": [
+      "steam-iron",
+      "Steam Iron 2400W",
+      "Iron"
+    ],
+    "other": [
+      "bagless-upright-vacuum",
+      "Bagless Upright Vacuum",
+      "Vacuum"
+    ],
+    "split": "heldout",
+    "index": 2
+  },
+  "chromium": "145.0.7632.6",
+  "url": "http://127.0.0.1:3001/us/en/cart",
+  "mismatches": {}
+}

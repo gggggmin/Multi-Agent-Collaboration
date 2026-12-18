@@ -1,0 +1,45 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 320,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "核对给定商城测试的预期是否准确覆盖规范写出的主要业务结果，并与当前操作相符。规范中的等价或选项可保留，禁止无依据的业务。输出 JSON {\"pass\":true,\"reason\":\"理由\"} 或 {\"pass\":false,\"reason\":\"理由\"}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"添加单个商品到购物车\", \"pre\": \"商品可售，必要变体已选择\", \"step\": \"进入商品详情页 → 点击加入购物车按钮\", \"expected\": \"商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1\", \"kind\": \"正向\"}, \"case\": {\"pre\": \"商品可售，必要变体已选择\", \"step\": \"进入商品详情页 → 点击加入购物车按钮\", \"expected\": \"商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1\"}}"
+      }
+    ]
+  },
+  "request_id": "2fd477a0-e64d-410d-9745-c8e979d23508",
+  "model": "deepseek-flash",
+  "raw": "{\"pass\":true,\"reason\":\"测试用例的前置条件、操作步骤和预期结果与规范完全一致，准确覆盖了“商品被加入购物车、购物车抽屉或页面显示该商品、数量默认为1”的主要业务结果，且与当前操作相符，无额外无依据的业务假设。\"}",
+  "result": {
+    "pass": true,
+    "reason": "测试用例的前置条件、操作步骤和预期结果与规范完全一致，准确覆盖了“商品被加入购物车、购物车抽屉或页面显示该商品、数量默认为1”的主要业务结果，且与当前操作相符，无额外无依据的业务假设。"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 65,
+    "prompt_tokens": 223,
+    "total_tokens": 288,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 223
+  }
+}

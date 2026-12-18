@@ -1,0 +1,21 @@
+{
+  "id": "x16_page3",
+  "hash": "50d83ce39b82667f55504ff707b1607a7b57f0828cf4728b5c9929c6f616178b",
+  "request_id": "e38ba8b7-e461-4183-97d0-b9662f338956",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main [data-sku=\"professional-garment-steamer\"] .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "100.00"
+    },
+    {
+      "selector": "main [data-sku=\"professional-garment-steamer\"] .quantity",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 665
+}

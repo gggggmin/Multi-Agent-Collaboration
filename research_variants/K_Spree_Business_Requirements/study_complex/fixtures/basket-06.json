@@ -1,0 +1,115 @@
+{
+  "id": "basket-06",
+  "block": 5,
+  "family": "basket",
+  "route": "/cart",
+  "items": [
+    "tower-fan",
+    "food-processor-3l"
+  ],
+  "product": {
+    "name": "Food Processor 3.0L",
+    "slug": "food-processor-3l",
+    "price": "149.99"
+  },
+  "row": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"])",
+  "gold": {
+    "name": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"]) h3",
+    "price": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"]) p.font-semibold"
+  },
+  "broken": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"]) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Food Processor 3.0L (previous model)"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"]) p.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "152.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "assertion",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Food Processor 3.0L (previous model)\", \"read\": \"text\", \"selector\": \"main div.p-6.flex:has(button[aria-label=\\\"Remove Food Processor 3.0L\\\"]) h3\"}, {\"assert\": \"exact\", \"expected\": \"152.50\", \"read\": \"money\", \"selector\": \"main div.p-6.flex:has(button[aria-label=\\\"Remove Food Processor 3.0L\\\"]) p.font-semibold\"}]",
+  "inventory": [
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Shopping Cart",
+      "div.container.mx-auto.px-4",
+      "main.flex-1"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Tower Fan 100cm",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "p.mt-2.text-lg.font-semibold",
+      "$89.99",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Tower Fan 100cm",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Food Processor 3.0L",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "p.mt-2.text-lg.font-semibold",
+      "$149.99",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Food Processor 3.0L",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Order Summary",
+      "div.bg-white.rounded-xl.border",
+      "div."
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

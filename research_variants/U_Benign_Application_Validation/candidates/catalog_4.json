@@ -1,0 +1,130 @@
+{
+  "initial": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "generic": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "feedback": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "40be6309-bda6-461a-9c49-4626435ff653",
+      "tokens": 405
+    },
+    "generic": {
+      "id": "4f4d2732-c625-45d8-87d0-8812a6a33099",
+      "tokens": 337
+    },
+    "feedback": {
+      "id": "9749efe7-f5b1-4449-b9c8-80403b0f413e",
+      "tokens": 597
+    }
+  },
+  "job": {
+    "id": "catalog_4",
+    "family": "catalog",
+    "i": 4,
+    "split": "holdout",
+    "floor": 86,
+    "term": "Coffee",
+    "products": [
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ],
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ]
+    ]
+  }
+}

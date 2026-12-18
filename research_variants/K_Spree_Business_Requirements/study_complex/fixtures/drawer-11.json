@@ -1,0 +1,91 @@
+{
+  "id": "drawer-11",
+  "block": 10,
+  "family": "drawer",
+  "route": "/products/digital-air-fryer-6l",
+  "items": [
+    "handheld-garment-steamer",
+    "digital-air-fryer-6l"
+  ],
+  "product": {
+    "name": "Handheld Garment Steamer",
+    "slug": "handheld-garment-steamer",
+    "price": "49.99"
+  },
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"])",
+  "gold": {
+    "name": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"]) a.font-medium",
+    "price": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"]) div.text-sm.font-medium span.text-gray-900"
+  },
+  "broken": [
+    {
+      "selector": "[role=\"dialog\"] li:first-child a",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Handheld Garment Steamer (previous model)"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"]) div.text-sm.font-medium span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "52.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "data",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Handheld Garment Steamer (previous model)\", \"read\": \"text\", \"selector\": \"[role=\\\"dialog\\\"] li:first-child a\"}, {\"assert\": \"exact\", \"expected\": \"52.50\", \"read\": \"money\", \"selector\": \"[role=\\\"dialog\\\"] li:has(a[href=\\\"/us/en/products/handheld-garment-steamer\\\"]) div.text-sm.font-medium span.text-gray-900\"}]",
+  "inventory": [
+    [
+      "h2.text-base.font-medium.text-foreground",
+      "Cart\n(2 items)",
+      "div.p-4.flex.flex-row",
+      "div.fixed.z-50.bg-background"
+    ],
+    [
+      "a.relative.w-24.h-24",
+      "/us/en/products/handheld-garment-steamer",
+      "div.flex.gap-4",
+      "li.p-4"
+    ],
+    [
+      "a.font-medium.text-gray-900.line-clamp-2",
+      "/us/en/products/handheld-garment-steamer",
+      "div.flex.justify-between.items-start",
+      "div.flex-1.min-w-0"
+    ],
+    [
+      "span.text-gray-900",
+      "$49.99",
+      "div.text-sm.font-medium",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "a.relative.w-24.h-24",
+      "/us/en/products/digital-air-fryer-6l",
+      "div.flex.gap-4",
+      "li.p-4"
+    ],
+    [
+      "a.font-medium.text-gray-900.line-clamp-2",
+      "/us/en/products/digital-air-fryer-6l",
+      "div.flex.justify-between.items-start",
+      "div.flex-1.min-w-0"
+    ],
+    [
+      "span.text-gray-900",
+      "$179.99",
+      "div.text-sm.font-medium",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "span.",
+      "$229.98",
+      "div.flex.justify-between.items-center",
+      "div.space-y-2"
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

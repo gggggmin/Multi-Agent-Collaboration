@@ -1,0 +1,21 @@
+{
+  "id": "m01_quantity",
+  "hash": "8d6d3daabdb91ae5fc2095b937099490beafa47bc6863b7d43dd982c30c2dab7",
+  "request_id": "cd161a3c-94c8-4abe-a2e0-e5f2970ca57a",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main li:has(a[href=\"/us/en/products/dual-basket-air-fryer\"]) a.font-medium.text-gray-900.line-clamp-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Dual Basket Air Fryer 8L"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/dual-basket-air-fryer\"]) div.flex.items-center.border span.px-3.py-2.text-sm",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 1084
+}

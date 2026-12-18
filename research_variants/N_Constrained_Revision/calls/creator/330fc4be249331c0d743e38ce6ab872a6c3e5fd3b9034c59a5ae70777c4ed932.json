@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 480,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "为一个商城测试用例生成需要修改的业务字段。根据指定需求和给定缺陷，只返回 JSON。输出类型为 expected 时只返回 {\"expected\":\"可核验的预期\"}。输出类型为 full 时返回 {\"pre\":\"前置\",\"step\":\"操作\",\"expected\":\"可核验的预期\"}。保持原有业务要求，不引入其他功能。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"保存无效地址\", \"pre\": \"用户已登录并进入新增或编辑地址页面\", \"step\": \"留空必填地址字段或输入非法邮编 → 保存\", \"expected\": \"系统提示字段校验错误，地址不应保存\", \"kind\": \"边界值\"}, \"current\": {\"pre\": \"用户已登录并进入新增或编辑地址页面\", \"step\": \"留空必填地址字段或输入非法邮编 → 保存\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\", \"requirement_refs\": [\"保存无效地址\"]}, \"output\": \"expected\"}"
+      }
+    ]
+  },
+  "request_id": "9d3e2e9e-5483-4031-868f-b849fc9aefab",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":\"系统提示字段校验错误，地址不应保存\"}",
+  "result": {
+    "expected": "系统提示字段校验错误，地址不应保存"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 13,
+    "prompt_tokens": 238,
+    "total_tokens": 251,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 238
+  }
+}

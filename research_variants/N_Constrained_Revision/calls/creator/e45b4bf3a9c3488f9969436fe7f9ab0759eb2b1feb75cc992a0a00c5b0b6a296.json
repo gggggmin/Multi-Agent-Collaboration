@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 480,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "为一个商城测试用例生成需要修改的业务字段。根据指定需求和给定缺陷，只返回 JSON。输出类型为 expected 时只返回 {\"expected\":\"可核验的预期\"}。输出类型为 full 时返回 {\"pre\":\"前置\",\"step\":\"操作\",\"expected\":\"可核验的预期\"}。保持原有业务要求，不引入其他功能。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"增加购物车商品数量\", \"pre\": \"购物车中已有某个商品，且库存允许继续增加\", \"step\": \"打开购物车 → 点击增加数量按钮或修改数量为更大值\", \"expected\": \"商品数量增加，小计、订单总价和购物车数量同步更新\", \"kind\": \"正向\"}, \"current\": {\"pre\": \"购物车中已有某个商品，且库存允许继续增加\", \"step\": \"打开购物车 → 点击增加数量按钮或修改数量为更大值\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\", \"requirement_refs\": [\"增加购物车商品数量\"]}, \"output\": \"expected\"}"
+      }
+    ]
+  },
+  "request_id": "d5d4ba23-c026-4723-a804-0f0a7b580f7b",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":\"商品数量增加，小计、订单总价和购物车数量同步更新\"}",
+  "result": {
+    "expected": "商品数量增加，小计、订单总价和购物车数量同步更新"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 256,
+    "total_tokens": 276,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 256
+  }
+}

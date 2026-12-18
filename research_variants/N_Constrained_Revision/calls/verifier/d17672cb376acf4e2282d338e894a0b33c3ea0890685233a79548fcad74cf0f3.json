@@ -1,0 +1,45 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 310,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核测试用例。输入为业务需求与候选用例。判断该用例是否完整体现前置条件、操作、关键预期，是否引入需求没有的功能。允许忠实改述，原文给出多种可选表现时可以选择一种。输出 JSON {\"pass\":true,\"reason\":\"理由\"} 或 {\"pass\":false,\"reason\":\"理由\"}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"未登录访问账户页面\", \"pre\": \"用户未登录\", \"step\": \"直接访问账户中心、订单历史或地址簿页面\", \"expected\": \"系统重定向到登录页面或提示需要登录，不应泄露账户数据\", \"kind\": \"逆向\"}, \"case\": {\"pre\": \"用户未登录\", \"step\": \"直接访问账户中心、订单历史或地址簿页面\", \"expected\": \"系统重定向到登录页面或提示需要登录，不应泄露账户数据\"}}"
+      }
+    ]
+  },
+  "request_id": "c9ac089a-25fb-4890-ab0c-d22e06eab537",
+  "model": "deepseek-flash",
+  "raw": "{\"pass\":true,\"reason\":\"用例完整复述了需求的前置条件（用户未登录）、操作（直接访问账户中心、订单历史或地址簿页面）和关键预期（重定向到登录页或提示需要登录，且不泄露账户数据），未引入需求之外的功能，属于忠实改述。\"}",
+  "result": {
+    "pass": true,
+    "reason": "用例完整复述了需求的前置条件（用户未登录）、操作（直接访问账户中心、订单历史或地址簿页面）和关键预期（重定向到登录页或提示需要登录，且不泄露账户数据），未引入需求之外的功能，属于忠实改述。"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 67,
+    "prompt_tokens": 211,
+    "total_tokens": 278,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 211
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "job": {
+    "id": "search_3",
+    "family": "search",
+    "i": 3,
+    "split": "holdout",
+    "floor": 59,
+    "term": "Air Fryer",
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ]
+  },
+  "control": {
+    "obs": {
+      "visible_count": 3,
+      "missing_prices": 0,
+      "duplicate_links": 0,
+      "heading_mentions_query": true,
+      "irrelevant_titles": 0,
+      "first_link_ok": true,
+      "first_listed_price": 17999
+    },
+    "refs": {
+      "visible_count": 3,
+      "detail_price": 17999
+    },
+    "changes": {
+      "first_title_raw": "Digital Air Fryer 6.2L"
+    }
+  },
+  "benign": {
+    "benign-search-subset": {
+      "obs": {
+        "visible_count": 2,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": true,
+        "first_listed_price": 17999
+      },
+      "refs": {
+        "visible_count": 2,
+        "detail_price": 17999
+      },
+      "changes": {
+        "first_title_raw": "Digital Air Fryer 6.2L"
+      }
+    },
+    "benign-search-spaces": {
+      "obs": {
+        "visible_count": 3,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": true,
+        "first_listed_price": 17999
+      },
+      "refs": {
+        "visible_count": 3,
+        "detail_price": 17999
+      },
+      "changes": {
+        "first_title_raw": "Digital  Air  Fryer  6.2L"
+      }
+    }
+  },
+  "faults": {
+    "search-wrong-link": {
+      "obs": {
+        "visible_count": 3,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": false,
+        "first_listed_price": 17999
+      },
+      "refs": {
+        "visible_count": 3,
+        "detail_price": -1
+      },
+      "changes": {
+        "first_title_raw": "Digital Air Fryer 6.2L"
+      }
+    },
+    "search-price": {
+      "obs": {
+        "visible_count": 3,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": true,
+        "first_listed_price": 18566
+      },
+      "refs": {
+        "visible_count": 3,
+        "detail_price": 17999
+      },
+      "changes": {
+        "first_title_raw": "Digital Air Fryer 6.2L"
+      }
+    },
+    "search-joint-card": {
+      "obs": {
+        "visible_count": 3,
+        "missing_prices": 1,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": false,
+        "first_listed_price": 0
+      },
+      "refs": {
+        "visible_count": 3,
+        "detail_price": -1
+      },
+      "changes": {
+        "first_title_raw": "Digital Air Fryer 6.2L"
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

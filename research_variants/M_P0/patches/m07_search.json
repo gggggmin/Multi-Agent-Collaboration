@@ -1,0 +1,21 @@
+{
+  "id": "m07_search",
+  "hash": "6f85eeaa49a93ccc51dda24ca0b511e25a11e51380e7892b4889364dedc8ff51",
+  "request_id": "f6321817-83c9-4d2f-8877-d4d33a2cef9d",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Search results for \"Cordless\""
+    },
+    {
+      "selector": "main a.group.block[href=\"/us/en/products/cordless-stick-vacuum-25v\"] h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Cordless Stick Vacuum 25V"
+    }
+  ],
+  "tokens": 798
+}

@@ -1,0 +1,21 @@
+{
+  "id": "m00_purchase",
+  "hash": "93623e6012013442d22f44b4227a26c8525c19ad34ffb64256e883b3f969df98",
+  "request_id": "ec0c5177-edf6-4ba0-81ab-34128e5e6a78",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1:text-is(\"Digital Air Fryer 4.2L\")",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Digital Air Fryer 4.2L"
+    },
+    {
+      "selector": "main button:has-text(\"Add to Cart\")",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "tokens": 1294
+}

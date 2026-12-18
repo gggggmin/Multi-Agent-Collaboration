@@ -1,0 +1,63 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair a test of one designated product in a three-product shopping cart. Only a flat list of visible elements is available [tag,first two classes,label or product link or text]. Other products can change positions or have the same quantity. Return JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"decimal USD string\"},{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"quantity string\"}]}. Use Playwright CSS only, optional zero-based index. Scope is main on page3 and [role=\"dialog\"] on drawer3. No Python or JS."
+      },
+      {
+        "role": "user",
+        "content": "{\"family\": \"drawer3\", \"target\": \"Personal Blender 600ml\", \"slug\": \"personal-blender\", \"price\": \"49.99\", \"quantity\": \"1\", \"broken\": [{\"selector\": \"[data-sku=\\\"air-purifier-pro\\\"] .amount\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"0.02\"}, {\"selector\": \"[data-sku=\\\"tower-fan\\\"] .quantity\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"5\"}], \"inventory\": [[\"button\", \"group/button.inline-flex\", \"Close cart\"], [\"a\", \"relative.w-24\", \"/us/en/products/air-purifier-pro\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/air-purifier-pro\"], [\"button\", \"group/button.inline-flex\", \"Remove Air Purifier Pro\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$549.99\"], [\"a\", \"relative.w-24\", \"/us/en/products/tower-fan\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/tower-fan\"], [\"button\", \"group/button.inline-flex\", \"Remove Tower Fan 100cm\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$89.99\"], [\"a\", \"relative.w-24\", \"/us/en/products/personal-blender\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/personal-blender\"], [\"button\", \"group/button.inline-flex\", \"Remove Personal Blender 600ml\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$49.99\"], [\"span\", \"\", \"$689.97\"]]}"
+      }
+    ]
+  },
+  "request_id": "273ca35f-f9a6-429e-b3c0-617683104df3",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"[role=\\\"dialog\\\"] a[href=\\\"/us/en/products/personal-blender\\\"]\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Personal Blender 600ml\"},{\"selector\":\"[role=\\\"dialog\\\"] a[href=\\\"/us/en/products/personal-blender\\\"] ~ span.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"$49.99\"},{\"selector\":\"[role=\\\"dialog\\\"] a[href=\\\"/us/en/products/personal-blender\\\"] ~ span.px-3.py-2\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"1\"}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "[role=\"dialog\"] a[href=\"/us/en/products/personal-blender\"]",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Personal Blender 600ml"
+      },
+      {
+        "selector": "[role=\"dialog\"] a[href=\"/us/en/products/personal-blender\"] ~ span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "$49.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] a[href=\"/us/en/products/personal-blender\"] ~ span.px-3.py-2",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 139,
+    "prompt_tokens": 655,
+    "total_tokens": 794,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 655
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "job": {
+    "id": "handoff_5",
+    "family": "handoff",
+    "split": "holdout",
+    "category": "air-and-climate/air-purifiers",
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ],
+    "index": 5
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "4-Slice Toaster",
+          "qty": 2,
+          "price": 6499
+        },
+        {
+          "id": "Digital Air Fryer 4.2L",
+          "qty": 1,
+          "price": 11999
+        }
+      ],
+      "subtotal": 24997,
+      "total": 24997
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "4-Slice Toaster",
+          "qty": 2,
+          "amount": 12998
+        },
+        {
+          "id": "Digital Air Fryer 4.2L",
+          "qty": 1,
+          "amount": 11999
+        }
+      ],
+      "subtotal": 24997,
+      "total": 24997,
+      "discount": 0
+    },
+    "input": {}
+  },
+  "benign": {
+    "w-valid-checkout-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "price": 6499
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "price": 11999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "amount": 12998
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "amount": 11999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-valid-checkout-reorder": {
+      "a": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "price": 6499
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "price": 11999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "amount": 11999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "amount": 12998
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-discount": {
+      "a": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "price": 6499
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "price": 11999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "amount": 12998
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "amount": 11999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24272,
+        "discount": -725
+      },
+      "input": {}
+    }
+  },
+  "faults": {
+    "w-checkout-overcharge": {
+      "a": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "price": 6499
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "price": 11999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "amount": 12998
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "amount": 11999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 25722,
+        "discount": -725
+      },
+      "input": {}
+    },
+    "w-checkout-shuffle-amount": {
+      "a": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "price": 6499
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "price": 11999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "amount": 11999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "amount": 12998
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-quantity-transfer": {
+      "a": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "price": 6499
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "price": 11999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "amount": 12998
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "amount": 11999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-detached-subtotal": {
+      "a": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "price": 6499
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "price": 11999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "amount": 12998
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "amount": 11999
+          }
+        ],
+        "subtotal": 24463,
+        "total": 24997,
+        "discount": 0
+      },
+      "input": {}
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

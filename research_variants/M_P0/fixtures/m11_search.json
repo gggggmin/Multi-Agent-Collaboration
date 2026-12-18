@@ -1,0 +1,101 @@
+{
+  "id": "m11_search",
+  "family": "search",
+  "block": 11,
+  "level": 3,
+  "route": "/products?q=Ultrasonic",
+  "items": [],
+  "product": {
+    "name": "Ultrasonic Humidifier 2.0L",
+    "slug": "ultrasonic-humidifier-2l",
+    "price": "$69.99"
+  },
+  "row": "main a[href^=\"/us/en/products/ultrasonic-humidifier-2l\"]:has(h3)",
+  "fields": [
+    "search heading",
+    "target card title"
+  ],
+  "contract": "搜索结果的标题及指定商品卡片的商品名",
+  "gold": [
+    {
+      "selector": "main h1",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Search results for \"Ultrasonic\""
+    },
+    {
+      "selector": "main a[href^=\"/us/en/products/ultrasonic-humidifier-2l\"]:has(h3) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Ultrasonic Humidifier 2.0L"
+    }
+  ],
+  "broken": [
+    {
+      "selector": "main h2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "obsolete result",
+      "index": 0
+    },
+    {
+      "selector": "main h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "obsolete result",
+      "index": 0
+    }
+  ],
+  "diagnosis": {
+    "category": "data",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Search results for \"Ultrasonic\"",
+      "div.mb-8",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Color",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Price",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Availability",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Sort",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "a.group.block",
+      "/us/en/products/ultrasonic-humidifier-2l",
+      "div.grid.grid-cols-2.gap-6",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "h3.text-sm.font-medium.text-gray-900",
+      "Ultrasonic Humidifier 2.0L",
+      "div.p-4",
+      "a.group.block"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

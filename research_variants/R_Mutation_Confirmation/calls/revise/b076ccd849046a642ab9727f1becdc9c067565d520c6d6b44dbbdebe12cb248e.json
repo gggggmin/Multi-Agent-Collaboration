@@ -1,0 +1,51 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "按审计问题和指定修订重点改写一个业务测试用例。必须给出前置、操作、可核验业务预期与准确功能名引用。仅返回 JSON {\"case\":{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"...\"]}}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"清除价格筛选条件\", \"pre\": \"目录已启用价格区间筛选\", \"step\": \"清除价格筛选\", \"expected\": \"价格筛选标记消失。同一目录的首屏恢复筛选前的商品和价格，无缺失、额外商品或价格变化。\"}], \"fixture\": {\"price_band\": [34, 86]}, \"case\": {\"pre\": \"目录已启用价格区间筛选\", \"step\": \"清除价格筛选\", \"expected\": \"筛选标记消失。\", \"requirement_refs\": [\"清除价格筛选条件\"]}, \"issues\": [{\"severity\": \"error\", \"type\": \"coverage\", \"message\": \"用例预期仅覆盖“筛选标记消失”，遗漏了规格明示的主要业务结果：同一目录首屏应恢复筛选前的商品和价格，且无缺失、额外商品或价格变化。\"}], \"focus\": \"修正一致性与审计错误\"}"
+      }
+    ]
+  },
+  "request_id": "a78e8e47-1ca5-4220-8a78-e99dabb3ea94",
+  "model": "deepseek-flash",
+  "raw": "{\"case\":{\"pre\":\"目录已启用价格区间筛选，且已记录筛选前同一目录首屏的商品与价格；当前价格区间筛选为 [34, 86]。\",\"step\":\"清除价格筛选。\",\"expected\":\"价格筛选标记消失；同一目录首屏恢复为筛选前的商品和价格，商品无缺失、无额外商品，价格无变化。\",\"requirement_refs\":[\"清除价格筛选条件\"]}}",
+  "result": {
+    "case": {
+      "pre": "目录已启用价格区间筛选，且已记录筛选前同一目录首屏的商品与价格；当前价格区间筛选为 [34, 86]。",
+      "step": "清除价格筛选。",
+      "expected": "价格筛选标记消失；同一目录首屏恢复为筛选前的商品和价格，商品无缺失、无额外商品，价格无变化。",
+      "requirement_refs": [
+        "清除价格筛选条件"
+      ]
+    }
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 88,
+    "prompt_tokens": 281,
+    "total_tokens": 369,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 281
+  }
+}

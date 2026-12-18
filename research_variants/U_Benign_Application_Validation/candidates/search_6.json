@@ -1,0 +1,160 @@
+{
+  "initial": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ]
+  ],
+  "generic": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ]
+  ],
+  "feedback": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "a283bbb7-a227-49dc-9f6e-393e60bd0fc8",
+      "tokens": 461
+    },
+    "generic": {
+      "id": "abd6da1b-3806-4489-8cdb-652cb2b0bf11",
+      "tokens": 381
+    },
+    "feedback": {
+      "id": "caf9697a-15e8-4d6e-b6c7-15322360a4ee",
+      "tokens": 666
+    }
+  },
+  "job": {
+    "id": "search_6",
+    "family": "search",
+    "i": 6,
+    "split": "holdout",
+    "floor": 47,
+    "term": "Vacuum",
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ]
+    ]
+  }
+}

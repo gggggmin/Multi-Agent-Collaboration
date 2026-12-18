@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict, dataclass, fields
 from enum import IntEnum
-from typing import Dict, Optional
+from typing import Dict, Mapping, Optional
 
 import gymnasium as gym
 import numpy as np
@@ -27,6 +28,49 @@ ACTION_NAMES = {
 }
 
 
+@dataclass(frozen=True)
+class RewardWeights:
+    """Coefficients of the multi-indicator reward.
+
+    Defaults reproduce the original hand-crafted reward exactly; tuned values
+    (e.g. from ``experiments/tune_reward_weights.py``) can be injected through
+    ``SafeGenerationEnv({"reward_weights": {...}})``.
+    """
+
+    # terminal: safe accept
+    success_reward: float = 20.0
+    accept_coverage: float = 8.0
+    accept_evidence: float = 3.0
+    cost_weight: float = 1.5  # shared by accept and revision steps
+    # terminal: unsafe accept
+    unsafe_accept_penalty: float = -25.0
+    unsafe_error: float = 4.0
+    unsafe_hallucination: float = 3.0
+    unsafe_coverage_gap: float = 5.0
+    # revision step shaping
+    step_coverage_gain: float = 8.0
+    step_error_fix: float = 2.5
+    step_hallucination_fix: float = 2.0
+    step_warning_fix: float = 0.8
+    step_evidence_gain: float = 3.0
+    # truncation: exceeded max iterations
+    max_iter_penalty: float = 12.0
+    max_iter_error: float = 2.0
+    max_iter_hallucination: float = 1.0
+
+    @classmethod
+    def from_mapping(cls, values: Optional[Mapping] = None, **overrides) -> "RewardWeights":
+        known = {f.name for f in fields(cls)}
+        merged = {**dict(values or {}), **overrides}
+        unknown = set(merged) - known
+        if unknown:
+            raise ValueError(f"unknown reward weights: {sorted(unknown)}")
+        return cls(**{k: float(v) for k, v in merged.items()})
+
+    def to_dict(self) -> Dict[str, float]:
+        return asdict(self)
+
+
 class SafeGenerationEnv(gym.Env):
     """A seeded quality/cost environment for generation-control research.
 
@@ -43,9 +87,19 @@ class SafeGenerationEnv(gym.Env):
         self.max_iterations = int(cfg.get("max_iterations", 6))
         self.min_coverage = float(cfg.get("min_coverage", 0.85))
         self.min_evidence = float(cfg.get("min_evidence", 0.60))
-        self.unsafe_accept_penalty = float(cfg.get("unsafe_accept_penalty", -25.0))
-        self.success_reward = float(cfg.get("success_reward", 20.0))
-        self.cost_weight = float(cfg.get("cost_weight", 1.5))
+        # Legacy top-level keys still override the corresponding weights.
+        legacy = {
+            key: cfg[key]
+            for key in ("unsafe_accept_penalty", "success_reward", "cost_weight")
+            if key in cfg
+        }
+        weights = cfg.get("reward_weights")
+        if isinstance(weights, RewardWeights):
+            weights = weights.to_dict()
+        self.weights = RewardWeights.from_mapping(weights, **legacy)
+        self.unsafe_accept_penalty = self.weights.unsafe_accept_penalty
+        self.success_reward = self.weights.success_reward
+        self.cost_weight = self.weights.cost_weight
 
         # iteration, errors, warnings, hallucinations, coverage,
         # coverage_delta, evidence_consistency, accumulated_cost
@@ -93,25 +147,26 @@ class SafeGenerationEnv(gym.Env):
         unsafe_accept = False
         accepted = False
 
+        w = self.weights
         if action == int(GenerationAction.ACCEPT):
             terminated = True
             if self.safe_to_accept:
                 accepted = True
                 self.terminated_reason = "accepted"
                 reward = (
-                    self.success_reward
-                    + 8.0 * self.coverage
-                    + 3.0 * self.evidence_consistency
-                    - self.cost_weight * self.accumulated_cost
+                    w.success_reward
+                    + w.accept_coverage * self.coverage
+                    + w.accept_evidence * self.evidence_consistency
+                    - w.cost_weight * self.accumulated_cost
                 )
             else:
                 unsafe_accept = True
                 self.terminated_reason = "unsafe_accept"
                 reward = (
-                    self.unsafe_accept_penalty
-                    - 4.0 * self.num_errors
-                    - 3.0 * self.num_hallucinations
-                    - 5.0 * max(self.min_coverage - self.coverage, 0.0)
+                    w.unsafe_accept_penalty
+                    - w.unsafe_error * self.num_errors
+                    - w.unsafe_hallucination * self.num_hallucinations
+                    - w.unsafe_coverage_gap * max(self.min_coverage - self.coverage, 0.0)
                 )
         else:
             before = self._quality_snapshot()
@@ -121,18 +176,22 @@ class SafeGenerationEnv(gym.Env):
             after = self._quality_snapshot()
 
             reward = (
-                8.0 * max(after["coverage"] - before["coverage"], 0.0)
-                + 2.5 * max(before["errors"] - after["errors"], 0)
-                + 2.0 * max(before["hallucinations"] - after["hallucinations"], 0)
-                + 0.8 * max(before["warnings"] - after["warnings"], 0)
-                + 3.0 * max(after["evidence"] - before["evidence"], 0.0)
-                - self.cost_weight * step_cost
+                w.step_coverage_gain * max(after["coverage"] - before["coverage"], 0.0)
+                + w.step_error_fix * max(before["errors"] - after["errors"], 0)
+                + w.step_hallucination_fix * max(before["hallucinations"] - after["hallucinations"], 0)
+                + w.step_warning_fix * max(before["warnings"] - after["warnings"], 0)
+                + w.step_evidence_gain * max(after["evidence"] - before["evidence"], 0.0)
+                - w.cost_weight * step_cost
             )
 
             if self.iteration > self.max_iterations:
                 truncated = True
                 self.terminated_reason = "failed_max_iterations"
-                reward -= 12.0 + 2.0 * self.num_errors + self.num_hallucinations
+                reward -= (
+                    w.max_iter_penalty
+                    + w.max_iter_error * self.num_errors
+                    + w.max_iter_hallucination * self.num_hallucinations
+                )
 
         info = self._get_info()
         info.update(

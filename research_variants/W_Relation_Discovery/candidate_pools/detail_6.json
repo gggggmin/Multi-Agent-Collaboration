@@ -1,0 +1,273 @@
+{
+  "job": {
+    "id": "detail_6",
+    "family": "detail",
+    "split": "holdout",
+    "category": "air-and-climate/humidifiers",
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ]
+    ],
+    "index": 6
+  },
+  "initial": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "ge",
+      "right": 1
+    }
+  ],
+  "generic": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "ge",
+      "right": 1
+    },
+    {
+      "left": [
+        "field",
+        "input",
+        "path"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "path"
+      ]
+    }
+  ],
+  "guided": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "ge",
+      "right": 1
+    }
+  ],
+  "raw_guided": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "input",
+        "path"
+      ],
+      "op": "contains",
+      "right": [
+        "field",
+        "b",
+        "paths"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "ge",
+      "right": 1
+    }
+  ],
+  "admitted": [],
+  "gaps": 0,
+  "cost": {
+    "initial": {
+      "id": "dafe7b2d-4460-4e71-ba1c-ca896d167d6b",
+      "tokens": 1333
+    },
+    "generic": {
+      "id": "77707040-7f76-4361-a5c0-6aa8a6776e4f",
+      "tokens": 1400
+    },
+    "guided": {
+      "id": "252d658c-6512-49af-b3db-6cb3f8e457fc",
+      "tokens": 1551
+    }
+  }
+}

@@ -4,6 +4,7 @@
 LLM 不可用时使用内置领域知识降级。
 """
 import json
+import re
 from typing import List, Dict
 from .base_agent import BaseAgent
 
@@ -26,6 +27,7 @@ CREATOR_SYSTEM_PROMPT = """你是一个专业的软件测试工程师（Case Cre
   "precondition": "前置条件",
   "steps": ["步骤1", "步骤2"],
   "expected": "预期结果",
+  "requirement_refs": ["对应需求片段中的原文功能名称"],
   "type": "正向/逆向/边界值"
 }
 ```
@@ -40,8 +42,9 @@ CREATOR_SYSTEM_PROMPT = """你是一个专业的软件测试工程师（Case Cre
 class CaseCreator(BaseAgent):
     """测试用例生成智能体"""
 
-    def __init__(self):
+    def __init__(self, ground_truth_path=None):
         super().__init__(role="CaseCreator", system_prompt=CREATOR_SYSTEM_PROMPT)
+        self.ground_truth_path = ground_truth_path
 
     def generate(self, requirement_chunks: List[Dict], module: str = "") -> List[Dict]:
         """根据需求片段生成测试用例
@@ -62,7 +65,7 @@ class CaseCreator(BaseAgent):
 请生成涵盖正向、逆向、边界值的完整测试用例集。"""
 
         response = self.chat([{"role": "user", "content": prompt}])
-        return self._parse_response(response, module)
+        return self._parse_response(response, module, requirement_chunks)
 
     def _format_context(self, chunks: List[Dict]) -> str:
         """将需求片段格式化为结构化上下文"""
@@ -78,10 +81,10 @@ class CaseCreator(BaseAgent):
             )
         return "\n\n".join(parts)
 
-    def _parse_response(self, response: str, module: str) -> List[Dict]:
+    def _parse_response(self, response: str, module: str, requirement_chunks=()) -> List[Dict]:
         """解析 LLM 返回的 JSON"""
         if not response or response.startswith("__FALLBACK__"):
-            return self._mock_cases(module)
+            return self._mock_cases(module, requirement_chunks)
 
         # 尝试提取 JSON
         try:
@@ -95,13 +98,24 @@ class CaseCreator(BaseAgent):
                 return cases if isinstance(cases, list) else [cases]
             except json.JSONDecodeError:
                 print(f"[CaseCreator] JSON 解析失败，使用降级数据")
-                return self._mock_cases(module)
+                return self._mock_cases(module, requirement_chunks)
 
-    def _mock_cases(self, module: str) -> List[Dict]:
+    @staticmethod
+    def _complete_mock_case(case, document):
+        fields = dict(re.findall(r"^-\s+\*\*([^*]+)\*\*[:：]\s*(.+)$", document, re.MULTILINE))
+        if not case["steps"] and fields.get("操作路径"):
+            case["steps"] = [step.strip() for step in fields["操作路径"].split("→")]
+        if not case["expected"]:
+            case["expected"] = fields.get("预期结果", "")
+        case["precondition"] = fields.get("前置条件", case["precondition"])
+
+    def _mock_cases(self, module: str, requirement_chunks=()) -> List[Dict]:
         """LLM 不可用时的降级测试用例"""
+        if self.strict_llm:
+            raise ValueError("Creator did not return valid cases")
         try:
             from config import GROUND_TRUTH_FILE
-            with open(GROUND_TRUTH_FILE, "r", encoding="utf-8") as f:
+            with open(self.ground_truth_path or GROUND_TRUTH_FILE, "r", encoding="utf-8") as f:
                 ground_truth = json.load(f)
             cases = [
                 {
@@ -117,9 +131,20 @@ class CaseCreator(BaseAgent):
                 for item in ground_truth
                 if item.get("module") == module
             ]
+            if self.ground_truth_path is not None:
+                documents = {
+                    chunk.get("metadata", {}).get("func_name"): chunk.get("content", "")
+                    for chunk in requirement_chunks
+                }
+                for case in cases:
+                    if case["requirement"] in documents:
+                        self._complete_mock_case(case, documents[case["requirement"]])
+                return cases
             if cases:
                 return cases
         except Exception as e:
+            if self.ground_truth_path is not None:
+                raise
             print(f"[CaseCreator] 读取 Ground Truth 降级用例失败: {e}")
 
         mock_db = {

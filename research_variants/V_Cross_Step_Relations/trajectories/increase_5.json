@@ -1,0 +1,633 @@
+{
+  "job": {
+    "id": "increase_5",
+    "family": "increase",
+    "i": 5,
+    "split": "holdout",
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ]
+  },
+  "target": "4-Slice Toaster",
+  "actions": [
+    1
+  ],
+  "clean": {
+    "before": {
+      "rows": [
+        {
+          "id": "4-Slice Toaster",
+          "qty": 2,
+          "unit": 6499
+        },
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 2,
+          "unit": 8999
+        },
+        {
+          "id": "Digital Air Fryer 4.2L",
+          "qty": 2,
+          "unit": 11999
+        }
+      ],
+      "subtotal": 54994,
+      "total": 54994
+    },
+    "mid": {
+      "rows": [
+        {
+          "id": "4-Slice Toaster",
+          "qty": 3,
+          "unit": 6499
+        },
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 2,
+          "unit": 8999
+        },
+        {
+          "id": "Digital Air Fryer 4.2L",
+          "qty": 2,
+          "unit": 11999
+        }
+      ],
+      "subtotal": 61493,
+      "total": 61493
+    },
+    "after": {
+      "rows": [
+        {
+          "id": "4-Slice Toaster",
+          "qty": 3,
+          "unit": 6499
+        },
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 2,
+          "unit": 8999
+        },
+        {
+          "id": "Digital Air Fryer 4.2L",
+          "qty": 2,
+          "unit": 11999
+        }
+      ],
+      "subtotal": 61493,
+      "total": 61493
+    },
+    "reload": {
+      "rows": [
+        {
+          "id": "4-Slice Toaster",
+          "qty": 3,
+          "unit": 6499
+        },
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 2,
+          "unit": 8999
+        },
+        {
+          "id": "Digital Air Fryer 4.2L",
+          "qty": 2,
+          "unit": 11999
+        }
+      ],
+      "subtotal": 61493,
+      "total": 61493
+    }
+  },
+  "benign": {
+    "benign-permutation": {
+      "before": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 54994,
+        "total": 54994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 61493,
+        "total": 61493
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 61493,
+        "total": 61493
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 61493,
+        "total": 61493
+      }
+    },
+    "benign-currency-format": {
+      "before": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 54994,
+        "total": 54994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 61493,
+        "total": 61493
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 61493,
+        "total": 61493
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 61493,
+        "total": 61493
+      }
+    }
+  },
+  "faults": {
+    "hold-joint-summary": {
+      "before": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 54994,
+        "total": 54994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 62598,
+        "total": 62598
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 62598,
+        "total": 62598
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 62598,
+        "total": 62598
+      }
+    },
+    "hold-price-swap": {
+      "before": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 54994,
+        "total": 54994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 61493,
+        "total": 61493
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 61493,
+        "total": 61493
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 11999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 61493,
+        "total": 61493
+      }
+    },
+    "hold-count-offset": {
+      "before": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 54994,
+        "total": 54994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 3,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 61493,
+        "total": 61493
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 3,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 61493,
+        "total": 61493
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 3,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 1,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 61493,
+        "total": 61493
+      }
+    },
+    "hold-reload-stale": {
+      "before": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 54994,
+        "total": 54994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 61493,
+        "total": 61493
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 3,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 61493,
+        "total": 61493
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Digital Air Fryer 4.2L",
+            "qty": 2,
+            "unit": 11999
+          }
+        ],
+        "subtotal": 54994,
+        "total": 54994
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

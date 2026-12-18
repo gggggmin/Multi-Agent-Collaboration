@@ -1,0 +1,116 @@
+{
+  "small": {
+    "audit_rule": {
+      "n": 25,
+      "accepted": 25,
+      "structurally_ok": 25,
+      "avg_rounds": 1,
+      "mean_tokens": 971.48,
+      "diff_actions_vs_ppo": 0,
+      "invalid_edits": 0
+    },
+    "defects_first": {
+      "n": 25,
+      "accepted": 25,
+      "structurally_ok": 25,
+      "avg_rounds": 1,
+      "mean_tokens": 970.52,
+      "diff_actions_vs_ppo": 12,
+      "invalid_edits": 0
+    },
+    "bc_only": {
+      "n": 25,
+      "accepted": 25,
+      "structurally_ok": 25,
+      "avg_rounds": 1,
+      "mean_tokens": 971.48,
+      "diff_actions_vs_ppo": 0,
+      "invalid_edits": 0
+    },
+    "safe_bc_ppo": {
+      "n": 25,
+      "accepted": 25,
+      "structurally_ok": 25,
+      "avg_rounds": 1,
+      "mean_tokens": 971.48,
+      "diff_actions_vs_ppo": 0,
+      "invalid_edits": 0
+    }
+  },
+  "natural": {
+    "audit_rule": {
+      "n": 5,
+      "accepted": 5,
+      "structurally_ok": 5,
+      "avg_rounds": 0,
+      "mean_tokens": 0,
+      "diff_actions_vs_ppo": 0,
+      "invalid_edits": 0
+    },
+    "defects_first": {
+      "n": 5,
+      "accepted": 5,
+      "structurally_ok": 5,
+      "avg_rounds": 0,
+      "mean_tokens": 0,
+      "diff_actions_vs_ppo": 0,
+      "invalid_edits": 0
+    },
+    "bc_only": {
+      "n": 5,
+      "accepted": 5,
+      "structurally_ok": 5,
+      "avg_rounds": 0,
+      "mean_tokens": 0,
+      "diff_actions_vs_ppo": 0,
+      "invalid_edits": 0
+    },
+    "safe_bc_ppo": {
+      "n": 5,
+      "accepted": 5,
+      "structurally_ok": 5,
+      "avg_rounds": 0,
+      "mean_tokens": 0,
+      "diff_actions_vs_ppo": 0,
+      "invalid_edits": 0
+    }
+  },
+  "limited": {
+    "audit_rule": {
+      "n": 10,
+      "accepted": 9,
+      "structurally_ok": 9,
+      "avg_rounds": 4,
+      "mean_tokens": 11435.5,
+      "diff_actions_vs_ppo": 10,
+      "invalid_edits": 1
+    },
+    "defects_first": {
+      "n": 10,
+      "accepted": 8,
+      "structurally_ok": 8,
+      "avg_rounds": 4,
+      "mean_tokens": 11405.2,
+      "diff_actions_vs_ppo": 4,
+      "invalid_edits": 1
+    },
+    "bc_only": {
+      "n": 10,
+      "accepted": 9,
+      "structurally_ok": 9,
+      "avg_rounds": 4,
+      "mean_tokens": 11435.7,
+      "diff_actions_vs_ppo": 10,
+      "invalid_edits": 1
+    },
+    "safe_bc_ppo": {
+      "n": 10,
+      "accepted": 9,
+      "structurally_ok": 9,
+      "avg_rounds": 4,
+      "mean_tokens": 11410,
+      "diff_actions_vs_ppo": 0,
+      "invalid_edits": 1
+    }
+  }
+}

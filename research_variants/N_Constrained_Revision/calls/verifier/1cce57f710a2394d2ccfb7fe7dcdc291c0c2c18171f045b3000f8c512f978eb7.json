@@ -1,0 +1,45 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 310,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核测试用例。输入为业务需求与候选用例。判断该用例是否完整体现前置条件、操作、关键预期，是否引入需求没有的功能。允许忠实改述，原文给出多种可选表现时可以选择一种。输出 JSON {\"pass\":true,\"reason\":\"理由\"} 或 {\"pass\":false,\"reason\":\"理由\"}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"库存状态筛选\", \"pre\": \"商品目录存在可售和不可售商品，页面提供 Availability 筛选\", \"step\": \"进入商品目录 → 选择库存状态筛选项\", \"expected\": \"商品列表根据库存状态过滤，筛选条件生效且页面不出现错误\", \"kind\": \"正向\"}, \"case\": {\"pre\": \"商品目录存在可售和不可售商品，页面提供 Availability 筛选\", \"step\": \"进入商品目录 → 选择库存状态筛选项\", \"expected\": \"商品列表根据所选库存状态过滤，仅显示匹配商品，筛选条件生效且页面不出现错误\"}}"
+      }
+    ]
+  },
+  "request_id": "3dacb010-6fa9-4744-84d1-f19466fcf396",
+  "model": "deepseek-flash",
+  "raw": "{\"pass\":true,\"reason\":\"用例完整保留了前置条件与操作步骤，预期结果忠实体现按库存状态过滤、筛选生效且无错误，未引入需求之外的功能。\"}",
+  "result": {
+    "pass": true,
+    "reason": "用例完整保留了前置条件与操作步骤，预期结果忠实体现按库存状态过滤、筛选生效且无错误，未引入需求之外的功能。"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 38,
+    "prompt_tokens": 237,
+    "total_tokens": 275,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 237
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "detail-07",
+  "fixture_hash": "207cae280fc6611926e579b2968f50cca21b5d944c5eb6652d983686cffe32ce",
+  "patch": [
+    {
+      "selector": "h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Air Purifier Compact"
+    },
+    {
+      "selector": "span.text-3xl.font-bold.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "149.99"
+    }
+  ],
+  "request_id": "666921de-8359-4499-bfab-6eaa1d0e382e",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 67,
+    "prompt_tokens": 616,
+    "total_tokens": 683,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 616
+  },
+  "response": "{\"checks\":[{\"selector\":\"h1.text-3xl.font-bold.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Air Purifier Compact\"},{\"selector\":\"span.text-3xl.font-bold.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"149.99\"}]}"
+}

@@ -1,0 +1,75 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 750,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "依据业务契约编写可执行的业务断言，允许最多 10 个候选，按重要性排序。使用输入字段与参考量。\n写跨字段关系时使用 ref，常量使用 value。禁止凭空固定有效页面可能变化的目录条数或商品价格。\n仅返回 JSON {\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"ref\":\"参考量名\"},{\"field\":\"字段名\",\"op\":\"ge\",\"value\":1}]}。\nop 仅支持 eq、ne、lt、le、gt、ge。金额为美分。"
+      },
+      {
+        "role": "user",
+        "content": "{\"contract\": \"最低价筛选应显示有效条件和非空商品列表。每个商品显示价格，均不低于下限，不出现重复商品链接。列表总数不得小于当前页商品数。可因目录调整而出现数量和价格变化。\", \"fixture\": {\"floor\": 86}, \"fields\": {\"filter_visible\": \"最低价标记是否显示\", \"visible_count\": \"实际可见商品条数\", \"minimum_price\": \"商品卡最小显示价格（美分），无商品时为0\", \"reported_count\": \"页面显示的商品总数\", \"missing_prices\": \"可见商品中缺失价格的条数\", \"duplicate_links\": \"重复商品链接数\"}, \"references\": {\"floor_cents\": \"最低价输入（美分）\", \"visible_count\": \"当前可见商品条数\"}}"
+      }
+    ]
+  },
+  "request_id": "40be6309-bda6-461a-9c49-4626435ff653",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"filter_visible\",\"op\":\"eq\",\"value\":true},{\"field\":\"visible_count\",\"op\":\"ge\",\"value\":1},{\"field\":\"minimum_price\",\"op\":\"ge\",\"ref\":\"floor_cents\"},{\"field\":\"missing_prices\",\"op\":\"eq\",\"value\":0},{\"field\":\"duplicate_links\",\"op\":\"eq\",\"value\":0},{\"field\":\"reported_count\",\"op\":\"ge\",\"ref\":\"visible_count\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "filter_visible",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "visible_count",
+        "op": "ge",
+        "value": 1
+      },
+      {
+        "field": "minimum_price",
+        "op": "ge",
+        "ref": "floor_cents"
+      },
+      {
+        "field": "missing_prices",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "duplicate_links",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "reported_count",
+        "op": "ge",
+        "ref": "visible_count"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 93,
+    "prompt_tokens": 312,
+    "total_tokens": 405,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 312
+  }
+}

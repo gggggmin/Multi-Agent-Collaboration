@@ -1,0 +1,64 @@
+{
+  "id": "category-12",
+  "block": 11,
+  "family": "category",
+  "route": "/c/garment-care/irons",
+  "items": [],
+  "product": {
+    "name": "Steam Iron 2400W",
+    "slug": "steam-iron",
+    "price": "59.99"
+  },
+  "row": "main a[href^=\"/us/en/products/steam-iron\"]:has(h3)",
+  "gold": {
+    "name": "main a[href^=\"/us/en/products/steam-iron\"]:has(h3) h3",
+    "price": "main a[href^=\"/us/en/products/steam-iron\"]:has(h3) span.font-semibold"
+  },
+  "broken": [
+    {
+      "selector": "main h3:nth-of-type(2)",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Steam Iron 2400W (previous model)"
+    },
+    {
+      "selector": "main p",
+      "read": "money",
+      "assert": "exact",
+      "expected": "62.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Steam Iron 2400W (previous model)\", \"read\": \"text\", \"selector\": \"main h3:nth-of-type(2)\"}, {\"assert\": \"exact\", \"expected\": \"62.50\", \"read\": \"money\", \"selector\": \"main p\"}]",
+  "inventory": [
+    [
+      "h1.text-4xl.font-bold.text-gray-900",
+      "Irons",
+      "div.mb-4",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "a.group.block",
+      "/us/en/products/steam-iron",
+      "div.grid.grid-cols-2.gap-6",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "h3.text-sm.font-medium.text-gray-900",
+      "Steam Iron 2400W",
+      "div.p-4",
+      "a.group.block"
+    ],
+    [
+      "span.text-lg.font-semibold.text-gray-900",
+      "$59.99",
+      "div.mt-2.flex.items-center",
+      "div.p-4"
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

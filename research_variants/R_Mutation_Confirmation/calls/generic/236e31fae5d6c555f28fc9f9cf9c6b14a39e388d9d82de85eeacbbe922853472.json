@@ -1,0 +1,75 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "请输出 JSON {\"checks\":[{\"field\":\"字段\",\"op\":\"eq\",\"value\":1}]}，列出 5 至 10 条按重要性排列的业务断言，每条只查一个字段。field 必须取自字段字典。数字 op 可选 eq、lt、le、gt、ge，布尔值只允许 eq。绑定测试数据时用 ref 表达期望，取自引用字典，例如 {\"field\":\"total_cents\",\"op\":\"eq\",\"ref\":\"expected_subtotal\"}。从需求与现有用例推导；不要用当前浏览器结果当预期。 请补充现有候选遗漏的行为。"
+      },
+      {
+        "role": "user",
+        "content": "{\"fields\": {\"target_present\": \"目标商品是否存在\", \"other_present\": \"另一商品是否存在\", \"target_qty\": \"目标商品件数\", \"target_line_cents\": \"目标商品行金额（美分）\", \"subtotal_cents\": \"商品小计（美分）\", \"total_cents\": \"订单合计（美分）\"}, \"refs\": {\"target_unit_cents\": \"目标商品单价（美分）\", \"expected_qty\": \"目标商品加入件数\", \"expected_subtotal\": \"按购物车已知商品单价与件数计算的总值（美分）\"}, \"requirement\": {\"name\": \"游客结算摘要\", \"pre\": \"未登录购物车包含两款商品，各一件，无优惠、税与运费\", \"step\": \"从购物车进入结算页，查看订单摘要\", \"expected\": \"摘要包含两款购物车商品。目标商品数量为一、行金额等于目标单价，小计和合计等于两件商品单价之和。\"}, \"draft\": {\"pre\": \"未登录购物车包含两款商品，各一件，无优惠、税与运费\", \"step\": \"从购物车进入结算页，查看订单摘要\", \"expected\": \"在结算摘要中可以看到目标商品。\", \"requirement_refs\": [\"游客结算摘要\"]}, \"fixture\": {\"target\": \"4-Slice Toaster\", \"other\": \"Digital Air Fryer 4.2L\", \"invalid_coupon\": null}, \"existing\": [{\"field\": \"target_present\", \"op\": \"eq\", \"value\": true}, {\"field\": \"other_present\", \"op\": \"eq\", \"value\": true}, {\"field\": \"target_qty\", \"op\": \"eq\", \"ref\": \"expected_qty\"}, {\"field\": \"target_line_cents\", \"op\": \"eq\", \"ref\": \"target_unit_cents\"}, {\"field\": \"subtotal_cents\", \"op\": \"eq\", \"ref\": \"expected_subtotal\"}, {\"field\": \"total_cents\", \"op\": \"eq\", \"ref\": \"expected_subtotal\"}]}"
+      }
+    ]
+  },
+  "request_id": "20090479-5229-4699-8326-d2cfe59a2d56",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"target_present\",\"op\":\"eq\",\"value\":true},{\"field\":\"other_present\",\"op\":\"eq\",\"value\":true},{\"field\":\"target_qty\",\"op\":\"eq\",\"ref\":\"expected_qty\"},{\"field\":\"target_line_cents\",\"op\":\"eq\",\"ref\":\"target_unit_cents\"},{\"field\":\"subtotal_cents\",\"op\":\"eq\",\"ref\":\"expected_subtotal\"},{\"field\":\"total_cents\",\"op\":\"eq\",\"ref\":\"expected_subtotal\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "target_present",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "other_present",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "target_qty",
+        "op": "eq",
+        "ref": "expected_qty"
+      },
+      {
+        "field": "target_line_cents",
+        "op": "eq",
+        "ref": "target_unit_cents"
+      },
+      {
+        "field": "subtotal_cents",
+        "op": "eq",
+        "ref": "expected_subtotal"
+      },
+      {
+        "field": "total_cents",
+        "op": "eq",
+        "ref": "expected_subtotal"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 104,
+    "prompt_tokens": 604,
+    "total_tokens": 708,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 348
+  }
+}

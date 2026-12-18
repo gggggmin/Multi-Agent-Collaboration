@@ -1,0 +1,53 @@
+{
+  "before": {
+    "target_qty": 1,
+    "other_qty": 1,
+    "target_present": true,
+    "other_present": true,
+    "subtotal": 97999,
+    "total": 97999
+  },
+  "after": {
+    "target_qty": 0,
+    "other_qty": 1,
+    "target_present": false,
+    "other_present": true,
+    "subtotal": 10000,
+    "total": 10000
+  },
+  "oracle": {
+    "target_qty": 0,
+    "other_qty": 1,
+    "target_present": false,
+    "other_present": true,
+    "subtotal": 10000,
+    "total": 10000
+  },
+  "inputs": {
+    "target": "Automatic Espresso Machine",
+    "other": "Professional Garment Steamer",
+    "target_unit_cents": 87999,
+    "other_unit_cents": 10000,
+    "target_start_qty": 1,
+    "other_start_qty": 1
+  },
+  "job": {
+    "id": "remove_3",
+    "family": "remove",
+    "target": [
+      "automatic-espresso-machine",
+      "Automatic Espresso Machine",
+      "Espresso"
+    ],
+    "other": [
+      "professional-garment-steamer",
+      "Professional Garment Steamer",
+      "Steamer"
+    ],
+    "split": "heldout",
+    "index": 3
+  },
+  "chromium": "145.0.7632.6",
+  "url": "http://127.0.0.1:3001/us/en/cart",
+  "mismatches": {}
+}

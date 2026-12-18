@@ -1,0 +1,88 @@
+{
+  "patch": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Compact Travel Hair Dryer\"]) p.font-semibold",
+      "read": "money",
+      "expected": "34.99",
+      "assert": "exact"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Compact Travel Hair Dryer\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "expected": "1",
+      "assert": "exact"
+    }
+  ],
+  "fixture_hash": "e7dcf415c2bc37067c3e7ce57fe832c8b77a894b5fcd10802d7bec66874082cd",
+  "result": {
+    "id": "x22_page3",
+    "request_id": "field-binding-x22_page3",
+    "clean": true,
+    "bound": true,
+    "gate": true,
+    "independent": "supported",
+    "probes": {
+      "gate": [
+        {
+          "mode": "bad",
+          "field": 0,
+          "value": "$35.00",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "bad",
+          "field": 1,
+          "value": "2",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "gate",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "heldout": [
+        {
+          "mode": "bad",
+          "field": 0,
+          "value": "$34.96",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "bad",
+          "field": 1,
+          "value": "3",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "end",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "mode": "move",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "mode": "format",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    "browser": "145.0.7632.6"
+  }
+}

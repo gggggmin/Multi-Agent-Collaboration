@@ -1,0 +1,65 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 550,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是 Web 自动化测试工程师。根据给定的用户测试任务与页面可观测字段，编写该测试用例所需的关键结构化业务断言。\n只返回合法 JSON：{\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"value\":true}]} 或 {\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"ref\":\"参考量名\"}]}。\n要求：\n1. field 必须取自输入 allowed_fields；op 仅支持 eq、ne、gt、ge、lt、le（非整数字段仅支持 eq、ne）。\n2. 与输入数据或前置状态绑定的金额、数量、链接优先使用 ref（取自 references），不要同时写 ref 和 value。\n3. 请像编写实际回归测试一样，按重要性输出你认为必要的关键断言（通常 2 至 4 项），不要堆砌无关检查。\n4. 金额单位为美分；不要生成脚本代码。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"用户提交无效搜索词查看无匹配时的页面。\", \"allowed_fields\": {\"result_count\": \"搜索结果条目总数（整数）\", \"target_found\": \"目标商品是否出现在结果列表中（布尔）\", \"target_link\": \"目标商品卡片的链接路径（字符串）\", \"target_price\": \"目标商品卡片是否正常显示价格（布尔）\", \"empty_message\": \"页面是否显示无匹配结果提示（布尔）\", \"unrelated_count\": \"结果中与关键词无关的商品数（整数）\"}, \"references\": {\"target_path\": \"目录中某个参考商品的链接路径\"}, \"requirements\": [{\"id\": \"R40\", \"name\": \"搜索不存在的关键词\", \"body\": \"搜索不存在的关键词\\nStorefront 正常访问\\n在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索\\n页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品\"}, {\"id\": \"R41\", \"name\": \"空关键词搜索\", \"body\": \"空关键词搜索\\nStorefront 正常访问\\n搜索框为空 → 提交搜索或访问搜索页面\\n系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常\"}]}"
+      }
+    ]
+  },
+  "request_id": "b9b64d56-15ef-42c0-97a9-2cad08ed8f97",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"result_count\",\"op\":\"eq\",\"value\":0},{\"field\":\"empty_message\",\"op\":\"eq\",\"value\":true},{\"field\":\"target_found\",\"op\":\"eq\",\"value\":false},{\"field\":\"unrelated_count\",\"op\":\"eq\",\"value\":0}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "result_count",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "empty_message",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "target_found",
+        "op": "eq",
+        "value": false
+      },
+      {
+        "field": "unrelated_count",
+        "op": "eq",
+        "value": 0
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 59,
+    "prompt_tokens": 487,
+    "total_tokens": 546,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 231
+  }
+}

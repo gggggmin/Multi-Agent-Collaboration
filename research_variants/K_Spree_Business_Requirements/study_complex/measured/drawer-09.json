@@ -1,0 +1,63 @@
+{
+  "id": "drawer-09",
+  "browser": "145.0.7632.6",
+  "request_id": "7566f6ad-b36d-4f4b-b353-38e3a0a611e3",
+  "clean": true,
+  "bound": true,
+  "gate_passed": true,
+  "independent": "supported",
+  "probes": {
+    "gate": [
+      {
+        "label": "cents_increment",
+        "expected": false,
+        "candidate": false,
+        "weak_control": true
+      },
+      {
+        "label": "different_model_suffix",
+        "expected": false,
+        "candidate": false,
+        "weak_control": true
+      },
+      {
+        "label": "unrelated_item_first",
+        "expected": true,
+        "candidate": true,
+        "weak_control": true
+      }
+    ],
+    "heldout": [
+      {
+        "label": "cents_decrement",
+        "expected": false,
+        "candidate": false,
+        "weak_control": true
+      },
+      {
+        "label": "different_model_prefix",
+        "expected": false,
+        "candidate": false,
+        "weak_control": true
+      },
+      {
+        "label": "different_item_last",
+        "expected": true,
+        "candidate": true,
+        "weak_control": true
+      },
+      {
+        "label": "sibling_reordering_or_single_item_whitespace",
+        "expected": true,
+        "candidate": true,
+        "weak_control": true
+      },
+      {
+        "label": "equivalent_currency_format",
+        "expected": true,
+        "candidate": true,
+        "weak_control": true
+      }
+    ]
+  }
+}

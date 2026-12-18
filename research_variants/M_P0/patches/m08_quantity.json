@@ -1,0 +1,21 @@
+{
+  "id": "m08_quantity",
+  "hash": "8e8efd9a9cd909e4107068709b0eb8631b5223fd344b857dbdc7a0bb68ea824d",
+  "request_id": "c83f711c-df5f-4e3e-a7a4-fcaaeb03f5ff",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/pedestal-fan\"]) a.font-medium.text-gray-900.line-clamp-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Pedestal Fan 40cm"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/pedestal-fan\"]) div.flex.items-center.border span.px-3.py-2.text-sm",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 1064
+}

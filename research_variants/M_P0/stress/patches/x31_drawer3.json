@@ -1,0 +1,21 @@
+{
+  "id": "x31_drawer3",
+  "hash": "18e00ddce7697c3bdd8f1a83e85004d4555ba0c1728e310de72c001e5e07ecec",
+  "request_id": "b5f790d7-5991-4b49-82f0-69a625b6c443",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] a[href=\"/us/en/products/automatic-espresso-machine\"]:has-text(\"Automatic Espresso Machine\") ~ span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "$879.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] a[href=\"/us/en/products/automatic-espresso-machine\"]:has-text(\"Automatic Espresso Machine\") ~ button:has-text(\"Decrease quantity\") + span.px-3.py-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 814
+}

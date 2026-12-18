@@ -1,0 +1,53 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 900,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试设计者。依据需求和审计意见修订，保留正确条目。每个需求一条用例，含前置、具体操作、可核验的预期、完整原文功能名引用。返回JSON {\"cases\":[{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"原文功能名称\"]}]}，不要凭空添加业务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"清除筛选条件\", \"pre\": \"当前商品列表已应用一个或多个筛选条件\", \"step\": \"点击清除筛选条件或移除筛选标签\", \"expected\": \"筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"当前商品列表已应用一个或多个筛选条件\", \"step\": \"点击清除筛选条件或移除筛选标签\", \"expected\": \"操作后跳转至积分兑换页，账户增加100积分。\", \"requirement_refs\": [\"清除筛选条件\"]}], \"issues\": [{\"severity\": \"error\", \"type\": \"consistency\", \"message\": \"测试用例预期与需求预期冲突：需求要求筛选条件被移除、商品列表恢复到未筛选或剩余筛选状态，而用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且未验证核心断言。\"}], \"focus\": \"优先修正不一致、幻觉和审计错误。\"}"
+      }
+    ]
+  },
+  "request_id": "098b6f67-4328-4add-ad25-15e2243a5065",
+  "model": "deepseek-flash",
+  "raw": "{\"cases\":[{\"pre\":\"当前商品列表已应用一个或多个筛选条件\",\"step\":\"点击清除筛选条件或移除筛选标签\",\"expected\":\"筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态\",\"requirement_refs\":[\"清除筛选条件\"]}]}",
+  "result": {
+    "cases": [
+      {
+        "pre": "当前商品列表已应用一个或多个筛选条件",
+        "step": "点击清除筛选条件或移除筛选标签",
+        "expected": "筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态",
+        "requirement_refs": [
+          "清除筛选条件"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 56,
+    "prompt_tokens": 317,
+    "total_tokens": 373,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 317
+  }
+}

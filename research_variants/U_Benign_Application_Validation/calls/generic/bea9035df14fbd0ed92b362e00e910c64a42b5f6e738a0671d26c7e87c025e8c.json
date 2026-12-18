@@ -1,0 +1,75 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 750,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "复核首批断言，从契约发现遗漏和可变字段上的过强或过弱断言。只返回新候选，格式 JSON {\"checks\":[]}。使用同一字段和参照量。"
+      },
+      {
+        "role": "user",
+        "content": "{\"contract\": \"结算摘要需保留两个输入商品及件数，各行金额等于对应商品价格乘件数，小计及合计等于输入商品金额之和，币种保持美元。结算行顺序和等价金额格式可变。本任务无运费、优惠或税。\", \"fixture\": {\"products\": [\"4-Slice Toaster\", \"Electric Kettle 1.7L\"]}, \"fields\": {\"item_count\": \"结算可见输入商品数\", \"item_quantity\": \"结算中输入商品的件数合计\", \"line_amount_error\": \"各目标商品行金额与输入价格的绝对偏差之和（美分）\", \"subtotal_cents\": \"显示小计（美分）\", \"total_cents\": \"显示合计（美分）\", \"currency\": \"显示货币代码\"}, \"references\": {\"expected_items\": \"结算前加入的不同商品数\", \"expected_quantity\": \"结算前加入的总件数\", \"expected_total\": \"使用输入商品及件数计算的总金额（美分）\", \"sum_of_rendered_lines\": \"结算页面所有已识别商品行金额之和（美分）\", \"expected_currency\": \"USD\"}, \"previous\": [[\"item_count\", \"eq\", \"@expected_items\"], [\"item_quantity\", \"eq\", \"@expected_quantity\"], [\"line_amount_error\", \"eq\", 0], [\"subtotal_cents\", \"eq\", \"@expected_total\"], [\"total_cents\", \"eq\", \"@expected_total\"], [\"subtotal_cents\", \"eq\", \"@sum_of_rendered_lines\"], [\"total_cents\", \"eq\", \"@sum_of_rendered_lines\"], [\"currency\", \"eq\", \"@expected_currency\"]]}"
+      }
+    ]
+  },
+  "request_id": "462aa82f-7f6d-4a62-9fa5-045dffd44eb2",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[[\"item_count\",\"eq\",2],[\"item_quantity\",\"gte\",2],[\"line_amount_error\",\"lte\",0],[\"subtotal_cents\",\"eq\",\"@total_cents\"],[\"total_cents\",\"eq\",\"@subtotal_cents\"],[\"currency\",\"eq\",\"USD\"]]}",
+  "result": {
+    "checks": [
+      [
+        "item_count",
+        "eq",
+        2
+      ],
+      [
+        "item_quantity",
+        "gte",
+        2
+      ],
+      [
+        "line_amount_error",
+        "lte",
+        0
+      ],
+      [
+        "subtotal_cents",
+        "eq",
+        "@total_cents"
+      ],
+      [
+        "total_cents",
+        "eq",
+        "@subtotal_cents"
+      ],
+      [
+        "currency",
+        "eq",
+        "USD"
+      ]
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 65,
+    "prompt_tokens": 423,
+    "total_tokens": 488,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 423
+  }
+}

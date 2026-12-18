@@ -1,0 +1,533 @@
+{
+  "job": {
+    "id": "remove_3",
+    "family": "remove",
+    "i": 3,
+    "split": "holdout",
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ]
+  },
+  "target": "Temperature Control Kettle 1.7L",
+  "actions": [
+    -2
+  ],
+  "clean": {
+    "before": {
+      "rows": [
+        {
+          "id": "Temperature Control Kettle 1.7L",
+          "qty": 2,
+          "unit": 7999
+        },
+        {
+          "id": "2-Slice Toaster",
+          "qty": 2,
+          "unit": 3999
+        },
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 2,
+          "unit": 8999
+        }
+      ],
+      "subtotal": 41994,
+      "total": 41994
+    },
+    "mid": {
+      "rows": [
+        {
+          "id": "2-Slice Toaster",
+          "qty": 2,
+          "unit": 3999
+        },
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 2,
+          "unit": 8999
+        }
+      ],
+      "subtotal": 25996,
+      "total": 25996
+    },
+    "after": {
+      "rows": [
+        {
+          "id": "2-Slice Toaster",
+          "qty": 2,
+          "unit": 3999
+        },
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 2,
+          "unit": 8999
+        }
+      ],
+      "subtotal": 25996,
+      "total": 25996
+    },
+    "reload": {
+      "rows": [
+        {
+          "id": "2-Slice Toaster",
+          "qty": 2,
+          "unit": 3999
+        },
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 2,
+          "unit": 8999
+        }
+      ],
+      "subtotal": 25996,
+      "total": 25996
+    }
+  },
+  "benign": {
+    "benign-permutation": {
+      "before": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 41994,
+        "total": 41994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      }
+    },
+    "benign-currency-format": {
+      "before": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 41994,
+        "total": 41994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      }
+    }
+  },
+  "faults": {
+    "hold-joint-summary": {
+      "before": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 41994,
+        "total": 41994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 27101,
+        "total": 27101
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 27101,
+        "total": 27101
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 27101,
+        "total": 27101
+      }
+    },
+    "hold-price-swap": {
+      "before": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 41994,
+        "total": 41994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 8999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      }
+    },
+    "hold-count-offset": {
+      "before": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 41994,
+        "total": 41994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 3,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 3,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 3,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      }
+    },
+    "hold-reload-stale": {
+      "before": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 41994,
+        "total": 41994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "unit": 8999
+          }
+        ],
+        "subtotal": 25996,
+        "total": 25996
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

@@ -1,0 +1,57 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair both Playwright checks for a local Spree demo storefront. Return only JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"...\"}]} with exactly two checks in required order. Use Playwright CSS including :has, :has-text or :text-is as needed. Optional zero-based index. Select exactly the intended field. Other products may move or have identical quantities or prices. Do not relax assertions. Money expected is decimal USD string without $, quantity is a text string, enabled is boolean. Scope is main except quantity uses [role=\"dialog\"]. Inventory rows: tag.classes, visible text or product href or aria-label, parent, grandparent. Do not return executable code."
+      },
+      {
+        "role": "user",
+        "content": "{\"route\": \"/products/dual-basket-air-fryer\", \"family\": \"quantity\", \"broken\": [{\"selector\": \"main .retired-heading\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"Dual Basket Air Fryer 8L\"}, {\"selector\": \"[role=\\\"dialog\\\"] li:has(a[href=\\\"/us/en/products/dual-basket-air-fryer\\\"]) button[aria-label=\\\"Decrease quantity\\\"] + span\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"1\"}], \"inventory\": [[\"h2.text-base.font-medium.text-foreground\", \"Cart\\n(2 items)\", \"div.p-4.flex.flex-row\", \"div.fixed.z-50.bg-background\"], [\"button.inline-flex.shrink-0.items-center\", \"Close cart\", \"div.p-4.flex.flex-row\", \"div.fixed.z-50.bg-background\"], [\"a.relative.w-24.h-24\", \"/us/en/products/semi-automatic-espresso-machine\", \"div.flex.gap-4\", \"li.p-4\"], [\"a.font-medium.text-gray-900.line-clamp-2\", \"/us/en/products/semi-automatic-espresso-machine\", \"div.flex.justify-between.items-start\", \"div.flex-1.min-w-0\"], [\"button.inline-flex.shrink-0.items-center\", \"Remove Semi-Automatic Espresso Machine\", \"div.flex.justify-between.items-start\", \"div.flex-1.min-w-0\"], [\"button.inline-flex.shrink-0.items-center\", \"Decrease quantity\", \"div.flex.items-center.border\", \"div.mt-3.flex.items-center\"], [\"span.px-3.py-2.text-sm\", \"1\", \"div.flex.items-center.border\", \"div.mt-3.flex.items-center\"], [\"button.inline-flex.shrink-0.items-center\", \"Increase quantity\", \"div.flex.items-center.border\", \"div.mt-3.flex.items-center\"], [\"a.relative.w-24.h-24\", \"/us/en/products/dual-basket-air-fryer\", \"div.flex.gap-4\", \"li.p-4\"], [\"a.font-medium.text-gray-900.line-clamp-2\", \"/us/en/products/dual-basket-air-fryer\", \"div.flex.justify-between.items-start\", \"div.flex-1.min-w-0\"], [\"button.inline-flex.shrink-0.items-center\", \"Remove Dual Basket Air Fryer 8L\", \"div.flex.justify-between.items-start\", \"div.flex-1.min-w-0\"], [\"button.inline-flex.shrink-0.items-center\", \"Decrease quantity\", \"div.flex.items-center.border\", \"div.mt-3.flex.items-center\"], [\"span.px-3.py-2.text-sm\", \"1\", \"div.flex.items-center.border\", \"div.mt-3.flex.items-center\"], [\"button.inline-flex.shrink-0.items-center\", \"Increase quantity\", \"div.flex.items-center.border\", \"div.mt-3.flex.items-center\"]], \"target\": \"Dual Basket Air Fryer 8L\", \"target_slug\": \"dual-basket-air-fryer\", \"requirements\": [{\"field\": \"target row title\", \"read\": \"text\", \"expected\": \"Dual Basket Air Fryer 8L\"}, {\"field\": \"target row quantity\", \"read\": \"text\", \"expected\": \"1\"}]}"
+      }
+    ]
+  },
+  "request_id": "cd161a3c-94c8-4abe-a2e0-e5f2970ca57a",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"main li:has(a[href=\\\"/us/en/products/dual-basket-air-fryer\\\"]) a.font-medium.text-gray-900.line-clamp-2\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Dual Basket Air Fryer 8L\"},{\"selector\":\"[role=\\\"dialog\\\"] li:has(a[href=\\\"/us/en/products/dual-basket-air-fryer\\\"]) div.flex.items-center.border span.px-3.py-2.text-sm\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"1\"}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "main li:has(a[href=\"/us/en/products/dual-basket-air-fryer\"]) a.font-medium.text-gray-900.line-clamp-2",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Dual Basket Air Fryer 8L"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/dual-basket-air-fryer\"]) div.flex.items-center.border span.px-3.py-2.text-sm",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 125,
+    "prompt_tokens": 959,
+    "total_tokens": 1084,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 959
+  }
+}

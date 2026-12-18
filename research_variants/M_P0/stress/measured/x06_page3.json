@@ -1,0 +1,71 @@
+{
+  "id": "x06_page3",
+  "request_id": "0d0cb469-0cf1-46d0-89e5-9738469785fa",
+  "clean": null,
+  "bound": false,
+  "gate": false,
+  "independent": "uncertain",
+  "probes": {
+    "gate": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "$60.00",
+        "expected": false,
+        "actual": null
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "2",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "gate",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": false
+      }
+    ],
+    "heldout": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "$59.96",
+        "expected": false,
+        "actual": null
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "3",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "end",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": null
+      },
+      {
+        "mode": "move",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": null
+      },
+      {
+        "mode": "format",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": null
+      }
+    ]
+  },
+  "browser": "145.0.7632.6"
+}

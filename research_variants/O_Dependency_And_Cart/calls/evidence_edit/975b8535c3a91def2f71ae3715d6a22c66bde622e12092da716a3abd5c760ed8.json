@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 360,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "恢复商城测试用例的预期字段。参照提供的需求证据，结合前置和操作，输出 JSON {\"expected\":\"可观察、可验证的结果\"}。如果证据与操作无关、无法可靠推断业务预期，输出 {\"expected\":null}。不要假设隐藏需求。"
+      },
+      {
+        "role": "user",
+        "content": "{\"case\": {\"pre\": \"购物车中至少有一个可结算商品\", \"step\": \"打开购物车 → 点击 checkout 或 proceed to checkout 按钮\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\"}, \"evidence\": {\"name\": \"增加购物车商品数量\", \"pre\": \"购物车中已有某个商品，且库存允许继续增加\", \"step\": \"打开购物车 → 点击增加数量按钮或修改数量为更大值\", \"expected\": \"商品数量增加，小计、订单总价和购物车数量同步更新\", \"kind\": \"正向\"}}"
+      }
+    ]
+  },
+  "request_id": "5ca35c8f-9c53-45f0-a93a-216d7b071fa2",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":null}",
+  "result": {
+    "expected": null
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 213,
+    "total_tokens": 218,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 213
+  }
+}

@@ -81,11 +81,12 @@ class EmbeddingEngine:
 
 
 class Retriever:
-    def __init__(self, collection_name: str = CHROMA_COLLECTION_NAME):
-        self.client = chromadb.PersistentClient(
-            path=CHROMA_PERSIST_DIR,
-            settings=Settings(anonymized_telemetry=False),
-        )
+    def __init__(self, collection_name: str = CHROMA_COLLECTION_NAME, *, ephemeral=False):
+        settings = Settings(anonymized_telemetry=False)
+        if ephemeral:
+            self.client = chromadb.EphemeralClient(settings=settings)
+        else:
+            self.client = chromadb.PersistentClient(path=CHROMA_PERSIST_DIR, settings=settings)
         self.encoder = EmbeddingEngine()
         self.collection_name = collection_name
         self._collection = None

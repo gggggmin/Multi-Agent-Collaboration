@@ -1,0 +1,21 @@
+{
+  "id": "m04_search",
+  "hash": "5a80bc4e11a001bfd86e95d21182b8aa5a34055b1fdef92fc580d2903e6456c2",
+  "request_id": "92e35813-e6e7-4a90-92e0-ddf7a5acf605",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Search results for \"Personal\""
+    },
+    {
+      "selector": "main a[href=\"/us/en/products/personal-blender\"] h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Personal Blender 600ml"
+    }
+  ],
+  "tokens": 675
+}

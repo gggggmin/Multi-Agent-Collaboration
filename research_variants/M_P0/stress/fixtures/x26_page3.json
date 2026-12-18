@@ -1,0 +1,153 @@
+{
+  "id": "x26_page3",
+  "block": 13,
+  "family": "page3",
+  "level": 4,
+  "product": {
+    "name": "Air Purifier Compact",
+    "slug": "air-purifier-compact",
+    "price": "$149.99"
+  },
+  "items": [
+    "personal-blender",
+    "air-purifier-compact",
+    "automatic-espresso-machine"
+  ],
+  "route": "/cart",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Air Purifier Compact\"]) p.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "149.99"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Air Purifier Compact\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "main div.p-6.flex:has(button[aria-label=\"Remove Air Purifier Compact\"])",
+  "broken": [
+    {
+      "selector": "main div.flex p",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02",
+      "index": 2
+    },
+    {
+      "selector": "main div.flex span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5",
+      "index": 2
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "data",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Personal Blender 600ml"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$49.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Personal Blender 600ml"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Air Purifier Compact"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$149.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Air Purifier Compact"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Automatic Espresso Machine"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$879.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Automatic Espresso Machine"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

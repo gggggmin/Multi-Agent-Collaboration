@@ -1,0 +1,1888 @@
+{
+  "by_budget": {
+    "1": {
+      "rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 30,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-checkout-quantity-transfer": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 6,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "initial": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 2,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-duplicate": 1,
+          "w-sort-drop": 1
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 2,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 0,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 0,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "initial_probe": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 30,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-checkout-shuffle-amount": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 6,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "generic": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 30,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-checkout-shuffle-amount": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 6,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "guided_same_rank": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 30,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-checkout-shuffle-amount": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 6,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "guided": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 30,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-checkout-shuffle-amount": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 6,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "all_rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 54,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 6,
+          "w-checkout-overcharge": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "all_initial": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 56,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 2,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 14,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      }
+    },
+    "2": {
+      "rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 42,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-checkout-overcharge": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 6,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "initial": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 15,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 1,
+          "w-sort-duplicate": 1,
+          "w-sort-drop": 1,
+          "w-detail-joint": 6,
+          "w-checkout-quantity-transfer": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 3,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 6,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "initial_probe": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 42,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 6,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "generic": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 42,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 6,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "guided_same_rank": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 42,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 6,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "guided": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 42,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 6,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "all_rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 54,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 6,
+          "w-checkout-overcharge": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "all_initial": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 56,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 2,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 14,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      }
+    },
+    "3": {
+      "rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 54,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 6,
+          "w-checkout-overcharge": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "initial": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 33,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 3,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 15,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 6,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "initial_probe": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 55,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 1,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 13,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "generic": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 55,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 1,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 13,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "guided_same_rank": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 55,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 1,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 13,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "guided": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 49,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 1,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 13,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "all_rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 54,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 6,
+          "w-checkout-overcharge": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "all_initial": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 56,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 2,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 14,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      }
+    },
+    "5": {
+      "rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 54,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 6,
+          "w-checkout-overcharge": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "initial": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 51,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 1,
+          "w-checkout-overcharge": 2,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 13,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 20,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "initial_probe": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 55,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 1,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 13,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "generic": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 55,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 1,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 13,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "guided_same_rank": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 55,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 1,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 13,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "guided": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 55,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 1,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 13,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "all_rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 54,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 6,
+          "w-checkout-overcharge": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "all_initial": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 56,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 2,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 14,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      }
+    },
+    "all": {
+      "rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 54,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 6,
+          "w-checkout-overcharge": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "initial": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 56,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 2,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 14,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "initial_probe": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 56,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 2,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 14,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "generic": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 56,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 2,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 14,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "guided_same_rank": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 56,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 2,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 14,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "guided": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 56,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 2,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 14,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "all_rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 54,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 6,
+          "w-checkout-overcharge": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      },
+      "all_initial": {
+        "overall": {
+          "clean": 18,
+          "benign": 48,
+          "benign_total": 48,
+          "killed": 56,
+          "total": 60,
+          "novel": 0
+        },
+        "faults": {
+          "w-sort-exchange": 6,
+          "w-sort-duplicate": 6,
+          "w-sort-drop": 6,
+          "w-detail-joint": 6,
+          "w-detail-missing-breadcrumb": 6,
+          "w-detail-wrong-category": 2,
+          "w-checkout-overcharge": 6,
+          "w-checkout-shuffle-amount": 6,
+          "w-checkout-quantity-transfer": 6,
+          "w-checkout-detached-subtotal": 6
+        },
+        "families": {
+          "sort": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "total": 18,
+            "novel": 0
+          },
+          "detail": {
+            "clean": 6,
+            "benign": 12,
+            "benign_total": 12,
+            "killed": 14,
+            "total": 18,
+            "novel": 0
+          },
+          "handoff": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "total": 24,
+            "novel": 0
+          }
+        }
+      }
+    }
+  },
+  "cost": {
+    "initial": {
+      "calls": 18,
+      "tokens": 33112
+    },
+    "generic": {
+      "calls": 36,
+      "tokens": 69355
+    },
+    "guided": {
+      "calls": 36,
+      "tokens": 71566
+    }
+  },
+  "actual_calls": 54,
+  "actual_tokens": 107809,
+  "admission": {
+    "tasks_with_gap": 6,
+    "admitted": 6
+  }
+}

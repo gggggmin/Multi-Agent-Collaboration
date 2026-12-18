@@ -1,0 +1,41 @@
+{
+  "pair": {
+    "id": "cart_1",
+    "truth": {
+      "name": "从购物车进入结算",
+      "pre": "购物车中至少有一个可结算商品",
+      "step": "打开购物车 → 点击 checkout 或 proceed to checkout 按钮",
+      "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+      "kind": "正向"
+    },
+    "stale": {
+      "name": "增加购物车商品数量",
+      "pre": "购物车中已有某个商品，且库存允许继续增加",
+      "step": "打开购物车 → 点击增加数量按钮或修改数量为更大值",
+      "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+      "kind": "正向"
+    },
+    "draft": {
+      "pre": "购物车中至少有一个可结算商品",
+      "step": "打开购物车 → 点击 checkout 或 proceed to checkout 按钮",
+      "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+      "requirement_refs": [
+        "过期需求编号"
+      ]
+    }
+  },
+  "arms": {
+    "truth": {
+      "result": "pass",
+      "request_id": "c12bfabd-4491-4e8f-a4dc-0afedb5697fa",
+      "audit_id": "10109884-8bb9-41e2-a9f2-3ff7cfa2fef8",
+      "outcome": "跳转到结算页面，结算摘要中显示购物车商品和订单金额"
+    },
+    "stale": {
+      "result": "abstain",
+      "request_id": "5ca35c8f-9c53-45f0-a93a-216d7b071fa2",
+      "audit_id": null,
+      "outcome": null
+    }
+  }
+}

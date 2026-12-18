@@ -1,0 +1,176 @@
+{
+  "id": "x21_drawer3",
+  "block": 10,
+  "family": "drawer3",
+  "level": 4,
+  "product": {
+    "name": "Electric Kettle 1.7L",
+    "slug": "electric-kettle-1-7l",
+    "price": "$44.99"
+  },
+  "items": [
+    "pedestal-fan",
+    "electric-kettle-1-7l",
+    "air-purifier-compact"
+  ],
+  "route": "/products/air-purifier-compact",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/electric-kettle-1-7l\"]) div.text-sm.font-medium span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "44.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/electric-kettle-1-7l\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/electric-kettle-1-7l\"])",
+  "broken": [
+    {
+      "selector": "[role=\"dialog\"] li:nth-child(3) .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:nth-child(3) .count",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5"
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "button",
+      "group/button.inline-flex",
+      "Close cart"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/pedestal-fan"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/pedestal-fan"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Pedestal Fan 40cm"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$59.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/electric-kettle-1-7l"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/electric-kettle-1-7l"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Electric Kettle 1.7L"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$44.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/air-purifier-compact"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/air-purifier-compact"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Air Purifier Compact"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$149.99"
+    ],
+    [
+      "span",
+      "",
+      "$254.97"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

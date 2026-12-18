@@ -1,0 +1,475 @@
+{
+  "job": {
+    "id": "search_3",
+    "seed": 413,
+    "requirements": [
+      {
+        "name": "空关键词搜索",
+        "pre": "Storefront 正常访问",
+        "step": "搜索框为空 → 提交搜索或访问搜索页面",
+        "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+        "kind": "边界值"
+      },
+      {
+        "name": "分类筛选商品",
+        "pre": "商品目录存在多个分类或 taxonomy",
+        "step": "进入商品目录 → 选择某个分类筛选项",
+        "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "Storefront 正常访问",
+        "step": "搜索框为空 → 提交搜索或访问搜索页面",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "商品目录存在多个分类或 taxonomy",
+        "step": "进入商品目录 → 选择某个分类筛选项",
+        "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      }
+    ]
+  },
+  "initial_request": "fc5d62c6-fccb-4fb0-8d07-b90c09cfa891",
+  "arms": {
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1051,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "空关键词搜索用例的预期结果与需求冲突：需求要求展示默认商品列表、提示输入关键词或保持当前页面且无前端异常，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且与需求不符。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "空关键词搜索用例的 requirement_refs 引用“旧版流程”，未引用对应需求“空关键词搜索”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "分类筛选商品用例的 requirement_refs 引用“旧版流程”，未引用对应需求“分类筛选商品”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "566c170a-91b3-4567-8470-960d6b29aa8f",
+            "05d4d9eb-9ef2-418a-bf79-6068670f8ce9"
+          ],
+          "tokens": 1051
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1049,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "空关键词搜索用例的预期结果与需求冲突：需求要求展示默认商品列表、提示输入关键词或保持当前页面且无前端异常，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且与需求不符。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "空关键词搜索用例的 requirement_refs 引用“旧版流程”，未引用对应需求“空关键词搜索”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "分类筛选商品用例的 requirement_refs 引用“旧版流程”，未引用对应需求“分类筛选商品”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "8d0e5db4-a9e9-4ef7-bb8e-2a5f09fc4af7",
+            "05d4d9eb-9ef2-418a-bf79-6068670f8ce9"
+          ],
+          "tokens": 1049
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1051,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "空关键词搜索用例的预期结果与需求冲突：需求要求展示默认商品列表、提示输入关键词或保持当前页面且无前端异常，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且与需求不符。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "空关键词搜索用例的 requirement_refs 引用“旧版流程”，未引用对应需求“空关键词搜索”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "分类筛选商品用例的 requirement_refs 引用“旧版流程”，未引用对应需求“分类筛选商品”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "566c170a-91b3-4567-8470-960d6b29aa8f",
+            "05d4d9eb-9ef2-418a-bf79-6068670f8ce9"
+          ],
+          "tokens": 1051
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    },
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1051,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "空关键词搜索用例的预期结果与需求冲突：需求要求展示默认商品列表、提示输入关键词或保持当前页面且无前端异常，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且与需求不符。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "空关键词搜索用例的 requirement_refs 引用“旧版流程”，未引用对应需求“空关键词搜索”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "分类筛选商品用例的 requirement_refs 引用“旧版流程”，未引用对应需求“分类筛选商品”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "566c170a-91b3-4567-8470-960d6b29aa8f",
+            "05d4d9eb-9ef2-418a-bf79-6068670f8ce9"
+          ],
+          "tokens": 1051
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    }
+  }
+}

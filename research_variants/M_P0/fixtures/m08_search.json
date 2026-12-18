@@ -1,0 +1,101 @@
+{
+  "id": "m08_search",
+  "family": "search",
+  "block": 8,
+  "level": 3,
+  "route": "/products?q=Pedestal",
+  "items": [],
+  "product": {
+    "name": "Pedestal Fan 40cm",
+    "slug": "pedestal-fan",
+    "price": "$59.99"
+  },
+  "row": "main a[href^=\"/us/en/products/pedestal-fan\"]:has(h3)",
+  "fields": [
+    "search heading",
+    "target card title"
+  ],
+  "contract": "搜索结果的标题及指定商品卡片的商品名",
+  "gold": [
+    {
+      "selector": "main h1",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Search results for \"Pedestal\""
+    },
+    {
+      "selector": "main a[href^=\"/us/en/products/pedestal-fan\"]:has(h3) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Pedestal Fan 40cm"
+    }
+  ],
+  "broken": [
+    {
+      "selector": "main h2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "obsolete result",
+      "index": 0
+    },
+    {
+      "selector": "main h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "obsolete result",
+      "index": 0
+    }
+  ],
+  "diagnosis": {
+    "category": "data",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Search results for \"Pedestal\"",
+      "div.mb-8",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Color",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Price",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Availability",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Sort",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "a.group.block",
+      "/us/en/products/pedestal-fan",
+      "div.grid.grid-cols-2.gap-6",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "h3.text-sm.font-medium.text-gray-900",
+      "Pedestal Fan 40cm",
+      "div.p-4",
+      "a.group.block"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

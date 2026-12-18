@@ -1,0 +1,115 @@
+{
+  "id": "basket-08",
+  "block": 7,
+  "family": "basket",
+  "route": "/cart",
+  "items": [
+    "handheld-garment-steamer",
+    "smart-humidifier-4l"
+  ],
+  "product": {
+    "name": "Smart Humidifier 4.0L",
+    "slug": "smart-humidifier-4l",
+    "price": "129.99"
+  },
+  "row": "main div.p-6.flex:has(button[aria-label=\"Remove Smart Humidifier 4.0L\"])",
+  "gold": {
+    "name": "main div.p-6.flex:has(button[aria-label=\"Remove Smart Humidifier 4.0L\"]) h3",
+    "price": "main div.p-6.flex:has(button[aria-label=\"Remove Smart Humidifier 4.0L\"]) p.font-semibold"
+  },
+  "broken": [
+    {
+      "selector": "main h3:nth-of-type(2)",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Smart Humidifier 4.0L (previous model)"
+    },
+    {
+      "selector": "main p",
+      "read": "money",
+      "assert": "exact",
+      "expected": "132.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Smart Humidifier 4.0L (previous model)\", \"read\": \"text\", \"selector\": \"main h3:nth-of-type(2)\"}, {\"assert\": \"exact\", \"expected\": \"132.50\", \"read\": \"money\", \"selector\": \"main p\"}]",
+  "inventory": [
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Shopping Cart",
+      "div.container.mx-auto.px-4",
+      "main.flex-1"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Handheld Garment Steamer",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "p.mt-2.text-lg.font-semibold",
+      "$49.99",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Handheld Garment Steamer",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Smart Humidifier 4.0L",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "p.mt-2.text-lg.font-semibold",
+      "$129.99",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Smart Humidifier 4.0L",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Order Summary",
+      "div.bg-white.rounded-xl.border",
+      "div."
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

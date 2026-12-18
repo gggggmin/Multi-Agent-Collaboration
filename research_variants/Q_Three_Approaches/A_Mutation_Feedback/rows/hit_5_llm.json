@@ -1,0 +1,79 @@
+{
+  "name": "llm",
+  "checks": [
+    {
+      "field": "result_count",
+      "op": "ge",
+      "value": 1
+    },
+    {
+      "field": "target_link",
+      "op": "eq",
+      "ref": "target_path"
+    },
+    {
+      "field": "unrelated_count",
+      "op": "eq",
+      "value": 0
+    }
+  ],
+  "heldout": {
+    "id": "hit_5",
+    "clean": true,
+    "mutants": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced",
+      "invalid_price_format"
+    ],
+    "detected": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced"
+    ]
+  },
+  "development": [
+    {
+      "id": "hit_0",
+      "clean": true,
+      "mutants": [
+        "no_results",
+        "absent_price",
+        "broken_product_link"
+      ],
+      "detected": [
+        "no_results",
+        "broken_product_link"
+      ]
+    },
+    {
+      "id": "hit_1",
+      "clean": true,
+      "mutants": [
+        "no_results",
+        "absent_price",
+        "broken_product_link"
+      ],
+      "detected": [
+        "no_results",
+        "broken_product_link"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "c124509a-e935-4caa-a5ba-ebe08160336b",
+      "model": "deepseek-flash",
+      "completion_tokens": 87,
+      "prompt_tokens": 292,
+      "total_tokens": 379,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 292
+    }
+  ]
+}

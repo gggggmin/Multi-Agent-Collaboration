@@ -1,0 +1,130 @@
+{
+  "initial": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "generic": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "feedback": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "9355c44e-e726-469b-8a7f-dfa8092b117c",
+      "tokens": 405
+    },
+    "generic": {
+      "id": "2e400774-9c07-4e2d-ae20-45bf807375c1",
+      "tokens": 331
+    },
+    "feedback": {
+      "id": "7ee7d12e-bfb9-40c3-ad04-b224ff5e80ad",
+      "tokens": 597
+    }
+  },
+  "job": {
+    "id": "catalog_2",
+    "family": "catalog",
+    "i": 2,
+    "split": "holdout",
+    "floor": 36,
+    "term": "Blender",
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ]
+  }
+}

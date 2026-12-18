@@ -1,0 +1,676 @@
+{
+  "scope": "paired simulated Creator–Auditor quality-state evaluation; no real LLM calls",
+  "primary": "acceptance in the standard four-round condition, specified from the earlier stress result",
+  "secondary": "six-round standard, four rounds with training-time observation normalization, all three previously specified stress profiles; simulated cost",
+  "holdout_seeds": [
+    20261128,
+    20261129,
+    20261130
+  ],
+  "training_seeds": [
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+  ],
+  "episodes_per_batch": 300,
+  "training_timesteps_requested": 50000,
+  "optuna_weights": null,
+  "checkpoints": {
+    "fresh_manual_ppo": [
+      "artifacts\\experiments\\ppo_replication_20261127\\retrained_50k\\fresh_manual_ppo_110.zip",
+      "artifacts\\experiments\\ppo_replication_20261127\\retrained_50k\\fresh_manual_ppo_111.zip",
+      "artifacts\\experiments\\ppo_replication_20261127\\retrained_50k\\fresh_manual_ppo_112.zip",
+      "artifacts\\experiments\\ppo_replication_20261127\\retrained_50k\\fresh_manual_ppo_113.zip",
+      "artifacts\\experiments\\ppo_replication_20261127\\retrained_50k\\fresh_manual_ppo_114.zip",
+      "artifacts\\experiments\\ppo_replication_20261127\\retrained_50k\\fresh_manual_ppo_115.zip"
+    ]
+  },
+  "intervals": "paired percentile bootstrap stratified by holdout batch, resampling checkpoints and cases; pointwise, conditional on simulator",
+  "conditions": {
+    "standard_six_rounds": {
+      "round_limit": 6,
+      "observation_horizon": 6,
+      "scenario_count": 900,
+      "rules": {
+        "audit_threshold_rule": {
+          "accept_pct": 90.55555555555556,
+          "avg_sim_cost": 1.929777777777778,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            90.55555555555556
+          ],
+          "accept_pct_by_holdout_batch": [
+            90.66666666666666,
+            89.33333333333333,
+            91.66666666666666
+          ]
+        },
+        "defects_first_rule": {
+          "accept_pct": 90.77777777777779,
+          "avg_sim_cost": 1.9485555555555554,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            90.77777777777779
+          ],
+          "accept_pct_by_holdout_batch": [
+            89.66666666666666,
+            89.66666666666666,
+            93.0
+          ]
+        }
+      },
+      "groups": {
+        "fresh_manual_ppo": {
+          "accept_pct": 91.18518518518518,
+          "avg_sim_cost": 1.9273425925925929,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            90.11111111111111,
+            91.11111111111111,
+            91.11111111111111,
+            91.88888888888889,
+            91.66666666666666,
+            91.22222222222223
+          ],
+          "accept_pct_by_holdout_batch": [
+            90.33333333333333,
+            90.33333333333333,
+            92.88888888888889
+          ],
+          "comparisons": {
+            "audit_threshold_rule": {
+              "accept_delta_pp": 0.6296296296296297,
+              "accept_delta_95_ci": [
+                -0.3888888888888889,
+                1.7222222222222223
+              ],
+              "avg_sim_cost_delta": -0.0024351851851851904,
+              "sim_cost_delta_95_ci": [
+                -0.023650000000000063,
+                0.017113425925925938
+              ],
+              "accept_delta_pp_by_checkpoint": [
+                -0.4444444444444444,
+                0.5555555555555556,
+                0.5555555555555556,
+                1.3333333333333333,
+                1.1111111111111112,
+                0.6666666666666666
+              ],
+              "accept_delta_pp_by_holdout_batch": [
+                -0.3333333333333333,
+                1.0,
+                1.2222222222222223
+              ],
+              "first_action_disagreement_pct": 13.240740740740742
+            },
+            "defects_first_rule": {
+              "accept_delta_pp": 0.4074074074074074,
+              "accept_delta_95_ci": [
+                -0.5925925925925926,
+                1.4074074074074074
+              ],
+              "avg_sim_cost_delta": -0.021212962962962673,
+              "sim_cost_delta_95_ci": [
+                -0.042186111111111244,
+                0.0006504629629628664
+              ],
+              "accept_delta_pp_by_checkpoint": [
+                -0.6666666666666666,
+                0.3333333333333333,
+                0.3333333333333333,
+                1.1111111111111112,
+                0.8888888888888888,
+                0.4444444444444444
+              ],
+              "accept_delta_pp_by_holdout_batch": [
+                0.6666666666666666,
+                0.6666666666666666,
+                -0.1111111111111111
+              ],
+              "first_action_disagreement_pct": 19.833333333333332
+            }
+          }
+        }
+      }
+    },
+    "standard_four_rounds": {
+      "round_limit": 4,
+      "observation_horizon": 4,
+      "scenario_count": 900,
+      "rules": {
+        "audit_threshold_rule": {
+          "accept_pct": 77.44444444444444,
+          "avg_sim_cost": 1.7603333333333335,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            77.44444444444444
+          ],
+          "accept_pct_by_holdout_batch": [
+            76.0,
+            77.0,
+            79.33333333333333
+          ]
+        },
+        "defects_first_rule": {
+          "accept_pct": 75.55555555555556,
+          "avg_sim_cost": 1.7810555555555556,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            75.55555555555556
+          ],
+          "accept_pct_by_holdout_batch": [
+            75.0,
+            75.0,
+            76.66666666666667
+          ]
+        }
+      },
+      "groups": {
+        "fresh_manual_ppo": {
+          "accept_pct": 77.07407407407408,
+          "avg_sim_cost": 1.7672592592592593,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            77.77777777777779,
+            77.66666666666666,
+            77.66666666666666,
+            77.0,
+            74.8888888888889,
+            77.44444444444444
+          ],
+          "accept_pct_by_holdout_batch": [
+            75.55555555555556,
+            76.77777777777777,
+            78.88888888888889
+          ],
+          "comparisons": {
+            "audit_threshold_rule": {
+              "accept_delta_pp": -0.37037037037037035,
+              "accept_delta_95_ci": [
+                -1.5185185185185186,
+                0.6111111111111112
+              ],
+              "avg_sim_cost_delta": 0.006925925925925928,
+              "sim_cost_delta_95_ci": [
+                -0.012194907407407375,
+                0.028371296296296294
+              ],
+              "accept_delta_pp_by_checkpoint": [
+                0.3333333333333333,
+                0.2222222222222222,
+                0.2222222222222222,
+                -0.4444444444444444,
+                -2.5555555555555554,
+                0.0
+              ],
+              "accept_delta_pp_by_holdout_batch": [
+                -0.4444444444444444,
+                -0.2222222222222222,
+                -0.4444444444444444
+              ],
+              "first_action_disagreement_pct": 13.314814814814815
+            },
+            "defects_first_rule": {
+              "accept_delta_pp": 1.5185185185185186,
+              "accept_delta_95_ci": [
+                0.07361111111111113,
+                2.8518518518518516
+              ],
+              "avg_sim_cost_delta": -0.013796296296296126,
+              "sim_cost_delta_95_ci": [
+                -0.03486250000000004,
+                0.010361342592592561
+              ],
+              "accept_delta_pp_by_checkpoint": [
+                2.2222222222222223,
+                2.111111111111111,
+                2.111111111111111,
+                1.4444444444444444,
+                -0.6666666666666666,
+                1.8888888888888888
+              ],
+              "accept_delta_pp_by_holdout_batch": [
+                0.5555555555555556,
+                1.7777777777777777,
+                2.2222222222222223
+              ],
+              "first_action_disagreement_pct": 20.72222222222222
+            }
+          }
+        }
+      }
+    },
+    "four_rounds_fixed_observation": {
+      "round_limit": 4,
+      "observation_horizon": 6,
+      "scenario_count": 900,
+      "rules": {
+        "audit_threshold_rule": {
+          "accept_pct": 77.44444444444444,
+          "avg_sim_cost": 1.7603333333333335,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            77.44444444444444
+          ],
+          "accept_pct_by_holdout_batch": [
+            76.0,
+            77.0,
+            79.33333333333333
+          ]
+        },
+        "defects_first_rule": {
+          "accept_pct": 75.55555555555556,
+          "avg_sim_cost": 1.7810555555555556,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            75.55555555555556
+          ],
+          "accept_pct_by_holdout_batch": [
+            75.0,
+            75.0,
+            76.66666666666667
+          ]
+        }
+      },
+      "groups": {
+        "fresh_manual_ppo": {
+          "accept_pct": 77.25925925925927,
+          "avg_sim_cost": 1.7635092592592594,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            77.55555555555556,
+            77.55555555555556,
+            78.0,
+            77.11111111111111,
+            75.55555555555556,
+            77.77777777777779
+          ],
+          "accept_pct_by_holdout_batch": [
+            75.83333333333333,
+            76.94444444444444,
+            79.0
+          ],
+          "comparisons": {
+            "audit_threshold_rule": {
+              "accept_delta_pp": -0.18518518518518517,
+              "accept_delta_95_ci": [
+                -1.1296296296296295,
+                0.7037037037037037
+              ],
+              "avg_sim_cost_delta": 0.0031759259259259262,
+              "sim_cost_delta_95_ci": [
+                -0.014870833333333408,
+                0.022268518518518524
+              ],
+              "accept_delta_pp_by_checkpoint": [
+                0.1111111111111111,
+                0.1111111111111111,
+                0.5555555555555556,
+                -0.3333333333333333,
+                -1.8888888888888888,
+                0.3333333333333333
+              ],
+              "accept_delta_pp_by_holdout_batch": [
+                -0.16666666666666666,
+                -0.05555555555555555,
+                -0.3333333333333333
+              ],
+              "first_action_disagreement_pct": 13.240740740740742
+            },
+            "defects_first_rule": {
+              "accept_delta_pp": 1.7037037037037037,
+              "accept_delta_95_ci": [
+                0.4444444444444444,
+                2.9444444444444446
+              ],
+              "avg_sim_cost_delta": -0.01754629629629606,
+              "sim_cost_delta_95_ci": [
+                -0.037578009259259235,
+                0.004510416666666617
+              ],
+              "accept_delta_pp_by_checkpoint": [
+                2.0,
+                2.0,
+                2.4444444444444446,
+                1.5555555555555556,
+                0.0,
+                2.2222222222222223
+              ],
+              "accept_delta_pp_by_holdout_batch": [
+                0.8333333333333334,
+                1.9444444444444444,
+                2.3333333333333335
+              ],
+              "first_action_disagreement_pct": 19.833333333333332
+            }
+          }
+        }
+      }
+    },
+    "low_evidence": {
+      "round_limit": 6,
+      "observation_horizon": 6,
+      "scenario_count": 900,
+      "rules": {
+        "audit_threshold_rule": {
+          "accept_pct": 97.0,
+          "avg_sim_cost": 3.113222222222223,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            97.0
+          ],
+          "accept_pct_by_holdout_batch": [
+            97.33333333333334,
+            96.0,
+            97.66666666666667
+          ]
+        },
+        "defects_first_rule": {
+          "accept_pct": 97.33333333333334,
+          "avg_sim_cost": 3.1501666666666672,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            97.33333333333334
+          ],
+          "accept_pct_by_holdout_batch": [
+            99.0,
+            96.33333333333334,
+            96.66666666666667
+          ]
+        }
+      },
+      "groups": {
+        "fresh_manual_ppo": {
+          "accept_pct": 97.92592592592592,
+          "avg_sim_cost": 3.0694537037037044,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            98.55555555555556,
+            98.77777777777777,
+            98.22222222222223,
+            97.33333333333334,
+            95.77777777777777,
+            98.88888888888889
+          ],
+          "accept_pct_by_holdout_batch": [
+            98.11111111111111,
+            97.55555555555556,
+            98.11111111111111
+          ],
+          "comparisons": {
+            "audit_threshold_rule": {
+              "accept_delta_pp": 0.9259259259259259,
+              "accept_delta_95_ci": [
+                -0.18518518518518517,
+                2.185185185185185
+              ],
+              "avg_sim_cost_delta": -0.04376851851851822,
+              "sim_cost_delta_95_ci": [
+                -0.12424421296296276,
+                0.04347199074074064
+              ],
+              "accept_delta_pp_by_checkpoint": [
+                1.5555555555555556,
+                1.7777777777777777,
+                1.2222222222222223,
+                0.3333333333333333,
+                -1.2222222222222223,
+                1.8888888888888888
+              ],
+              "accept_delta_pp_by_holdout_batch": [
+                0.7777777777777778,
+                1.5555555555555556,
+                0.4444444444444444
+              ],
+              "first_action_disagreement_pct": 20.37037037037037
+            },
+            "defects_first_rule": {
+              "accept_delta_pp": 0.5925925925925926,
+              "accept_delta_95_ci": [
+                -0.8337962962962963,
+                1.8888888888888888
+              ],
+              "avg_sim_cost_delta": -0.08071296296296833,
+              "sim_cost_delta_95_ci": [
+                -0.16300347222221906,
+                0.01959930555555453
+              ],
+              "accept_delta_pp_by_checkpoint": [
+                1.2222222222222223,
+                1.4444444444444444,
+                0.8888888888888888,
+                0.0,
+                -1.5555555555555556,
+                1.5555555555555556
+              ],
+              "accept_delta_pp_by_holdout_batch": [
+                -0.8888888888888888,
+                1.2222222222222223,
+                1.4444444444444444
+              ],
+              "first_action_disagreement_pct": 79.62962962962963
+            }
+          }
+        }
+      }
+    },
+    "low_coverage": {
+      "round_limit": 6,
+      "observation_horizon": 6,
+      "scenario_count": 900,
+      "rules": {
+        "audit_threshold_rule": {
+          "accept_pct": 100.0,
+          "avg_sim_cost": 2.1847777777777777,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            100.0
+          ],
+          "accept_pct_by_holdout_batch": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "defects_first_rule": {
+          "accept_pct": 100.0,
+          "avg_sim_cost": 2.1847777777777777,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            100.0
+          ],
+          "accept_pct_by_holdout_batch": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        }
+      },
+      "groups": {
+        "fresh_manual_ppo": {
+          "accept_pct": 100.0,
+          "avg_sim_cost": 2.1847777777777777,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "accept_pct_by_holdout_batch": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "comparisons": {
+            "audit_threshold_rule": {
+              "accept_delta_pp": 0.0,
+              "accept_delta_95_ci": [
+                0.0,
+                0.0
+              ],
+              "avg_sim_cost_delta": 0.0,
+              "sim_cost_delta_95_ci": [
+                0.0,
+                0.0
+              ],
+              "accept_delta_pp_by_checkpoint": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "accept_delta_pp_by_holdout_batch": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "first_action_disagreement_pct": 0.0
+            },
+            "defects_first_rule": {
+              "accept_delta_pp": 0.0,
+              "accept_delta_95_ci": [
+                0.0,
+                0.0
+              ],
+              "avg_sim_cost_delta": 0.0,
+              "sim_cost_delta_95_ci": [
+                0.0,
+                0.0
+              ],
+              "accept_delta_pp_by_checkpoint": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "accept_delta_pp_by_holdout_batch": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "first_action_disagreement_pct": 0.0
+            }
+          }
+        }
+      }
+    },
+    "concurrent_blockers": {
+      "round_limit": 6,
+      "observation_horizon": 6,
+      "scenario_count": 900,
+      "rules": {
+        "audit_threshold_rule": {
+          "accept_pct": 67.33333333333333,
+          "avg_sim_cost": 4.010777777777777,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            67.33333333333333
+          ],
+          "accept_pct_by_holdout_batch": [
+            62.0,
+            71.33333333333334,
+            68.66666666666667
+          ]
+        },
+        "defects_first_rule": {
+          "accept_pct": 83.0,
+          "avg_sim_cost": 3.594166666666667,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            83.0
+          ],
+          "accept_pct_by_holdout_batch": [
+            78.33333333333333,
+            86.66666666666667,
+            84.0
+          ]
+        }
+      },
+      "groups": {
+        "fresh_manual_ppo": {
+          "accept_pct": 71.92592592592592,
+          "avg_sim_cost": 3.8735185185185186,
+          "unsafe_accepts": 0,
+          "accept_pct_by_training_seed": [
+            81.0,
+            82.88888888888889,
+            80.55555555555556,
+            61.66666666666667,
+            42.77777777777778,
+            82.66666666666667
+          ],
+          "accept_pct_by_holdout_batch": [
+            67.77777777777779,
+            74.55555555555556,
+            73.44444444444444
+          ],
+          "comparisons": {
+            "audit_threshold_rule": {
+              "accept_delta_pp": 4.592592592592593,
+              "accept_delta_95_ci": [
+                -9.148611111111112,
+                15.204166666666664
+              ],
+              "avg_sim_cost_delta": -0.13725925925925966,
+              "sim_cost_delta_95_ci": [
+                -0.3891437500000099,
+                0.17965763888888914
+              ],
+              "accept_delta_pp_by_checkpoint": [
+                13.666666666666666,
+                15.555555555555555,
+                13.222222222222221,
+                -5.666666666666667,
+                -24.555555555555557,
+                15.333333333333334
+              ],
+              "accept_delta_pp_by_holdout_batch": [
+                5.777777777777778,
+                3.2222222222222223,
+                4.777777777777778
+              ],
+              "first_action_disagreement_pct": 56.148148148148145
+            },
+            "defects_first_rule": {
+              "accept_delta_pp": -11.074074074074074,
+              "accept_delta_95_ci": [
+                -24.149074074074075,
+                -0.8513888888888914
+              ],
+              "avg_sim_cost_delta": 0.2793518518518528,
+              "sim_cost_delta_95_ci": [
+                0.032595138888888965,
+                0.5860712962963002
+              ],
+              "accept_delta_pp_by_checkpoint": [
+                -2.0,
+                -0.1111111111111111,
+                -2.4444444444444446,
+                -21.333333333333332,
+                -40.22222222222222,
+                -0.3333333333333333
+              ],
+              "accept_delta_pp_by_holdout_batch": [
+                -10.555555555555555,
+                -12.11111111111111,
+                -10.555555555555555
+              ],
+              "first_action_disagreement_pct": 36.37037037037037
+            }
+          }
+        }
+      }
+    }
+  }
+}

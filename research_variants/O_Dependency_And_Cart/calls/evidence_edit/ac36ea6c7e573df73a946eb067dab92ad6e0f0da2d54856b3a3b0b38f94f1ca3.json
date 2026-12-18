@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 360,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "恢复商城测试用例的预期字段。参照提供的需求证据，结合前置和操作，输出 JSON {\"expected\":\"可观察、可验证的结果\"}。如果证据与操作无关、无法可靠推断业务预期，输出 {\"expected\":null}。不要假设隐藏需求。"
+      },
+      {
+        "role": "user",
+        "content": "{\"case\": {\"pre\": \"购物车为空\", \"step\": \"直接访问结算页面或点击结算入口\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\"}, \"evidence\": {\"name\": \"空购物车进入结算\", \"pre\": \"购物车为空\", \"step\": \"直接访问结算页面或点击结算入口\", \"expected\": \"系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单\", \"kind\": \"边界值\"}}"
+      }
+    ]
+  },
+  "request_id": "fc6c9f6f-2ca9-46b6-8682-90d5430f9d05",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":\"系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单\"}",
+  "result": {
+    "expected": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 23,
+    "prompt_tokens": 190,
+    "total_tokens": 213,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 190
+  }
+}

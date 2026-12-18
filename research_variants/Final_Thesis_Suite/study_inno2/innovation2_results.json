@@ -1,0 +1,775 @@
+{
+  "replay": {
+    "Spree": {
+      "6": {
+        "seeds_10": {
+          "fifo": 9.1,
+          "greedy": 9.9,
+          "budgeted_linucb": 9.0,
+          "budget_transfer": 9.0,
+          "intent_voi_full": 9.9,
+          "intent_voi_single_head": 9.9,
+          "intent_voi_no_residual": 9.9,
+          "intent_voi_no_family": 9.9,
+          "intent_voi_no_voi": 9.9,
+          "intent_voi_ucb_only": 9.3
+        },
+        "seeds_50": {
+          "fifo": 8.8,
+          "greedy": 9.86,
+          "budgeted_linucb": 9.0,
+          "budget_transfer": 9.0,
+          "intent_voi_full": 9.86,
+          "intent_voi_single_head": 9.86,
+          "intent_voi_no_residual": 9.86,
+          "intent_voi_no_family": 9.86,
+          "intent_voi_no_voi": 9.86,
+          "intent_voi_ucb_only": 9.2
+        }
+      },
+      "12": {
+        "seeds_10": {
+          "fifo": 13.5,
+          "greedy": 15.9,
+          "budgeted_linucb": 15.0,
+          "budget_transfer": 15.0,
+          "intent_voi_full": 15.9,
+          "intent_voi_single_head": 15.9,
+          "intent_voi_no_residual": 15.9,
+          "intent_voi_no_family": 15.9,
+          "intent_voi_no_voi": 15.9,
+          "intent_voi_ucb_only": 14.9
+        },
+        "seeds_50": {
+          "fifo": 13.64,
+          "greedy": 15.86,
+          "budgeted_linucb": 15.0,
+          "budget_transfer": 15.0,
+          "intent_voi_full": 15.86,
+          "intent_voi_single_head": 15.86,
+          "intent_voi_no_residual": 15.86,
+          "intent_voi_no_family": 15.86,
+          "intent_voi_no_voi": 15.86,
+          "intent_voi_ucb_only": 14.84
+        }
+      },
+      "20": {
+        "seeds_10": {
+          "fifo": 20.0,
+          "greedy": 20.0,
+          "budgeted_linucb": 20.0,
+          "budget_transfer": 20.0,
+          "intent_voi_full": 20.0,
+          "intent_voi_single_head": 20.0,
+          "intent_voi_no_residual": 20.0,
+          "intent_voi_no_family": 20.0,
+          "intent_voi_no_voi": 20.0,
+          "intent_voi_ucb_only": 20.0
+        },
+        "seeds_50": {
+          "fifo": 20.0,
+          "greedy": 20.0,
+          "budgeted_linucb": 20.0,
+          "budget_transfer": 20.0,
+          "intent_voi_full": 20.0,
+          "intent_voi_single_head": 20.0,
+          "intent_voi_no_residual": 20.0,
+          "intent_voi_no_family": 20.0,
+          "intent_voi_no_voi": 20.0,
+          "intent_voi_ucb_only": 20.0
+        }
+      }
+    },
+    "Flask": {
+      "6": {
+        "seeds_10": {
+          "fifo": 14.0,
+          "greedy": 14.0,
+          "budgeted_linucb": 14.0,
+          "budget_transfer": 14.0,
+          "intent_voi_full": 14.0,
+          "intent_voi_single_head": 14.0,
+          "intent_voi_no_residual": 14.0,
+          "intent_voi_no_family": 14.0,
+          "intent_voi_no_voi": 14.0,
+          "intent_voi_ucb_only": 14.0
+        },
+        "seeds_50": {
+          "fifo": 14.0,
+          "greedy": 14.0,
+          "budgeted_linucb": 14.0,
+          "budget_transfer": 14.0,
+          "intent_voi_full": 14.0,
+          "intent_voi_single_head": 14.0,
+          "intent_voi_no_residual": 14.0,
+          "intent_voi_no_family": 14.0,
+          "intent_voi_no_voi": 14.0,
+          "intent_voi_ucb_only": 14.0
+        }
+      },
+      "12": {
+        "seeds_10": {
+          "fifo": 20.0,
+          "greedy": 20.0,
+          "budgeted_linucb": 20.0,
+          "budget_transfer": 20.0,
+          "intent_voi_full": 20.0,
+          "intent_voi_single_head": 20.0,
+          "intent_voi_no_residual": 20.0,
+          "intent_voi_no_family": 20.0,
+          "intent_voi_no_voi": 20.0,
+          "intent_voi_ucb_only": 20.0
+        },
+        "seeds_50": {
+          "fifo": 20.0,
+          "greedy": 20.0,
+          "budgeted_linucb": 20.0,
+          "budget_transfer": 20.0,
+          "intent_voi_full": 20.0,
+          "intent_voi_single_head": 20.0,
+          "intent_voi_no_residual": 20.0,
+          "intent_voi_no_family": 20.0,
+          "intent_voi_no_voi": 20.0,
+          "intent_voi_ucb_only": 20.0
+        }
+      },
+      "20": {
+        "seeds_10": {
+          "fifo": 24.0,
+          "greedy": 24.0,
+          "budgeted_linucb": 24.0,
+          "budget_transfer": 24.0,
+          "intent_voi_full": 24.0,
+          "intent_voi_single_head": 24.0,
+          "intent_voi_no_residual": 24.0,
+          "intent_voi_no_family": 24.0,
+          "intent_voi_no_voi": 24.0,
+          "intent_voi_ucb_only": 24.0
+        },
+        "seeds_50": {
+          "fifo": 24.0,
+          "greedy": 24.0,
+          "budgeted_linucb": 24.0,
+          "budget_transfer": 24.0,
+          "intent_voi_full": 24.0,
+          "intent_voi_single_head": 24.0,
+          "intent_voi_no_residual": 24.0,
+          "intent_voi_no_family": 24.0,
+          "intent_voi_no_voi": 24.0,
+          "intent_voi_ucb_only": 24.0
+        }
+      }
+    }
+  },
+  "stress": {
+    "family_structured": {
+      "12": {
+        "means": {
+          "fifo": 27.125,
+          "greedy": 27.725,
+          "budgeted_linucb": 28.212,
+          "budget_transfer": 28.2,
+          "intent_voi_full": 28.3,
+          "intent_voi_single_head": 28.05,
+          "intent_voi_no_residual": 28.337,
+          "intent_voi_no_family": 27.688,
+          "intent_voi_no_voi": 28.387,
+          "intent_voi_ucb_only": 27.913
+        },
+        "paired": {
+          "vs_fifo": {
+            "mean_diff": 1.175,
+            "ci95": [
+              0.6375,
+              1.7125
+            ],
+            "wins": 49,
+            "losses": 22
+          },
+          "vs_greedy": {
+            "mean_diff": 0.575,
+            "ci95": [
+              0.0125,
+              1.125
+            ],
+            "wins": 39,
+            "losses": 23
+          },
+          "vs_budgeted_linucb": {
+            "mean_diff": 0.087,
+            "ci95": [
+              -0.4875,
+              0.6875
+            ],
+            "wins": 36,
+            "losses": 32
+          },
+          "vs_budget_transfer": {
+            "mean_diff": 0.1,
+            "ci95": [
+              -0.4125,
+              0.625
+            ],
+            "wins": 35,
+            "losses": 31
+          },
+          "vs_intent_voi_single_head": {
+            "mean_diff": 0.25,
+            "ci95": [
+              -0.025,
+              0.5375
+            ],
+            "wins": 20,
+            "losses": 13
+          },
+          "vs_intent_voi_no_residual": {
+            "mean_diff": -0.037,
+            "ci95": [
+              -0.1625,
+              0.075
+            ],
+            "wins": 7,
+            "losses": 10
+          },
+          "vs_intent_voi_no_family": {
+            "mean_diff": 0.613,
+            "ci95": [
+              0.15,
+              1.075
+            ],
+            "wins": 43,
+            "losses": 22
+          },
+          "vs_intent_voi_no_voi": {
+            "mean_diff": -0.087,
+            "ci95": [
+              -0.475,
+              0.3
+            ],
+            "wins": 24,
+            "losses": 28
+          },
+          "vs_intent_voi_ucb_only": {
+            "mean_diff": 0.388,
+            "ci95": [
+              -0.125,
+              0.9125
+            ],
+            "wins": 39,
+            "losses": 28
+          }
+        }
+      },
+      "24": {
+        "means": {
+          "fifo": 33.112,
+          "greedy": 34.638,
+          "budgeted_linucb": 35.275,
+          "budget_transfer": 35.425,
+          "intent_voi_full": 36.362,
+          "intent_voi_single_head": 36.062,
+          "intent_voi_no_residual": 36.325,
+          "intent_voi_no_family": 33.962,
+          "intent_voi_no_voi": 36.425,
+          "intent_voi_ucb_only": 36.263
+        },
+        "paired": {
+          "vs_fifo": {
+            "mean_diff": 3.25,
+            "ci95": [
+              2.55,
+              3.975
+            ],
+            "wins": 63,
+            "losses": 10
+          },
+          "vs_greedy": {
+            "mean_diff": 1.725,
+            "ci95": [
+              1.0,
+              2.45
+            ],
+            "wins": 50,
+            "losses": 19
+          },
+          "vs_budgeted_linucb": {
+            "mean_diff": 1.087,
+            "ci95": [
+              0.3875,
+              1.8125
+            ],
+            "wins": 43,
+            "losses": 21
+          },
+          "vs_budget_transfer": {
+            "mean_diff": 0.938,
+            "ci95": [
+              0.25,
+              1.65
+            ],
+            "wins": 45,
+            "losses": 25
+          },
+          "vs_intent_voi_single_head": {
+            "mean_diff": 0.3,
+            "ci95": [
+              -0.1875,
+              0.7875
+            ],
+            "wins": 32,
+            "losses": 22
+          },
+          "vs_intent_voi_no_residual": {
+            "mean_diff": 0.037,
+            "ci95": [
+              -0.25,
+              0.3125
+            ],
+            "wins": 26,
+            "losses": 20
+          },
+          "vs_intent_voi_no_family": {
+            "mean_diff": 2.4,
+            "ci95": [
+              1.6875,
+              3.1
+            ],
+            "wins": 54,
+            "losses": 17
+          },
+          "vs_intent_voi_no_voi": {
+            "mean_diff": -0.062,
+            "ci95": [
+              -0.6125,
+              0.575
+            ],
+            "wins": 27,
+            "losses": 34
+          },
+          "vs_intent_voi_ucb_only": {
+            "mean_diff": 0.1,
+            "ci95": [
+              -0.45,
+              0.6625
+            ],
+            "wins": 34,
+            "losses": 34
+          }
+        }
+      },
+      "36": {
+        "means": {
+          "fifo": 38.95,
+          "greedy": 41.438,
+          "budgeted_linucb": 42.125,
+          "budget_transfer": 42.4,
+          "intent_voi_full": 44.05,
+          "intent_voi_single_head": 44.112,
+          "intent_voi_no_residual": 44.075,
+          "intent_voi_no_family": 40.125,
+          "intent_voi_no_voi": 44.025,
+          "intent_voi_ucb_only": 44.375
+        },
+        "paired": {
+          "vs_fifo": {
+            "mean_diff": 5.1,
+            "ci95": [
+              4.2375,
+              5.9375
+            ],
+            "wins": 69,
+            "losses": 8
+          },
+          "vs_greedy": {
+            "mean_diff": 2.612,
+            "ci95": [
+              1.825,
+              3.3875
+            ],
+            "wins": 58,
+            "losses": 18
+          },
+          "vs_budgeted_linucb": {
+            "mean_diff": 1.925,
+            "ci95": [
+              1.0375,
+              2.825
+            ],
+            "wins": 47,
+            "losses": 23
+          },
+          "vs_budget_transfer": {
+            "mean_diff": 1.65,
+            "ci95": [
+              0.875,
+              2.4125
+            ],
+            "wins": 46,
+            "losses": 21
+          },
+          "vs_intent_voi_single_head": {
+            "mean_diff": -0.062,
+            "ci95": [
+              -0.6375,
+              0.5125
+            ],
+            "wins": 30,
+            "losses": 31
+          },
+          "vs_intent_voi_no_residual": {
+            "mean_diff": -0.025,
+            "ci95": [
+              -0.4625,
+              0.4625
+            ],
+            "wins": 24,
+            "losses": 26
+          },
+          "vs_intent_voi_no_family": {
+            "mean_diff": 3.925,
+            "ci95": [
+              3.15,
+              4.7
+            ],
+            "wins": 67,
+            "losses": 8
+          },
+          "vs_intent_voi_no_voi": {
+            "mean_diff": 0.025,
+            "ci95": [
+              -0.5625,
+              0.5875
+            ],
+            "wins": 33,
+            "losses": 25
+          },
+          "vs_intent_voi_ucb_only": {
+            "mean_diff": -0.325,
+            "ci95": [
+              -0.9375,
+              0.2875
+            ],
+            "wins": 30,
+            "losses": 37
+          }
+        }
+      }
+    },
+    "negative_control": {
+      "12": {
+        "means": {
+          "fifo": 27.8,
+          "greedy": 27.725,
+          "budgeted_linucb": 27.812,
+          "budget_transfer": 27.825,
+          "intent_voi_full": 27.587,
+          "intent_voi_single_head": 27.762,
+          "intent_voi_no_residual": 27.637,
+          "intent_voi_no_family": 27.712,
+          "intent_voi_no_voi": 27.762,
+          "intent_voi_ucb_only": 27.75
+        },
+        "paired": {
+          "vs_fifo": {
+            "mean_diff": -0.212,
+            "ci95": [
+              -0.625,
+              0.1875
+            ],
+            "wins": 23,
+            "losses": 38
+          },
+          "vs_greedy": {
+            "mean_diff": -0.138,
+            "ci95": [
+              -0.575,
+              0.3125
+            ],
+            "wins": 23,
+            "losses": 38
+          },
+          "vs_budgeted_linucb": {
+            "mean_diff": -0.225,
+            "ci95": [
+              -0.6625,
+              0.2
+            ],
+            "wins": 29,
+            "losses": 35
+          },
+          "vs_budget_transfer": {
+            "mean_diff": -0.237,
+            "ci95": [
+              -0.6875,
+              0.2125
+            ],
+            "wins": 27,
+            "losses": 39
+          },
+          "vs_intent_voi_single_head": {
+            "mean_diff": -0.175,
+            "ci95": [
+              -0.4875,
+              0.125
+            ],
+            "wins": 22,
+            "losses": 27
+          },
+          "vs_intent_voi_no_residual": {
+            "mean_diff": -0.05,
+            "ci95": [
+              -0.1875,
+              0.075
+            ],
+            "wins": 6,
+            "losses": 10
+          },
+          "vs_intent_voi_no_family": {
+            "mean_diff": -0.125,
+            "ci95": [
+              -0.5125,
+              0.275
+            ],
+            "wins": 28,
+            "losses": 37
+          },
+          "vs_intent_voi_no_voi": {
+            "mean_diff": -0.175,
+            "ci95": [
+              -0.575,
+              0.2125
+            ],
+            "wins": 26,
+            "losses": 33
+          },
+          "vs_intent_voi_ucb_only": {
+            "mean_diff": -0.163,
+            "ci95": [
+              -0.6,
+              0.2625
+            ],
+            "wins": 28,
+            "losses": 33
+          }
+        }
+      },
+      "24": {
+        "means": {
+          "fifo": 33.862,
+          "greedy": 33.737,
+          "budgeted_linucb": 33.487,
+          "budget_transfer": 33.587,
+          "intent_voi_full": 33.312,
+          "intent_voi_single_head": 33.688,
+          "intent_voi_no_residual": 33.538,
+          "intent_voi_no_family": 33.837,
+          "intent_voi_no_voi": 33.575,
+          "intent_voi_ucb_only": 33.737
+        },
+        "paired": {
+          "vs_fifo": {
+            "mean_diff": -0.55,
+            "ci95": [
+              -1.2,
+              0.075
+            ],
+            "wins": 27,
+            "losses": 44
+          },
+          "vs_greedy": {
+            "mean_diff": -0.425,
+            "ci95": [
+              -0.9375,
+              0.075
+            ],
+            "wins": 28,
+            "losses": 40
+          },
+          "vs_budgeted_linucb": {
+            "mean_diff": -0.175,
+            "ci95": [
+              -0.65,
+              0.275
+            ],
+            "wins": 30,
+            "losses": 34
+          },
+          "vs_budget_transfer": {
+            "mean_diff": -0.275,
+            "ci95": [
+              -0.7875,
+              0.2
+            ],
+            "wins": 30,
+            "losses": 38
+          },
+          "vs_intent_voi_single_head": {
+            "mean_diff": -0.375,
+            "ci95": [
+              -0.875,
+              0.125
+            ],
+            "wins": 27,
+            "losses": 32
+          },
+          "vs_intent_voi_no_residual": {
+            "mean_diff": -0.225,
+            "ci95": [
+              -0.55,
+              0.1
+            ],
+            "wins": 15,
+            "losses": 28
+          },
+          "vs_intent_voi_no_family": {
+            "mean_diff": -0.525,
+            "ci95": [
+              -1.1,
+              0.0125
+            ],
+            "wins": 27,
+            "losses": 42
+          },
+          "vs_intent_voi_no_voi": {
+            "mean_diff": -0.263,
+            "ci95": [
+              -0.8125,
+              0.2375
+            ],
+            "wins": 31,
+            "losses": 30
+          },
+          "vs_intent_voi_ucb_only": {
+            "mean_diff": -0.425,
+            "ci95": [
+              -0.9625,
+              0.0625
+            ],
+            "wins": 24,
+            "losses": 36
+          }
+        }
+      },
+      "36": {
+        "means": {
+          "fifo": 39.85,
+          "greedy": 39.5,
+          "budgeted_linucb": 39.4,
+          "budget_transfer": 39.712,
+          "intent_voi_full": 39.513,
+          "intent_voi_single_head": 39.775,
+          "intent_voi_no_residual": 39.875,
+          "intent_voi_no_family": 39.888,
+          "intent_voi_no_voi": 39.513,
+          "intent_voi_ucb_only": 39.837
+        },
+        "paired": {
+          "vs_fifo": {
+            "mean_diff": -0.338,
+            "ci95": [
+              -1.0625,
+              0.4125
+            ],
+            "wins": 30,
+            "losses": 39
+          },
+          "vs_greedy": {
+            "mean_diff": 0.013,
+            "ci95": [
+              -0.65,
+              0.65
+            ],
+            "wins": 35,
+            "losses": 30
+          },
+          "vs_budgeted_linucb": {
+            "mean_diff": 0.113,
+            "ci95": [
+              -0.475,
+              0.6875
+            ],
+            "wins": 35,
+            "losses": 28
+          },
+          "vs_budget_transfer": {
+            "mean_diff": -0.2,
+            "ci95": [
+              -0.7625,
+              0.3375
+            ],
+            "wins": 32,
+            "losses": 33
+          },
+          "vs_intent_voi_single_head": {
+            "mean_diff": -0.263,
+            "ci95": [
+              -0.875,
+              0.3375
+            ],
+            "wins": 32,
+            "losses": 35
+          },
+          "vs_intent_voi_no_residual": {
+            "mean_diff": -0.362,
+            "ci95": [
+              -0.7875,
+              0.025
+            ],
+            "wins": 24,
+            "losses": 31
+          },
+          "vs_intent_voi_no_family": {
+            "mean_diff": -0.375,
+            "ci95": [
+              -0.975,
+              0.1875
+            ],
+            "wins": 28,
+            "losses": 34
+          },
+          "vs_intent_voi_no_voi": {
+            "mean_diff": 0.0,
+            "ci95": [
+              -0.7,
+              0.6625
+            ],
+            "wins": 39,
+            "losses": 29
+          },
+          "vs_intent_voi_ucb_only": {
+            "mean_diff": -0.325,
+            "ci95": [
+              -0.9625,
+              0.3
+            ],
+            "wins": 30,
+            "losses": 32
+          }
+        }
+      }
+    }
+  },
+  "spurious_study": {
+    "0.0": {
+      "trusted_true_valid": 36.2,
+      "trusted_spurious": 0.0,
+      "naive_believed": 36.2,
+      "naive_true_valid": 36.2,
+      "naive_spurious": 0.0
+    },
+    "0.35": {
+      "trusted_true_valid": 36.367,
+      "trusted_spurious": 0.0,
+      "naive_believed": 39.05,
+      "naive_true_valid": 35.633,
+      "naive_spurious": 3.417
+    },
+    "0.65": {
+      "trusted_true_valid": 36.267,
+      "trusted_spurious": 0.0,
+      "naive_believed": 41.567,
+      "naive_true_valid": 34.633,
+      "naive_spurious": 6.933
+    }
+  }
+}

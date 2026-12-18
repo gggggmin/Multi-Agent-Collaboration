@@ -42,13 +42,22 @@ The verification script compiles the framework, runs the full pipeline, starts t
 ```bash
 python main.py rag --query "登录失败"
 python main.py generate --module login --no-rl
-python main.py pipeline --no-rl
+python main.py pipeline --module search
+python main.py pipeline --profile legacy --no-rl
 python main.py heal artifacts/generated/output/test_search.py --dir artifacts/generated/output --fix
 python main.py experiment --type healing
 python scripts/run_healing_demo.py
+python experiments/tune_reward_weights.py --n-trials 40
+python experiments/run_healing_scheduler_study.py simulate --seeds 200
 ```
 
 ## Configuration
+
+The default `pipeline` target is the local Spree Commerce storefront at `http://127.0.0.1:3001/us/en`. It loads the revision PPO checkpoint, binds audited product, search, and cart requirements to supported Playwright workflows, and enables local LinUCB repair. Start the Spree backend and storefront before running it. Set `LLM_MOCK=1` for offline generation, add `--regression` to verify an independent pytest case after a fix, or use `--no-execute` for generation and script binding only.
+
+Use `--target flask` with `target_app` for the Flask comparison or `--profile legacy` for the historical default behavior.
+
+The default checkpoint is `artifacts/experiments/ppo_20261120/generation_ppo_seed_0.zip`. Use `--safe-ppo-model` to supply a checkpoint produced by `experiments/run_generation_policy_benchmark.py --save-models`, or `--audit-threshold` to run the shared-gate rule.
 
 Use `.env.example` as the template. The default embedding backend is `tfidf` because it is deterministic and avoids HuggingFace cache/symlink issues on Windows.
 
@@ -60,12 +69,12 @@ set EMBEDDING_BACKEND=sentence-transformers
 
 ## Current Demo Scope
 
-The verified target app is `target_app/`, a Flask ecommerce demo covering login, search, cart, and checkout. The generated suite currently covers 26 end-to-end cases.
+The Spree implementation reports both matched reference requirements and mapped executable workflows. The local Flask demo in `target_app/` remains available for framework verification and historical comparisons.
 
 ## Repository Layout
 
-- `framework/`: generation, audit, reinforcement-learning, and self-healing code.
-- `experiments/`: reproducible benchmarks and research evaluation scripts.
+- `framework/`: generation, audit, reinforcement-learning (`safe_generation_env.py`, `budgeted_healing.py`, `contextual_healing_bandit.py`), and self-healing (`repair_trust.py`, `healing_agent.py`) code.
+- `experiments/`: reproducible benchmarks, Optuna reward tuning (`tune_reward_weights.py`), and healing scheduler studies (`run_healing_scheduler_study.py`, `run_budgeted_browser_healing.py`).
 - `target_app/`: compact Flask application used by the verified test suite.
 - `my-store/`: larger Spree/Next.js system used for realistic experiments.
 - `tests/`: framework unit and integration tests.

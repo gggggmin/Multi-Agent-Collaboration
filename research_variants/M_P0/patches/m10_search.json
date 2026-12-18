@@ -1,0 +1,21 @@
+{
+  "id": "m10_search",
+  "hash": "7d2d548c450850f0ef4149394c97c58cf2daebcb93a6b736a6e181bf22a02b76",
+  "request_id": "8d81fb5a-5b5c-4094-8ad9-b837dc87c250",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Search results for \"Professional\""
+    },
+    {
+      "selector": "main a[href=\"/us/en/products/professional-garment-steamer\"] h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Professional Garment Steamer"
+    }
+  ],
+  "tokens": 682
+}

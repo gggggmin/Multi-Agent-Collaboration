@@ -1,0 +1,641 @@
+{
+  "id": "x10_page3",
+  "block": 5,
+  "family": "page3",
+  "level": 4,
+  "product": {
+    "name": "High Speed Blender 2.0L",
+    "slug": "high-speed-blender",
+    "price": "$199.99"
+  },
+  "items": [
+    "digital-air-fryer-4l",
+    "bagless-upright-vacuum",
+    "high-speed-blender"
+  ],
+  "route": "/cart",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove High Speed Blender 2.0L\"]) p.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "199.99"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove High Speed Blender 2.0L\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "main div.p-6.flex:has(button[aria-label=\"Remove High Speed Blender 2.0L\"])",
+  "broken": [
+    {
+      "selector": "main div.flex p",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02",
+      "index": 0
+    },
+    {
+      "selector": "main div.flex span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5",
+      "index": 0
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "data",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Digital Air Fryer 4.2L"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$119.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Digital Air Fryer 4.2L"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Bagless Upright Vacuum"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$150.00"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Bagless Upright Vacuum"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "High Speed Blender 2.0L"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$199.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove High Speed Blender 2.0L"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  },
+  "hierarchy": [
+    [
+      "h3",
+      "text-lg font-medium text-gray-900 truncate",
+      "Digital Air Fryer 4.2L",
+      [
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "p",
+      "mt-2 text-lg font-semibold text-gray-900",
+      "$119.99",
+      [
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap cursor-pointer transition-all outline-none",
+      "Remove Digital Air Fryer 4.2L",
+      [
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "h3",
+      "text-lg font-medium text-gray-900 truncate",
+      "Bagless Upright Vacuum",
+      [
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "p",
+      "mt-2 text-lg font-semibold text-gray-900",
+      "$150.00",
+      [
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap cursor-pointer transition-all outline-none",
+      "Remove Bagless Upright Vacuum",
+      [
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "h3",
+      "text-lg font-medium text-gray-900 truncate",
+      "High Speed Blender 2.0L",
+      [
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "p",
+      "mt-2 text-lg font-semibold text-gray-900",
+      "$199.99",
+      [
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-medium whitespace-nowrap cursor-pointer transition-all outline-none",
+      "Remove High Speed Blender 2.0L",
+      [
+        [
+          "div",
+          "flex flex-col items-end gap-2"
+        ],
+        [
+          "div",
+          "p-6 flex gap-6"
+        ],
+        [
+          "div",
+          "bg-white rounded-xl border border-gray-200 divide-y"
+        ],
+        [
+          "div",
+          ""
+        ],
+        [
+          "div",
+          "grid grid-cols-1 gap-8"
+        ]
+      ]
+    ]
+  ]
+}

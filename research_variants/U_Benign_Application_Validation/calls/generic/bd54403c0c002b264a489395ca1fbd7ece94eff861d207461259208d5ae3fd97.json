@@ -1,0 +1,81 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 750,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "复核首批断言，从契约发现遗漏和可变字段上的过强或过弱断言。只返回新候选，格式 JSON {\"checks\":[]}。使用同一字段和参照量。"
+      },
+      {
+        "role": "user",
+        "content": "{\"contract\": \"结算摘要需保留两个输入商品及件数，各行金额等于对应商品价格乘件数，小计及合计等于输入商品金额之和，币种保持美元。结算行顺序和等价金额格式可变。本任务无运费、优惠或税。\", \"fixture\": {\"products\": [\"Personal Blender 600ml\", \"Drip Coffee Maker 1.5L\"]}, \"fields\": {\"item_count\": \"结算可见输入商品数\", \"item_quantity\": \"结算中输入商品的件数合计\", \"line_amount_error\": \"各目标商品行金额与输入价格的绝对偏差之和（美分）\", \"subtotal_cents\": \"显示小计（美分）\", \"total_cents\": \"显示合计（美分）\", \"currency\": \"显示货币代码\"}, \"references\": {\"expected_items\": \"结算前加入的不同商品数\", \"expected_quantity\": \"结算前加入的总件数\", \"expected_total\": \"使用输入商品及件数计算的总金额（美分）\", \"sum_of_rendered_lines\": \"结算页面所有已识别商品行金额之和（美分）\", \"expected_currency\": \"USD\"}, \"previous\": [[\"item_count\", \"eq\", \"@expected_items\"], [\"item_quantity\", \"eq\", \"@expected_quantity\"], [\"line_amount_error\", \"eq\", 0], [\"subtotal_cents\", \"eq\", \"@expected_total\"], [\"total_cents\", \"eq\", \"@expected_total\"], [\"subtotal_cents\", \"eq\", \"@sum_of_rendered_lines\"], [\"total_cents\", \"eq\", \"@sum_of_rendered_lines\"], [\"currency\", \"eq\", \"@expected_currency\"]]}"
+      }
+    ]
+  },
+  "request_id": "6caa5d58-6fdf-47d0-896c-bff53e6b23f8",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"item_count\",\"op\":\"eq\",\"ref\":\"@expected_items\",\"reason\":\"契约要求保留两个输入商品，但首批仅断言可见商品数等于加入的不同商品数；若输入商品未全部进入结算或出现额外商品，item_count 仍可能等于 expected_items 而遗漏具体商品身份。应补充对两个输入商品名称/标识的逐项存在性断言。\"},{\"field\":\"item_quantity\",\"op\":\"eq\",\"ref\":\"@expected_quantity\",\"reason\":\"契约要求保留各输入商品的件数，但首批仅断言总件数等于加入总件数；件数在商品间错配时总件数仍可相等。应补充逐商品件数断言。\"},{\"field\":\"line_amount_error\",\"op\":\"eq\",\"ref\":0,\"reason\":\"契约要求各行金额等于对应商品价格乘件数；line_amount_error 仅汇总绝对偏差，无法发现商品行与价格/件数对应关系错配但总偏差仍为 0 的情况。应补充逐行金额与对应商品价格×件数的断言。\"},{\"field\":\"subtotal_cents\",\"op\":\"eq\",\"ref\":\"@expected_total\",\"reason\":\"契约要求小计等于输入商品金额之和；首批用 expected_total 断言小计，但未直接断言小计等于 sum_of_rendered_lines 与 expected_total 三者一致之外的逐行金额之和。若 expected_total 计算口径与输入商品金额不一致，可能过强或掩盖行金额错误。应补充 subtotal_cents 等于各输入商品价格×件数之和的独立断言。\"},{\"field\":\"total_cents\",\"op\":\"eq\",\"ref\":\"@expected_total\",\"reason\":\"契约要求合计等于输入商品金额之和；首批仅断言合计等于 expected_total，未断言合计等于小计且无运费/优惠/税。应补充 total_cents 等于 subtotal_cents 的断言，以覆盖无额外费用约束。\"},{\"field\":\"currency\",\"op\":\"eq\",\"ref\":\"@expected_currency\",\"reason\":\"契约要求币种保持美元；首批断言 currency 等于 USD，但未覆盖显示金额格式可变时货币符号/代码是否与金额绑定。应补充所有显示金额均以美元呈现的断言。\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "item_count",
+        "op": "eq",
+        "ref": "@expected_items",
+        "reason": "契约要求保留两个输入商品，但首批仅断言可见商品数等于加入的不同商品数；若输入商品未全部进入结算或出现额外商品，item_count 仍可能等于 expected_items 而遗漏具体商品身份。应补充对两个输入商品名称/标识的逐项存在性断言。"
+      },
+      {
+        "field": "item_quantity",
+        "op": "eq",
+        "ref": "@expected_quantity",
+        "reason": "契约要求保留各输入商品的件数，但首批仅断言总件数等于加入总件数；件数在商品间错配时总件数仍可相等。应补充逐商品件数断言。"
+      },
+      {
+        "field": "line_amount_error",
+        "op": "eq",
+        "ref": 0,
+        "reason": "契约要求各行金额等于对应商品价格乘件数；line_amount_error 仅汇总绝对偏差，无法发现商品行与价格/件数对应关系错配但总偏差仍为 0 的情况。应补充逐行金额与对应商品价格×件数的断言。"
+      },
+      {
+        "field": "subtotal_cents",
+        "op": "eq",
+        "ref": "@expected_total",
+        "reason": "契约要求小计等于输入商品金额之和；首批用 expected_total 断言小计，但未直接断言小计等于 sum_of_rendered_lines 与 expected_total 三者一致之外的逐行金额之和。若 expected_total 计算口径与输入商品金额不一致，可能过强或掩盖行金额错误。应补充 subtotal_cents 等于各输入商品价格×件数之和的独立断言。"
+      },
+      {
+        "field": "total_cents",
+        "op": "eq",
+        "ref": "@expected_total",
+        "reason": "契约要求合计等于输入商品金额之和；首批仅断言合计等于 expected_total，未断言合计等于小计且无运费/优惠/税。应补充 total_cents 等于 subtotal_cents 的断言，以覆盖无额外费用约束。"
+      },
+      {
+        "field": "currency",
+        "op": "eq",
+        "ref": "@expected_currency",
+        "reason": "契约要求币种保持美元；首批断言 currency 等于 USD，但未覆盖显示金额格式可变时货币符号/代码是否与金额绑定。应补充所有显示金额均以美元呈现的断言。"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 465,
+    "prompt_tokens": 425,
+    "total_tokens": 890,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 425
+  }
+}

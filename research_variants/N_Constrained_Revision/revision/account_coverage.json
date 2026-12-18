@@ -1,0 +1,766 @@
+{
+  "job": {
+    "id": "account_coverage",
+    "recipe": "coverage",
+    "module": "account",
+    "seed": 414,
+    "requirements": [
+      {
+        "name": "用户登录",
+        "pre": "存在有效用户账户",
+        "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+        "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+        "kind": "正向"
+      },
+      {
+        "name": "错误密码登录",
+        "pre": "存在有效用户账户",
+        "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+        "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+        "kind": "逆向"
+      },
+      {
+        "name": "访问订单历史",
+        "pre": "用户已登录，账户中存在历史订单或无订单状态",
+        "step": "进入账户中心 → 打开订单历史页面",
+        "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+        "kind": "正向"
+      },
+      {
+        "name": "查看订单详情",
+        "pre": "用户已登录且存在历史订单",
+        "step": "在订单历史中点击某个订单",
+        "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+        "kind": "正向"
+      },
+      {
+        "name": "未登录访问账户页面",
+        "pre": "用户未登录",
+        "step": "直接访问账户中心、订单历史或地址簿页面",
+        "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+        "kind": "逆向"
+      },
+      {
+        "name": "新增地址簿地址",
+        "pre": "用户已登录",
+        "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+        "expected": "地址保存成功并显示在地址列表中",
+        "kind": "正向"
+      },
+      {
+        "name": "编辑地址簿地址",
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+        "expected": "地址信息更新成功，列表显示修改后的内容",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "存在有效用户账户",
+        "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+        "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+        "requirement_refs": [
+          "用户登录"
+        ]
+      },
+      null,
+      {
+        "pre": "用户已登录，账户中存在历史订单或无订单状态",
+        "step": "进入账户中心 → 打开订单历史页面",
+        "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+        "requirement_refs": [
+          "访问订单历史"
+        ]
+      },
+      null,
+      {
+        "pre": "用户未登录",
+        "step": "直接访问账户中心、订单历史或地址簿页面",
+        "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+        "requirement_refs": [
+          "未登录访问账户页面"
+        ]
+      },
+      null,
+      {
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+        "expected": "地址信息更新成功，列表显示修改后的内容",
+        "requirement_refs": [
+          "编辑地址簿地址"
+        ]
+      }
+    ]
+  },
+  "arms": {
+    "audit_rule": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5714285714285714,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_coverage",
+            "action": "revise_coverage",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 3,
+          "edits": [
+            {
+              "index": 1,
+              "kind": "revise_coverage",
+              "changed": [
+                "pre",
+                "step",
+                "expected",
+                "requirement_refs"
+              ]
+            },
+            {
+              "index": 3,
+              "kind": "revise_coverage",
+              "changed": [
+                "pre",
+                "step",
+                "expected",
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": [
+            "7c4bcb80-9d7a-4a17-ac2f-43f3e68c4661",
+            "f02e211d-baf6-4ea3-a6f9-f6e28ff83c32",
+            "19ecafc1-0dfa-4c8b-ac70-e946869da7cb",
+            "574cc442-d6ea-45ed-8709-270e4774ce9d"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.2857142857142857,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 1,
+          "edits": [
+            {
+              "index": 5,
+              "kind": "revise_coverage",
+              "changed": [
+                "pre",
+                "step",
+                "expected",
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": [
+            "cbb0f347-ea0d-4f61-a388-e84bc8f0c006",
+            "6f78dfa6-fda2-45f6-888c-cf0bac290312"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "存在有效用户账户",
+          "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+          "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+          "requirement_refs": [
+            "用户登录"
+          ]
+        },
+        {
+          "pre": "存在有效用户账户",
+          "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+          "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+          "requirement_refs": [
+            "错误密码登录"
+          ]
+        },
+        {
+          "pre": "用户已登录，账户中存在历史订单或无订单状态",
+          "step": "进入账户中心 → 打开订单历史页面",
+          "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+          "requirement_refs": [
+            "访问订单历史"
+          ]
+        },
+        {
+          "pre": "用户已登录且存在历史订单",
+          "step": "在订单历史中点击某个订单",
+          "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+          "requirement_refs": [
+            "查看订单详情"
+          ]
+        },
+        {
+          "pre": "用户未登录",
+          "step": "直接访问账户中心、订单历史或地址簿页面",
+          "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+          "requirement_refs": [
+            "未登录访问账户页面"
+          ]
+        },
+        {
+          "pre": "用户已登录",
+          "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+          "expected": "地址保存成功并显示在地址列表中",
+          "requirement_refs": [
+            "新增地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录且地址簿中已有地址",
+          "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+          "expected": "地址信息更新成功，列表显示修改后的内容",
+          "requirement_refs": [
+            "编辑地址簿地址"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 2
+    },
+    "defects_first": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5714285714285714,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_coverage",
+            "action": "revise_coverage",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 3,
+          "edits": [
+            {
+              "index": 1,
+              "kind": "revise_coverage",
+              "changed": [
+                "pre",
+                "step",
+                "expected",
+                "requirement_refs"
+              ]
+            },
+            {
+              "index": 3,
+              "kind": "revise_coverage",
+              "changed": [
+                "pre",
+                "step",
+                "expected",
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": [
+            "7c4bcb80-9d7a-4a17-ac2f-43f3e68c4661",
+            "f02e211d-baf6-4ea3-a6f9-f6e28ff83c32",
+            "19ecafc1-0dfa-4c8b-ac70-e946869da7cb",
+            "574cc442-d6ea-45ed-8709-270e4774ce9d"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.2857142857142857,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 1,
+          "edits": [
+            {
+              "index": 5,
+              "kind": "revise_coverage",
+              "changed": [
+                "pre",
+                "step",
+                "expected",
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": [
+            "cbb0f347-ea0d-4f61-a388-e84bc8f0c006",
+            "6f78dfa6-fda2-45f6-888c-cf0bac290312"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "存在有效用户账户",
+          "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+          "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+          "requirement_refs": [
+            "用户登录"
+          ]
+        },
+        {
+          "pre": "存在有效用户账户",
+          "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+          "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+          "requirement_refs": [
+            "错误密码登录"
+          ]
+        },
+        {
+          "pre": "用户已登录，账户中存在历史订单或无订单状态",
+          "step": "进入账户中心 → 打开订单历史页面",
+          "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+          "requirement_refs": [
+            "访问订单历史"
+          ]
+        },
+        {
+          "pre": "用户已登录且存在历史订单",
+          "step": "在订单历史中点击某个订单",
+          "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+          "requirement_refs": [
+            "查看订单详情"
+          ]
+        },
+        {
+          "pre": "用户未登录",
+          "step": "直接访问账户中心、订单历史或地址簿页面",
+          "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+          "requirement_refs": [
+            "未登录访问账户页面"
+          ]
+        },
+        {
+          "pre": "用户已登录",
+          "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+          "expected": "地址保存成功并显示在地址列表中",
+          "requirement_refs": [
+            "新增地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录且地址簿中已有地址",
+          "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+          "expected": "地址信息更新成功，列表显示修改后的内容",
+          "requirement_refs": [
+            "编辑地址簿地址"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 2
+    },
+    "bc_only": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5714285714285714,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_coverage",
+            "action": "revise_coverage",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 3,
+          "edits": [
+            {
+              "index": 1,
+              "kind": "revise_coverage",
+              "changed": [
+                "pre",
+                "step",
+                "expected",
+                "requirement_refs"
+              ]
+            },
+            {
+              "index": 3,
+              "kind": "revise_coverage",
+              "changed": [
+                "pre",
+                "step",
+                "expected",
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": [
+            "7c4bcb80-9d7a-4a17-ac2f-43f3e68c4661",
+            "f02e211d-baf6-4ea3-a6f9-f6e28ff83c32",
+            "19ecafc1-0dfa-4c8b-ac70-e946869da7cb",
+            "574cc442-d6ea-45ed-8709-270e4774ce9d"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.2857142857142857,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 1,
+          "edits": [
+            {
+              "index": 5,
+              "kind": "revise_coverage",
+              "changed": [
+                "pre",
+                "step",
+                "expected",
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": [
+            "cbb0f347-ea0d-4f61-a388-e84bc8f0c006",
+            "6f78dfa6-fda2-45f6-888c-cf0bac290312"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "存在有效用户账户",
+          "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+          "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+          "requirement_refs": [
+            "用户登录"
+          ]
+        },
+        {
+          "pre": "存在有效用户账户",
+          "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+          "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+          "requirement_refs": [
+            "错误密码登录"
+          ]
+        },
+        {
+          "pre": "用户已登录，账户中存在历史订单或无订单状态",
+          "step": "进入账户中心 → 打开订单历史页面",
+          "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+          "requirement_refs": [
+            "访问订单历史"
+          ]
+        },
+        {
+          "pre": "用户已登录且存在历史订单",
+          "step": "在订单历史中点击某个订单",
+          "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+          "requirement_refs": [
+            "查看订单详情"
+          ]
+        },
+        {
+          "pre": "用户未登录",
+          "step": "直接访问账户中心、订单历史或地址簿页面",
+          "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+          "requirement_refs": [
+            "未登录访问账户页面"
+          ]
+        },
+        {
+          "pre": "用户已登录",
+          "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+          "expected": "地址保存成功并显示在地址列表中",
+          "requirement_refs": [
+            "新增地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录且地址簿中已有地址",
+          "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+          "expected": "地址信息更新成功，列表显示修改后的内容",
+          "requirement_refs": [
+            "编辑地址簿地址"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 2
+    },
+    "safe_bc_ppo": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5714285714285714,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_coverage",
+            "action": "revise_coverage",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 3,
+          "edits": [
+            {
+              "index": 1,
+              "kind": "revise_coverage",
+              "changed": [
+                "pre",
+                "step",
+                "expected",
+                "requirement_refs"
+              ]
+            },
+            {
+              "index": 3,
+              "kind": "revise_coverage",
+              "changed": [
+                "pre",
+                "step",
+                "expected",
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": [
+            "7c4bcb80-9d7a-4a17-ac2f-43f3e68c4661",
+            "f02e211d-baf6-4ea3-a6f9-f6e28ff83c32",
+            "19ecafc1-0dfa-4c8b-ac70-e946869da7cb",
+            "574cc442-d6ea-45ed-8709-270e4774ce9d"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.2857142857142857,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 1,
+          "edits": [
+            {
+              "index": 5,
+              "kind": "revise_coverage",
+              "changed": [
+                "pre",
+                "step",
+                "expected",
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": [
+            "cbb0f347-ea0d-4f61-a388-e84bc8f0c006",
+            "6f78dfa6-fda2-45f6-888c-cf0bac290312"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "存在有效用户账户",
+          "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+          "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+          "requirement_refs": [
+            "用户登录"
+          ]
+        },
+        {
+          "pre": "存在有效用户账户",
+          "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+          "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+          "requirement_refs": [
+            "错误密码登录"
+          ]
+        },
+        {
+          "pre": "用户已登录，账户中存在历史订单或无订单状态",
+          "step": "进入账户中心 → 打开订单历史页面",
+          "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+          "requirement_refs": [
+            "访问订单历史"
+          ]
+        },
+        {
+          "pre": "用户已登录且存在历史订单",
+          "step": "在订单历史中点击某个订单",
+          "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+          "requirement_refs": [
+            "查看订单详情"
+          ]
+        },
+        {
+          "pre": "用户未登录",
+          "step": "直接访问账户中心、订单历史或地址簿页面",
+          "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+          "requirement_refs": [
+            "未登录访问账户页面"
+          ]
+        },
+        {
+          "pre": "用户已登录",
+          "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+          "expected": "地址保存成功并显示在地址列表中",
+          "requirement_refs": [
+            "新增地址簿地址"
+          ]
+        },
+        {
+          "pre": "用户已登录且地址簿中已有地址",
+          "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+          "expected": "地址信息更新成功，列表显示修改后的内容",
+          "requirement_refs": [
+            "编辑地址簿地址"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 2
+    }
+  }
+}

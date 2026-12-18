@@ -1,0 +1,70 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "请输出 JSON {\"checks\":[{\"field\":\"字段\",\"op\":\"eq\",\"value\":1}]}，列出 5 至 10 条按重要性排列的业务断言，每条只查一个字段。field 必须取自字段字典。数字 op 可选 eq、lt、le、gt、ge，布尔值只允许 eq。绑定测试数据时用 ref 表达期望，取自引用字典，例如 {\"field\":\"total_cents\",\"op\":\"eq\",\"ref\":\"expected_subtotal\"}。从需求与现有用例推导；不要用当前浏览器结果当预期。 请补充现有候选遗漏的行为。"
+      },
+      {
+        "role": "user",
+        "content": "{\"fields\": {\"price_chip\": \"价格筛选标记是否出现\", \"result_count\": \"当前可见商品数\", \"missing_original\": \"初始首屏中缺失的商品数\", \"unexpected_items\": \"首屏新出现的商品数\", \"prices_changed\": \"同一商品价格改变的数量\"}, \"refs\": {\"original_count\": \"筛选前首屏商品数\"}, \"requirement\": {\"name\": \"清除价格筛选条件\", \"pre\": \"目录已启用价格区间筛选\", \"step\": \"清除价格筛选\", \"expected\": \"价格筛选标记消失。同一目录的首屏恢复筛选前的商品和价格，无缺失、额外商品或价格变化。\"}, \"draft\": {\"pre\": \"目录已启用价格区间筛选\", \"step\": \"清除价格筛选\", \"expected\": \"筛选标记消失。\", \"requirement_refs\": [\"清除价格筛选条件\"]}, \"fixture\": {\"price_band\": [100, 225]}, \"existing\": [{\"field\": \"price_chip\", \"op\": \"eq\", \"value\": false}, {\"field\": \"missing_original\", \"op\": \"eq\", \"value\": 0}, {\"field\": \"unexpected_items\", \"op\": \"eq\", \"value\": 0}, {\"field\": \"prices_changed\", \"op\": \"eq\", \"value\": 0}, {\"field\": \"result_count\", \"op\": \"eq\", \"ref\": \"original_count\"}]}"
+      }
+    ]
+  },
+  "request_id": "d4cde5d4-9491-4410-86b7-a7e8d24ff7b6",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"price_chip\",\"op\":\"eq\",\"value\":false},{\"field\":\"missing_original\",\"op\":\"eq\",\"value\":0},{\"field\":\"unexpected_items\",\"op\":\"eq\",\"value\":0},{\"field\":\"prices_changed\",\"op\":\"eq\",\"value\":0},{\"field\":\"result_count\",\"op\":\"eq\",\"ref\":\"original_count\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "price_chip",
+        "op": "eq",
+        "value": false
+      },
+      {
+        "field": "missing_original",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "unexpected_items",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "prices_changed",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "result_count",
+        "op": "eq",
+        "ref": "original_count"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 77,
+    "prompt_tokens": 462,
+    "total_tokens": 539,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 334
+  }
+}

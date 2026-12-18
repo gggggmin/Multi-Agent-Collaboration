@@ -1,0 +1,50 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"编辑地址簿地址\", \"pre\": \"用户已登录且地址簿中已有地址\", \"step\": \"进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存\", \"expected\": \"地址信息更新成功，列表显示修改后的内容\", \"kind\": \"正向\"}, {\"name\": \"删除地址簿地址\", \"pre\": \"用户已登录且地址簿中已有地址\", \"step\": \"进入地址簿页面 → 点击删除地址 → 确认删除\", \"expected\": \"地址从列表中移除，系统不再展示该地址\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"用户已登录且地址簿中已有地址\", \"step\": \"进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存\", \"expected\": \"地址信息更新成功，列表显示修改后的内容\", \"requirement_refs\": [\"编辑地址簿地址\"]}]}"
+      }
+    ]
+  },
+  "request_id": "fd3753e3-8d0a-4fbf-8030-ee5afbaf49ce",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[{\"severity\":\"error\",\"type\":\"coverage\",\"message\":\"缺少“删除地址簿地址”需求的测试用例，未覆盖进入地址簿页面→点击删除地址→确认删除及地址从列表移除的预期。\"}]}",
+  "result": {
+    "issues": [
+      {
+        "severity": "error",
+        "type": "coverage",
+        "message": "缺少“删除地址簿地址”需求的测试用例，未覆盖进入地址簿页面→点击删除地址→确认删除及地址从列表移除的预期。"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 50,
+    "prompt_tokens": 321,
+    "total_tokens": 371,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 321
+  }
+}

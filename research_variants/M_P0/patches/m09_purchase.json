@@ -1,0 +1,21 @@
+{
+  "id": "m09_purchase",
+  "hash": "3ece0e2292c3a35bd2dd2da7c1f6a7b23703a7deb40bbd304fe10432ea866371",
+  "request_id": "93eacb59-37e7-4d21-b378-7e9a06f86b1f",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1:text-is(\"Ionic Hair Dryer 2000W\")",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Ionic Hair Dryer 2000W"
+    },
+    {
+      "selector": "main button:has-text(\"Add to Cart\")",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "tokens": 1285
+}

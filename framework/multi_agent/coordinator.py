@@ -25,15 +25,16 @@ class Coordinator:
       - 固定轮次模式: 兼容原有逻辑，固定迭代 MAX_ITERATIONS 轮
     """
 
-    def __init__(self, use_rl: bool = True):
+    def __init__(self, use_rl: bool = True, generation_controller=None, ground_truth_path=None):
         """
         Args:
             use_rl: 是否启用 RL-AGS 决策。默认为 True
         """
-        self.creator = CaseCreator()
+        self.creator = CaseCreator(ground_truth_path=ground_truth_path)
         self.auditor = CaseAuditor()
         self.history: List[Dict] = []
         self.use_rl = use_rl
+        self.generation_controller = generation_controller
         self._ags_env = None
         self._ags_model = None
 
@@ -58,29 +59,38 @@ class Coordinator:
         Returns:
             博弈结果
         """
+        self.history = []
         iteration = 0
         current_cases = []
         audit_result = {"passed": False, "issues": []}
-        max_iter = MAX_ITERATIONS
         accepted = False
         termination_status = "running"
 
         # RL-AGS: 延迟加载训练器
-        ags_trainer = self._init_ags() if self.use_rl else None
+        ags_trainer = (
+            self._init_ags() if self.use_rl and self.generation_controller is None else None
+        )
+        previous_coverage = 0.0
+        revision = ""
+        max_iterations = (
+            self.generation_controller.env.max_iterations
+            if self.generation_controller is not None else MAX_ITERATIONS
+        )
 
-        while iteration < MAX_ITERATIONS:
+        while iteration < max_iterations:
             iteration += 1
             print(f"\n{'='*40}")
-            print(f"[博弈] 第 {iteration}/{MAX_ITERATIONS} 轮")
+            print(f"[博弈] 第 {iteration}/{max_iterations} 轮")
             print(f"{'='*40}")
 
             # Creator 生成或重新生成
             if iteration == 1:
                 current_cases = self.creator.generate(requirement_chunks, module)
             else:
+                revision_args = {"revision": revision} if revision else {}
                 current_cases = self._regenerate(
                     current_cases, requirement_chunks,
-                    audit_result.get("issues", [])
+                    audit_result.get("issues", []), **revision_args,
                 )
 
             # Auditor 审计
@@ -104,6 +114,23 @@ class Coordinator:
             if audit_result.get("issues"):
                 for issue in audit_result["issues"][:3]:
                     print(f"   - [{issue['severity']}] {issue['description']}")
+
+            if self.generation_controller is not None:
+                decision = self.generation_controller.decide(
+                    current_cases, requirement_chunks, audit_result, iteration, previous_coverage
+                )
+                previous_coverage = decision["state"]["coverage"]
+                revision = decision["action"]
+                self.history[-1].update({
+                    "generation_decision": decision,
+                    "decision": revision,
+                    "decision_source": decision["policy"],
+                })
+                if revision == "accept":
+                    accepted = True
+                    termination_status = "accepted_policy"
+                    break
+                continue
 
             # RL-AGS 决策: 是否终止？
             should_stop = self._decide_stop(
@@ -211,11 +238,17 @@ class Coordinator:
         return max(0.0, 1.0 - issue_penalty * 0.5)
 
     def _regenerate(self, old_cases: List[Dict], requirement_chunks: List[Dict],
-                    issues: List[Dict]) -> List[Dict]:
+                    issues: List[Dict], revision: str = "") -> List[Dict]:
         """根据审计反馈重新生成用例"""
         req_text = "\n\n".join(c.get("content", "") for c in requirement_chunks)
         issues_text = json.dumps(issues, ensure_ascii=False, indent=2)
         old_text = json.dumps(old_cases, ensure_ascii=False, indent=2)
+        focus = {
+            "revise_coverage": "优先补充未覆盖的需求功能。",
+            "revise_consistency": "优先修正不一致、幻觉和审计错误。",
+            "revise_boundary": "优先补足边界条件和对应断言。",
+            "refresh_evidence": "重新核对原始需求，补充可追溯的证据引用。",
+        }.get(revision, "")
 
         prompt = f"""根据以下审计反馈，重新生成测试用例。
 
@@ -228,15 +261,21 @@ class Coordinator:
 ## 审计问题
 {issues_text}
 
-请根据审计意见修正所有问题，重新生成完整的测试用例集。"""
+请根据审计意见修正所有问题，重新生成完整的测试用例集。{focus}
+requirement_refs 字段应列出该用例对应的原文功能名称。"""
 
         response = self.creator.chat([{"role": "user", "content": prompt}])
 
         try:
             start = response.index("[")
             end = response.rindex("]") + 1
-            return json.loads(response[start:end])
+            cases = json.loads(response[start:end])
+            if not isinstance(cases, list) or not all(isinstance(c, dict) for c in cases):
+                raise ValueError("Creator revision did not return a list of cases")
+            return cases
         except (ValueError, json.JSONDecodeError):
+            if self.creator.strict_llm:
+                raise
             return old_cases
 
     def print_summary(self, result: Dict) -> None:

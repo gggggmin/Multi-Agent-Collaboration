@@ -1,0 +1,1442 @@
+[
+ {
+  "id": "TC-LOGIN-001",
+  "module": "login",
+  "expected_ref": "用户登录（正向）",
+  "original": "用户登录（正向）",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "用户登录（正向）",
+   "密码大小写错误",
+   "登录失败-空用户名和空密码"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "用户登录（正向）",
+   "密码大小写错误",
+   "登录失败-空用户名和空密码"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-002",
+  "module": "login",
+  "expected_ref": "登录失败-错误密码",
+  "original": "登录失败-错误密码",
+  "tfidf": 10,
+  "tfidf_top3": [
+   "用户登录（正向）",
+   "密码大小写错误",
+   "登录失败-空用户名和空密码"
+  ],
+  "hybrid": 9,
+  "hybrid_top3": [
+   "用户登录（正向）",
+   "密码大小写错误",
+   "登录失败-空用户名和空密码"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-003",
+  "module": "login",
+  "expected_ref": "登录失败-空用户名",
+  "original": "登录失败-空用户名",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "登录失败-空用户名",
+   "登录失败-不存在的用户",
+   "登录失败-空用户名和空密码"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "登录失败-空用户名",
+   "登录失败-不存在的用户",
+   "登录失败-空密码"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-004",
+  "module": "login",
+  "expected_ref": "登录失败-空密码",
+  "original": "登录失败-空密码",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "登录失败-空密码",
+   "登录失败-空用户名和空密码",
+   "登录失败-空用户名"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "登录失败-空密码",
+   "登录失败-空用户名",
+   "登录失败-空用户名和空密码"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-005",
+  "module": "login",
+  "expected_ref": "登录失败-空用户名和空密码",
+  "original": "登录失败-空用户名和空密码",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "登录失败-空用户名和空密码",
+   "登录失败-空密码",
+   "登录失败-空用户名"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "登录失败-空用户名和空密码",
+   "登录失败-空密码",
+   "登录失败-空用户名"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-006",
+  "module": "login",
+  "expected_ref": "登录失败-不存在的用户",
+  "original": "登录失败-不存在的用户",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "登录失败-不存在的用户",
+   "登录失败-空用户名",
+   "登录失败-空密码"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "登录失败-不存在的用户",
+   "登录失败-空用户名",
+   "登录失败-空密码"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-007",
+  "module": "login",
+  "expected_ref": "登出",
+  "original": "登出",
+  "tfidf": 3,
+  "tfidf_top3": [
+   "登出后访问结算页",
+   "登出后首页不显示用户名",
+   "登出"
+  ],
+  "hybrid": 3,
+  "hybrid_top3": [
+   "登出后访问结算页",
+   "登出后首页不显示用户名",
+   "登出"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-008",
+  "module": "login",
+  "expected_ref": "未登录访问购物车",
+  "original": "未登录访问购物车",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "未登录访问购物车",
+   "登出后访问结算页",
+   "未登录访问结算页"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "未登录访问购物车",
+   "未登录访问结算页",
+   "登出后访问结算页"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-009",
+  "module": "login",
+  "expected_ref": "未登录访问结算页",
+  "original": "未登录访问结算页",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "未登录访问结算页",
+   "登出后访问结算页",
+   "未登录访问购物车"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "未登录访问结算页",
+   "登出后访问结算页",
+   "未登录访问购物车"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-010",
+  "module": "login",
+  "expected_ref": "登录后保持会话",
+  "original": "登录后保持会话",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "登录后保持会话",
+   "未登录访问购物车",
+   "未登录访问结算页"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "登录后保持会话",
+   "未登录访问购物车",
+   "未登录访问结算页"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-011",
+  "module": "login",
+  "expected_ref": "已登录用户重复登录",
+  "original": "已登录用户重复登录",
+  "tfidf": 2,
+  "tfidf_top3": [
+   "登录页初始展示",
+   "已登录用户重复登录",
+   "登录后保持会话"
+  ],
+  "hybrid": 2,
+  "hybrid_top3": [
+   "登录页初始展示",
+   "已登录用户重复登录",
+   "登录后保持会话"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-001",
+  "module": "search",
+  "expected_ref": "按关键词搜索（正向）",
+  "original": "按关键词搜索（正向）",
+  "tfidf": 2,
+  "tfidf_top3": [
+   "搜索小米关键词",
+   "按关键词搜索（正向）",
+   "搜索Sony关键词"
+  ],
+  "hybrid": 2,
+  "hybrid_top3": [
+   "搜索小米关键词",
+   "按关键词搜索（正向）",
+   "搜索结果保留关键词"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-002",
+  "module": "search",
+  "expected_ref": "按关键词搜索-无结果",
+  "original": "按关键词搜索-无结果",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "按关键词搜索-无结果",
+   "搜索小米关键词",
+   "按关键词搜索（正向）"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "按关键词搜索-无结果",
+   "搜索小米关键词",
+   "搜索Sony关键词"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-003",
+  "module": "search",
+  "expected_ref": "按分类筛选（正向）",
+  "original": "按分类筛选-手机",
+  "tfidf": 6,
+  "tfidf_top3": [
+   "空关键词搜索",
+   "手机分类排除笔记本",
+   "全部分类显示所有商品"
+  ],
+  "hybrid": 6,
+  "hybrid_top3": [
+   "空关键词搜索",
+   "手机分类排除笔记本",
+   "全部分类显示所有商品"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-004",
+  "module": "search",
+  "expected_ref": "按分类筛选-笔记本",
+  "original": "按分类筛选-笔记本",
+  "tfidf": 5,
+  "tfidf_top3": [
+   "手机分类排除笔记本",
+   "关键词+分类组合搜索",
+   "关键词与分类不匹配"
+  ],
+  "hybrid": 3,
+  "hybrid_top3": [
+   "手机分类排除笔记本",
+   "关键词+分类组合搜索",
+   "按分类筛选-笔记本"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-005",
+  "module": "search",
+  "expected_ref": "关键词+分类组合搜索",
+  "original": "关键词+分类组合搜索",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "关键词+分类组合搜索",
+   "关键词与分类不匹配",
+   "搜索Apple关键词"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "关键词+分类组合搜索",
+   "关键词与分类不匹配",
+   "搜索Apple关键词"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-006",
+  "module": "search",
+  "expected_ref": "空关键词搜索",
+  "original": "空关键词搜索",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "空关键词搜索",
+   "全部分类显示所有商品",
+   "关键词与分类不匹配"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "空关键词搜索",
+   "全部分类显示所有商品",
+   "关键词与分类不匹配"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-007",
+  "module": "search",
+  "expected_ref": "搜索无货商品",
+  "original": "搜索无货商品",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "搜索无货商品",
+   "按分类筛选-笔记本",
+   "搜索结果保留关键词"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "搜索无货商品",
+   "按分类筛选-笔记本",
+   "搜索结果保留关键词"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-008",
+  "module": "search",
+  "expected_ref": "分类筛选-耳机（含无货商品）",
+  "original": "分类筛选-耳机（含无货商品）",
+  "tfidf": 6,
+  "tfidf_top3": [
+   "空关键词搜索",
+   "全部分类显示所有商品",
+   "关键词与分类不匹配"
+  ],
+  "hybrid": 4,
+  "hybrid_top3": [
+   "空关键词搜索",
+   "全部分类显示所有商品",
+   "关键词与分类不匹配"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-009",
+  "module": "search",
+  "expected_ref": "搜索空字符串",
+  "original": "搜索空字符串",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "搜索空字符串",
+   "搜索结果保留关键词",
+   "搜索小米关键词"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "搜索空字符串",
+   "搜索结果保留关键词",
+   "搜索小米关键词"
+  ]
+ },
+ {
+  "id": "TC-CART-001",
+  "module": "cart",
+  "expected_ref": "添加商品到购物车（正向）",
+  "original": "添加商品到购物车（正向）",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "添加商品到购物车（正向）",
+   "删除购物车商品",
+   "减少购物车商品数量"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "添加商品到购物车（正向）",
+   "删除购物车商品",
+   "减少购物车商品数量"
+  ]
+ },
+ {
+  "id": "TC-CART-002",
+  "module": "cart",
+  "expected_ref": "添加无货商品到购物车",
+  "original": "添加无货商品到购物车",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "添加无货商品到购物车",
+   "添加商品到购物车（正向）",
+   "添加手机商品到购物车"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "添加无货商品到购物车",
+   "添加商品到购物车（正向）",
+   "添加手机商品到购物车"
+  ]
+ },
+ {
+  "id": "TC-CART-003",
+  "module": "cart",
+  "expected_ref": "添加商品超过库存",
+  "original": "添加商品超过库存",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "添加商品超过库存",
+   "添加商品到购物车（正向）",
+   "购物车数量展示"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "添加商品超过库存",
+   "添加商品到购物车（正向）",
+   "增加购物车商品数量"
+  ]
+ },
+ {
+  "id": "TC-CART-004",
+  "module": "cart",
+  "expected_ref": "查看购物车",
+  "original": "查看购物车",
+  "tfidf": 5,
+  "tfidf_top3": [
+   "购物车数量展示",
+   "购物车商品单价展示",
+   "购物车合计金额展示"
+  ],
+  "hybrid": 5,
+  "hybrid_top3": [
+   "购物车数量展示",
+   "购物车商品单价展示",
+   "购物车合计金额展示"
+  ]
+ },
+ {
+  "id": "TC-CART-005",
+  "module": "cart",
+  "expected_ref": "增加购物车商品数量",
+  "original": "增加购物车商品数量",
+  "tfidf": 3,
+  "tfidf_top3": [
+   "删除购物车商品",
+   "减少购物车商品数量",
+   "增加购物车商品数量"
+  ],
+  "hybrid": 4,
+  "hybrid_top3": [
+   "删除购物车商品",
+   "减少购物车商品数量",
+   "减少商品数量至0（删除）"
+  ]
+ },
+ {
+  "id": "TC-CART-006",
+  "module": "cart",
+  "expected_ref": "减少购物车商品数量",
+  "original": "减少购物车商品数量",
+  "tfidf": 2,
+  "tfidf_top3": [
+   "购物车数量展示",
+   "减少购物车商品数量",
+   "增加购物车商品数量"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "减少购物车商品数量",
+   "购物车数量展示",
+   "减少商品数量至0（删除）"
+  ]
+ },
+ {
+  "id": "TC-CART-007",
+  "module": "cart",
+  "expected_ref": "减少商品数量至0（删除）",
+  "original": "减少商品数量至0（删除）",
+  "tfidf": 4,
+  "tfidf_top3": [
+   "购物车数量展示",
+   "减少购物车商品数量",
+   "增加购物车商品数量"
+  ],
+  "hybrid": 3,
+  "hybrid_top3": [
+   "减少购物车商品数量",
+   "购物车数量展示",
+   "减少商品数量至0（删除）"
+  ]
+ },
+ {
+  "id": "TC-CART-008",
+  "module": "cart",
+  "expected_ref": "删除购物车商品",
+  "original": "删除购物车商品",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "删除购物车商品",
+   "减少商品数量至0（删除）",
+   "减少购物车商品数量"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "删除购物车商品",
+   "减少商品数量至0（删除）",
+   "减少购物车商品数量"
+  ]
+ },
+ {
+  "id": "TC-CART-009",
+  "module": "cart",
+  "expected_ref": "空购物车页面",
+  "original": "空购物车页面",
+  "tfidf": 4,
+  "tfidf_top3": [
+   "空购物车去逛逛入口",
+   "购物车数量展示",
+   "购物车商品单价展示"
+  ],
+  "hybrid": 5,
+  "hybrid_top3": [
+   "空购物车去逛逛入口",
+   "购物车数量展示",
+   "购物车商品单价展示"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-001",
+  "module": "checkout",
+  "expected_ref": "正常下单结算（正向）",
+  "original": "正常下单结算（正向）",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "正常下单结算（正向）",
+   "结算时不填写收货地址",
+   "选择不同支付方式"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "正常下单结算（正向）",
+   "结算时不填写收货地址",
+   "选择不同支付方式"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-002",
+  "module": "checkout",
+  "expected_ref": "未登录访问结算页",
+  "original": "未登录访问结算页",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "未登录访问结算页",
+   "空购物车结算",
+   "未登录查看订单"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "未登录访问结算页",
+   "空购物车结算",
+   "未登录查看订单"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-003",
+  "module": "checkout",
+  "expected_ref": "空购物车结算",
+  "original": "空购物车结算",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "空购物车结算",
+   "未登录访问结算页",
+   "提交订单后购物车清空"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "空购物车结算",
+   "未登录访问结算页",
+   "提交订单后购物车清空"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-004",
+  "module": "checkout",
+  "expected_ref": "结算时不填写收货地址",
+  "original": "结算时不填写收货地址",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "结算时不填写收货地址",
+   "选择不同支付方式",
+   "支付宝支付下单"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "结算时不填写收货地址",
+   "选择不同支付方式",
+   "支付宝支付下单"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-005",
+  "module": "checkout",
+  "expected_ref": "选择不同支付方式",
+  "original": "选择不同支付方式",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "选择不同支付方式",
+   "微信支付下单",
+   "银行卡支付下单"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "选择不同支付方式",
+   "微信支付下单",
+   "银行卡支付下单"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-006",
+  "module": "checkout",
+  "expected_ref": "查看订单详情",
+  "original": "查看订单详情",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "查看订单详情",
+   "订单详情显示总价",
+   "订单详情显示下单时间"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "查看订单详情",
+   "订单详情显示总价",
+   "登录后商品库存扣减"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-007",
+  "module": "checkout",
+  "expected_ref": "未登录查看订单",
+  "original": "未登录查看订单",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "未登录查看订单",
+   "已登录访问不存在订单",
+   "未登录访问订单详情（不存在订单）"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "未登录查看订单",
+   "已登录访问不存在订单",
+   "未登录访问订单详情（不存在订单）"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-008",
+  "module": "checkout",
+  "expected_ref": "登录后商品库存扣减",
+  "original": "登录后商品库存扣减",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "登录后商品库存扣减",
+   "多次下单同一商品（库存耗尽）",
+   "正常下单结算（正向）"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "登录后商品库存扣减",
+   "多次下单同一商品（库存耗尽）",
+   "正常下单结算（正向）"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-009",
+  "module": "checkout",
+  "expected_ref": "多次下单同一商品（库存耗尽）",
+  "original": "多次下单同一商品（库存耗尽）",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "多次下单同一商品（库存耗尽）",
+   "结算时商品刚好有货",
+   "登录后商品库存扣减"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "多次下单同一商品（库存耗尽）",
+   "结算时商品刚好有货",
+   "提交订单后购物车清空"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-010",
+  "module": "checkout",
+  "expected_ref": "未登录访问订单详情（不存在订单）",
+  "original": "未登录访问订单详情（不存在订单）",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "未登录访问订单详情（不存在订单）",
+   "已登录访问不存在订单",
+   "未登录查看订单"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "未登录访问订单详情（不存在订单）",
+   "已登录访问不存在订单",
+   "未登录查看订单"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-011",
+  "module": "checkout",
+  "expected_ref": "结算时商品刚好有货",
+  "original": "结算时商品刚好有货",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "结算时商品刚好有货",
+   "多次下单同一商品（库存耗尽）",
+   "提交订单后购物车清空"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "结算时商品刚好有货",
+   "多次下单同一商品（库存耗尽）",
+   "提交订单后购物车清空"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-012",
+  "module": "login",
+  "expected_ref": "管理员账号登录",
+  "original": "管理员账号登录",
+  "tfidf": 2,
+  "tfidf_top3": [
+   "admin错误密码登录",
+   "管理员账号登录",
+   "用户登录（正向）"
+  ],
+  "hybrid": 2,
+  "hybrid_top3": [
+   "admin错误密码登录",
+   "管理员账号登录",
+   "登录失败-空用户名和空密码"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-013",
+  "module": "login",
+  "expected_ref": "密码大小写错误",
+  "original": "密码大小写错误",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "密码大小写错误",
+   "用户名大小写错误",
+   "用户登录（正向）"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "密码大小写错误",
+   "用户名大小写错误",
+   "用户登录（正向）"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-014",
+  "module": "login",
+  "expected_ref": "用户名大小写错误",
+  "original": "用户名大小写错误",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "用户名大小写错误",
+   "密码大小写错误",
+   "登录失败-错误密码"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "用户名大小写错误",
+   "密码大小写错误",
+   "登录失败-错误密码"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-015",
+  "module": "login",
+  "expected_ref": "登录页初始展示",
+  "original": "登录页初始展示",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "登录页初始展示",
+   "已登录用户重复登录",
+   "未登录访问购物车"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "登录页初始展示",
+   "已登录用户重复登录",
+   "未登录访问购物车"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-016",
+  "module": "login",
+  "expected_ref": "登出后访问结算页",
+  "original": "登出后访问结算页",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "登出后访问结算页",
+   "未登录访问结算页",
+   "未登录访问购物车"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "登出后访问结算页",
+   "未登录访问结算页",
+   "未登录访问购物车"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-010",
+  "module": "search",
+  "expected_ref": "搜索Apple关键词",
+  "original": "搜索Apple关键词",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "搜索Apple关键词",
+   "关键词与分类不匹配",
+   "关键词+分类组合搜索"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "搜索Apple关键词",
+   "关键词与分类不匹配",
+   "关键词+分类组合搜索"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-011",
+  "module": "search",
+  "expected_ref": "搜索小米关键词",
+  "original": "搜索小米关键词",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "搜索小米关键词",
+   "搜索Sony关键词",
+   "按关键词搜索-无结果"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "搜索小米关键词",
+   "搜索Sony关键词",
+   "关键词大小写不敏感搜索"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-012",
+  "module": "search",
+  "expected_ref": "搜索Samsung关键词",
+  "original": "搜索Samsung关键词",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "搜索Samsung关键词",
+   "按分类筛选（正向）",
+   "搜索小米关键词"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "搜索Samsung关键词",
+   "按分类筛选（正向）",
+   "搜索小米关键词"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-013",
+  "module": "search",
+  "expected_ref": "关键词大小写不敏感搜索",
+  "original": "关键词大小写不敏感搜索",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "关键词大小写不敏感搜索",
+   "搜索小米关键词",
+   "搜索Sony关键词"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "关键词大小写不敏感搜索",
+   "搜索Sony关键词",
+   "搜索小米关键词"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-014",
+  "module": "search",
+  "expected_ref": "手机分类排除笔记本",
+  "original": "手机分类排除笔记本",
+  "tfidf": 2,
+  "tfidf_top3": [
+   "空关键词搜索",
+   "手机分类排除笔记本",
+   "全部分类显示所有商品"
+  ],
+  "hybrid": 2,
+  "hybrid_top3": [
+   "空关键词搜索",
+   "手机分类排除笔记本",
+   "全部分类显示所有商品"
+  ]
+ },
+ {
+  "id": "TC-CART-010",
+  "module": "cart",
+  "expected_ref": "添加多种商品到购物车",
+  "original": "添加多种商品到购物车",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "添加多种商品到购物车",
+   "添加手机商品到购物车",
+   "添加耳机商品到购物车"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "添加多种商品到购物车",
+   "添加手机商品到购物车",
+   "添加耳机商品到购物车"
+  ]
+ },
+ {
+  "id": "TC-CART-011",
+  "module": "cart",
+  "expected_ref": "连续增加商品数量到3",
+  "original": "连续增加商品数量到3",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "连续增加商品数量到3",
+   "购物车数量展示",
+   "购物车商品单价展示"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "连续增加商品数量到3",
+   "购物车数量展示",
+   "购物车商品单价展示"
+  ]
+ },
+ {
+  "id": "TC-CART-012",
+  "module": "cart",
+  "expected_ref": "减少数量后仍保留商品",
+  "original": "减少数量后仍保留商品",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "减少数量后仍保留商品",
+   "减少购物车商品数量",
+   "减少商品数量至0（删除）"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "减少数量后仍保留商品",
+   "减少购物车商品数量",
+   "减少商品数量至0（删除）"
+  ]
+ },
+ {
+  "id": "TC-CART-013",
+  "module": "cart",
+  "expected_ref": "多商品购物车删除单个商品",
+  "original": "多商品购物车删除单个商品",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "多商品购物车删除单个商品",
+   "添加多种商品到购物车",
+   "删除购物车商品"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "多商品购物车删除单个商品",
+   "添加多种商品到购物车",
+   "删除购物车商品"
+  ]
+ },
+ {
+  "id": "TC-CART-014",
+  "module": "cart",
+  "expected_ref": "购物车合计金额展示",
+  "original": "购物车合计金额展示",
+  "tfidf": 3,
+  "tfidf_top3": [
+   "购物车数量展示",
+   "购物车商品单价展示",
+   "购物车合计金额展示"
+  ],
+  "hybrid": 3,
+  "hybrid_top3": [
+   "购物车数量展示",
+   "购物车商品单价展示",
+   "购物车合计金额展示"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-012",
+  "module": "checkout",
+  "expected_ref": "银行卡支付下单",
+  "original": "银行卡支付下单",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "银行卡支付下单",
+   "选择不同支付方式",
+   "支付宝支付下单"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "银行卡支付下单",
+   "选择不同支付方式",
+   "支付宝支付下单"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-013",
+  "module": "checkout",
+  "expected_ref": "已登录访问不存在订单",
+  "original": "已登录访问不存在订单",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "已登录访问不存在订单",
+   "未登录访问订单详情（不存在订单）",
+   "未登录查看订单"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "已登录访问不存在订单",
+   "未登录访问订单详情（不存在订单）",
+   "未登录查看订单"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-014",
+  "module": "checkout",
+  "expected_ref": "提交订单后购物车清空",
+  "original": "提交订单后购物车清空",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "提交订单后购物车清空",
+   "登录后商品库存扣减",
+   "正常下单结算（正向）"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "提交订单后购物车清空",
+   "登录后商品库存扣减",
+   "正常下单结算（正向）"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-015",
+  "module": "checkout",
+  "expected_ref": "结算页展示商品清单",
+  "original": "结算页展示商品清单",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "结算页展示商品清单",
+   "结算时不填写收货地址",
+   "未登录访问结算页"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "结算页展示商品清单",
+   "结算时不填写收货地址",
+   "未登录访问结算页"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-016",
+  "module": "checkout",
+  "expected_ref": "地址前后空格处理",
+  "original": "地址前后空格处理",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "地址前后空格处理",
+   "选择不同支付方式",
+   "支付宝支付下单"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "地址前后空格处理",
+   "提交订单后购物车清空",
+   "支付宝支付下单"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-017",
+  "module": "login",
+  "expected_ref": "admin错误密码登录",
+  "original": "admin错误密码登录",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "admin错误密码登录",
+   "登录失败-错误密码",
+   "管理员账号登录"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "admin错误密码登录",
+   "登录失败-错误密码",
+   "管理员账号登录"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-018",
+  "module": "login",
+  "expected_ref": "登录后首页显示用户名",
+  "original": "登录后首页显示用户名",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "登录后首页显示用户名",
+   "登录后保持会话",
+   "登录失败后仍可重新登录"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "登录后首页显示用户名",
+   "登录后保持会话",
+   "登录失败后仍可重新登录"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-019",
+  "module": "login",
+  "expected_ref": "登录失败后仍可重新登录",
+  "original": "登录失败后仍可重新登录",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "登录失败后仍可重新登录",
+   "登录失败-错误密码",
+   "admin错误密码登录"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "登录失败后仍可重新登录",
+   "登录失败-错误密码",
+   "admin错误密码登录"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-020",
+  "module": "login",
+  "expected_ref": "登出后首页不显示用户名",
+  "original": "登出后首页不显示用户名",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "登出后首页不显示用户名",
+   "登出后访问结算页",
+   "登出"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "登出后首页不显示用户名",
+   "登出后访问结算页",
+   "登出"
+  ]
+ },
+ {
+  "id": "TC-LOGIN-021",
+  "module": "login",
+  "expected_ref": "登录表单必填字段",
+  "original": "登录表单必填字段",
+  "tfidf": 3,
+  "tfidf_top3": [
+   "登录失败-空用户名",
+   "登录失败-空密码",
+   "登录表单必填字段"
+  ],
+  "hybrid": 3,
+  "hybrid_top3": [
+   "登录失败-空用户名",
+   "登录失败-空密码",
+   "登录表单必填字段"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-015",
+  "module": "search",
+  "expected_ref": "搜索Sony关键词",
+  "original": "搜索Sony关键词",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "搜索Sony关键词",
+   "搜索小米关键词",
+   "关键词大小写不敏感搜索"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "搜索Sony关键词",
+   "搜索小米关键词",
+   "关键词大小写不敏感搜索"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-016",
+  "module": "search",
+  "expected_ref": "搜索AirPods关键词",
+  "original": "搜索AirPods关键词",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "搜索AirPods关键词",
+   "分类筛选-耳机（含无货商品）",
+   "搜索小米关键词"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "搜索AirPods关键词",
+   "搜索小米关键词",
+   "搜索Apple关键词"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-017",
+  "module": "search",
+  "expected_ref": "关键词与分类不匹配",
+  "original": "关键词与分类不匹配",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "关键词与分类不匹配",
+   "搜索Apple关键词",
+   "关键词+分类组合搜索"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "关键词与分类不匹配",
+   "关键词+分类组合搜索",
+   "搜索Apple关键词"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-018",
+  "module": "search",
+  "expected_ref": "搜索结果保留关键词",
+  "original": "搜索结果保留关键词",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "搜索结果保留关键词",
+   "按关键词搜索（正向）",
+   "搜索小米关键词"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "搜索结果保留关键词",
+   "搜索空字符串",
+   "按关键词搜索（正向）"
+  ]
+ },
+ {
+  "id": "TC-SEARCH-019",
+  "module": "search",
+  "expected_ref": "全部分类显示所有商品",
+  "original": "全部分类显示所有商品",
+  "tfidf": 2,
+  "tfidf_top3": [
+   "空关键词搜索",
+   "全部分类显示所有商品",
+   "关键词与分类不匹配"
+  ],
+  "hybrid": 2,
+  "hybrid_top3": [
+   "空关键词搜索",
+   "全部分类显示所有商品",
+   "关键词与分类不匹配"
+  ]
+ },
+ {
+  "id": "TC-CART-015",
+  "module": "cart",
+  "expected_ref": "购物车商品单价展示",
+  "original": "购物车商品单价展示",
+  "tfidf": 2,
+  "tfidf_top3": [
+   "购物车数量展示",
+   "购物车商品单价展示",
+   "购物车合计金额展示"
+  ],
+  "hybrid": 2,
+  "hybrid_top3": [
+   "购物车数量展示",
+   "购物车商品单价展示",
+   "购物车合计金额展示"
+  ]
+ },
+ {
+  "id": "TC-CART-016",
+  "module": "cart",
+  "expected_ref": "购物车数量展示",
+  "original": "购物车数量展示",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "购物车数量展示",
+   "购物车商品单价展示",
+   "购物车合计金额展示"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "购物车数量展示",
+   "购物车商品单价展示",
+   "购物车合计金额展示"
+  ]
+ },
+ {
+  "id": "TC-CART-017",
+  "module": "cart",
+  "expected_ref": "空购物车去逛逛入口",
+  "original": "空购物车去逛逛入口",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "空购物车去逛逛入口",
+   "购物车数量展示",
+   "购物车商品单价展示"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "空购物车去逛逛入口",
+   "购物车数量展示",
+   "购物车商品单价展示"
+  ]
+ },
+ {
+  "id": "TC-CART-018",
+  "module": "cart",
+  "expected_ref": "添加手机商品到购物车",
+  "original": "添加手机商品到购物车",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "添加手机商品到购物车",
+   "添加多种商品到购物车",
+   "添加耳机商品到购物车"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "添加手机商品到购物车",
+   "添加多种商品到购物车",
+   "添加耳机商品到购物车"
+  ]
+ },
+ {
+  "id": "TC-CART-019",
+  "module": "cart",
+  "expected_ref": "添加耳机商品到购物车",
+  "original": "添加耳机商品到购物车",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "添加耳机商品到购物车",
+   "添加手机商品到购物车",
+   "添加多种商品到购物车"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "添加耳机商品到购物车",
+   "添加手机商品到购物车",
+   "添加多种商品到购物车"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-017",
+  "module": "checkout",
+  "expected_ref": "支付宝支付下单",
+  "original": "支付宝支付下单",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "支付宝支付下单",
+   "选择不同支付方式",
+   "正常下单结算（正向）"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "支付宝支付下单",
+   "选择不同支付方式",
+   "正常下单结算（正向）"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-018",
+  "module": "checkout",
+  "expected_ref": "微信支付下单",
+  "original": "微信支付下单",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "微信支付下单",
+   "选择不同支付方式",
+   "支付宝支付下单"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "微信支付下单",
+   "选择不同支付方式",
+   "支付宝支付下单"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-019",
+  "module": "checkout",
+  "expected_ref": "订单详情显示订单状态",
+  "original": "订单详情显示订单状态",
+  "tfidf": 3,
+  "tfidf_top3": [
+   "订单详情显示总价",
+   "订单详情显示下单时间",
+   "订单详情显示订单状态"
+  ],
+  "hybrid": 3,
+  "hybrid_top3": [
+   "订单详情显示总价",
+   "订单详情显示下单时间",
+   "订单详情显示订单状态"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-020",
+  "module": "checkout",
+  "expected_ref": "订单详情显示下单时间",
+  "original": "订单详情显示下单时间",
+  "tfidf": 2,
+  "tfidf_top3": [
+   "订单详情显示总价",
+   "订单详情显示下单时间",
+   "订单详情显示订单状态"
+  ],
+  "hybrid": 2,
+  "hybrid_top3": [
+   "订单详情显示总价",
+   "订单详情显示下单时间",
+   "订单详情显示订单状态"
+  ]
+ },
+ {
+  "id": "TC-CHECKOUT-021",
+  "module": "checkout",
+  "expected_ref": "订单详情显示总价",
+  "original": "订单详情显示总价",
+  "tfidf": 1,
+  "tfidf_top3": [
+   "订单详情显示总价",
+   "订单详情显示下单时间",
+   "订单详情显示订单状态"
+  ],
+  "hybrid": 1,
+  "hybrid_top3": [
+   "订单详情显示总价",
+   "订单详情显示下单时间",
+   "订单详情显示订单状态"
+  ]
+ }
+]

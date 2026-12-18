@@ -1,0 +1,2006 @@
+[
+  {
+    "id": "x00_page3",
+    "block": 0,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Drip Coffee Maker 1.5L",
+      "slug": "drip-coffee-maker",
+      "price": "$89.99"
+    },
+    "items": [
+      "drip-coffee-maker",
+      "digital-air-fryer-4l",
+      "2-slice-toaster"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Drip Coffee Maker 1.5L\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "89.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Drip Coffee Maker 1.5L\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Drip Coffee Maker 1.5L\"])",
+    "broken": [
+      {
+        "selector": "main .cart-line:nth-child(2) .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "main .cart-line:nth-child(2) .count",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x01_drawer3",
+    "block": 0,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Automatic Espresso Machine",
+      "slug": "automatic-espresso-machine",
+      "price": "$879.99"
+    },
+    "items": [
+      "automatic-espresso-machine",
+      "handheld-garment-steamer",
+      "dual-basket-air-fryer"
+    ],
+    "route": "/products/dual-basket-air-fryer",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/automatic-espresso-machine\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "879.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/automatic-espresso-machine\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/automatic-espresso-machine\"])",
+    "broken": [
+      {
+        "selector": "[role=\"dialog\"] li:nth-child(2) .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:nth-child(2) .count",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x02_page3",
+    "block": 1,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "2-Slice Toaster",
+      "slug": "2-slice-toaster",
+      "price": "$39.99"
+    },
+    "items": [
+      "bagless-upright-vacuum",
+      "2-slice-toaster",
+      "dual-basket-air-fryer"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove 2-Slice Toaster\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "39.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove 2-Slice Toaster\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove 2-Slice Toaster\"])",
+    "broken": [
+      {
+        "selector": "main .cart-line:nth-child(3) .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "main .cart-line:nth-child(3) .count",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x03_drawer3",
+    "block": 1,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Steam Generator Iron",
+      "slug": "steam-generator-iron",
+      "price": "$249.99"
+    },
+    "items": [
+      "dual-basket-air-fryer",
+      "steam-generator-iron",
+      "cordless-stick-vacuum-25v"
+    ],
+    "route": "/products/cordless-stick-vacuum-25v",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/steam-generator-iron\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "249.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/steam-generator-iron\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/steam-generator-iron\"])",
+    "broken": [
+      {
+        "selector": "[role=\"dialog\"] li:nth-child(3) .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:nth-child(3) .count",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x04_page3",
+    "block": 2,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Food Processor 3.0L",
+      "slug": "food-processor-3l",
+      "price": "$149.99"
+    },
+    "items": [
+      "air-purifier-tower",
+      "digital-air-fryer-4l",
+      "food-processor-3l"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "149.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"])",
+    "broken": [
+      {
+        "selector": "main .cart-line:nth-child(1) .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "main .cart-line:nth-child(1) .count",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x05_drawer3",
+    "block": 2,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Personal Blender 600ml",
+      "slug": "personal-blender",
+      "price": "$49.99"
+    },
+    "items": [
+      "digital-air-fryer-6l",
+      "ionic-hair-dryer",
+      "personal-blender"
+    ],
+    "route": "/products/personal-blender",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/personal-blender\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "49.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/personal-blender\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/personal-blender\"])",
+    "broken": [
+      {
+        "selector": "[role=\"dialog\"] li:nth-child(1) .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:nth-child(1) .count",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x06_page3",
+    "block": 3,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Steam Iron 2400W",
+      "slug": "steam-iron",
+      "price": "$59.99"
+    },
+    "items": [
+      "steam-iron",
+      "air-purifier-pro",
+      "handheld-garment-steamer"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Steam Iron 2400W\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "59.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Steam Iron 2400W\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Steam Iron 2400W\"])",
+    "broken": [
+      {
+        "selector": "main div.flex p",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02",
+        "index": 1
+      },
+      {
+        "selector": "main div.flex span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5",
+        "index": 1
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "data",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x07_drawer3",
+    "block": 3,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Handheld Garment Steamer",
+      "slug": "handheld-garment-steamer",
+      "price": "$49.99"
+    },
+    "items": [
+      "handheld-garment-steamer",
+      "air-purifier-tower",
+      "electric-kettle-1-7l"
+    ],
+    "route": "/products/electric-kettle-1-7l",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "49.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"])",
+    "broken": [
+      {
+        "selector": "[role=\"dialog\"] li p",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02",
+        "index": 1
+      },
+      {
+        "selector": "[role=\"dialog\"] li span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5",
+        "index": 1
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "data",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x08_page3",
+    "block": 4,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Digital Air Fryer 6.2L",
+      "slug": "digital-air-fryer-6l",
+      "price": "$179.99"
+    },
+    "items": [
+      "digital-air-fryer-4l",
+      "digital-air-fryer-6l",
+      "drip-coffee-maker"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Digital Air Fryer 6.2L\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "179.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Digital Air Fryer 6.2L\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Digital Air Fryer 6.2L\"])",
+    "broken": [
+      {
+        "selector": "main div.flex p",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02",
+        "index": 2
+      },
+      {
+        "selector": "main div.flex span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5",
+        "index": 2
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "data",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x09_drawer3",
+    "block": 4,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Ionic Hair Dryer 2000W",
+      "slug": "ionic-hair-dryer",
+      "price": "$69.99"
+    },
+    "items": [
+      "4-slice-toaster",
+      "ionic-hair-dryer",
+      "tower-fan"
+    ],
+    "route": "/products/tower-fan",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/ionic-hair-dryer\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "69.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/ionic-hair-dryer\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/ionic-hair-dryer\"])",
+    "broken": [
+      {
+        "selector": "[role=\"dialog\"] li p",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02",
+        "index": 2
+      },
+      {
+        "selector": "[role=\"dialog\"] li span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5",
+        "index": 2
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "data",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x10_page3",
+    "block": 5,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "High Speed Blender 2.0L",
+      "slug": "high-speed-blender",
+      "price": "$199.99"
+    },
+    "items": [
+      "digital-air-fryer-4l",
+      "bagless-upright-vacuum",
+      "high-speed-blender"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove High Speed Blender 2.0L\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "199.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove High Speed Blender 2.0L\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove High Speed Blender 2.0L\"])",
+    "broken": [
+      {
+        "selector": "main div.flex p",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02",
+        "index": 0
+      },
+      {
+        "selector": "main div.flex span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5",
+        "index": 0
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "data",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x11_drawer3",
+    "block": 5,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Digital Air Fryer 4.2L",
+      "slug": "digital-air-fryer-4l",
+      "price": "$119.99"
+    },
+    "items": [
+      "tower-fan",
+      "cordless-stick-vacuum-18v",
+      "digital-air-fryer-4l"
+    ],
+    "route": "/products/digital-air-fryer-4l",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/digital-air-fryer-4l\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "119.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/digital-air-fryer-4l\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/digital-air-fryer-4l\"])",
+    "broken": [
+      {
+        "selector": "[role=\"dialog\"] li p",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02",
+        "index": 0
+      },
+      {
+        "selector": "[role=\"dialog\"] li span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5",
+        "index": 0
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "data",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x12_page3",
+    "block": 6,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Robot Vacuum",
+      "slug": "robot-vacuum",
+      "price": "$349.99"
+    },
+    "items": [
+      "robot-vacuum",
+      "automatic-espresso-machine",
+      "professional-garment-steamer"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Robot Vacuum\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "349.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Robot Vacuum\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Robot Vacuum\"])",
+    "broken": [
+      {
+        "selector": "[data-sku=\"automatic-espresso-machine\"] .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[data-sku=\"professional-garment-steamer\"] .quantity",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x13_drawer3",
+    "block": 6,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "4-Slice Toaster",
+      "slug": "4-slice-toaster",
+      "price": "$64.99"
+    },
+    "items": [
+      "4-slice-toaster",
+      "semi-automatic-espresso-machine",
+      "dual-basket-air-fryer"
+    ],
+    "route": "/products/dual-basket-air-fryer",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/4-slice-toaster\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "64.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/4-slice-toaster\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/4-slice-toaster\"])",
+    "broken": [
+      {
+        "selector": "[data-sku=\"semi-automatic-espresso-machine\"] .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[data-sku=\"dual-basket-air-fryer\"] .quantity",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x14_page3",
+    "block": 7,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Smart Humidifier 4.0L",
+      "slug": "smart-humidifier-4l",
+      "price": "$129.99"
+    },
+    "items": [
+      "electric-kettle-1-7l",
+      "smart-humidifier-4l",
+      "semi-automatic-espresso-machine"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Smart Humidifier 4.0L\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "129.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Smart Humidifier 4.0L\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Smart Humidifier 4.0L\"])",
+    "broken": [
+      {
+        "selector": "[data-sku=\"electric-kettle-1-7l\"] .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[data-sku=\"semi-automatic-espresso-machine\"] .quantity",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x15_drawer3",
+    "block": 7,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Tower Fan 100cm",
+      "slug": "tower-fan",
+      "price": "$89.99"
+    },
+    "items": [
+      "4-slice-toaster",
+      "tower-fan",
+      "cordless-stick-vacuum-25v"
+    ],
+    "route": "/products/cordless-stick-vacuum-25v",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/tower-fan\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "89.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/tower-fan\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/tower-fan\"])",
+    "broken": [
+      {
+        "selector": "[data-sku=\"4-slice-toaster\"] .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[data-sku=\"cordless-stick-vacuum-25v\"] .quantity",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x16_page3",
+    "block": 8,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Professional Garment Steamer",
+      "slug": "professional-garment-steamer",
+      "price": "$129.99"
+    },
+    "items": [
+      "pedestal-fan",
+      "ultrasonic-humidifier-2l",
+      "professional-garment-steamer"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Professional Garment Steamer\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "100.00"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Professional Garment Steamer\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Professional Garment Steamer\"])",
+    "broken": [
+      {
+        "selector": "[data-sku=\"pedestal-fan\"] .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[data-sku=\"ultrasonic-humidifier-2l\"] .quantity",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x17_drawer3",
+    "block": 8,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Air Purifier Tower",
+      "slug": "air-purifier-tower",
+      "price": "$349.99"
+    },
+    "items": [
+      "air-purifier-pro",
+      "bagless-upright-vacuum",
+      "air-purifier-tower"
+    ],
+    "route": "/products/air-purifier-tower",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/air-purifier-tower\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "349.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/air-purifier-tower\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/air-purifier-tower\"])",
+    "broken": [
+      {
+        "selector": "[data-sku=\"air-purifier-pro\"] .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[data-sku=\"bagless-upright-vacuum\"] .quantity",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x18_page3",
+    "block": 9,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Ultrasonic Humidifier 2.0L",
+      "slug": "ultrasonic-humidifier-2l",
+      "price": "$69.99"
+    },
+    "items": [
+      "ultrasonic-humidifier-2l",
+      "bagless-upright-vacuum",
+      "ionic-hair-dryer"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Ultrasonic Humidifier 2.0L\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "69.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Ultrasonic Humidifier 2.0L\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Ultrasonic Humidifier 2.0L\"])",
+    "broken": [
+      {
+        "selector": "main .cart-line:nth-child(2) .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "main .cart-line:nth-child(2) .count",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x19_drawer3",
+    "block": 9,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Dual Basket Air Fryer 8L",
+      "slug": "dual-basket-air-fryer",
+      "price": "$249.99"
+    },
+    "items": [
+      "dual-basket-air-fryer",
+      "pedestal-fan",
+      "ionic-hair-dryer"
+    ],
+    "route": "/products/ionic-hair-dryer",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/dual-basket-air-fryer\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "249.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/dual-basket-air-fryer\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/dual-basket-air-fryer\"])",
+    "broken": [
+      {
+        "selector": "[role=\"dialog\"] li:nth-child(2) .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:nth-child(2) .count",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x20_page3",
+    "block": 10,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Cordless Stick Vacuum 25V",
+      "slug": "cordless-stick-vacuum-25v",
+      "price": "$449.99"
+    },
+    "items": [
+      "bagless-upright-vacuum",
+      "cordless-stick-vacuum-25v",
+      "air-purifier-compact"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 25V\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "449.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 25V\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 25V\"])",
+    "broken": [
+      {
+        "selector": "main .cart-line:nth-child(3) .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "main .cart-line:nth-child(3) .count",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x21_drawer3",
+    "block": 10,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Electric Kettle 1.7L",
+      "slug": "electric-kettle-1-7l",
+      "price": "$44.99"
+    },
+    "items": [
+      "pedestal-fan",
+      "electric-kettle-1-7l",
+      "air-purifier-compact"
+    ],
+    "route": "/products/air-purifier-compact",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/electric-kettle-1-7l\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "44.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/electric-kettle-1-7l\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/electric-kettle-1-7l\"])",
+    "broken": [
+      {
+        "selector": "[role=\"dialog\"] li:nth-child(3) .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:nth-child(3) .count",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x22_page3",
+    "block": 11,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Compact Travel Hair Dryer",
+      "slug": "travel-hair-dryer",
+      "price": "$34.99"
+    },
+    "items": [
+      "ultrasonic-humidifier-2l",
+      "bagless-upright-vacuum",
+      "travel-hair-dryer"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Compact Travel Hair Dryer\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "34.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Compact Travel Hair Dryer\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Compact Travel Hair Dryer\"])",
+    "broken": [
+      {
+        "selector": "main .cart-line:nth-child(1) .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "main .cart-line:nth-child(1) .count",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x23_drawer3",
+    "block": 11,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Semi-Automatic Espresso Machine",
+      "slug": "semi-automatic-espresso-machine",
+      "price": "$549.99"
+    },
+    "items": [
+      "pedestal-fan",
+      "food-processor-3l",
+      "semi-automatic-espresso-machine"
+    ],
+    "route": "/products/semi-automatic-espresso-machine",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/semi-automatic-espresso-machine\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "549.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/semi-automatic-espresso-machine\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/semi-automatic-espresso-machine\"])",
+    "broken": [
+      {
+        "selector": "[role=\"dialog\"] li:nth-child(1) .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:nth-child(1) .count",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x24_page3",
+    "block": 12,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Cordless Stick Vacuum 18V",
+      "slug": "cordless-stick-vacuum-18v",
+      "price": "$249.99"
+    },
+    "items": [
+      "cordless-stick-vacuum-18v",
+      "drip-coffee-maker",
+      "electric-kettle-1-7l"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 18V\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "249.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 18V\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 18V\"])",
+    "broken": [
+      {
+        "selector": "main div.flex p",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02",
+        "index": 1
+      },
+      {
+        "selector": "main div.flex span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5",
+        "index": 1
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "data",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x25_drawer3",
+    "block": 12,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Temperature Control Kettle 1.7L",
+      "slug": "temperature-control-kettle",
+      "price": "$79.99"
+    },
+    "items": [
+      "temperature-control-kettle",
+      "handheld-garment-steamer",
+      "high-speed-blender"
+    ],
+    "route": "/products/high-speed-blender",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/temperature-control-kettle\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "79.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/temperature-control-kettle\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/temperature-control-kettle\"])",
+    "broken": [
+      {
+        "selector": "[role=\"dialog\"] li p",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02",
+        "index": 1
+      },
+      {
+        "selector": "[role=\"dialog\"] li span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5",
+        "index": 1
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "data",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x26_page3",
+    "block": 13,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Air Purifier Compact",
+      "slug": "air-purifier-compact",
+      "price": "$149.99"
+    },
+    "items": [
+      "personal-blender",
+      "air-purifier-compact",
+      "automatic-espresso-machine"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Air Purifier Compact\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "149.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Air Purifier Compact\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Air Purifier Compact\"])",
+    "broken": [
+      {
+        "selector": "main div.flex p",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02",
+        "index": 2
+      },
+      {
+        "selector": "main div.flex span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5",
+        "index": 2
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "data",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x27_drawer3",
+    "block": 13,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Pedestal Fan 40cm",
+      "slug": "pedestal-fan",
+      "price": "$59.99"
+    },
+    "items": [
+      "robot-vacuum",
+      "pedestal-fan",
+      "air-purifier-pro"
+    ],
+    "route": "/products/air-purifier-pro",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/pedestal-fan\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "59.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/pedestal-fan\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/pedestal-fan\"])",
+    "broken": [
+      {
+        "selector": "[role=\"dialog\"] li p",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02",
+        "index": 2
+      },
+      {
+        "selector": "[role=\"dialog\"] li span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5",
+        "index": 2
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "data",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x28_page3",
+    "block": 14,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Air Purifier Pro",
+      "slug": "air-purifier-pro",
+      "price": "$549.99"
+    },
+    "items": [
+      "steam-generator-iron",
+      "steam-iron",
+      "air-purifier-pro"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Air Purifier Pro\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "549.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Air Purifier Pro\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Air Purifier Pro\"])",
+    "broken": [
+      {
+        "selector": "main div.flex p",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02",
+        "index": 0
+      },
+      {
+        "selector": "main div.flex span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5",
+        "index": 0
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "data",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x29_drawer3",
+    "block": 14,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Bagless Upright Vacuum",
+      "slug": "bagless-upright-vacuum",
+      "price": "$199.99"
+    },
+    "items": [
+      "pedestal-fan",
+      "smart-humidifier-4l",
+      "bagless-upright-vacuum"
+    ],
+    "route": "/products/bagless-upright-vacuum",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/bagless-upright-vacuum\"]) div.text-sm.font-medium span.text-red-600",
+        "read": "money",
+        "assert": "exact",
+        "expected": "150.00"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/bagless-upright-vacuum\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/bagless-upright-vacuum\"])",
+    "broken": [
+      {
+        "selector": "[role=\"dialog\"] li p",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02",
+        "index": 0
+      },
+      {
+        "selector": "[role=\"dialog\"] li span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5",
+        "index": 0
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "data",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x30_page3",
+    "block": 15,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Drip Coffee Maker 1.5L",
+      "slug": "drip-coffee-maker",
+      "price": "$89.99"
+    },
+    "items": [
+      "drip-coffee-maker",
+      "food-processor-3l",
+      "air-purifier-tower"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Drip Coffee Maker 1.5L\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "89.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Drip Coffee Maker 1.5L\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Drip Coffee Maker 1.5L\"])",
+    "broken": [
+      {
+        "selector": "[data-sku=\"food-processor-3l\"] .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[data-sku=\"air-purifier-tower\"] .quantity",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x31_drawer3",
+    "block": 15,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Automatic Espresso Machine",
+      "slug": "automatic-espresso-machine",
+      "price": "$879.99"
+    },
+    "items": [
+      "automatic-espresso-machine",
+      "pedestal-fan",
+      "steam-generator-iron"
+    ],
+    "route": "/products/steam-generator-iron",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/automatic-espresso-machine\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "879.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/automatic-espresso-machine\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/automatic-espresso-machine\"])",
+    "broken": [
+      {
+        "selector": "[data-sku=\"pedestal-fan\"] .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[data-sku=\"steam-generator-iron\"] .quantity",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x32_page3",
+    "block": 16,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "2-Slice Toaster",
+      "slug": "2-slice-toaster",
+      "price": "$39.99"
+    },
+    "items": [
+      "digital-air-fryer-6l",
+      "2-slice-toaster",
+      "air-purifier-tower"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove 2-Slice Toaster\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "39.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove 2-Slice Toaster\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove 2-Slice Toaster\"])",
+    "broken": [
+      {
+        "selector": "[data-sku=\"digital-air-fryer-6l\"] .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[data-sku=\"air-purifier-tower\"] .quantity",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x33_drawer3",
+    "block": 16,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Steam Generator Iron",
+      "slug": "steam-generator-iron",
+      "price": "$249.99"
+    },
+    "items": [
+      "pedestal-fan",
+      "steam-generator-iron",
+      "digital-air-fryer-4l"
+    ],
+    "route": "/products/digital-air-fryer-4l",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/steam-generator-iron\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "249.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/steam-generator-iron\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/steam-generator-iron\"])",
+    "broken": [
+      {
+        "selector": "[data-sku=\"pedestal-fan\"] .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[data-sku=\"digital-air-fryer-4l\"] .quantity",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x34_page3",
+    "block": 17,
+    "family": "page3",
+    "level": 4,
+    "product": {
+      "name": "Food Processor 3.0L",
+      "slug": "food-processor-3l",
+      "price": "$149.99"
+    },
+    "items": [
+      "temperature-control-kettle",
+      "robot-vacuum",
+      "food-processor-3l"
+    ],
+    "route": "/cart",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"]) p.font-semibold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "149.99"
+      },
+      {
+        "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"])",
+    "broken": [
+      {
+        "selector": "[data-sku=\"temperature-control-kettle\"] .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[data-sku=\"robot-vacuum\"] .quantity",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  },
+  {
+    "id": "x35_drawer3",
+    "block": 17,
+    "family": "drawer3",
+    "level": 4,
+    "product": {
+      "name": "Personal Blender 600ml",
+      "slug": "personal-blender",
+      "price": "$49.99"
+    },
+    "items": [
+      "air-purifier-pro",
+      "tower-fan",
+      "personal-blender"
+    ],
+    "route": "/products/personal-blender",
+    "fields": [
+      "target item row price",
+      "target item row quantity"
+    ],
+    "gold": [
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/personal-blender\"]) div.text-sm.font-medium span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "49.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/personal-blender\"]) button[aria-label=\"Decrease quantity\"] + span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ],
+    "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/personal-blender\"])",
+    "broken": [
+      {
+        "selector": "[data-sku=\"air-purifier-pro\"] .amount",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.02"
+      },
+      {
+        "selector": "[data-sku=\"tower-fan\"] .quantity",
+        "read": "text",
+        "assert": "exact",
+        "expected": "5"
+      }
+    ],
+    "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+    "diagnosis": {
+      "category": "locator",
+      "locator_type": "css"
+    }
+  }
+]

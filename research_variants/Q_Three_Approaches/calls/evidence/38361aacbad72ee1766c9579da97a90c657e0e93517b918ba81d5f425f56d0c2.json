@@ -1,0 +1,85 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "请返回有效的 JSON。\n生成 Spree Web 测试的候选原子断言。只返回 {\"checks\":[{\"field\":\"字段\",\"op\":\"eq\",\"value\":1}]}。返回 6 至 10 项有用候选，按其对用户任务的重要程度排序。field 和 ref 必须取自输入白名单。op 支持 eq、gt、ge、lt、le，非整数字段只支持 eq。对于与测试数据绑定的金额、URL、原数量优先用 {\"field\":\"...\",\"op\":\"eq\",\"ref\":\"...\"}，不能同时给 ref 和 value。用业务任务推导预期，不可从页面当前实际结果复制答案。只使用有依据的断言。不要生成脚本。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"已有两款在篮子里。选中一款再添一份，走完这个场景后需要断言什么？\", \"allowed_fields\": [\"target_qty\", \"other_qty\", \"target_present\", \"other_present\", \"subtotal\", \"total\"], \"references\": {\"prior_target_qty\": \"目标货品原件数\", \"prior_other_qty\": \"另一货品原件数\", \"unchanged_total\": \"操作前总价\", \"incremented_target_qty\": \"目标原件数加一\", \"increase_total\": \"按目标加购一件后的两款商品单价和应购数量计算的总价\", \"remaining_other_total\": \"另一货品单价乘其原件数\", \"target_unit_cents\": \"目标商品单价\"}, \"field_notes\": \"金额为美分。购物篮有目标和另一款商品，无运费、税费、折扣。搜索相关性按名称与词匹配，target 指预期查找的货品。\", \"requirements\": [{\"id\": \"R26\", \"name\": \"选择配送方式\", \"body\": \"选择配送方式\\n地址信息已通过校验，系统返回可用配送方式\\n选择一个配送方式\\n配送方式被选中，运费和订单总价随之更新\"}, {\"id\": \"R19\", \"name\": \"购物车状态刷新后保持\", \"body\": \"购物车状态刷新后保持\\n购物车中已有商品\\n刷新页面或跳转到其他页面后再次打开购物车\\n购物车商品和数量仍然保持，除非用户主动清空或 session/token 失效\"}]}"
+      }
+    ]
+  },
+  "request_id": "63c6f65b-2520-4a7b-ac57-99096c237b9d",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"target_qty\",\"op\":\"eq\",\"ref\":\"incremented_target_qty\"},{\"field\":\"other_qty\",\"op\":\"eq\",\"ref\":\"prior_other_qty\"},{\"field\":\"target_present\",\"op\":\"eq\",\"value\":1},{\"field\":\"other_present\",\"op\":\"eq\",\"value\":1},{\"field\":\"total\",\"op\":\"eq\",\"ref\":\"increase_total\"},{\"field\":\"subtotal\",\"op\":\"eq\",\"ref\":\"increase_total\"},{\"field\":\"target_qty\",\"op\":\"gt\",\"ref\":\"prior_target_qty\"},{\"field\":\"total\",\"op\":\"gt\",\"ref\":\"unchanged_total\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "target_qty",
+        "op": "eq",
+        "ref": "incremented_target_qty"
+      },
+      {
+        "field": "other_qty",
+        "op": "eq",
+        "ref": "prior_other_qty"
+      },
+      {
+        "field": "target_present",
+        "op": "eq",
+        "value": 1
+      },
+      {
+        "field": "other_present",
+        "op": "eq",
+        "value": 1
+      },
+      {
+        "field": "total",
+        "op": "eq",
+        "ref": "increase_total"
+      },
+      {
+        "field": "subtotal",
+        "op": "eq",
+        "ref": "increase_total"
+      },
+      {
+        "field": "target_qty",
+        "op": "gt",
+        "ref": "prior_target_qty"
+      },
+      {
+        "field": "total",
+        "op": "gt",
+        "ref": "unchanged_total"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 134,
+    "prompt_tokens": 509,
+    "total_tokens": 643,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 253
+  }
+}

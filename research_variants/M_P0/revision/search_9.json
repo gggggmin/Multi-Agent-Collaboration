@@ -1,0 +1,356 @@
+{
+  "job": {
+    "id": "search_9",
+    "seed": 410,
+    "requirements": [
+      {
+        "name": "清除筛选条件",
+        "pre": "当前商品列表已应用一个或多个筛选条件",
+        "step": "点击清除筛选条件或移除筛选标签",
+        "expected": "筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "当前商品列表已应用一个或多个筛选条件",
+        "step": "点击清除筛选条件或移除筛选标签",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "清除筛选条件"
+        ]
+      }
+    ]
+  },
+  "initial_request": "109f8d51-3279-41cd-8ebf-3daac2c6ee96",
+  "arms": {
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 627,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "测试用例预期与需求预期冲突：需求要求筛选条件被移除、商品列表恢复到未筛选或剩余筛选状态，而用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且未验证核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "098b6f67-4328-4add-ad25-15e2243a5065",
+            "302d8cfb-ba14-4f00-8ccf-a1bfa526711f"
+          ],
+          "tokens": 627
+        },
+        {
+          "cases": [
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 627,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "测试用例预期与需求预期冲突：需求要求筛选条件被移除、商品列表恢复到未筛选或剩余筛选状态，而用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且未验证核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "098b6f67-4328-4add-ad25-15e2243a5065",
+            "302d8cfb-ba14-4f00-8ccf-a1bfa526711f"
+          ],
+          "tokens": 627
+        },
+        {
+          "cases": [
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 627,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "测试用例预期与需求预期冲突：需求要求筛选条件被移除、商品列表恢复到未筛选或剩余筛选状态，而用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且未验证核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "098b6f67-4328-4add-ad25-15e2243a5065",
+            "302d8cfb-ba14-4f00-8ccf-a1bfa526711f"
+          ],
+          "tokens": 627
+        },
+        {
+          "cases": [
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 627,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "测试用例预期与需求预期冲突：需求要求筛选条件被移除、商品列表恢复到未筛选或剩余筛选状态，而用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且未验证核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "098b6f67-4328-4add-ad25-15e2243a5065",
+            "302d8cfb-ba14-4f00-8ccf-a1bfa526711f"
+          ],
+          "tokens": 627
+        },
+        {
+          "cases": [
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    }
+  }
+}

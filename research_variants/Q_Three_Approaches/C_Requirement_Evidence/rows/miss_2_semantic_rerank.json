@@ -1,0 +1,105 @@
+{
+  "name": "semantic_rerank",
+  "checks": [
+    {
+      "field": "result_count",
+      "op": "eq",
+      "value": 0
+    },
+    {
+      "field": "target_found",
+      "op": "eq",
+      "value": false
+    },
+    {
+      "field": "empty_message",
+      "op": "eq",
+      "value": true
+    }
+  ],
+  "heldout": {
+    "id": "miss_2",
+    "clean": true,
+    "mutants": [
+      "empty_notice_with_unrelated_row",
+      "incorrect_exact_match",
+      "blank_content_without_explanation"
+    ],
+    "detected": [
+      "empty_notice_with_unrelated_row",
+      "incorrect_exact_match",
+      "blank_content_without_explanation"
+    ]
+  },
+  "development": [
+    {
+      "id": "miss_0",
+      "clean": true,
+      "mutants": [
+        "missing_empty_state",
+        "catalog_fallback"
+      ],
+      "detected": [
+        "missing_empty_state",
+        "catalog_fallback"
+      ]
+    },
+    {
+      "id": "miss_1",
+      "clean": true,
+      "mutants": [
+        "missing_empty_state",
+        "catalog_fallback"
+      ],
+      "detected": [
+        "missing_empty_state",
+        "catalog_fallback"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "1b66ef60-f76e-45c1-93af-4fe3e3de3406",
+      "model": "deepseek-flash",
+      "completion_tokens": 29,
+      "prompt_tokens": 644,
+      "total_tokens": 673,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 644
+    },
+    {
+      "id": "a05c2063-7f81-44ce-a717-f916eea40266",
+      "model": "deepseek-flash",
+      "completion_tokens": 85,
+      "prompt_tokens": 428,
+      "total_tokens": 513,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 172
+    }
+  ],
+  "retrieved": [
+    "搜索不存在的关键词",
+    "组合筛选无结果"
+  ],
+  "retrieved_gold": true,
+  "rank8": [
+    "关键词搜索商品",
+    "组合筛选无结果",
+    "搜索不存在的关键词",
+    "空关键词搜索",
+    "查看无库存或不可售商品",
+    "删除地址簿地址",
+    "添加单个商品到购物车",
+    "进入商品详情页"
+  ]
+}

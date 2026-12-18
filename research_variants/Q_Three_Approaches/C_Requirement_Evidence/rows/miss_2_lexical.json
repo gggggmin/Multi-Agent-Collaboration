@@ -1,0 +1,88 @@
+{
+  "name": "lexical",
+  "checks": [
+    {
+      "field": "result_count",
+      "op": "eq",
+      "value": 0
+    },
+    {
+      "field": "target_found",
+      "op": "eq",
+      "value": false
+    },
+    {
+      "field": "unrelated_count",
+      "op": "eq",
+      "value": 0
+    }
+  ],
+  "heldout": {
+    "id": "miss_2",
+    "clean": true,
+    "mutants": [
+      "empty_notice_with_unrelated_row",
+      "incorrect_exact_match",
+      "blank_content_without_explanation"
+    ],
+    "detected": [
+      "empty_notice_with_unrelated_row",
+      "incorrect_exact_match"
+    ]
+  },
+  "development": [
+    {
+      "id": "miss_0",
+      "clean": true,
+      "mutants": [
+        "missing_empty_state",
+        "catalog_fallback"
+      ],
+      "detected": [
+        "catalog_fallback"
+      ]
+    },
+    {
+      "id": "miss_1",
+      "clean": true,
+      "mutants": [
+        "missing_empty_state",
+        "catalog_fallback"
+      ],
+      "detected": [
+        "catalog_fallback"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "7bc10d5e-04cf-4932-b768-0c91022ed9d0",
+      "model": "deepseek-flash",
+      "completion_tokens": 88,
+      "prompt_tokens": 425,
+      "total_tokens": 513,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 169
+    }
+  ],
+  "retrieved": [
+    "关键词搜索商品",
+    "组合筛选无结果"
+  ],
+  "retrieved_gold": false,
+  "rank8": [
+    "关键词搜索商品",
+    "组合筛选无结果",
+    "搜索不存在的关键词",
+    "空关键词搜索",
+    "查看无库存或不可售商品",
+    "删除地址簿地址",
+    "添加单个商品到购物车",
+    "进入商品详情页"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "x35_drawer3",
+  "request_id": "d81ecf5f-7a1d-4cc9-8c7c-35adcfc985a3",
+  "clean": null,
+  "bound": false,
+  "gate": false,
+  "independent": "uncertain",
+  "probes": {
+    "gate": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "$50.00",
+        "expected": false,
+        "actual": null
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "2",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "gate",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": false
+      }
+    ],
+    "heldout": [
+      {
+        "mode": "bad",
+        "field": 0,
+        "value": "$49.96",
+        "expected": false,
+        "actual": null
+      },
+      {
+        "mode": "bad",
+        "field": 1,
+        "value": "3",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "mode": "end",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": null
+      },
+      {
+        "mode": "move",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": null
+      },
+      {
+        "mode": "format",
+        "field": null,
+        "value": null,
+        "expected": true,
+        "actual": null
+      }
+    ]
+  },
+  "browser": "145.0.7632.6"
+}

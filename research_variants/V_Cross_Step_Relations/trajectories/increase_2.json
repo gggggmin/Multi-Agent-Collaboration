@@ -1,0 +1,633 @@
+{
+  "job": {
+    "id": "increase_2",
+    "family": "increase",
+    "i": 2,
+    "split": "holdout",
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ]
+  },
+  "target": "Electric Kettle 1.7L",
+  "actions": [
+    1
+  ],
+  "clean": {
+    "before": {
+      "rows": [
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 1,
+          "unit": 4499
+        },
+        {
+          "id": "Temperature Control Kettle 1.7L",
+          "qty": 2,
+          "unit": 7999
+        },
+        {
+          "id": "4-Slice Toaster",
+          "qty": 2,
+          "unit": 6499
+        }
+      ],
+      "subtotal": 33495,
+      "total": 33495
+    },
+    "mid": {
+      "rows": [
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 2,
+          "unit": 4499
+        },
+        {
+          "id": "Temperature Control Kettle 1.7L",
+          "qty": 2,
+          "unit": 7999
+        },
+        {
+          "id": "4-Slice Toaster",
+          "qty": 2,
+          "unit": 6499
+        }
+      ],
+      "subtotal": 37994,
+      "total": 37994
+    },
+    "after": {
+      "rows": [
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 2,
+          "unit": 4499
+        },
+        {
+          "id": "Temperature Control Kettle 1.7L",
+          "qty": 2,
+          "unit": 7999
+        },
+        {
+          "id": "4-Slice Toaster",
+          "qty": 2,
+          "unit": 6499
+        }
+      ],
+      "subtotal": 37994,
+      "total": 37994
+    },
+    "reload": {
+      "rows": [
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 2,
+          "unit": 4499
+        },
+        {
+          "id": "Temperature Control Kettle 1.7L",
+          "qty": 2,
+          "unit": 7999
+        },
+        {
+          "id": "4-Slice Toaster",
+          "qty": 2,
+          "unit": 6499
+        }
+      ],
+      "subtotal": 37994,
+      "total": 37994
+    }
+  },
+  "benign": {
+    "benign-permutation": {
+      "before": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 33495,
+        "total": 33495
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 37994,
+        "total": 37994
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 37994,
+        "total": 37994
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          }
+        ],
+        "subtotal": 37994,
+        "total": 37994
+      }
+    },
+    "benign-currency-format": {
+      "before": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 33495,
+        "total": 33495
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 37994,
+        "total": 37994
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 37994,
+        "total": 37994
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 37994,
+        "total": 37994
+      }
+    }
+  },
+  "faults": {
+    "hold-joint-summary": {
+      "before": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 33495,
+        "total": 33495
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 39099,
+        "total": 39099
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 39099,
+        "total": 39099
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 39099,
+        "total": 39099
+      }
+    },
+    "hold-price-swap": {
+      "before": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 33495,
+        "total": 33495
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 7999
+          }
+        ],
+        "subtotal": 37994,
+        "total": 37994
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 7999
+          }
+        ],
+        "subtotal": 37994,
+        "total": 37994
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 6499
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 7999
+          }
+        ],
+        "subtotal": 37994,
+        "total": 37994
+      }
+    },
+    "hold-count-offset": {
+      "before": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 33495,
+        "total": 33495
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 3,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 37994,
+        "total": 37994
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 3,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 37994,
+        "total": 37994
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 3,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 37994,
+        "total": 37994
+      }
+    },
+    "hold-reload-stale": {
+      "before": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 33495,
+        "total": 33495
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 37994,
+        "total": 37994
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 37994,
+        "total": 37994
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "unit": 4499
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "unit": 7999
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "unit": 6499
+          }
+        ],
+        "subtotal": 33495,
+        "total": 33495
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

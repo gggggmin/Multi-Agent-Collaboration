@@ -1,0 +1,35 @@
+{
+  "id": "drawer-04",
+  "fixture_hash": "223e6b56cf83ebf52e15f0d32cd7a23a4e88d2f3679b8e4df8918d95c9915efa",
+  "patch": [
+    {
+      "selector": "a.font-medium.text-gray-900.line-clamp-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Temperature Control Kettle 1.7L",
+      "index": 1
+    },
+    {
+      "selector": "span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "79.99",
+      "index": 1
+    }
+  ],
+  "request_id": "9f24cb9d-7cde-4703-ad11-28438bcf176e",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 72,
+    "prompt_tokens": 601,
+    "total_tokens": 673,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 601
+  },
+  "response": "{\"checks\":[{\"selector\":\"a.font-medium.text-gray-900.line-clamp-2\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Temperature Control Kettle 1.7L\",\"index\":1},{\"selector\":\"span.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"79.99\",\"index\":1}]}"
+}

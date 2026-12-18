@@ -1,0 +1,33 @@
+{
+  "id": "detail-09",
+  "fixture_hash": "81d719c753f8588ed390085e6fc1f7f0b16b82091045af481a14ea498f0ee91b",
+  "patch": [
+    {
+      "selector": "h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Tower Fan 100cm"
+    },
+    {
+      "selector": "span.text-3xl.font-bold.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "89.99"
+    }
+  ],
+  "request_id": "625d9427-1360-4be8-a9b4-ece7ef719078",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 69,
+    "prompt_tokens": 616,
+    "total_tokens": 685,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 616
+  },
+  "response": "{\"checks\":[{\"selector\":\"h1.text-3xl.font-bold.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Tower Fan 100cm\"},{\"selector\":\"span.text-3xl.font-bold.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"89.99\"}]}"
+}

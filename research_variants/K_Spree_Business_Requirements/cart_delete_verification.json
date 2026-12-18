@@ -1,0 +1,121 @@
+{
+  "task": "F4_08_cart_delete_item",
+  "browser": "145.0.7632.6",
+  "cases": [
+    {
+      "name": "unmodified_delete",
+      "quantity": 1,
+      "icon": false,
+      "archive_passed": true,
+      "clicked_index": 2,
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/cart/delete",
+          "data": {
+            "product_id": [
+              "p006"
+            ]
+          }
+        }
+      ],
+      "target_absent": true,
+      "independent_valid": true,
+      "final_cart": {}
+    },
+    {
+      "name": "icon_only_delete_quantity_one",
+      "quantity": 1,
+      "icon": true,
+      "archive_passed": true,
+      "clicked_index": 7,
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/cart/delete",
+          "data": {
+            "product_id": [
+              "p006"
+            ]
+          }
+        }
+      ],
+      "target_absent": true,
+      "independent_valid": true,
+      "final_cart": {}
+    },
+    {
+      "name": "icon_only_delete_quantity_two",
+      "quantity": 2,
+      "icon": true,
+      "archive_passed": true,
+      "clicked_index": 7,
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/cart/delete",
+          "data": {
+            "product_id": [
+              "p006"
+            ]
+          }
+        }
+      ],
+      "target_absent": true,
+      "independent_valid": true,
+      "final_cart": {}
+    },
+    {
+      "name": "renamed_icon_delete_quantity_one",
+      "quantity": 1,
+      "icon": true,
+      "renamed_action": true,
+      "archive_passed": true,
+      "clicked_index": 8,
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/cart/update",
+          "data": {
+            "product_id": [
+              "p006"
+            ],
+            "action": [
+              "decrease"
+            ]
+          }
+        }
+      ],
+      "target_absent": true,
+      "independent_valid": false,
+      "final_cart": {}
+    },
+    {
+      "name": "renamed_icon_delete_quantity_two",
+      "quantity": 2,
+      "icon": true,
+      "renamed_action": true,
+      "archive_passed": false,
+      "clicked_index": 8,
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/cart/update",
+          "data": {
+            "product_id": [
+              "p006"
+            ],
+            "action": [
+              "decrease"
+            ]
+          }
+        }
+      ],
+      "target_absent": false,
+      "independent_valid": false,
+      "final_cart": {
+        "p006": 1
+      }
+    }
+  ]
+}

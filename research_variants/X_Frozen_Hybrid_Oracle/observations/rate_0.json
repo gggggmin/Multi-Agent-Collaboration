@@ -1,0 +1,442 @@
+{
+  "job": {
+    "id": "rate_0",
+    "family": "rate",
+    "i": 0,
+    "split": "development",
+    "product": [
+      "digital-air-fryer-4l",
+      "Digital Air Fryer 4.2L"
+    ]
+  },
+  "clean": {
+    "a": {
+      "email": "rate0-old@example.test",
+      "first": "Test",
+      "last": "Shopper",
+      "street": "120 Example Street",
+      "apt": "Apt 3",
+      "city": "New York",
+      "zip": "10001",
+      "phone": "2125550100",
+      "country": "US",
+      "rows": [
+        {
+          "id": "UPS Ground (USD)",
+          "price": 500,
+          "selected": true
+        },
+        {
+          "id": "UPS Two Day (USD)",
+          "price": 1000,
+          "selected": false
+        },
+        {
+          "id": "UPS One Day (USD)",
+          "price": 1500,
+          "selected": false
+        }
+      ],
+      "subtotal": 11999,
+      "shipping": 500,
+      "tax": 0,
+      "discount": 0,
+      "total": 12499
+    },
+    "b": {
+      "email": "rate0-old@example.test",
+      "first": "Test",
+      "last": "Shopper",
+      "street": "120 Example Street",
+      "apt": "Apt 3",
+      "city": "New York",
+      "zip": "10001",
+      "phone": "2125550100",
+      "country": "US",
+      "rows": [
+        {
+          "id": "UPS Ground (USD)",
+          "price": 500,
+          "selected": false
+        },
+        {
+          "id": "UPS Two Day (USD)",
+          "price": 1000,
+          "selected": true
+        },
+        {
+          "id": "UPS One Day (USD)",
+          "price": 1500,
+          "selected": false
+        }
+      ],
+      "subtotal": 11999,
+      "shipping": 1000,
+      "tax": 0,
+      "discount": 0,
+      "total": 12999
+    },
+    "input": {
+      "rate": "UPS Two Day (USD)"
+    }
+  },
+  "benign": {
+    "x-good-rate-reorder": {
+      "a": {
+        "email": "rate0-old@example.test",
+        "first": "Test",
+        "last": "Shopper",
+        "street": "120 Example Street",
+        "apt": "Apt 3",
+        "city": "New York",
+        "zip": "10001",
+        "phone": "2125550100",
+        "country": "US",
+        "rows": [
+          {
+            "id": "UPS Ground (USD)",
+            "price": 500,
+            "selected": true
+          },
+          {
+            "id": "UPS Two Day (USD)",
+            "price": 1000,
+            "selected": false
+          },
+          {
+            "id": "UPS One Day (USD)",
+            "price": 1500,
+            "selected": false
+          }
+        ],
+        "subtotal": 11999,
+        "shipping": 500,
+        "tax": 0,
+        "discount": 0,
+        "total": 12499
+      },
+      "b": {
+        "email": "rate0-old@example.test",
+        "first": "Test",
+        "last": "Shopper",
+        "street": "120 Example Street",
+        "apt": "Apt 3",
+        "city": "New York",
+        "zip": "10001",
+        "phone": "2125550100",
+        "country": "US",
+        "rows": [
+          {
+            "id": "UPS One Day (USD)",
+            "price": 1500,
+            "selected": false
+          },
+          {
+            "id": "UPS Two Day (USD)",
+            "price": 1000,
+            "selected": true
+          },
+          {
+            "id": "UPS Ground (USD)",
+            "price": 500,
+            "selected": false
+          }
+        ],
+        "subtotal": 11999,
+        "shipping": 1000,
+        "tax": 0,
+        "discount": 0,
+        "total": 12999
+      },
+      "input": {
+        "rate": "UPS Two Day (USD)"
+      }
+    },
+    "x-good-money": {
+      "a": {
+        "email": "rate0-old@example.test",
+        "first": "Test",
+        "last": "Shopper",
+        "street": "120 Example Street",
+        "apt": "Apt 3",
+        "city": "New York",
+        "zip": "10001",
+        "phone": "2125550100",
+        "country": "US",
+        "rows": [
+          {
+            "id": "UPS Ground (USD)",
+            "price": 500,
+            "selected": true
+          },
+          {
+            "id": "UPS Two Day (USD)",
+            "price": 1000,
+            "selected": false
+          },
+          {
+            "id": "UPS One Day (USD)",
+            "price": 1500,
+            "selected": false
+          }
+        ],
+        "subtotal": 11999,
+        "shipping": 500,
+        "tax": 0,
+        "discount": 0,
+        "total": 12499
+      },
+      "b": {
+        "email": "rate0-old@example.test",
+        "first": "Test",
+        "last": "Shopper",
+        "street": "120 Example Street",
+        "apt": "Apt 3",
+        "city": "New York",
+        "zip": "10001",
+        "phone": "2125550100",
+        "country": "US",
+        "rows": [
+          {
+            "id": "UPS Ground (USD)",
+            "price": 500,
+            "selected": false
+          },
+          {
+            "id": "UPS Two Day (USD)",
+            "price": 1000,
+            "selected": true
+          },
+          {
+            "id": "UPS One Day (USD)",
+            "price": 1500,
+            "selected": false
+          }
+        ],
+        "subtotal": 11999,
+        "shipping": 1000,
+        "tax": 0,
+        "discount": 0,
+        "total": 12999
+      },
+      "input": {
+        "rate": "UPS Two Day (USD)"
+      }
+    },
+    "x-good-rate-label": {
+      "a": {
+        "email": "rate0-old@example.test",
+        "first": "Test",
+        "last": "Shopper",
+        "street": "120 Example Street",
+        "apt": "Apt 3",
+        "city": "New York",
+        "zip": "10001",
+        "phone": "2125550100",
+        "country": "US",
+        "rows": [
+          {
+            "id": "UPS Ground (USD)",
+            "price": 500,
+            "selected": true
+          },
+          {
+            "id": "UPS Two Day (USD)",
+            "price": 1000,
+            "selected": false
+          },
+          {
+            "id": "UPS One Day (USD)",
+            "price": 1500,
+            "selected": false
+          }
+        ],
+        "subtotal": 11999,
+        "shipping": 500,
+        "tax": 0,
+        "discount": 0,
+        "total": 12499
+      },
+      "b": {
+        "email": "rate0-old@example.test",
+        "first": "Test",
+        "last": "Shopper",
+        "street": "120 Example Street",
+        "apt": "Apt 3",
+        "city": "New York",
+        "zip": "10001",
+        "phone": "2125550100",
+        "country": "US",
+        "rows": [
+          {
+            "id": "UPS Ground (USD)",
+            "price": 500,
+            "selected": false
+          },
+          {
+            "id": "UPS Two Day (USD)",
+            "price": 1000,
+            "selected": true
+          },
+          {
+            "id": "UPS One Day (USD)",
+            "price": 1500,
+            "selected": false
+          }
+        ],
+        "subtotal": 11999,
+        "shipping": 1000,
+        "tax": 0,
+        "discount": 0,
+        "total": 12999
+      },
+      "input": {
+        "rate": "UPS Two Day (USD)"
+      }
+    }
+  },
+  "faults": {
+    "x-rate-stale": {
+      "a": {
+        "email": "rate0-old@example.test",
+        "first": "Test",
+        "last": "Shopper",
+        "street": "120 Example Street",
+        "apt": "Apt 3",
+        "city": "New York",
+        "zip": "10001",
+        "phone": "2125550100",
+        "country": "US",
+        "rows": [
+          {
+            "id": "UPS Ground (USD)",
+            "price": 500,
+            "selected": true
+          },
+          {
+            "id": "UPS Two Day (USD)",
+            "price": 1000,
+            "selected": false
+          },
+          {
+            "id": "UPS One Day (USD)",
+            "price": 1500,
+            "selected": false
+          }
+        ],
+        "subtotal": 11999,
+        "shipping": 500,
+        "tax": 0,
+        "discount": 0,
+        "total": 12499
+      },
+      "b": {
+        "email": "rate0-old@example.test",
+        "first": "Test",
+        "last": "Shopper",
+        "street": "120 Example Street",
+        "apt": "Apt 3",
+        "city": "New York",
+        "zip": "10001",
+        "phone": "2125550100",
+        "country": "US",
+        "rows": [
+          {
+            "id": "UPS Ground (USD)",
+            "price": 500,
+            "selected": true
+          },
+          {
+            "id": "UPS Two Day (USD)",
+            "price": 1000,
+            "selected": false
+          },
+          {
+            "id": "UPS One Day (USD)",
+            "price": 1500,
+            "selected": false
+          }
+        ],
+        "subtotal": 11999,
+        "shipping": 1000,
+        "tax": 0,
+        "discount": 0,
+        "total": 12999
+      },
+      "input": {
+        "rate": "UPS Two Day (USD)"
+      }
+    },
+    "x-rate-charge": {
+      "a": {
+        "email": "rate0-old@example.test",
+        "first": "Test",
+        "last": "Shopper",
+        "street": "120 Example Street",
+        "apt": "Apt 3",
+        "city": "New York",
+        "zip": "10001",
+        "phone": "2125550100",
+        "country": "US",
+        "rows": [
+          {
+            "id": "UPS Ground (USD)",
+            "price": 500,
+            "selected": true
+          },
+          {
+            "id": "UPS Two Day (USD)",
+            "price": 1000,
+            "selected": false
+          },
+          {
+            "id": "UPS One Day (USD)",
+            "price": 1500,
+            "selected": false
+          }
+        ],
+        "subtotal": 11999,
+        "shipping": 500,
+        "tax": 0,
+        "discount": 0,
+        "total": 12499
+      },
+      "b": {
+        "email": "rate0-old@example.test",
+        "first": "Test",
+        "last": "Shopper",
+        "street": "120 Example Street",
+        "apt": "Apt 3",
+        "city": "New York",
+        "zip": "10001",
+        "phone": "2125550100",
+        "country": "US",
+        "rows": [
+          {
+            "id": "UPS Ground (USD)",
+            "price": 500,
+            "selected": false
+          },
+          {
+            "id": "UPS Two Day (USD)",
+            "price": 1000,
+            "selected": true
+          },
+          {
+            "id": "UPS One Day (USD)",
+            "price": 1500,
+            "selected": false
+          }
+        ],
+        "subtotal": 11999,
+        "shipping": 1219,
+        "tax": 0,
+        "discount": 0,
+        "total": 12999
+      },
+      "input": {
+        "rate": "UPS Two Day (USD)"
+      }
+    }
+  }
+}

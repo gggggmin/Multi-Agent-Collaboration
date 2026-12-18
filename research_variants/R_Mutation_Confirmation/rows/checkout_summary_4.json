@@ -1,0 +1,514 @@
+{
+  "job": {
+    "id": "checkout_summary_4",
+    "family": "checkout_summary",
+    "index": 4,
+    "seed": 414,
+    "split": "holdout",
+    "band": [
+      83,
+      144
+    ],
+    "products": [
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-4"
+  },
+  "arms": {
+    "model_rank": {
+      "clean": true,
+      "mutants": [
+        "missing_companion",
+        "wrong_qty_badge",
+        "other_line_used_for_target",
+        "double_charged_total",
+        "stale_subtotal_only"
+      ],
+      "detected": [
+        "missing_companion",
+        "wrong_qty_badge"
+      ],
+      "checks": [
+        {
+          "field": "target_present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "other_present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target_qty",
+          "op": "eq",
+          "ref": "expected_qty"
+        }
+      ],
+      "calls": [
+        {
+          "id": "a846d0ed-fbd6-411f-80c3-109ba7e8a87a",
+          "tokens": 565
+        },
+        {
+          "id": "7f978541-45a7-45c1-bb75-04879dce9f8f",
+          "tokens": 718
+        }
+      ],
+      "revision": null
+    },
+    "greedy": {
+      "clean": true,
+      "mutants": [
+        "missing_companion",
+        "wrong_qty_badge",
+        "other_line_used_for_target",
+        "double_charged_total",
+        "stale_subtotal_only"
+      ],
+      "detected": [
+        "stale_subtotal_only"
+      ],
+      "checks": [
+        {
+          "field": "target_present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "subtotal_cents",
+          "op": "eq",
+          "ref": "expected_subtotal"
+        }
+      ],
+      "calls": [
+        {
+          "id": "a846d0ed-fbd6-411f-80c3-109ba7e8a87a",
+          "tokens": 565
+        },
+        {
+          "id": "7f978541-45a7-45c1-bb75-04879dce9f8f",
+          "tokens": 718
+        }
+      ],
+      "revision": null
+    },
+    "distinct": {
+      "clean": true,
+      "mutants": [
+        "missing_companion",
+        "wrong_qty_badge",
+        "other_line_used_for_target",
+        "double_charged_total",
+        "stale_subtotal_only"
+      ],
+      "detected": [
+        "missing_companion",
+        "stale_subtotal_only"
+      ],
+      "checks": [
+        {
+          "field": "target_present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "subtotal_cents",
+          "op": "eq",
+          "ref": "expected_subtotal"
+        },
+        {
+          "field": "other_present",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "calls": [
+        {
+          "id": "a846d0ed-fbd6-411f-80c3-109ba7e8a87a",
+          "tokens": 565
+        },
+        {
+          "id": "7f978541-45a7-45c1-bb75-04879dce9f8f",
+          "tokens": 718
+        }
+      ],
+      "revision": null
+    },
+    "generic_distinct": {
+      "clean": true,
+      "mutants": [
+        "missing_companion",
+        "wrong_qty_badge",
+        "other_line_used_for_target",
+        "double_charged_total",
+        "stale_subtotal_only"
+      ],
+      "detected": [
+        "missing_companion",
+        "stale_subtotal_only"
+      ],
+      "checks": [
+        {
+          "field": "target_present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "subtotal_cents",
+          "op": "eq",
+          "ref": "expected_subtotal"
+        },
+        {
+          "field": "other_present",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "calls": [
+        {
+          "id": "a846d0ed-fbd6-411f-80c3-109ba7e8a87a",
+          "tokens": 565
+        },
+        {
+          "id": "762c7f77-1d74-43f3-b1f3-29deb3ec0b3c",
+          "tokens": 708
+        }
+      ],
+      "revision": null
+    },
+    "safe_bc_ppo": {
+      "clean": true,
+      "mutants": [
+        "missing_companion",
+        "wrong_qty_badge",
+        "other_line_used_for_target",
+        "double_charged_total",
+        "stale_subtotal_only"
+      ],
+      "detected": [
+        "wrong_qty_badge",
+        "other_line_used_for_target"
+      ],
+      "checks": [
+        {
+          "field": "target_present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target_qty",
+          "op": "eq",
+          "ref": "expected_qty"
+        },
+        {
+          "field": "target_line_cents",
+          "op": "eq",
+          "ref": "target_unit_cents"
+        }
+      ],
+      "calls": [
+        {
+          "id": "17503170-ecf6-4915-9993-aac984ed579a",
+          "tokens": 352
+        },
+        {
+          "id": "16f64d90-779b-4571-add9-f301840c013c",
+          "tokens": 431
+        },
+        {
+          "id": "4bc9d594-b9bc-4b49-8df7-5b4ab2badb8a",
+          "tokens": 311
+        },
+        {
+          "id": "37d27387-ca0e-4457-b24b-514bc429a575",
+          "tokens": 422
+        }
+      ],
+      "revision": {
+        "accepted": true,
+        "history": [
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 1,
+                "num_errors": 1,
+                "num_warnings": 0,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 0.0
+              },
+              "requested_action": "revise_consistency",
+              "action": "revise_consistency",
+              "gate_allows_accept": false,
+              "policy": "revision_ppo"
+            },
+            "case": {
+              "pre": "未登录购物车包含两款商品，各一件，无优惠、税与运费",
+              "step": "从购物车进入结算页，查看订单摘要",
+              "expected": "在结算摘要中可以看到目标商品。",
+              "requirement_refs": [
+                "游客结算摘要"
+              ]
+            },
+            "audit": {
+              "issues": [
+                {
+                  "severity": "error",
+                  "type": "coverage",
+                  "message": "预期结果仅验证摘要中可见目标商品，遗漏了规格明示的主要业务结果：摘要应包含两款购物车商品、目标商品数量为一、行金额等于目标单价、小计和合计等于两件商品单价之和。"
+                }
+              ],
+              "passed": false
+            }
+          },
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 2,
+                "num_errors": 0,
+                "num_warnings": 0,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 1.0
+              },
+              "requested_action": "accept",
+              "action": "accept",
+              "gate_allows_accept": true,
+              "policy": "revision_ppo"
+            },
+            "case": {
+              "pre": "未登录购物车包含两款商品，各一件，无优惠、税与运费",
+              "step": "从购物车进入结算页，查看订单摘要",
+              "expected": "摘要包含两款购物车商品；目标商品数量为一，行金额等于目标单价；小计和合计等于两件商品单价之和。",
+              "requirement_refs": [
+                "游客结算摘要"
+              ]
+            },
+            "audit": {
+              "issues": [],
+              "passed": true
+            }
+          }
+        ]
+      }
+    },
+    "audit_rule": {
+      "clean": true,
+      "mutants": [
+        "missing_companion",
+        "wrong_qty_badge",
+        "other_line_used_for_target",
+        "double_charged_total",
+        "stale_subtotal_only"
+      ],
+      "detected": [
+        "wrong_qty_badge",
+        "other_line_used_for_target"
+      ],
+      "checks": [
+        {
+          "field": "target_present",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target_qty",
+          "op": "eq",
+          "ref": "expected_qty"
+        },
+        {
+          "field": "target_line_cents",
+          "op": "eq",
+          "ref": "target_unit_cents"
+        }
+      ],
+      "calls": [
+        {
+          "id": "17503170-ecf6-4915-9993-aac984ed579a",
+          "tokens": 352
+        },
+        {
+          "id": "16f64d90-779b-4571-add9-f301840c013c",
+          "tokens": 431
+        },
+        {
+          "id": "4bc9d594-b9bc-4b49-8df7-5b4ab2badb8a",
+          "tokens": 311
+        },
+        {
+          "id": "37d27387-ca0e-4457-b24b-514bc429a575",
+          "tokens": 422
+        }
+      ],
+      "revision": {
+        "accepted": true,
+        "history": [
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 1,
+                "num_errors": 1,
+                "num_warnings": 0,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 0.0
+              },
+              "requested_action": "revise_consistency",
+              "action": "revise_consistency",
+              "gate_allows_accept": false,
+              "policy": "audit_threshold_rule"
+            },
+            "case": {
+              "pre": "未登录购物车包含两款商品，各一件，无优惠、税与运费",
+              "step": "从购物车进入结算页，查看订单摘要",
+              "expected": "在结算摘要中可以看到目标商品。",
+              "requirement_refs": [
+                "游客结算摘要"
+              ]
+            },
+            "audit": {
+              "issues": [
+                {
+                  "severity": "error",
+                  "type": "coverage",
+                  "message": "预期结果仅验证摘要中可见目标商品，遗漏了规格明示的主要业务结果：摘要应包含两款购物车商品、目标商品数量为一、行金额等于目标单价、小计和合计等于两件商品单价之和。"
+                }
+              ],
+              "passed": false
+            }
+          },
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 2,
+                "num_errors": 0,
+                "num_warnings": 0,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 1.0
+              },
+              "requested_action": "accept",
+              "action": "accept",
+              "gate_allows_accept": true,
+              "policy": "audit_threshold_rule"
+            },
+            "case": {
+              "pre": "未登录购物车包含两款商品，各一件，无优惠、税与运费",
+              "step": "从购物车进入结算页，查看订单摘要",
+              "expected": "摘要包含两款购物车商品；目标商品数量为一，行金额等于目标单价；小计和合计等于两件商品单价之和。",
+              "requirement_refs": [
+                "游客结算摘要"
+              ]
+            },
+            "audit": {
+              "issues": [],
+              "passed": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "pool": [
+    {
+      "field": "target_present",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "other_present",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "target_qty",
+      "op": "eq",
+      "ref": "expected_qty"
+    },
+    {
+      "field": "target_line_cents",
+      "op": "eq",
+      "ref": "target_unit_cents"
+    },
+    {
+      "field": "subtotal_cents",
+      "op": "eq",
+      "ref": "expected_subtotal"
+    },
+    {
+      "field": "total_cents",
+      "op": "eq",
+      "ref": "expected_subtotal"
+    }
+  ],
+  "dev_coverage": [
+    [
+      [
+        0,
+        "missing_target_row"
+      ],
+      [
+        1,
+        "missing_target_row"
+      ]
+    ],
+    [],
+    [
+      [
+        0,
+        "missing_target_row"
+      ],
+      [
+        1,
+        "missing_target_row"
+      ]
+    ],
+    [
+      [
+        0,
+        "missing_target_row"
+      ],
+      [
+        1,
+        "missing_target_row"
+      ]
+    ],
+    [
+      [
+        0,
+        "stale_summary_amounts"
+      ],
+      [
+        1,
+        "stale_summary_amounts"
+      ]
+    ],
+    [
+      [
+        0,
+        "stale_summary_amounts"
+      ],
+      [
+        1,
+        "stale_summary_amounts"
+      ]
+    ]
+  ],
+  "dev_survivors": []
+}

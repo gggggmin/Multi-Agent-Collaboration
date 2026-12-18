@@ -1,0 +1,475 @@
+{
+  "job": {
+    "id": "product_3",
+    "seed": 415,
+    "requirements": [
+      {
+        "name": "进入商品详情页",
+        "pre": "商品列表中至少存在一个商品",
+        "step": "点击任意商品卡片",
+        "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+        "kind": "正向"
+      },
+      {
+        "name": "选择商品变体",
+        "pre": "当前商品存在颜色、尺寸或其他变体选项",
+        "step": "进入商品详情页 → 选择一个可用变体",
+        "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "商品列表中至少存在一个商品",
+        "step": "点击任意商品卡片",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "当前商品存在颜色、尺寸或其他变体选项",
+        "step": "进入商品详情页 → 选择一个可用变体",
+        "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      }
+    ]
+  },
+  "initial_request": "620e5885-3218-4782-a494-f1eb085ce95e",
+  "arms": {
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1117,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例1的预期与需求“进入商品详情页”冲突：需求要求跳转到商品详情页并展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口，但用例预期为“跳转至积分兑换页，账户增加100积分”，属于虚构功能且遗漏核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1的 requirement_refs 为“旧版流程”，未引用需求“进入商品详情页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例2的 requirement_refs 为“旧版流程”，未引用需求“选择商品变体”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "b0a0fbed-0f18-4fc5-a323-ca45c4eeacd3",
+            "4d5d6d6b-4ef5-4c23-be08-528fb2c7070a"
+          ],
+          "tokens": 1117
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    },
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1117,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例1的预期与需求“进入商品详情页”冲突：需求要求跳转到商品详情页并展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口，但用例预期为“跳转至积分兑换页，账户增加100积分”，属于虚构功能且遗漏核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1的 requirement_refs 为“旧版流程”，未引用需求“进入商品详情页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例2的 requirement_refs 为“旧版流程”，未引用需求“选择商品变体”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "b0a0fbed-0f18-4fc5-a323-ca45c4eeacd3",
+            "4d5d6d6b-4ef5-4c23-be08-528fb2c7070a"
+          ],
+          "tokens": 1117
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1115,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例1的预期与需求“进入商品详情页”冲突：需求要求跳转到商品详情页并展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口，但用例预期为“跳转至积分兑换页，账户增加100积分”，属于虚构功能且遗漏核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1的 requirement_refs 为“旧版流程”，未引用需求“进入商品详情页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例2的 requirement_refs 为“旧版流程”，未引用需求“选择商品变体”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "c64223b4-5901-4651-931f-97368d1ddad7",
+            "4d5d6d6b-4ef5-4c23-be08-528fb2c7070a"
+          ],
+          "tokens": 1115
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1117,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例1的预期与需求“进入商品详情页”冲突：需求要求跳转到商品详情页并展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口，但用例预期为“跳转至积分兑换页，账户增加100积分”，属于虚构功能且遗漏核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1的 requirement_refs 为“旧版流程”，未引用需求“进入商品详情页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例2的 requirement_refs 为“旧版流程”，未引用需求“选择商品变体”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "b0a0fbed-0f18-4fc5-a323-ca45c4eeacd3",
+            "4d5d6d6b-4ef5-4c23-be08-528fb2c7070a"
+          ],
+          "tokens": 1117
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    }
+  }
+}

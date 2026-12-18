@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"价格区间筛选\", \"pre\": \"商品目录存在价格筛选功能和不同价格商品\", \"step\": \"进入商品目录 → 设置价格区间 → 应用筛选\", \"expected\": \"商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消\", \"kind\": \"正向\"}, {\"name\": \"库存状态筛选\", \"pre\": \"商品目录存在可售和不可售商品，页面提供 Availability 筛选\", \"step\": \"进入商品目录 → 选择库存状态筛选项\", \"expected\": \"商品列表根据库存状态过滤，筛选条件生效且页面不出现错误\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"商品目录存在价格筛选功能和不同价格商品\", \"step\": \"进入商品目录 → 设置价格区间 → 应用筛选\", \"expected\": \"商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消\", \"requirement_refs\": [\"价格区间筛选\"]}, {\"pre\": \"商品目录存在可售和不可售商品，页面提供 Availability 筛选\", \"step\": \"进入商品目录 → 选择库存状态筛选项\", \"expected\": \"商品列表根据库存状态过滤，筛选条件生效且页面不出现错误\", \"requirement_refs\": [\"库存状态筛选\"]}]}"
+      }
+    ]
+  },
+  "request_id": "6a94f47a-e6b4-49e7-90b3-0b428664ca40",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[]}",
+  "result": {
+    "issues": []
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 403,
+    "total_tokens": 408,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 147
+  }
+}

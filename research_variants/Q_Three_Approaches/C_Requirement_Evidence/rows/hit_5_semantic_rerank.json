@@ -1,0 +1,108 @@
+{
+  "name": "semantic_rerank",
+  "checks": [
+    {
+      "field": "result_count",
+      "op": "gt",
+      "value": 0
+    },
+    {
+      "field": "target_link",
+      "op": "eq",
+      "ref": "target_path"
+    },
+    {
+      "field": "unrelated_count",
+      "op": "eq",
+      "value": 0
+    }
+  ],
+  "heldout": {
+    "id": "hit_5",
+    "clean": true,
+    "mutants": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced",
+      "invalid_price_format"
+    ],
+    "detected": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced"
+    ]
+  },
+  "development": [
+    {
+      "id": "hit_0",
+      "clean": true,
+      "mutants": [
+        "no_results",
+        "absent_price",
+        "broken_product_link"
+      ],
+      "detected": [
+        "no_results",
+        "broken_product_link"
+      ]
+    },
+    {
+      "id": "hit_1",
+      "clean": true,
+      "mutants": [
+        "no_results",
+        "absent_price",
+        "broken_product_link"
+      ],
+      "detected": [
+        "no_results",
+        "broken_product_link"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "49ccd40e-ec04-47bf-b53d-67634617cc13",
+      "model": "deepseek-flash",
+      "completion_tokens": 14,
+      "prompt_tokens": 631,
+      "total_tokens": 645,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 631
+    },
+    {
+      "id": "ff188e92-34d5-4443-a5c6-2d627cc3688d",
+      "model": "deepseek-flash",
+      "completion_tokens": 87,
+      "prompt_tokens": 439,
+      "total_tokens": 526,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 183
+    }
+  ],
+  "retrieved": [
+    "关键词搜索商品",
+    "浏览商品目录"
+  ],
+  "retrieved_gold": true,
+  "rank8": [
+    "关键词搜索商品",
+    "浏览商品目录",
+    "组合筛选无结果",
+    "进入商品详情页",
+    "缺失必填地址字段",
+    "保存无效地址",
+    "查看无库存或不可售商品",
+    "错误密码登录"
+  ]
+}

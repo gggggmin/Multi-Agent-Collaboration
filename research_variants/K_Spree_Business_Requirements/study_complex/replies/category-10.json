@@ -1,0 +1,33 @@
+{
+  "id": "category-10",
+  "fixture_hash": "056085a9a99558b9d8f8f46c7d0ea693c399c28806fc6e32104568c5c092faf8",
+  "patch": [
+    {
+      "selector": "main a[href^=\"/us/en/products/steam-generator-iron\"]:has(h3) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Steam Generator Iron"
+    },
+    {
+      "selector": "main a[href^=\"/us/en/products/steam-generator-iron\"]:has(h3) span.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "249.99"
+    }
+  ],
+  "request_id": "e1934626-90ec-46d2-b622-783b19e62870",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 99,
+    "prompt_tokens": 483,
+    "total_tokens": 582,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 483
+  },
+  "response": "{\"checks\":[{\"selector\":\"main a[href^=\\\"/us/en/products/steam-generator-iron\\\"]:has(h3) h3\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Steam Generator Iron\"},{\"selector\":\"main a[href^=\\\"/us/en/products/steam-generator-iron\\\"]:has(h3) span.font-semibold\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"249.99\"}]}"
+}

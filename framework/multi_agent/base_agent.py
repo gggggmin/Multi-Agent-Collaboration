@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Optional, List, Dict
 
-from config import LLM_MODEL, LLM_TEMPERATURE, LLM_MAX_TOKENS, \
+from config import LLM_MODEL, LLM_PROVIDER, LLM_TEMPERATURE, LLM_MAX_TOKENS, \
     LLM_API_KEY, AUTOGEN_CONFIG_LIST, AGENT_TRACE_ENABLED, AGENT_TRACE_DIR
 
 
@@ -28,6 +28,8 @@ class BaseAgent:
 
         # AutoGen 智能体实例（延迟初始化）
         self._agent = None
+        self.strict_llm = False
+        self.usage = []
 
     @property
     def agent(self):
@@ -130,25 +132,47 @@ class BaseAgent:
             return self._fallback_response()
         from openai import OpenAI
         try:
-            client = OpenAI(api_key=LLM_API_KEY)
+            client = OpenAI(
+                api_key=LLM_API_KEY, base_url=AUTOGEN_CONFIG_LIST[0]["base_url"],
+                max_retries=0 if self.strict_llm else 2,
+            )
             full_messages = [{"role": "system", "content": self.system_prompt}]
             full_messages.extend(messages)
+            options = {}
+            thinking = os.getenv("LLM_DEEPSEEK_THINKING")
+            if LLM_PROVIDER == "deepseek" and thinking in ("enabled", "disabled"):
+                options["extra_body"] = {"thinking": {"type": thinking}}
 
             response = client.chat.completions.create(
                 model=LLM_MODEL,
                 messages=full_messages,
-                temperature=temperature or LLM_TEMPERATURE,
+                temperature=LLM_TEMPERATURE if temperature is None else temperature,
                 max_tokens=LLM_MAX_TOKENS,
                 timeout=60,
+                **options,
             )
-            return response.choices[0].message.content.strip()
+            usage = response.usage
+            choice = response.choices[0]
+            self.usage.append({
+                "input_tokens": usage.prompt_tokens if usage else None,
+                "output_tokens": usage.completion_tokens if usage else None,
+                "total_tokens": usage.total_tokens if usage else None,
+                "finish_reason": choice.finish_reason,
+            })
+            if self.strict_llm and choice.finish_reason != "stop":
+                raise ValueError(f"Unexpected LLM finish reason: {choice.finish_reason}")
+            return (choice.message.content or "").strip()
 
         except Exception as e:
+            if self.strict_llm:
+                raise
             print(f"[{self.role}] 直接 LLM 调用失败: {e}")
             return self._fallback_response()
 
     def _fallback_response(self) -> str:
         """API 不可用时的降级响应"""
+        if self.strict_llm:
+            raise RuntimeError(f"{self.role}: real LLM response required")
         return self._get_fallback_content()
 
     def _get_fallback_content(self) -> str:

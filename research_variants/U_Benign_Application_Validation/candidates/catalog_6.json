@@ -1,0 +1,130 @@
+{
+  "initial": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "generic": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "feedback": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "6c87af26-7272-42e6-ad40-13936ca77ad2",
+      "tokens": 405
+    },
+    "generic": {
+      "id": "a713e5f7-eb03-4622-9b12-9cc3f90dfa24",
+      "tokens": 337
+    },
+    "feedback": {
+      "id": "4bfcdfc7-e80b-43da-aeb9-b7fc0af11ad6",
+      "tokens": 608
+    }
+  },
+  "job": {
+    "id": "catalog_6",
+    "family": "catalog",
+    "i": 6,
+    "split": "holdout",
+    "floor": 47,
+    "term": "Vacuum",
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ]
+    ]
+  }
+}

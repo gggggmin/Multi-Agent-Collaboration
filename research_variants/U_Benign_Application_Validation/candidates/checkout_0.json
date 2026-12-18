@@ -1,0 +1,160 @@
+{
+  "initial": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "generic": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "feedback": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "13eb92f7-d51d-4702-b99c-d629a7ea3dee",
+      "tokens": 529
+    },
+    "generic": {
+      "id": "b2a7e1d1-880f-4fac-b65a-37350e527f33",
+      "tokens": 516
+    },
+    "feedback": {
+      "id": "feb92151-0cfb-4b39-ad56-677bc0741bd2",
+      "tokens": 588
+    }
+  },
+  "job": {
+    "id": "checkout_0",
+    "family": "checkout",
+    "i": 0,
+    "split": "development",
+    "floor": 41,
+    "term": "Kettle",
+    "products": [
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ]
+  }
+}

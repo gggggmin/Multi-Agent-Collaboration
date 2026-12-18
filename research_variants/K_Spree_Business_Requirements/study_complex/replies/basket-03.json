@@ -1,0 +1,33 @@
+{
+  "id": "basket-03",
+  "fixture_hash": "1231790078fe9bb89e32cb1dfd06f3533759b9a78893dce3b59d4dd3819fb942",
+  "patch": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove High Speed Blender 2.0L\"]) h3.text-lg.font-medium.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "High Speed Blender 2.0L"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove High Speed Blender 2.0L\"]) p.mt-2.text-lg.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "199.99"
+    }
+  ],
+  "request_id": "cbf2075d-eb34-4617-bad2-a0dc3a11e0e1",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 124,
+    "prompt_tokens": 802,
+    "total_tokens": 926,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 802
+  },
+  "response": "{\"checks\":[{\"selector\":\"main div.p-6.flex:has(button[aria-label=\\\"Remove High Speed Blender 2.0L\\\"]) h3.text-lg.font-medium.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"High Speed Blender 2.0L\"},{\"selector\":\"main div.p-6.flex:has(button[aria-label=\\\"Remove High Speed Blender 2.0L\\\"]) p.mt-2.text-lg.font-semibold\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"199.99\"}]}"
+}

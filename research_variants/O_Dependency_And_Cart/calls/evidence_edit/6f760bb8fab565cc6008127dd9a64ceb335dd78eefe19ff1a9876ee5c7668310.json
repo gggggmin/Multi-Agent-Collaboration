@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 360,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "恢复商城测试用例的预期字段。参照提供的需求证据，结合前置和操作，输出 JSON {\"expected\":\"可观察、可验证的结果\"}。如果证据与操作无关、无法可靠推断业务预期，输出 {\"expected\":null}。不要假设隐藏需求。"
+      },
+      {
+        "role": "user",
+        "content": "{\"case\": {\"pre\": \"Spree 已加载 sample data，存在可售商品\", \"step\": \"从首页进入商品列表或集合页面 → 浏览商品卡片\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\"}, \"evidence\": {\"name\": \"未选择必需变体时尝试加入购物车\", \"pre\": \"当前商品存在必选变体\", \"step\": \"进入商品详情页 → 不选择必需变体 → 点击加入购物车\", \"expected\": \"系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加\", \"kind\": \"逆向\"}}"
+      }
+    ]
+  },
+  "request_id": "b929d3d7-1a48-4a66-849d-1ba1f458920e",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":null}",
+  "result": {
+    "expected": null
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 220,
+    "total_tokens": 225,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 220
+  }
+}

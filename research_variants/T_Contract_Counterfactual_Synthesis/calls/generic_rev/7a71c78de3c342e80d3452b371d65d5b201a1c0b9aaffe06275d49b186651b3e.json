@@ -1,0 +1,50 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 550,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是 Web 自动化测试审查专家。请审查已有候选断言，思考是否遗漏了重要的业务验收点或存在过于宽松的比较条件。\n只返回需要补充的新断言或更严格的断言（不要重复已有完全相同的断言），格式 JSON：{\"checks\":[...]}。\nfield 取自 allowed_fields，ref 取自 references，op 仅支持 eq、ne、gt、ge、lt、le。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"买家移除商品列表上的价格筛选标签。\", \"allowed_fields\": {\"price_chip\": \"价格筛选标记是否出现\", \"result_count\": \"当前可见商品数\", \"missing_original\": \"初始首屏中缺失的商品数\", \"unexpected_items\": \"首屏新出现的商品数\", \"prices_changed\": \"同一商品价格改变的数量\"}, \"references\": {\"original_count\": \"筛选前首屏商品数\"}, \"existing_checks\": [{\"field\": \"price_chip\", \"op\": \"eq\", \"value\": false}, {\"field\": \"result_count\", \"op\": \"eq\", \"ref\": \"original_count\"}, {\"field\": \"missing_original\", \"op\": \"eq\", \"value\": 0}, {\"field\": \"unexpected_items\", \"op\": \"eq\", \"value\": 0}]}"
+      }
+    ]
+  },
+  "request_id": "2d7b4c0b-65dc-4d96-9768-7482b3cb855c",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"prices_changed\",\"op\":\"eq\",\"value\":0}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "prices_changed",
+        "op": "eq",
+        "value": 0
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 291,
+    "total_tokens": 311,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 291
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 550,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是 Web 自动化测试工程师。根据给定的用户测试任务与页面可观测字段，编写该测试用例所需的关键结构化业务断言。\n只返回合法 JSON：{\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"value\":true}]} 或 {\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"ref\":\"参考量名\"}]}。\n要求：\n1. field 必须取自输入 allowed_fields；op 仅支持 eq、ne、gt、ge、lt、le（非整数字段仅支持 eq、ne）。\n2. 与输入数据或前置状态绑定的金额、数量、链接优先使用 ref（取自 references），不要同时写 ref 和 value。\n3. 请像编写实际回归测试一样，按重要性输出你认为必要的关键断言（通常 2 至 4 项），不要堆砌无关检查。\n4. 金额单位为美分；不要生成脚本代码。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"买家关闭当前生效的价格筛选。\", \"allowed_fields\": {\"price_chip\": \"价格筛选标记是否出现\", \"result_count\": \"当前可见商品数\", \"missing_original\": \"初始首屏中缺失的商品数\", \"unexpected_items\": \"首屏新出现的商品数\", \"prices_changed\": \"同一商品价格改变的数量\"}, \"references\": {\"original_count\": \"筛选前首屏商品数\"}}"
+      }
+    ]
+  },
+  "request_id": "7ac3edf4-cadb-4108-8d0c-a9e322b7d7ff",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"price_chip\",\"op\":\"eq\",\"value\":false},{\"field\":\"result_count\",\"op\":\"eq\",\"ref\":\"original_count\"},{\"field\":\"missing_original\",\"op\":\"eq\",\"value\":0},{\"field\":\"unexpected_items\",\"op\":\"eq\",\"value\":0}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "price_chip",
+        "op": "eq",
+        "value": false
+      },
+      {
+        "field": "result_count",
+        "op": "eq",
+        "ref": "original_count"
+      },
+      {
+        "field": "missing_original",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "unexpected_items",
+        "op": "eq",
+        "value": 0
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 62,
+    "prompt_tokens": 313,
+    "total_tokens": 375,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 313
+  }
+}

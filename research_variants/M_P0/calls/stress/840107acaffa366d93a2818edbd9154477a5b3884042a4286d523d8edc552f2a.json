@@ -1,0 +1,59 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair a test of one designated product in a three-product shopping cart. Only a flat list of visible elements is available [tag,first two classes,label or product link or text]. Other products can change positions or have the same quantity. Return JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"decimal USD string\"},{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"quantity string\"}]}. Use Playwright CSS only, optional zero-based index. Scope is main on page3 and [role=\"dialog\"] on drawer3. No Python or JS."
+      },
+      {
+        "role": "user",
+        "content": "{\"family\": \"page3\", \"target\": \"High Speed Blender 2.0L\", \"slug\": \"high-speed-blender\", \"price\": \"199.99\", \"quantity\": \"1\", \"broken\": [{\"selector\": \"main div.flex p\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"0.02\", \"index\": 0}, {\"selector\": \"main div.flex span\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"5\", \"index\": 0}], \"inventory\": [[\"h3\", \"text-lg.font-medium\", \"Digital Air Fryer 4.2L\"], [\"p\", \"mt-2.text-lg\", \"$119.99\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"button\", \"group/button.inline-flex\", \"Remove Digital Air Fryer 4.2L\"], [\"h3\", \"text-lg.font-medium\", \"Bagless Upright Vacuum\"], [\"p\", \"mt-2.text-lg\", \"$150.00\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"button\", \"group/button.inline-flex\", \"Remove Bagless Upright Vacuum\"], [\"h3\", \"text-lg.font-medium\", \"High Speed Blender 2.0L\"], [\"p\", \"mt-2.text-lg\", \"$199.99\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"button\", \"group/button.inline-flex\", \"Remove High Speed Blender 2.0L\"]]}"
+      }
+    ]
+  },
+  "request_id": "9f364d15-2d70-4a65-a4f4-c780ea77fdfa",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"main div.flex p\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"199.99\",\"index\":2},{\"selector\":\"main div.flex span\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"1\",\"index\":2}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "main div.flex p",
+        "read": "money",
+        "assert": "exact",
+        "expected": "199.99",
+        "index": 2
+      },
+      {
+        "selector": "main div.flex span",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1",
+        "index": 2
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 57,
+    "prompt_tokens": 590,
+    "total_tokens": 647,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 590
+  }
+}

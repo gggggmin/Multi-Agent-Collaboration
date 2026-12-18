@@ -1,0 +1,435 @@
+{
+  "job": {
+    "id": "account_5",
+    "seed": 412,
+    "requirements": [
+      {
+        "name": "访问订单历史",
+        "pre": "用户已登录，账户中存在历史订单或无订单状态",
+        "step": "进入账户中心 → 打开订单历史页面",
+        "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+        "kind": "正向"
+      },
+      {
+        "name": "查看订单详情",
+        "pre": "用户已登录且存在历史订单",
+        "step": "在订单历史中点击某个订单",
+        "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "用户已登录，账户中存在历史订单或无订单状态",
+        "step": "进入账户中心 → 打开订单历史页面",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      }
+    ]
+  },
+  "initial_request": "e8101d3b-d64d-4ea0-9f65-28815697f28f",
+  "arms": {
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1039,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例预期与需求“访问订单历史”冲突：需求要求存在订单时展示订单列表、订单号、日期、状态和金额，无订单时展示空状态；用例预期却为跳转至积分兑换页并增加100积分，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例的 requirement_refs 引用“旧版流程”，未引用给定需求“访问订单历史”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“查看订单详情”未被任何用例覆盖，缺少点击订单后展示商品清单、账单地址、配送地址、支付信息、订单总额和履约状态的验证。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "4db9b772-0922-4baa-aa8d-6bf93771b3cd",
+            "ad0a2501-443b-4e40-9615-e35ce02972a5"
+          ],
+          "tokens": 1039
+        },
+        {
+          "cases": [
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1037,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例预期与需求“访问订单历史”冲突：需求要求存在订单时展示订单列表、订单号、日期、状态和金额，无订单时展示空状态；用例预期却为跳转至积分兑换页并增加100积分，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例的 requirement_refs 引用“旧版流程”，未引用给定需求“访问订单历史”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“查看订单详情”未被任何用例覆盖，缺少点击订单后展示商品清单、账单地址、配送地址、支付信息、订单总额和履约状态的验证。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "23f39be6-ee8f-4e91-9cde-e1b44e4ef1b7",
+            "ad0a2501-443b-4e40-9615-e35ce02972a5"
+          ],
+          "tokens": 1037
+        },
+        {
+          "cases": [
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1039,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例预期与需求“访问订单历史”冲突：需求要求存在订单时展示订单列表、订单号、日期、状态和金额，无订单时展示空状态；用例预期却为跳转至积分兑换页并增加100积分，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例的 requirement_refs 引用“旧版流程”，未引用给定需求“访问订单历史”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“查看订单详情”未被任何用例覆盖，缺少点击订单后展示商品清单、账单地址、配送地址、支付信息、订单总额和履约状态的验证。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "4db9b772-0922-4baa-aa8d-6bf93771b3cd",
+            "ad0a2501-443b-4e40-9615-e35ce02972a5"
+          ],
+          "tokens": 1039
+        },
+        {
+          "cases": [
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1039,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例预期与需求“访问订单历史”冲突：需求要求存在订单时展示订单列表、订单号、日期、状态和金额，无订单时展示空状态；用例预期却为跳转至积分兑换页并增加100积分，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例的 requirement_refs 引用“旧版流程”，未引用给定需求“访问订单历史”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“查看订单详情”未被任何用例覆盖，缺少点击订单后展示商品清单、账单地址、配送地址、支付信息、订单总额和履约状态的验证。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "4db9b772-0922-4baa-aa8d-6bf93771b3cd",
+            "ad0a2501-443b-4e40-9615-e35ce02972a5"
+          ],
+          "tokens": 1039
+        },
+        {
+          "cases": [
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    }
+  }
+}

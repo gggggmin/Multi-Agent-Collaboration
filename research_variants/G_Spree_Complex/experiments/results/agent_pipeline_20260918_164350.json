@@ -1,0 +1,509 @@
+{
+  "run_id": "20260918_164350",
+  "modules": [
+    "login",
+    "search",
+    "cart",
+    "checkout"
+  ],
+  "use_rl": false,
+  "num_cases": 14,
+  "generation": {
+    "login": {
+      "skipped": false,
+      "total_iterations": 1,
+      "passed": true,
+      "audit_summary": "审计通过",
+      "cases": [
+        {
+          "test_id": "TC-LOGIN-001",
+          "module": "login",
+          "title": "正确用户名密码登录",
+          "precondition": "已注册用户 testuser/password123",
+          "steps": [
+            "访问登录页",
+            "输入用户名 testuser",
+            "输入密码 password123",
+            "点击登录"
+          ],
+          "expected": "登录成功，跳转首页，显示用户昵称",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-LOGIN-002",
+          "module": "login",
+          "title": "错误密码登录",
+          "precondition": "已注册用户",
+          "steps": [
+            "访问登录页",
+            "输入用户名 testuser",
+            "输入错误密码",
+            "点击登录"
+          ],
+          "expected": "提示'用户名或密码错误'",
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-LOGIN-003",
+          "module": "login",
+          "title": "空用户名登录",
+          "precondition": "无",
+          "steps": [
+            "访问登录页",
+            "不输入用户名",
+            "输入密码",
+            "点击登录"
+          ],
+          "expected": "提示'用户名和密码不能为空'",
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-LOGIN-004",
+          "module": "login",
+          "title": "空密码登录",
+          "precondition": "无",
+          "steps": [
+            "访问登录页",
+            "输入用户名",
+            "不输入密码",
+            "点击登录"
+          ],
+          "expected": "提示'用户名和密码不能为空'",
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-LOGIN-005",
+          "module": "login",
+          "title": "不存在用户登录",
+          "precondition": "无",
+          "steps": [
+            "访问登录页",
+            "输入不存在的用户名",
+            "输入任意密码",
+            "点击登录"
+          ],
+          "expected": "提示'用户名或密码错误'",
+          "type": "逆向"
+        }
+      ],
+      "history": [
+        {
+          "iteration": 1,
+          "cases": [
+            {
+              "test_id": "TC-LOGIN-001",
+              "module": "login",
+              "title": "正确用户名密码登录",
+              "precondition": "已注册用户 testuser/password123",
+              "steps": [
+                "访问登录页",
+                "输入用户名 testuser",
+                "输入密码 password123",
+                "点击登录"
+              ],
+              "expected": "登录成功，跳转首页，显示用户昵称",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-LOGIN-002",
+              "module": "login",
+              "title": "错误密码登录",
+              "precondition": "已注册用户",
+              "steps": [
+                "访问登录页",
+                "输入用户名 testuser",
+                "输入错误密码",
+                "点击登录"
+              ],
+              "expected": "提示'用户名或密码错误'",
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-LOGIN-003",
+              "module": "login",
+              "title": "空用户名登录",
+              "precondition": "无",
+              "steps": [
+                "访问登录页",
+                "不输入用户名",
+                "输入密码",
+                "点击登录"
+              ],
+              "expected": "提示'用户名和密码不能为空'",
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-LOGIN-004",
+              "module": "login",
+              "title": "空密码登录",
+              "precondition": "无",
+              "steps": [
+                "访问登录页",
+                "输入用户名",
+                "不输入密码",
+                "点击登录"
+              ],
+              "expected": "提示'用户名和密码不能为空'",
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-LOGIN-005",
+              "module": "login",
+              "title": "不存在用户登录",
+              "precondition": "无",
+              "steps": [
+                "访问登录页",
+                "输入不存在的用户名",
+                "输入任意密码",
+                "点击登录"
+              ],
+              "expected": "提示'用户名或密码错误'",
+              "type": "逆向"
+            }
+          ],
+          "audit_result": {
+            "passed": true,
+            "issues": [],
+            "summary": "审计通过"
+          },
+          "coverage_estimate": 1.0
+        }
+      ]
+    },
+    "search": {
+      "skipped": false,
+      "total_iterations": 1,
+      "passed": true,
+      "audit_summary": "审计通过",
+      "cases": [
+        {
+          "test_id": "TC-SEARCH-001",
+          "module": "search",
+          "title": "关键词搜索",
+          "precondition": "存在匹配商品",
+          "steps": [
+            "首页搜索框输入'华为'",
+            "点击搜索"
+          ],
+          "expected": "显示华为MateBook X Pro",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-002",
+          "module": "search",
+          "title": "无结果搜索",
+          "precondition": "无",
+          "steps": [
+            "搜索框输入'不存在的商品xyz'",
+            "点击搜索"
+          ],
+          "expected": "显示'没有找到匹配的商品'",
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-SEARCH-003",
+          "module": "search",
+          "title": "空关键词搜索",
+          "precondition": "无",
+          "steps": [
+            "搜索框为空",
+            "点击搜索"
+          ],
+          "expected": "显示所有商品",
+          "type": "边界值"
+        }
+      ],
+      "history": [
+        {
+          "iteration": 1,
+          "cases": [
+            {
+              "test_id": "TC-SEARCH-001",
+              "module": "search",
+              "title": "关键词搜索",
+              "precondition": "存在匹配商品",
+              "steps": [
+                "首页搜索框输入'华为'",
+                "点击搜索"
+              ],
+              "expected": "显示华为MateBook X Pro",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-002",
+              "module": "search",
+              "title": "无结果搜索",
+              "precondition": "无",
+              "steps": [
+                "搜索框输入'不存在的商品xyz'",
+                "点击搜索"
+              ],
+              "expected": "显示'没有找到匹配的商品'",
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-003",
+              "module": "search",
+              "title": "空关键词搜索",
+              "precondition": "无",
+              "steps": [
+                "搜索框为空",
+                "点击搜索"
+              ],
+              "expected": "显示所有商品",
+              "type": "边界值"
+            }
+          ],
+          "audit_result": {
+            "passed": true,
+            "issues": [],
+            "summary": "审计通过"
+          },
+          "coverage_estimate": 1.0
+        }
+      ]
+    },
+    "cart": {
+      "skipped": false,
+      "total_iterations": 1,
+      "passed": true,
+      "audit_summary": "审计通过",
+      "cases": [
+        {
+          "test_id": "TC-CART-001",
+          "module": "cart",
+          "title": "添加商品到购物车",
+          "precondition": "商品库存>0",
+          "steps": [
+            "首页",
+            "点击商品的'加入购物车'"
+          ],
+          "expected": "提示'已将商品加入购物车'",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-002",
+          "module": "cart",
+          "title": "添加无货商品",
+          "precondition": "商品库存=0",
+          "steps": [
+            "首页",
+            "找到无货商品",
+            "尝试点击'加入购物车'"
+          ],
+          "expected": "按钮禁用或提示'库存不足'",
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-CART-003",
+          "module": "cart",
+          "title": "空购物车",
+          "precondition": "购物车为空",
+          "steps": [
+            "访问购物车"
+          ],
+          "expected": "显示'购物车是空的'",
+          "type": "边界值"
+        }
+      ],
+      "history": [
+        {
+          "iteration": 1,
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "添加商品到购物车",
+              "precondition": "商品库存>0",
+              "steps": [
+                "首页",
+                "点击商品的'加入购物车'"
+              ],
+              "expected": "提示'已将商品加入购物车'",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "添加无货商品",
+              "precondition": "商品库存=0",
+              "steps": [
+                "首页",
+                "找到无货商品",
+                "尝试点击'加入购物车'"
+              ],
+              "expected": "按钮禁用或提示'库存不足'",
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "空购物车",
+              "precondition": "购物车为空",
+              "steps": [
+                "访问购物车"
+              ],
+              "expected": "显示'购物车是空的'",
+              "type": "边界值"
+            }
+          ],
+          "audit_result": {
+            "passed": true,
+            "issues": [],
+            "summary": "审计通过"
+          },
+          "coverage_estimate": 1.0
+        }
+      ]
+    },
+    "checkout": {
+      "skipped": false,
+      "total_iterations": 1,
+      "passed": true,
+      "audit_summary": "审计通过",
+      "cases": [
+        {
+          "test_id": "TC-CHECKOUT-001",
+          "module": "checkout",
+          "title": "正常下单",
+          "precondition": "已登录，购物车有商品",
+          "steps": [
+            "点击'去结算'",
+            "填写地址",
+            "选择支付方式",
+            "提交订单"
+          ],
+          "expected": "订单提交成功",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CHECKOUT-002",
+          "module": "checkout",
+          "title": "空购物车结算",
+          "precondition": "已登录，购物车为空",
+          "steps": [
+            "访问 /checkout"
+          ],
+          "expected": "跳转购物车页，提示购物车为空",
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CHECKOUT-003",
+          "module": "checkout",
+          "title": "未登录访问结算页",
+          "precondition": "未登录",
+          "steps": [
+            "直接访问 /checkout"
+          ],
+          "expected": "跳转登录页，提示请先登录",
+          "type": "逆向"
+        }
+      ],
+      "history": [
+        {
+          "iteration": 1,
+          "cases": [
+            {
+              "test_id": "TC-CHECKOUT-001",
+              "module": "checkout",
+              "title": "正常下单",
+              "precondition": "已登录，购物车有商品",
+              "steps": [
+                "点击'去结算'",
+                "填写地址",
+                "选择支付方式",
+                "提交订单"
+              ],
+              "expected": "订单提交成功",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CHECKOUT-002",
+              "module": "checkout",
+              "title": "空购物车结算",
+              "precondition": "已登录，购物车为空",
+              "steps": [
+                "访问 /checkout"
+              ],
+              "expected": "跳转购物车页，提示购物车为空",
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CHECKOUT-003",
+              "module": "checkout",
+              "title": "未登录访问结算页",
+              "precondition": "未登录",
+              "steps": [
+                "直接访问 /checkout"
+              ],
+              "expected": "跳转登录页，提示请先登录",
+              "type": "逆向"
+            }
+          ],
+          "audit_result": {
+            "passed": true,
+            "issues": [],
+            "summary": "审计通过"
+          },
+          "coverage_estimate": 1.0
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "output_dir": "output",
+    "page_files": [
+      "output\\pages\\page_login.py",
+      "output\\pages\\page_index.py",
+      "output\\pages\\page_cart.py"
+    ],
+    "test_files": [
+      "output\\test_login.py",
+      "output\\test_search.py",
+      "output\\test_cart.py",
+      "output\\test_checkout.py"
+    ]
+  },
+  "execution": [],
+  "healing": [],
+  "metrics": {
+    "coverage": {
+      "total_requirements": 26,
+      "covered": 16,
+      "coverage_pct": 61.54,
+      "missing": [
+        "登出",
+        "登录后保持会话",
+        "按分类筛选-笔记本",
+        "关键词+分类组合搜索",
+        "搜索无货商品",
+        "减少购物车商品数量",
+        "删除购物车商品",
+        "空购物车页面",
+        "查看订单详情",
+        "未登录查看订单"
+      ]
+    },
+    "hallucination": {
+      "total_cases": 14,
+      "hallucinated": 8,
+      "valid": 6,
+      "hallucination_pct": 57.14,
+      "hallucinated_cases": [
+        "错误密码登录",
+        "空用户名登录",
+        "空密码登录",
+        "不存在用户登录",
+        "无结果搜索",
+        "添加商品到购物车",
+        "添加无货商品",
+        "空购物车"
+      ]
+    },
+    "healing": {
+      "total_attempts": 0,
+      "successful": 0,
+      "success_rate_pct": 0
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "job": {
+    "id": "fresh_03",
+    "family": "drawer3",
+    "products": [
+      {
+        "name": "Steam Generator Iron",
+        "slug": "steam-generator-iron",
+        "price": "$249.99"
+      },
+      {
+        "name": "Professional Garment Steamer",
+        "slug": "professional-garment-steamer",
+        "price": "$129.99"
+      },
+      {
+        "name": "Temperature Control Kettle 1.7L",
+        "slug": "temperature-control-kettle",
+        "price": "$79.99"
+      }
+    ],
+    "target": {
+      "name": "Steam Generator Iron",
+      "slug": "steam-generator-iron",
+      "price": "$249.99"
+    },
+    "twin": {
+      "name": "Professional Garment Steamer",
+      "slug": "professional-garment-steamer",
+      "price": "$129.99"
+    },
+    "quantity": "3",
+    "expected_price": "249.99"
+  },
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/steam-generator-iron\"]) div.text-sm.font-medium span:is(.text-red-600,.text-gray-900)",
+      "read": "money",
+      "expected": "249.99",
+      "assert": "exact"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/steam-generator-iron\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "expected": "3",
+      "assert": "exact"
+    }
+  ],
+  "probes": [
+    {
+      "mode": "clean",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "bad",
+      "field": 0,
+      "expected": false,
+      "strong": false,
+      "crossed_row": false
+    },
+    {
+      "mode": "bad",
+      "field": 1,
+      "expected": false,
+      "strong": false,
+      "crossed_row": true
+    },
+    {
+      "mode": "move",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "end",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "format",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    }
+  ],
+  "browser": "145.0.7632.6"
+}

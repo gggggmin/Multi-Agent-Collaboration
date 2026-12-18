@@ -1,0 +1,240 @@
+{
+  "run_id": "20260919_194914",
+  "modules": [
+    "login"
+  ],
+  "use_rl": false,
+  "num_cases": 5,
+  "generation": {
+    "login": {
+      "skipped": false,
+      "total_iterations": 1,
+      "passed": true,
+      "audit_summary": "审计通过",
+      "cases": [
+        {
+          "test_id": "TC-LOGIN-001",
+          "module": "login",
+          "title": "正确用户名密码登录",
+          "precondition": "已注册用户 testuser/password123",
+          "steps": [
+            "访问登录页",
+            "输入用户名 testuser",
+            "输入密码 password123",
+            "点击登录"
+          ],
+          "expected": "登录成功，跳转首页，显示用户昵称",
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-LOGIN-002",
+          "module": "login",
+          "title": "错误密码登录",
+          "precondition": "已注册用户",
+          "steps": [
+            "访问登录页",
+            "输入用户名 testuser",
+            "输入错误密码",
+            "点击登录"
+          ],
+          "expected": "提示'用户名或密码错误'",
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-LOGIN-003",
+          "module": "login",
+          "title": "空用户名登录",
+          "precondition": "无",
+          "steps": [
+            "访问登录页",
+            "不输入用户名",
+            "输入密码",
+            "点击登录"
+          ],
+          "expected": "提示'用户名和密码不能为空'",
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-LOGIN-004",
+          "module": "login",
+          "title": "空密码登录",
+          "precondition": "无",
+          "steps": [
+            "访问登录页",
+            "输入用户名",
+            "不输入密码",
+            "点击登录"
+          ],
+          "expected": "提示'用户名和密码不能为空'",
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-LOGIN-005",
+          "module": "login",
+          "title": "不存在用户登录",
+          "precondition": "无",
+          "steps": [
+            "访问登录页",
+            "输入不存在的用户名",
+            "输入任意密码",
+            "点击登录"
+          ],
+          "expected": "提示'用户名或密码错误'",
+          "type": "逆向"
+        }
+      ],
+      "history": [
+        {
+          "iteration": 1,
+          "cases": [
+            {
+              "test_id": "TC-LOGIN-001",
+              "module": "login",
+              "title": "正确用户名密码登录",
+              "precondition": "已注册用户 testuser/password123",
+              "steps": [
+                "访问登录页",
+                "输入用户名 testuser",
+                "输入密码 password123",
+                "点击登录"
+              ],
+              "expected": "登录成功，跳转首页，显示用户昵称",
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-LOGIN-002",
+              "module": "login",
+              "title": "错误密码登录",
+              "precondition": "已注册用户",
+              "steps": [
+                "访问登录页",
+                "输入用户名 testuser",
+                "输入错误密码",
+                "点击登录"
+              ],
+              "expected": "提示'用户名或密码错误'",
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-LOGIN-003",
+              "module": "login",
+              "title": "空用户名登录",
+              "precondition": "无",
+              "steps": [
+                "访问登录页",
+                "不输入用户名",
+                "输入密码",
+                "点击登录"
+              ],
+              "expected": "提示'用户名和密码不能为空'",
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-LOGIN-004",
+              "module": "login",
+              "title": "空密码登录",
+              "precondition": "无",
+              "steps": [
+                "访问登录页",
+                "输入用户名",
+                "不输入密码",
+                "点击登录"
+              ],
+              "expected": "提示'用户名和密码不能为空'",
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-LOGIN-005",
+              "module": "login",
+              "title": "不存在用户登录",
+              "precondition": "无",
+              "steps": [
+                "访问登录页",
+                "输入不存在的用户名",
+                "输入任意密码",
+                "点击登录"
+              ],
+              "expected": "提示'用户名或密码错误'",
+              "type": "逆向"
+            }
+          ],
+          "audit_result": {
+            "passed": true,
+            "issues": [],
+            "summary": "审计通过"
+          },
+          "coverage_estimate": 1.0
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "output_dir": "output_execute_verify",
+    "page_files": [
+      "output_execute_verify\\pages\\page_login.py",
+      "output_execute_verify\\pages\\page_index.py",
+      "output_execute_verify\\pages\\page_cart.py"
+    ],
+    "test_files": [
+      "output_execute_verify\\test_login.py"
+    ]
+  },
+  "execution": [
+    {
+      "success": true,
+      "returncode": 0,
+      "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.13.7, pytest-9.0.2, pluggy-1.6.0 -- D:\\python313\\python.exe\ncachedir: .pytest_cache\nrootdir: D:\\测试智能体\\output_execute_verify\nplugins: anyio-4.12.1, base-url-2.1.0, playwright-0.7.2\ncollecting ... collected 5 items\n\ntest_login.py::test_login_001 PASSED                                     [ 20%]\ntest_login.py::test_login_002 PASSED                                     [ 40%]\ntest_login.py::test_login_003 PASSED                                     [ 60%]\ntest_login.py::test_login_004 PASSED                                     [ 80%]\ntest_login.py::test_login_005 PASSED                                     [100%]\n\n============================= 5 passed in 14.85s ==============================\n",
+      "stderr": "",
+      "error": "",
+      "script": "output_execute_verify\\test_login.py"
+    }
+  ],
+  "healing": [],
+  "metrics": {
+    "coverage": {
+      "total_requirements": 26,
+      "covered": 5,
+      "coverage_pct": 19.23,
+      "missing": [
+        "登出",
+        "未登录访问结算页",
+        "登录后保持会话",
+        "按关键词搜索（正向）",
+        "按关键词搜索-无结果",
+        "按分类筛选-手机",
+        "按分类筛选-笔记本",
+        "关键词+分类组合搜索",
+        "空关键词搜索",
+        "搜索无货商品",
+        "添加商品到购物车（正向）",
+        "添加无货商品到购物车",
+        "增加购物车商品数量",
+        "减少购物车商品数量",
+        "删除购物车商品",
+        "空购物车页面",
+        "正常下单结算（正向）",
+        "空购物车结算",
+        "结算时不填写收货地址",
+        "查看订单详情",
+        "未登录查看订单"
+      ]
+    },
+    "hallucination": {
+      "total_cases": 5,
+      "hallucinated": 4,
+      "valid": 1,
+      "hallucination_pct": 80.0,
+      "hallucinated_cases": [
+        "错误密码登录",
+        "空用户名登录",
+        "空密码登录",
+        "不存在用户登录"
+      ]
+    },
+    "healing": {
+      "total_attempts": 0,
+      "successful": 0,
+      "success_rate_pct": 0
+    }
+  }
+}

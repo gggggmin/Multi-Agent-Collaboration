@@ -1,0 +1,251 @@
+{
+  "job": {
+    "id": "sort_6",
+    "family": "sort",
+    "split": "holdout",
+    "category": "air-and-climate/humidifiers",
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ]
+    ],
+    "index": 6
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "ultrasonic-humidifier-2l",
+          "name": "Ultrasonic Humidifier 2.0L",
+          "price": 6999
+        },
+        {
+          "id": "smart-humidifier-4l",
+          "name": "Smart Humidifier 4.0L",
+          "price": 12999
+        }
+      ]
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "smart-humidifier-4l",
+          "name": "Smart Humidifier 4.0L",
+          "price": 12999
+        },
+        {
+          "id": "ultrasonic-humidifier-2l",
+          "name": "Ultrasonic Humidifier 2.0L",
+          "price": 6999
+        }
+      ]
+    },
+    "input": {
+      "path": "/us/en/c/air-and-climate/humidifiers"
+    }
+  },
+  "benign": {
+    "w-valid-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 6999
+          },
+          {
+            "id": "smart-humidifier-4l",
+            "name": "Smart Humidifier 4.0L",
+            "price": 12999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "smart-humidifier-4l",
+            "name": "Smart Humidifier 4.0L",
+            "price": 12999
+          },
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 6999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/humidifiers"
+      }
+    },
+    "w-valid-ties": {
+      "a": {
+        "rows": [
+          {
+            "id": "smart-humidifier-4l",
+            "name": "Smart Humidifier 4.0L",
+            "price": 6999
+          },
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 6999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 6999
+          },
+          {
+            "id": "smart-humidifier-4l",
+            "name": "Smart Humidifier 4.0L",
+            "price": 6999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/humidifiers"
+      }
+    },
+    "w-valid-reprice": {
+      "a": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 7499
+          },
+          {
+            "id": "smart-humidifier-4l",
+            "name": "Smart Humidifier 4.0L",
+            "price": 13499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "smart-humidifier-4l",
+            "name": "Smart Humidifier 4.0L",
+            "price": 13499
+          },
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 7499
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/humidifiers"
+      }
+    }
+  },
+  "faults": {
+    "w-sort-exchange": {
+      "a": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 6999
+          },
+          {
+            "id": "smart-humidifier-4l",
+            "name": "Smart Humidifier 4.0L",
+            "price": 12999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 12999
+          },
+          {
+            "id": "smart-humidifier-4l",
+            "name": "Smart Humidifier 4.0L",
+            "price": 6999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/humidifiers"
+      }
+    },
+    "w-sort-duplicate": {
+      "a": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 6999
+          },
+          {
+            "id": "smart-humidifier-4l",
+            "name": "Smart Humidifier 4.0L",
+            "price": 12999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "smart-humidifier-4l",
+            "name": "Smart Humidifier 4.0L",
+            "price": 12999
+          },
+          {
+            "id": "smart-humidifier-4l",
+            "name": "Smart Humidifier 4.0L",
+            "price": 12999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/humidifiers"
+      }
+    },
+    "w-sort-drop": {
+      "a": {
+        "rows": [
+          {
+            "id": "ultrasonic-humidifier-2l",
+            "name": "Ultrasonic Humidifier 2.0L",
+            "price": 6999
+          },
+          {
+            "id": "smart-humidifier-4l",
+            "name": "Smart Humidifier 4.0L",
+            "price": 12999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "smart-humidifier-4l",
+            "name": "Smart Humidifier 4.0L",
+            "price": 12999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/humidifiers"
+      }
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

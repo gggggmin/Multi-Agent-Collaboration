@@ -1,0 +1,33 @@
+{
+  "id": "detail-12",
+  "fixture_hash": "540c233c59f04e62a094915662af935a1e9718db864a94b4549501d277c111ff",
+  "patch": [
+    {
+      "selector": "h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Steam Iron 2400W"
+    },
+    {
+      "selector": "span.text-3xl.font-bold.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "59.99"
+    }
+  ],
+  "request_id": "acd5a849-ea4d-4dc9-a585-ee005e058419",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 92,
+    "prompt_tokens": 629,
+    "total_tokens": 721,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 629
+  },
+  "response": "{\"type\": \"json_object\", \"checks\": [{\"selector\": \"h1.text-3xl.font-bold.text-gray-900\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"Steam Iron 2400W\"}, {\"selector\": \"span.text-3xl.font-bold.text-gray-900\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"59.99\"}]}"
+}

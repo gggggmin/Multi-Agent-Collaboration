@@ -1,0 +1,55 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 550,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是 Web 自动化测试精炼专家。系统在开发样本的正常页面观测上运行了通用反事实扰动探针（如布尔取反、整数边界 ±1/±100/0 扰动、链接篡改），并找出了当前断言集未能拦截的存活扰动（surviving_counterfactual_probes）。\n请结合业务任务与（如有）系统需求契约，针对以下两类缺口定向补充断言：\n1. uncovered_fields 中属于该业务应验证、但首轮完全未检查的字段；\n2. weak_comparator_fields 中比较算子过于宽松（如仅查 >0 而未查精确相等或边界）的字段，请改用精确 ref 或严格边界条件。\n只返回需要新增或强化的断言，格式 JSON：{\"checks\":[...]}。不要重复已有完全相同的断言，不要编造不存在的字段或参考量。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"未登录用户点击结账进入结算页核对订单信息。\", \"allowed_fields\": {\"target_present\": \"目标商品是否存在\", \"other_present\": \"另一商品是否存在\", \"target_qty\": \"目标商品件数\", \"target_line_cents\": \"目标商品行金额（美分）\", \"subtotal_cents\": \"商品小计（美分）\", \"total_cents\": \"订单合计（美分）\"}, \"references\": {\"target_unit_cents\": \"目标商品单价（美分）\", \"expected_qty\": \"目标商品加入件数\", \"expected_subtotal\": \"按购物车已知商品单价与件数计算的总值（美分）\"}, \"requirements\": [{\"id\": \"R21\", \"name\": \"游客用户进入结算页\", \"body\": \"游客用户进入结算页\\n购物车中存在可结算商品，用户未登录\\n从购物车点击 checkout 按钮\\n系统允许游客进入结算流程，显示联系方式、地址、配送方式、支付方式和订单摘要等区域\"}, {\"id\": \"R20\", \"name\": \"从购物车进入结算\", \"body\": \"从购物车进入结算\\n购物车中至少有一个可结算商品\\n打开购物车 → 点击 checkout 或 proceed to checkout 按钮\\n跳转到结算页面，结算摘要中显示购物车商品和订单金额\"}], \"existing_checks\": [{\"field\": \"target_present\", \"op\": \"eq\", \"value\": true}, {\"field\": \"target_qty\", \"op\": \"eq\", \"ref\": \"expected_qty\"}, {\"field\": \"target_line_cents\", \"op\": \"eq\", \"ref\": \"target_unit_cents\"}, {\"field\": \"subtotal_cents\", \"op\": \"eq\", \"ref\": \"expected_subtotal\"}], \"surviving_counterfactual_probes\": {\"uncovered_fields\": [{\"field\": \"other_present\", \"survived_probes\": 2, \"total_probes\": 2, \"example_perturbations\": [\"True -> False\", \"True -> False\"]}, {\"field\": \"total_cents\", \"survived_probes\": 10, \"total_probes\": 10, \"example_perturbations\": [\"19998 -> 19997\", \"19998 -> 19999\"]}], \"weak_comparator_fields\": []}}"
+      }
+    ]
+  },
+  "request_id": "bb3c34f3-8275-43cc-85d2-0624ad4e43ed",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"other_present\",\"op\":\"eq\",\"value\":true},{\"field\":\"total_cents\",\"op\":\"eq\",\"ref\":\"expected_subtotal\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "other_present",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "total_cents",
+        "op": "eq",
+        "ref": "expected_subtotal"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 36,
+    "prompt_tokens": 716,
+    "total_tokens": 752,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 588
+  }
+}

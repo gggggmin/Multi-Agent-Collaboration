@@ -1,0 +1,63 @@
+{
+  "id": "basket-05",
+  "browser": "145.0.7632.6",
+  "request_id": "90f1d7a7-2e3a-4f37-8a3e-f7727d9f86f4",
+  "clean": true,
+  "bound": true,
+  "gate_passed": false,
+  "independent": "invalid",
+  "probes": {
+    "gate": [
+      {
+        "label": "cents_increment",
+        "expected": false,
+        "candidate": false,
+        "weak_control": true
+      },
+      {
+        "label": "different_model_suffix",
+        "expected": false,
+        "candidate": false,
+        "weak_control": true
+      },
+      {
+        "label": "unrelated_item_first",
+        "expected": true,
+        "candidate": false,
+        "weak_control": true
+      }
+    ],
+    "heldout": [
+      {
+        "label": "cents_decrement",
+        "expected": false,
+        "candidate": false,
+        "weak_control": true
+      },
+      {
+        "label": "different_model_prefix",
+        "expected": false,
+        "candidate": false,
+        "weak_control": true
+      },
+      {
+        "label": "different_item_last",
+        "expected": true,
+        "candidate": true,
+        "weak_control": true
+      },
+      {
+        "label": "sibling_reordering_or_single_item_whitespace",
+        "expected": true,
+        "candidate": false,
+        "weak_control": true
+      },
+      {
+        "label": "equivalent_currency_format",
+        "expected": true,
+        "candidate": true,
+        "weak_control": true
+      }
+    ]
+  }
+}

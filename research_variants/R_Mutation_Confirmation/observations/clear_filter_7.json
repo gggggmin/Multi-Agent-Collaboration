@@ -1,0 +1,75 @@
+{
+  "after": {
+    "price_chip": false,
+    "result_count": 12,
+    "missing_original": 0,
+    "unexpected_items": 0,
+    "prices_changed": 0
+  },
+  "oracle": {
+    "price_chip": false,
+    "result_count": 12,
+    "missing_original": 0,
+    "unexpected_items": 0,
+    "prices_changed": 0
+  },
+  "refs": {
+    "min_allowed": 11800,
+    "max_allowed": 25900,
+    "original_count": 12
+  },
+  "source": {
+    "original": {
+      "/us/en/products/automatic-espresso-machine": 87999,
+      "/us/en/products/semi-automatic-espresso-machine": 54999,
+      "/us/en/products/drip-coffee-maker": 8999,
+      "/us/en/products/digital-air-fryer-4l": 11999,
+      "/us/en/products/digital-air-fryer-6l": 17999,
+      "/us/en/products/dual-basket-air-fryer": 24999,
+      "/us/en/products/high-speed-blender": 19999,
+      "/us/en/products/personal-blender": 4999,
+      "/us/en/products/electric-kettle-1-7l": 4499,
+      "/us/en/products/temperature-control-kettle": 7999,
+      "/us/en/products/2-slice-toaster": 3999,
+      "/us/en/products/4-slice-toaster": 6499
+    },
+    "filtered": {
+      "/us/en/products/digital-air-fryer-4l": 11999,
+      "/us/en/products/digital-air-fryer-6l": 17999,
+      "/us/en/products/dual-basket-air-fryer": 24999,
+      "/us/en/products/high-speed-blender": 19999,
+      "/us/en/products/food-processor-3l": 14999,
+      "/us/en/products/air-purifier-compact": 14999,
+      "/us/en/products/air-purifier-tower": 34999,
+      "/us/en/products/smart-humidifier-4l": 12999,
+      "/us/en/products/steam-generator-iron": 24999,
+      "/us/en/products/cordless-stick-vacuum-18v": 24999,
+      "/us/en/products/bagless-upright-vacuum": 15000,
+      "/us/en/products/robot-vacuum": 34999
+    }
+  },
+  "job": {
+    "id": "clear_filter_7",
+    "family": "clear_filter",
+    "index": 7,
+    "seed": 411,
+    "split": "holdout",
+    "band": [
+      118,
+      259
+    ],
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-7"
+  },
+  "chromium": "145.0.7632.6",
+  "mismatches": {}
+}

@@ -1,0 +1,115 @@
+{
+  "job": {
+    "id": "catalog_1",
+    "family": "catalog",
+    "i": 1,
+    "split": "development",
+    "floor": 71,
+    "term": "Toaster",
+    "products": [
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ]
+  },
+  "control": {
+    "obs": {
+      "visible_count": 12,
+      "missing_prices": 0,
+      "duplicate_links": 0,
+      "reported_count": 25,
+      "filter_visible": true,
+      "minimum_price": 7999
+    },
+    "refs": {
+      "visible_count": 12,
+      "floor_cents": 7100
+    },
+    "changes": {
+      "card_count": 12,
+      "first_price": "$879.99"
+    }
+  },
+  "benign": {
+    "benign-catalog-subset": {
+      "obs": {
+        "visible_count": 9,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "reported_count": 9,
+        "filter_visible": true,
+        "minimum_price": 7999
+      },
+      "refs": {
+        "visible_count": 9,
+        "floor_cents": 7100
+      },
+      "changes": {
+        "card_count": 9,
+        "first_price": "$879.99"
+      }
+    },
+    "benign-catalog-reprice": {
+      "obs": {
+        "visible_count": 12,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "reported_count": 25,
+        "filter_visible": true,
+        "minimum_price": 7999
+      },
+      "refs": {
+        "visible_count": 12,
+        "floor_cents": 7100
+      },
+      "changes": {
+        "card_count": 12,
+        "first_price": "$883.56"
+      }
+    }
+  },
+  "faults": {
+    "catalog-empty": {
+      "obs": {
+        "visible_count": 0,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "reported_count": 25,
+        "filter_visible": true,
+        "minimum_price": 0
+      },
+      "refs": {
+        "visible_count": 0,
+        "floor_cents": 7100
+      },
+      "changes": {
+        "card_count": 0,
+        "first_price": null
+      }
+    },
+    "catalog-below-floor": {
+      "obs": {
+        "visible_count": 12,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "reported_count": 25,
+        "filter_visible": true,
+        "minimum_price": 7099
+      },
+      "refs": {
+        "visible_count": 12,
+        "floor_cents": 7100
+      },
+      "changes": {
+        "card_count": 12,
+        "first_price": "$70.99"
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

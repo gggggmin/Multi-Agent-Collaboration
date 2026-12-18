@@ -1,0 +1,160 @@
+{
+  "initial": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "generic": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "feedback": [
+    [
+      "item_count",
+      "eq",
+      "@expected_items"
+    ],
+    [
+      "item_quantity",
+      "eq",
+      "@expected_quantity"
+    ],
+    [
+      "line_amount_error",
+      "eq",
+      0
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@expected_total"
+    ],
+    [
+      "subtotal_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "total_cents",
+      "eq",
+      "@sum_of_rendered_lines"
+    ],
+    [
+      "currency",
+      "eq",
+      "@expected_currency"
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "4837cd35-cf84-4647-9853-62c96db8c8ae",
+      "tokens": 533
+    },
+    "generic": {
+      "id": "d5a4385a-10c9-459c-949f-27914b018a00",
+      "tokens": 470
+    },
+    "feedback": {
+      "id": "442c60ff-74bd-4ffa-8550-1d8da562e25f",
+      "tokens": 688
+    }
+  },
+  "job": {
+    "id": "checkout_3",
+    "family": "checkout",
+    "i": 3,
+    "split": "holdout",
+    "floor": 59,
+    "term": "Air Fryer",
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ]
+  }
+}

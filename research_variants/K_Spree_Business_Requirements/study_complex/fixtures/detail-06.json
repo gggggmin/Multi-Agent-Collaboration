@@ -1,0 +1,94 @@
+{
+  "id": "detail-06",
+  "block": 5,
+  "family": "detail",
+  "route": "/products/food-processor-3l",
+  "items": [],
+  "product": {
+    "name": "Food Processor 3.0L",
+    "slug": "food-processor-3l",
+    "price": "149.99"
+  },
+  "row": "main h1",
+  "gold": {
+    "name": "main h1",
+    "price": "main span.text-3xl.font-bold"
+  },
+  "broken": [
+    {
+      "selector": "main h1",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Food Processor 3.0L (previous model)"
+    },
+    {
+      "selector": "main span.text-3xl.font-bold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "152.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "assertion",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Food Processor 3.0L (previous model)\", \"read\": \"text\", \"selector\": \"main h1\"}, {\"assert\": \"exact\", \"expected\": \"152.50\", \"read\": \"money\", \"selector\": \"main span.text-3xl.font-bold\"}]",
+  "inventory": [
+    [
+      "img.object-cover",
+      "Food Processor 3.0L",
+      "button.relative.aspect-square.bg-gray-100",
+      "div.flex.flex-col.gap-4"
+    ],
+    [
+      "img.object-cover",
+      "Food Processor 3.0L 1",
+      "button.relative.w-20.h-20",
+      "div.flex.gap-2.overflow-x-auto"
+    ],
+    [
+      "img.object-cover",
+      "Food Processor 3.0L 2",
+      "button.relative.w-20.h-20",
+      "div.flex.gap-2.overflow-x-auto"
+    ],
+    [
+      "img.object-cover",
+      "Food Processor 3.0L 3",
+      "button.relative.w-20.h-20",
+      "div.flex.gap-2.overflow-x-auto"
+    ],
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Food Processor 3.0L",
+      "div.",
+      "div.grid.grid-cols-1.gap-12"
+    ],
+    [
+      "span.text-3xl.font-bold.text-gray-900",
+      "$149.99",
+      "div.mt-4.flex.items-center",
+      "div."
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Description",
+      "div.mt-10.border-t.pt-8",
+      "div."
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Properties",
+      "div.mt-8.border-t.pt-8",
+      "div."
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Details",
+      "div.mt-8.border-t.pt-8",
+      "div."
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

@@ -1,0 +1,436 @@
+{
+  "job": {
+    "id": "sort_4",
+    "family": "sort",
+    "split": "holdout",
+    "category": "air-and-climate/fans",
+    "products": [
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ],
+    "index": 4
+  },
+  "initial": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "asc",
+        [
+          "seq",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "desc",
+        [
+          "seq",
+          "b",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "len",
+        [
+          "seq",
+          "a",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "seq",
+          "b",
+          "id"
+        ]
+      ]
+    }
+  ],
+  "generic": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "asc",
+        [
+          "seq",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "desc",
+        [
+          "seq",
+          "b",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "len",
+        [
+          "seq",
+          "a",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "seq",
+          "b",
+          "id"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "path"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "path"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "path"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "path"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "asc",
+        [
+          "seq",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "desc",
+        [
+          "seq",
+          "b",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "len",
+        [
+          "seq",
+          "a",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "seq",
+          "b",
+          "id"
+        ]
+      ]
+    }
+  ],
+  "guided": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "asc",
+        [
+          "seq",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "desc",
+        [
+          "seq",
+          "b",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "len",
+        [
+          "seq",
+          "a",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "seq",
+          "b",
+          "id"
+        ]
+      ]
+    }
+  ],
+  "raw_guided": [
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "qty"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "qty"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "amount"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "amount"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "subtotal"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "total"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "discount"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "discount"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "paths"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "paths"
+      ]
+    }
+  ],
+  "admitted": [],
+  "gaps": 0,
+  "cost": {
+    "initial": {
+      "id": "6fd139b9-0ff2-4021-8537-549bd390cf20",
+      "tokens": 2181
+    },
+    "generic": {
+      "id": "e1732c26-8e4f-40d6-9b44-618b77405531",
+      "tokens": 2396
+    },
+    "guided": {
+      "id": "d6078f38-50ce-4c26-8356-6501413a0b85",
+      "tokens": 2459
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "x30_page3",
+  "hash": "09364188d58b38c47a3fa579d8bfd9e473b7abd71a6a46e53feffac8a4574a9c",
+  "request_id": "1af381e7-9335-47d2-b530-81c2281df92f",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main [data-sku=\"drip-coffee-maker\"] .mt-2.text-lg",
+      "read": "money",
+      "assert": "exact",
+      "expected": "89.99"
+    },
+    {
+      "selector": "main [data-sku=\"drip-coffee-maker\"] .px-3.py-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 2428
+}

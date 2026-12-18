@@ -1,0 +1,65 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 550,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是 Web 自动化测试工程师。根据给定的用户测试任务与页面可观测字段，编写该测试用例所需的关键结构化业务断言。\n只返回合法 JSON：{\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"value\":true}]} 或 {\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"ref\":\"参考量名\"}]}。\n要求：\n1. field 必须取自输入 allowed_fields；op 仅支持 eq、ne、gt、ge、lt、le（非整数字段仅支持 eq、ne）。\n2. 与输入数据或前置状态绑定的金额、数量、链接优先使用 ref（取自 references），不要同时写 ref 和 value。\n3. 请像编写实际回归测试一样，按重要性输出你认为必要的关键断言（通常 2 至 4 项），不要堆砌无关检查。\n4. 金额单位为美分；不要生成脚本代码。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"用户准备多买一件篮中已有的目标商品。\", \"allowed_fields\": {\"target_qty\": \"目标商品当前数量（整数）\", \"other_qty\": \"另一未操作商品当前数量（整数）\", \"target_present\": \"目标商品是否在购物车可见（布尔）\", \"other_present\": \"另一未操作商品是否在购物车可见（布尔）\", \"subtotal\": \"购物车商品小计（美分，整数）\", \"total\": \"购物车订单总价（美分，整数）\"}, \"references\": {\"prior_target_qty\": \"操作前目标商品件数\", \"prior_other_qty\": \"操作前另一商品件数\", \"unchanged_total\": \"操作前购物车总价（美分）\", \"incremented_target_qty\": \"目标商品原件数加一\", \"increase_total\": \"目标加购一件后的理论总价（美分）\", \"remaining_other_total\": \"另一商品单价乘原件数（美分）\", \"target_unit_cents\": \"目标商品单价（美分）\"}}"
+      }
+    ]
+  },
+  "request_id": "59380d8e-c325-40bd-a21e-22287a5d0c4d",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"target_qty\",\"op\":\"eq\",\"ref\":\"incremented_target_qty\"},{\"field\":\"other_qty\",\"op\":\"eq\",\"ref\":\"prior_other_qty\"},{\"field\":\"total\",\"op\":\"eq\",\"ref\":\"increase_total\"},{\"field\":\"target_present\",\"op\":\"eq\",\"value\":true}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "target_qty",
+        "op": "eq",
+        "ref": "incremented_target_qty"
+      },
+      {
+        "field": "other_qty",
+        "op": "eq",
+        "ref": "prior_other_qty"
+      },
+      {
+        "field": "total",
+        "op": "eq",
+        "ref": "increase_total"
+      },
+      {
+        "field": "target_present",
+        "op": "eq",
+        "value": true
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 72,
+    "prompt_tokens": 455,
+    "total_tokens": 527,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 455
+  }
+}

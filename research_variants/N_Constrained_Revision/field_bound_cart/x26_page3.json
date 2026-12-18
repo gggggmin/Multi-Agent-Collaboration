@@ -1,0 +1,88 @@
+{
+  "patch": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Air Purifier Compact\"]) p.font-semibold",
+      "read": "money",
+      "expected": "149.99",
+      "assert": "exact"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Air Purifier Compact\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "expected": "1",
+      "assert": "exact"
+    }
+  ],
+  "fixture_hash": "bc064f3ab7c1ef93aadfbdd531a42a193cec0991e3f4ac4a86ad0cbfaa7bfeda",
+  "result": {
+    "id": "x26_page3",
+    "request_id": "field-binding-x26_page3",
+    "clean": true,
+    "bound": true,
+    "gate": true,
+    "independent": "supported",
+    "probes": {
+      "gate": [
+        {
+          "mode": "bad",
+          "field": 0,
+          "value": "$150.00",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "bad",
+          "field": 1,
+          "value": "2",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "gate",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "heldout": [
+        {
+          "mode": "bad",
+          "field": 0,
+          "value": "$149.96",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "bad",
+          "field": 1,
+          "value": "3",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "end",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "mode": "move",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "mode": "format",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    "browser": "145.0.7632.6"
+  }
+}

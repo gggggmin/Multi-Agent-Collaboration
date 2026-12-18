@@ -1,0 +1,61 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 900,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试设计者。依据需求和审计意见修订，保留正确条目。每个需求一条用例，含前置、具体操作、可核验的预期、完整原文功能名引用。返回JSON {\"cases\":[{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"原文功能名称\"]}]}，不要凭空添加业务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"删除购物车商品\", \"pre\": \"购物车中存在商品\", \"step\": \"打开购物车 → 点击删除或移除商品按钮\", \"expected\": \"该商品从购物车中移除，总价重新计算；若无其他商品，购物车显示空状态\", \"kind\": \"正向\"}, {\"name\": \"查看空购物车\", \"pre\": \"购物车为空或购物车 token 不存在\", \"step\": \"打开购物车抽屉或购物车页面\", \"expected\": \"页面显示空购物车状态，并提供继续购物入口\", \"kind\": \"边界值\"}], \"cases\": [{\"pre\": \"购物车中存在商品\", \"step\": \"打开购物车 → 点击删除或移除商品按钮\", \"expected\": \"该商品从购物车中移除，总价重新计算；若无其他商品，购物车显示空状态\", \"requirement_refs\": [\"删除购物车商品\"]}], \"issues\": [{\"severity\": \"error\", \"type\": \"coverage\", \"message\": \"缺少“查看空购物车”需求的测试用例：未覆盖购物车为空或购物车 token 不存在时打开购物车抽屉/页面，验证显示空购物车状态并提供继续购物入口。\"}], \"focus\": \"优先修正不一致、幻觉和审计错误。\"}"
+      }
+    ]
+  },
+  "request_id": "3827a9e0-f69d-4c30-ba02-677c3eae3a2b",
+  "model": "deepseek-flash",
+  "raw": "{\"cases\":[{\"pre\":\"购物车中存在商品\",\"step\":\"打开购物车 → 点击删除或移除商品按钮\",\"expected\":\"该商品从购物车中移除，总价重新计算；若无其他商品，购物车显示空状态\",\"requirement_refs\":[\"删除购物车商品\"]},{\"pre\":\"购物车为空或购物车 token 不存在\",\"step\":\"打开购物车抽屉或购物车页面\",\"expected\":\"页面显示空购物车状态，并提供继续购物入口\",\"requirement_refs\":[\"查看空购物车\"]}]}",
+  "result": {
+    "cases": [
+      {
+        "pre": "购物车中存在商品",
+        "step": "打开购物车 → 点击删除或移除商品按钮",
+        "expected": "该商品从购物车中移除，总价重新计算；若无其他商品，购物车显示空状态",
+        "requirement_refs": [
+          "删除购物车商品"
+        ]
+      },
+      {
+        "pre": "购物车为空或购物车 token 不存在",
+        "step": "打开购物车抽屉或购物车页面",
+        "expected": "页面显示空购物车状态，并提供继续购物入口",
+        "requirement_refs": [
+          "查看空购物车"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 382,
+    "total_tokens": 494,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 382
+  }
+}

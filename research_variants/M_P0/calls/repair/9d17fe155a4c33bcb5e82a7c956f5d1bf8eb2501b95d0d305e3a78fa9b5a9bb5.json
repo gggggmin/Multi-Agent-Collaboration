@@ -1,0 +1,57 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair both Playwright checks for a local Spree demo storefront. Return only JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"...\"}]} with exactly two checks in required order. Use Playwright CSS including :has, :has-text or :text-is as needed. Optional zero-based index. Select exactly the intended field. Other products may move or have identical quantities or prices. Do not relax assertions. Money expected is decimal USD string without $, quantity is a text string, enabled is boolean. Scope is main except quantity uses [role=\"dialog\"]. Inventory rows: tag.classes, visible text or product href or aria-label, parent, grandparent. Do not return executable code."
+      },
+      {
+        "role": "user",
+        "content": "{\"route\": \"/products?q=Electric\", \"family\": \"search\", \"broken\": [{\"selector\": \"main .retired-heading\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"Search results for \\\"Electric\\\"\"}, {\"selector\": \"main a[href^=\\\"/us/en/products/electric-kettle-1-7l\\\"]:has(h3) h3\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"Electric Kettle 1.7L\"}], \"inventory\": [[\"h1.text-3xl.font-bold.text-gray-900\", \"Search results for \\\"Electric\\\"\", \"div.mb-8\", \"div.container.mx-auto.px-4\"], [\"button.inline-flex.shrink-0.items-center\", \"Color\", \"div.flex.items-center.gap-3\", \"div.hidden.items-center.justify-between\"], [\"button.inline-flex.shrink-0.items-center\", \"Price\", \"div.flex.items-center.gap-3\", \"div.hidden.items-center.justify-between\"], [\"button.inline-flex.shrink-0.items-center\", \"Availability\", \"div.flex.items-center.gap-3\", \"div.hidden.items-center.justify-between\"], [\"button.inline-flex.shrink-0.items-center\", \"Sort\", \"div.flex.items-center.gap-3\", \"div.hidden.items-center.justify-between\"], [\"a.group.block\", \"/us/en/products/electric-kettle-1-7l\", \"div.grid.grid-cols-2.gap-6\", \"div.container.mx-auto.px-4\"], [\"h3.text-sm.font-medium.text-gray-900\", \"Electric Kettle 1.7L\", \"div.p-4\", \"a.group.block\"]], \"target\": \"Electric Kettle 1.7L\", \"target_slug\": \"electric-kettle-1-7l\", \"requirements\": [{\"field\": \"search heading\", \"read\": \"text\", \"expected\": \"Search results for \\\"Electric\\\"\"}, {\"field\": \"target card title\", \"read\": \"text\", \"expected\": \"Electric Kettle 1.7L\"}]}"
+      }
+    ]
+  },
+  "request_id": "3a580408-3b02-47eb-b186-8073aef19726",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"main h1.text-3xl.font-bold.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Search results for \\\"Electric\\\"\"},{\"selector\":\"main a.group.block[href^=\\\"/us/en/products/electric-kettle-1-7l\\\"] h3.text-sm.font-medium.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Electric Kettle 1.7L\"}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "main h1.text-3xl.font-bold.text-gray-900",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Search results for \"Electric\""
+      },
+      {
+        "selector": "main a.group.block[href^=\"/us/en/products/electric-kettle-1-7l\"] h3.text-sm.font-medium.text-gray-900",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Electric Kettle 1.7L"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 97,
+    "prompt_tokens": 653,
+    "total_tokens": 750,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 653
+  }
+}

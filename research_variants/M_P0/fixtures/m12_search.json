@@ -1,0 +1,99 @@
+{
+  "id": "m12_search",
+  "family": "search",
+  "block": 12,
+  "level": 1,
+  "route": "/products?q=Electric",
+  "items": [],
+  "product": {
+    "name": "Electric Kettle 1.7L",
+    "slug": "electric-kettle-1-7l",
+    "price": "$44.99"
+  },
+  "row": "main a[href^=\"/us/en/products/electric-kettle-1-7l\"]:has(h3)",
+  "fields": [
+    "search heading",
+    "target card title"
+  ],
+  "contract": "搜索结果的标题及指定商品卡片的商品名",
+  "gold": [
+    {
+      "selector": "main h1",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Search results for \"Electric\""
+    },
+    {
+      "selector": "main a[href^=\"/us/en/products/electric-kettle-1-7l\"]:has(h3) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Electric Kettle 1.7L"
+    }
+  ],
+  "broken": [
+    {
+      "selector": "main .retired-heading",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Search results for \"Electric\""
+    },
+    {
+      "selector": "main a[href^=\"/us/en/products/electric-kettle-1-7l\"]:has(h3) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Electric Kettle 1.7L"
+    }
+  ],
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Search results for \"Electric\"",
+      "div.mb-8",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Color",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Price",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Availability",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Sort",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "a.group.block",
+      "/us/en/products/electric-kettle-1-7l",
+      "div.grid.grid-cols-2.gap-6",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "h3.text-sm.font-medium.text-gray-900",
+      "Electric Kettle 1.7L",
+      "div.p-4",
+      "a.group.block"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

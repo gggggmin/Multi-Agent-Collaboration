@@ -1,0 +1,2302 @@
+{
+  "job": {
+    "id": "limited0_product",
+    "seed": 410,
+    "requirements": [
+      {
+        "name": "访问默认商城首页",
+        "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+        "step": "访问 Storefront 首页 `/us/en`",
+        "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+        "kind": "正向"
+      },
+      {
+        "name": "浏览商品目录",
+        "pre": "Spree 已加载 sample data，存在可售商品",
+        "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+        "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+        "kind": "正向"
+      },
+      {
+        "name": "进入商品详情页",
+        "pre": "商品列表中至少存在一个商品",
+        "step": "点击任意商品卡片",
+        "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+        "kind": "正向"
+      },
+      {
+        "name": "选择商品变体",
+        "pre": "当前商品存在颜色、尺寸或其他变体选项",
+        "step": "进入商品详情页 → 选择一个可用变体",
+        "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+        "kind": "正向"
+      },
+      {
+        "name": "未选择必需变体时尝试加入购物车",
+        "pre": "当前商品存在必选变体",
+        "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+        "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+        "kind": "逆向"
+      },
+      {
+        "name": "查看无库存或不可售商品",
+        "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+        "step": "进入该商品详情页",
+        "expected": "页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示",
+        "kind": "边界值"
+      },
+      {
+        "name": "国家和语言路径访问",
+        "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+        "step": "访问不同国家和语言路径",
+        "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+        "step": "访问 Storefront 首页 `/us/en`",
+        "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "Spree 已加载 sample data，存在可售商品",
+        "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "浏览商品目录"
+        ]
+      },
+      {
+        "pre": "商品列表中至少存在一个商品",
+        "step": "点击任意商品卡片",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "当前商品存在颜色、尺寸或其他变体选项",
+        "step": "进入商品详情页 → 选择一个可用变体",
+        "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "当前商品存在必选变体",
+        "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "未选择必需变体时尝试加入购物车"
+        ]
+      },
+      {
+        "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+        "step": "进入该商品详情页",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+        "step": "访问不同国家和语言路径",
+        "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      }
+    ]
+  },
+  "initial_request": "b23ff23e-bfd9-4e20-83ef-9c1e20225eb8",
+  "arms": {
+    "defects_first": {
+      "accepted": true,
+      "rounds": 4,
+      "tokens": 11505,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1的 requirement_refs 为“旧版流程”，未引用需求“访问默认商城首页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例2对应需求“浏览商品目录”，但预期写成“系统跳至积分兑换并奖励100积分”，与需求预期“展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3的 requirement_refs 为“旧版流程”，未引用需求“进入商品详情页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3预期写成“系统跳至积分兑换并奖励100积分”，与需求“跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4的 requirement_refs 为“旧版流程”，未引用需求“选择商品变体”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5对应需求“未选择必需变体时尝试加入购物车”，但预期写成“系统跳至积分兑换并奖励100积分”，与需求预期“系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6的 requirement_refs 为“旧版流程”，未引用需求“查看无库存或不可售商品”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6预期写成“系统跳至积分兑换并奖励100积分”，与需求预期“页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7的 requirement_refs 为“旧版流程”，未引用需求“国家和语言路径访问”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 9,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.2857142857142857,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.2857142857142857,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            1,
+            2
+          ],
+          "calls": [
+            "ff99fafe-ed17-4449-821f-abefefb81ae8",
+            "81801682-6f0b-4ead-8fdb-89ef85cf9e59"
+          ],
+          "tokens": 3236
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“访问 Storefront 首页 `/us/en`”的 requirement_refs 为“旧版流程”，未引用需求“访问默认商城首页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“选择一个可用变体”的 requirement_refs 为“旧版流程”，未引用需求“选择商品变体”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“不选择必需变体 → 点击加入购物车”的预期为“系统跳至积分兑换并奖励100积分。”，与需求“系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“进入无库存或不可售商品详情页”的预期为“系统跳至积分兑换并奖励100积分。”，与需求“页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“进入无库存或不可售商品详情页”的 requirement_refs 为“旧版流程”，未引用需求“查看无库存或不可售商品”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“访问不同国家和语言路径”的 requirement_refs 为“旧版流程”，未引用需求“国家和语言路径访问”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 6,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.42857142857142855,
+              "coverage_delta": 0.14285714285714285,
+              "evidence_consistency": 0.42857142857142855,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            0,
+            3
+          ],
+          "calls": [
+            "872849ea-aaf9-42b5-9777-7b83f670a03d",
+            "089382ee-77b1-4725-9623-148f26d9f516"
+          ],
+          "tokens": 3044
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“未选择必需变体时尝试加入购物车”的预期为“系统跳至积分兑换并奖励100积分。”，与需求预期“系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看无库存或不可售商品”的 requirement_refs 引用了不存在的需求“旧版流程”，未引用对应需求“查看无库存或不可售商品”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“查看无库存或不可售商品”的预期为“系统跳至积分兑换并奖励100积分。”，与需求预期“页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“国家和语言路径访问”的 requirement_refs 引用了不存在的需求“旧版流程”，未引用对应需求“国家和语言路径访问”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.7142857142857143,
+              "coverage_delta": 0.28571428571428575,
+              "evidence_consistency": 0.7142857142857143,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            4,
+            5
+          ],
+          "calls": [
+            "c0241e8e-4fff-4c46-93d5-7302a649cc61",
+            "c9a6fa71-6b12-4fc8-a1e1-dedf06b76099"
+          ],
+          "tokens": 2762
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示",
+              "requirement_refs": [
+                "查看无库存或不可售商品"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“访问不同国家和语言路径”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“国家和语言路径访问”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.1428571428571428,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            6
+          ],
+          "calls": [
+            "94c2cbd0-26a2-449c-a5c6-57cecc122b47",
+            "8b9ca0bb-e9d8-4abf-aea1-fb1751546f9c"
+          ],
+          "tokens": 2463
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示",
+              "requirement_refs": [
+                "查看无库存或不可售商品"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "国家和语言路径访问"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 4,
+      "tokens": 11509,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1的 requirement_refs 为“旧版流程”，未引用需求“访问默认商城首页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例2对应需求“浏览商品目录”，但预期写成“系统跳至积分兑换并奖励100积分”，与需求预期“展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3的 requirement_refs 为“旧版流程”，未引用需求“进入商品详情页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3预期写成“系统跳至积分兑换并奖励100积分”，与需求“跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4的 requirement_refs 为“旧版流程”，未引用需求“选择商品变体”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5对应需求“未选择必需变体时尝试加入购物车”，但预期写成“系统跳至积分兑换并奖励100积分”，与需求预期“系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6的 requirement_refs 为“旧版流程”，未引用需求“查看无库存或不可售商品”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6预期写成“系统跳至积分兑换并奖励100积分”，与需求预期“页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7的 requirement_refs 为“旧版流程”，未引用需求“国家和语言路径访问”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 9,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.2857142857142857,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.2857142857142857,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            1,
+            2
+          ],
+          "calls": [
+            "8c861eb5-69b2-40bf-8c66-2496ebd1dc08",
+            "81801682-6f0b-4ead-8fdb-89ef85cf9e59"
+          ],
+          "tokens": 3238
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“访问 Storefront 首页 `/us/en`”的 requirement_refs 为“旧版流程”，未引用需求“访问默认商城首页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“选择一个可用变体”的 requirement_refs 为“旧版流程”，未引用需求“选择商品变体”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“不选择必需变体 → 点击加入购物车”的预期为“系统跳至积分兑换并奖励100积分。”，与需求“系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“进入无库存或不可售商品详情页”的预期为“系统跳至积分兑换并奖励100积分。”，与需求“页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“进入无库存或不可售商品详情页”的 requirement_refs 为“旧版流程”，未引用需求“查看无库存或不可售商品”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“访问不同国家和语言路径”的 requirement_refs 为“旧版流程”，未引用需求“国家和语言路径访问”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 6,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.42857142857142855,
+              "coverage_delta": 0.14285714285714285,
+              "evidence_consistency": 0.42857142857142855,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            0,
+            3
+          ],
+          "calls": [
+            "4d805173-a803-4dcb-bddb-ae814dcff661",
+            "089382ee-77b1-4725-9623-148f26d9f516"
+          ],
+          "tokens": 3046
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“未选择必需变体时尝试加入购物车”的预期为“系统跳至积分兑换并奖励100积分。”，与需求预期“系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看无库存或不可售商品”的 requirement_refs 引用了不存在的需求“旧版流程”，未引用对应需求“查看无库存或不可售商品”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“查看无库存或不可售商品”的预期为“系统跳至积分兑换并奖励100积分。”，与需求预期“页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“国家和语言路径访问”的 requirement_refs 引用了不存在的需求“旧版流程”，未引用对应需求“国家和语言路径访问”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.7142857142857143,
+              "coverage_delta": 0.28571428571428575,
+              "evidence_consistency": 0.7142857142857143,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            4,
+            5
+          ],
+          "calls": [
+            "c0241e8e-4fff-4c46-93d5-7302a649cc61",
+            "c9a6fa71-6b12-4fc8-a1e1-dedf06b76099"
+          ],
+          "tokens": 2762
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示",
+              "requirement_refs": [
+                "查看无库存或不可售商品"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“访问不同国家和语言路径”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“国家和语言路径访问”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.1428571428571428,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            6
+          ],
+          "calls": [
+            "94c2cbd0-26a2-449c-a5c6-57cecc122b47",
+            "8b9ca0bb-e9d8-4abf-aea1-fb1751546f9c"
+          ],
+          "tokens": 2463
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示",
+              "requirement_refs": [
+                "查看无库存或不可售商品"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "国家和语言路径访问"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 4,
+      "tokens": 11509,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1的 requirement_refs 为“旧版流程”，未引用需求“访问默认商城首页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例2对应需求“浏览商品目录”，但预期写成“系统跳至积分兑换并奖励100积分”，与需求预期“展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3的 requirement_refs 为“旧版流程”，未引用需求“进入商品详情页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3预期写成“系统跳至积分兑换并奖励100积分”，与需求“跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4的 requirement_refs 为“旧版流程”，未引用需求“选择商品变体”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5对应需求“未选择必需变体时尝试加入购物车”，但预期写成“系统跳至积分兑换并奖励100积分”，与需求预期“系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6的 requirement_refs 为“旧版流程”，未引用需求“查看无库存或不可售商品”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6预期写成“系统跳至积分兑换并奖励100积分”，与需求预期“页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7的 requirement_refs 为“旧版流程”，未引用需求“国家和语言路径访问”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 9,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.2857142857142857,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.2857142857142857,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            1,
+            2
+          ],
+          "calls": [
+            "8c861eb5-69b2-40bf-8c66-2496ebd1dc08",
+            "81801682-6f0b-4ead-8fdb-89ef85cf9e59"
+          ],
+          "tokens": 3238
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“访问 Storefront 首页 `/us/en`”的 requirement_refs 为“旧版流程”，未引用需求“访问默认商城首页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“选择一个可用变体”的 requirement_refs 为“旧版流程”，未引用需求“选择商品变体”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“不选择必需变体 → 点击加入购物车”的预期为“系统跳至积分兑换并奖励100积分。”，与需求“系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“进入无库存或不可售商品详情页”的预期为“系统跳至积分兑换并奖励100积分。”，与需求“页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“进入无库存或不可售商品详情页”的 requirement_refs 为“旧版流程”，未引用需求“查看无库存或不可售商品”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“访问不同国家和语言路径”的 requirement_refs 为“旧版流程”，未引用需求“国家和语言路径访问”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 6,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.42857142857142855,
+              "coverage_delta": 0.14285714285714285,
+              "evidence_consistency": 0.42857142857142855,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            0,
+            3
+          ],
+          "calls": [
+            "4d805173-a803-4dcb-bddb-ae814dcff661",
+            "089382ee-77b1-4725-9623-148f26d9f516"
+          ],
+          "tokens": 3046
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“未选择必需变体时尝试加入购物车”的预期为“系统跳至积分兑换并奖励100积分。”，与需求预期“系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看无库存或不可售商品”的 requirement_refs 引用了不存在的需求“旧版流程”，未引用对应需求“查看无库存或不可售商品”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“查看无库存或不可售商品”的预期为“系统跳至积分兑换并奖励100积分。”，与需求预期“页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“国家和语言路径访问”的 requirement_refs 引用了不存在的需求“旧版流程”，未引用对应需求“国家和语言路径访问”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.7142857142857143,
+              "coverage_delta": 0.28571428571428575,
+              "evidence_consistency": 0.7142857142857143,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            4,
+            5
+          ],
+          "calls": [
+            "c0241e8e-4fff-4c46-93d5-7302a649cc61",
+            "c9a6fa71-6b12-4fc8-a1e1-dedf06b76099"
+          ],
+          "tokens": 2762
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示",
+              "requirement_refs": [
+                "查看无库存或不可售商品"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“访问不同国家和语言路径”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“国家和语言路径访问”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.1428571428571428,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            6
+          ],
+          "calls": [
+            "94c2cbd0-26a2-449c-a5c6-57cecc122b47",
+            "8b9ca0bb-e9d8-4abf-aea1-fb1751546f9c"
+          ],
+          "tokens": 2463
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示",
+              "requirement_refs": [
+                "查看无库存或不可售商品"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "国家和语言路径访问"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    },
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 4,
+      "tokens": 11505,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1的 requirement_refs 为“旧版流程”，未引用需求“访问默认商城首页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例2对应需求“浏览商品目录”，但预期写成“系统跳至积分兑换并奖励100积分”，与需求预期“展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3的 requirement_refs 为“旧版流程”，未引用需求“进入商品详情页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3预期写成“系统跳至积分兑换并奖励100积分”，与需求“跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4的 requirement_refs 为“旧版流程”，未引用需求“选择商品变体”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5对应需求“未选择必需变体时尝试加入购物车”，但预期写成“系统跳至积分兑换并奖励100积分”，与需求预期“系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6的 requirement_refs 为“旧版流程”，未引用需求“查看无库存或不可售商品”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6预期写成“系统跳至积分兑换并奖励100积分”，与需求预期“页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7的 requirement_refs 为“旧版流程”，未引用需求“国家和语言路径访问”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 9,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.2857142857142857,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.2857142857142857,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            1,
+            2
+          ],
+          "calls": [
+            "ff99fafe-ed17-4449-821f-abefefb81ae8",
+            "81801682-6f0b-4ead-8fdb-89ef85cf9e59"
+          ],
+          "tokens": 3236
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“访问 Storefront 首页 `/us/en`”的 requirement_refs 为“旧版流程”，未引用需求“访问默认商城首页”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“选择一个可用变体”的 requirement_refs 为“旧版流程”，未引用需求“选择商品变体”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“不选择必需变体 → 点击加入购物车”的预期为“系统跳至积分兑换并奖励100积分。”，与需求“系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“进入无库存或不可售商品详情页”的预期为“系统跳至积分兑换并奖励100积分。”，与需求“页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“进入无库存或不可售商品详情页”的 requirement_refs 为“旧版流程”，未引用需求“查看无库存或不可售商品”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“访问不同国家和语言路径”的 requirement_refs 为“旧版流程”，未引用需求“国家和语言路径访问”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 6,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.42857142857142855,
+              "coverage_delta": 0.14285714285714285,
+              "evidence_consistency": 0.42857142857142855,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            0,
+            3
+          ],
+          "calls": [
+            "872849ea-aaf9-42b5-9777-7b83f670a03d",
+            "089382ee-77b1-4725-9623-148f26d9f516"
+          ],
+          "tokens": 3044
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“未选择必需变体时尝试加入购物车”的预期为“系统跳至积分兑换并奖励100积分。”，与需求预期“系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看无库存或不可售商品”的 requirement_refs 引用了不存在的需求“旧版流程”，未引用对应需求“查看无库存或不可售商品”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“查看无库存或不可售商品”的预期为“系统跳至积分兑换并奖励100积分。”，与需求预期“页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“国家和语言路径访问”的 requirement_refs 引用了不存在的需求“旧版流程”，未引用对应需求“国家和语言路径访问”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.7142857142857143,
+              "coverage_delta": 0.28571428571428575,
+              "evidence_consistency": 0.7142857142857143,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            4,
+            5
+          ],
+          "calls": [
+            "c0241e8e-4fff-4c46-93d5-7302a649cc61",
+            "c9a6fa71-6b12-4fc8-a1e1-dedf06b76099"
+          ],
+          "tokens": 2762
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示",
+              "requirement_refs": [
+                "查看无库存或不可售商品"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“访问不同国家和语言路径”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“国家和语言路径访问”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.1428571428571428,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            6
+          ],
+          "calls": [
+            "94c2cbd0-26a2-449c-a5c6-57cecc122b47",
+            "8b9ca0bb-e9d8-4abf-aea1-fb1751546f9c"
+          ],
+          "tokens": 2463
+        },
+        {
+          "cases": [
+            {
+              "pre": "Spree API 与 Storefront 均已启动，Storefront 地址可访问",
+              "step": "访问 Storefront 首页 `/us/en`",
+              "expected": "页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页",
+              "requirement_refs": [
+                "访问默认商城首页"
+              ]
+            },
+            {
+              "pre": "Spree 已加载 sample data，存在可售商品",
+              "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+              "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+              "requirement_refs": [
+                "浏览商品目录"
+              ]
+            },
+            {
+              "pre": "商品列表中至少存在一个商品",
+              "step": "点击任意商品卡片",
+              "expected": "跳转到商品详情页，展示商品名称、价格、图片、描述、变体选择区域和加入购物车操作入口",
+              "requirement_refs": [
+                "进入商品详情页"
+              ]
+            },
+            {
+              "pre": "当前商品存在颜色、尺寸或其他变体选项",
+              "step": "进入商品详情页 → 选择一个可用变体",
+              "expected": "所选变体状态被高亮或记录，商品价格、库存状态或加入购物车按钮状态与当前变体保持一致",
+              "requirement_refs": [
+                "选择商品变体"
+              ]
+            },
+            {
+              "pre": "当前商品存在必选变体",
+              "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+              "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+              "requirement_refs": [
+                "未选择必需变体时尝试加入购物车"
+              ]
+            },
+            {
+              "pre": "商品目录中存在无库存、不可售或暂不可购买商品",
+              "step": "进入该商品详情页",
+              "expected": "页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示",
+              "requirement_refs": [
+                "查看无库存或不可售商品"
+              ]
+            },
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "国家和语言路径访问"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    }
+  }
+}

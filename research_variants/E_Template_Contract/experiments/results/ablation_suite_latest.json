@@ -1,0 +1,221 @@
+{
+  "run_id": "20260921_220413",
+  "experiments": {
+    "rag_context_ablation": {
+      "full_rag": {
+        "aggregate": {
+          "total_cases": 80,
+          "total_issues": 18,
+          "error_issues": 0,
+          "hallucination_issues": 0,
+          "passed_modules": 4,
+          "false_positive_issue_rate_pct": 22.5
+        },
+        "modules": {
+          "login": {
+            "passed": true,
+            "total_issues": 6,
+            "issue_counts": {
+              "incomplete": 6
+            },
+            "severity_counts": {
+              "warning": 6
+            }
+          },
+          "search": {
+            "passed": true,
+            "total_issues": 3,
+            "issue_counts": {
+              "incomplete": 3
+            },
+            "severity_counts": {
+              "warning": 3
+            }
+          },
+          "cart": {
+            "passed": true,
+            "total_issues": 4,
+            "issue_counts": {
+              "incomplete": 4
+            },
+            "severity_counts": {
+              "warning": 4
+            }
+          },
+          "checkout": {
+            "passed": true,
+            "total_issues": 5,
+            "issue_counts": {
+              "incomplete": 5
+            },
+            "severity_counts": {
+              "warning": 5
+            }
+          }
+        }
+      },
+      "truncated_rag_top5": {
+        "aggregate": {
+          "total_cases": 80,
+          "total_issues": 76,
+          "error_issues": 58,
+          "hallucination_issues": 58,
+          "passed_modules": 0,
+          "false_positive_issue_rate_pct": 95.0
+        },
+        "modules": {
+          "login": {
+            "passed": false,
+            "total_issues": 21,
+            "issue_counts": {
+              "incomplete": 6,
+              "hallucination": 15
+            },
+            "severity_counts": {
+              "warning": 6,
+              "error": 15
+            }
+          },
+          "search": {
+            "passed": false,
+            "total_issues": 16,
+            "issue_counts": {
+              "hallucination": 13,
+              "incomplete": 3
+            },
+            "severity_counts": {
+              "error": 13,
+              "warning": 3
+            }
+          },
+          "cart": {
+            "passed": false,
+            "total_issues": 18,
+            "issue_counts": {
+              "incomplete": 4,
+              "hallucination": 14
+            },
+            "severity_counts": {
+              "warning": 4,
+              "error": 14
+            }
+          },
+          "checkout": {
+            "passed": false,
+            "total_issues": 21,
+            "issue_counts": {
+              "incomplete": 5,
+              "hallucination": 16
+            },
+            "severity_counts": {
+              "warning": 5,
+              "error": 16
+            }
+          }
+        }
+      },
+      "no_rag": {
+        "aggregate": {
+          "total_cases": 80,
+          "total_issues": 98,
+          "error_issues": 80,
+          "hallucination_issues": 80,
+          "passed_modules": 0,
+          "false_positive_issue_rate_pct": 122.5
+        },
+        "modules": {
+          "login": {
+            "passed": false,
+            "total_issues": 27,
+            "issue_counts": {
+              "hallucination": 21,
+              "incomplete": 6
+            },
+            "severity_counts": {
+              "error": 21,
+              "warning": 6
+            }
+          },
+          "search": {
+            "passed": false,
+            "total_issues": 22,
+            "issue_counts": {
+              "hallucination": 19,
+              "incomplete": 3
+            },
+            "severity_counts": {
+              "error": 19,
+              "warning": 3
+            }
+          },
+          "cart": {
+            "passed": false,
+            "total_issues": 23,
+            "issue_counts": {
+              "hallucination": 19,
+              "incomplete": 4
+            },
+            "severity_counts": {
+              "error": 19,
+              "warning": 4
+            }
+          },
+          "checkout": {
+            "passed": false,
+            "total_issues": 26,
+            "issue_counts": {
+              "hallucination": 21,
+              "incomplete": 5
+            },
+            "severity_counts": {
+              "error": 21,
+              "warning": 5
+            }
+          }
+        }
+      }
+    },
+    "auditor_ablation": {
+      "dataset": "noisy_ambiguous_conflicting_requirements",
+      "with_auditor": {
+        "passed": false,
+        "total_issues": 12,
+        "issue_counts": {
+          "ambiguous_requirement": 6,
+          "conflicting_requirement": 2,
+          "hallucination": 2,
+          "incomplete": 2
+        },
+        "severity_counts": {
+          "warning": 6,
+          "error": 6
+        }
+      },
+      "without_auditor": {
+        "passed": true,
+        "total_issues": 0,
+        "issue_counts": {},
+        "severity_counts": {},
+        "accepted_cases": 4,
+        "accepted_known_bad_cases": 4
+      },
+      "detected_issue_gain": 12
+    },
+    "safety_gate_ablation": {
+      "state": {
+        "current_iteration": 1,
+        "max_iterations": 3,
+        "num_issues": 12,
+        "num_cases": 4,
+        "coverage_estimate": 0.35,
+        "has_hallucination": true
+      },
+      "has_error_issue": true,
+      "raw_ppo_action": 1,
+      "raw_ppo_action_name": "accept",
+      "safety_gated_action": 0,
+      "safety_gated_action_name": "continue",
+      "unsafe_accept_prevented": true
+    }
+  }
+}

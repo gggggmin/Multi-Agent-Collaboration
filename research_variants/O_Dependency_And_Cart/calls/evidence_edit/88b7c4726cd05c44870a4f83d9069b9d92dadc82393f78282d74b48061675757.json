@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 360,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "恢复商城测试用例的预期字段。参照提供的需求证据，结合前置和操作，输出 JSON {\"expected\":\"可观察、可验证的结果\"}。如果证据与操作无关、无法可靠推断业务预期，输出 {\"expected\":null}。不要假设隐藏需求。"
+      },
+      {
+        "role": "user",
+        "content": "{\"case\": {\"pre\": \"购物车中至少有一个可结算商品\", \"step\": \"打开购物车 → 点击 checkout 或 proceed to checkout 按钮\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\"}, \"evidence\": {\"name\": \"从购物车进入结算\", \"pre\": \"购物车中至少有一个可结算商品\", \"step\": \"打开购物车 → 点击 checkout 或 proceed to checkout 按钮\", \"expected\": \"跳转到结算页面，结算摘要中显示购物车商品和订单金额\", \"kind\": \"正向\"}}"
+      }
+    ]
+  },
+  "request_id": "c12bfabd-4491-4e8f-a4dc-0afedb5697fa",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":\"跳转到结算页面，结算摘要中显示购物车商品和订单金额\"}",
+  "result": {
+    "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 19,
+    "prompt_tokens": 207,
+    "total_tokens": 226,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 207
+  }
+}

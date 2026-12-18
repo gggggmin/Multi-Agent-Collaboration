@@ -1,5 +1,7 @@
 from framework.multi_agent.coordinator import Coordinator
 from framework.multi_agent.pipeline import AgentPipeline
+from framework.rl.generation_controller import GenerationController
+from framework.rl.safe_generation_env import GenerationAction
 
 
 class _StaticCreator:
@@ -84,3 +86,22 @@ def test_pipeline_excludes_failed_review_cases_from_code_generation(tmp_path):
 
     assert result["num_cases"] == 0
     assert result["artifacts"]["page_files"] == []
+
+
+def test_revision_ppo_stops_at_first_pass_and_preserves_audit_gate():
+    class ReviseOnly:
+        def predict(self, observation, deterministic):
+            return GenerationAction.REVISE_CONSISTENCY, None
+
+    controller = GenerationController(first_safe_stop=True)
+    controller.model = ReviseOnly()
+    cases = [{"requirement": "搜索"}]
+    chunks = [{"metadata": {"func_name": "搜索"}}]
+
+    passed = controller.decide(cases, chunks, {"passed": True}, 1, 0)
+    blocked = controller.decide(cases, chunks, {"passed": False}, 1, 0)
+
+    assert passed["gate_allows_accept"] is True
+    assert passed["action"] == "accept"
+    assert blocked["gate_allows_accept"] is False
+    assert blocked["action"] != "accept"

@@ -1,0 +1,143 @@
+[
+ {
+  "module": "search",
+  "decision": {
+   "state": {
+    "current_iteration": 1,
+    "num_errors": 1,
+    "num_warnings": 9,
+    "num_hallucinations": 4,
+    "coverage": 1.0,
+    "coverage_delta": 0.0,
+    "evidence_consistency": 1.0,
+    "accumulated_cost": 0.0
+   },
+   "requested_action": "revise_consistency",
+   "action": "revise_consistency",
+   "gate_allows_accept": false,
+   "policy": "defects_first_rule"
+  },
+  "local": true,
+  "case_count": 10,
+  "recommended_evidence": {
+   "TC-SEARCH-001": [
+    "关键词搜索商品",
+    "搜索不存在的关键词",
+    "空关键词搜索"
+   ],
+   "TC-SEARCH-002": [
+    "关键词搜索商品",
+    "搜索不存在的关键词",
+    "空关键词搜索"
+   ],
+   "TC-SEARCH-004": [
+    "关键词搜索商品",
+    "搜索不存在的关键词",
+    "空关键词搜索"
+   ],
+   "TC-SEARCH-006": [
+    "空关键词搜索",
+    "搜索不存在的关键词",
+    "关键词搜索商品"
+   ],
+   "TC-SEARCH-007": [
+    "关键词搜索商品",
+    "搜索不存在的关键词",
+    "空关键词搜索"
+   ],
+   "TC-SEARCH-008": [
+    "分类筛选商品",
+    "库存状态筛选",
+    "价格区间筛选"
+   ],
+   "TC-SEARCH-009": [
+    "价格区间筛选",
+    "分类筛选商品",
+    "库存状态筛选"
+   ],
+   "TC-SEARCH-011": [
+    "库存状态筛选",
+    "分类筛选商品",
+    "价格区间筛选"
+   ],
+   "TC-SEARCH-012": [
+    "排序商品列表",
+    "分类筛选商品",
+    "价格区间筛选"
+   ],
+   "TC-SEARCH-016": [
+    "组合筛选无结果",
+    "清除筛选条件",
+    "搜索不存在的关键词"
+   ]
+  }
+ },
+ {
+  "module": "cart",
+  "decision": {
+   "state": {
+    "current_iteration": 1,
+    "num_errors": 0,
+    "num_warnings": 9,
+    "num_hallucinations": 5,
+    "coverage": 1.0,
+    "coverage_delta": 0.0,
+    "evidence_consistency": 1.0,
+    "accumulated_cost": 0.0
+   },
+   "requested_action": "revise_consistency",
+   "action": "revise_consistency",
+   "gate_allows_accept": false,
+   "policy": "defects_first_rule"
+  },
+  "local": true,
+  "case_count": 9,
+  "recommended_evidence": {
+   "TC-CART-001": [
+    "添加单个商品到购物车",
+    "未选择变体时加入购物车",
+    "查看空购物车"
+   ],
+   "TC-CART-003": [
+    "未选择变体时加入购物车",
+    "添加单个商品到购物车",
+    "从购物车进入结算"
+   ],
+   "TC-CART-008": [
+    "删除购物车商品",
+    "减少购物车商品数量",
+    "增加购物车商品数量"
+   ],
+   "TC-CART-012": [
+    "增加购物车商品数量",
+    "减少购物车商品数量",
+    "添加超过库存的商品数量"
+   ],
+   "TC-CART-014": [
+    "购物车状态刷新后保持",
+    "减少购物车商品数量",
+    "增加购物车商品数量"
+   ],
+   "TC-CART-017": [
+    "从购物车进入结算",
+    "删除购物车商品",
+    "减少购物车商品数量"
+   ],
+   "TC-CART-018": [
+    "减少购物车商品数量",
+    "增加购物车商品数量",
+    "删除购物车商品"
+   ],
+   "TC-CART-019": [
+    "减少购物车商品数量",
+    "增加购物车商品数量",
+    "查看空购物车"
+   ],
+   "TC-CART-020": [
+    "减少购物车商品数量",
+    "增加购物车商品数量",
+    "查看空购物车"
+   ]
+  }
+ }
+]

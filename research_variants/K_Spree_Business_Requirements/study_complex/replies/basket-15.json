@@ -1,0 +1,33 @@
+{
+  "id": "basket-15",
+  "fixture_hash": "480b2f3f76583cb28063f5d054c9ec11941cbc1ed4277b3cb59dbc37262bb544",
+  "patch": [
+    {
+      "selector": "div.p-6.flex.gap-6:has(button[aria-label=\"Remove Robot Vacuum\"]) h3.text-lg.font-medium.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Robot Vacuum"
+    },
+    {
+      "selector": "div.p-6.flex.gap-6:has(button[aria-label=\"Remove Robot Vacuum\"]) p.mt-2.text-lg.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "349.99"
+    }
+  ],
+  "request_id": "642ec3fa-3e1d-403f-8609-9af1a4fc44ff",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 134,
+    "prompt_tokens": 776,
+    "total_tokens": 910,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 776
+  },
+  "response": "{\"type\": \"json_object\", \"checks\": [{\"selector\": \"div.p-6.flex.gap-6:has(button[aria-label=\\\"Remove Robot Vacuum\\\"]) h3.text-lg.font-medium.text-gray-900\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"Robot Vacuum\"}, {\"selector\": \"div.p-6.flex.gap-6:has(button[aria-label=\\\"Remove Robot Vacuum\\\"]) p.mt-2.text-lg.font-semibold\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"349.99\"}]}"
+}

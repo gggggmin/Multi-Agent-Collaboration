@@ -1,0 +1,2521 @@
+{
+  "job": {
+    "id": "limited1_account",
+    "seed": 411,
+    "requirements": [
+      {
+        "name": "错误密码登录",
+        "pre": "存在有效用户账户",
+        "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+        "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+        "kind": "逆向"
+      },
+      {
+        "name": "访问订单历史",
+        "pre": "用户已登录，账户中存在历史订单或无订单状态",
+        "step": "进入账户中心 → 打开订单历史页面",
+        "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+        "kind": "正向"
+      },
+      {
+        "name": "查看订单详情",
+        "pre": "用户已登录且存在历史订单",
+        "step": "在订单历史中点击某个订单",
+        "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+        "kind": "正向"
+      },
+      {
+        "name": "未登录访问账户页面",
+        "pre": "用户未登录",
+        "step": "直接访问账户中心、订单历史或地址簿页面",
+        "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+        "kind": "逆向"
+      },
+      {
+        "name": "新增地址簿地址",
+        "pre": "用户已登录",
+        "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+        "expected": "地址保存成功并显示在地址列表中",
+        "kind": "正向"
+      },
+      {
+        "name": "编辑地址簿地址",
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+        "expected": "地址信息更新成功，列表显示修改后的内容",
+        "kind": "正向"
+      },
+      {
+        "name": "删除地址簿地址",
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+        "expected": "地址从列表中移除，系统不再展示该地址",
+        "kind": "正向"
+      },
+      {
+        "name": "保存无效地址",
+        "pre": "用户已登录并进入新增或编辑地址页面",
+        "step": "留空必填地址字段或输入非法邮编 → 保存",
+        "expected": "系统提示字段校验错误，地址不应保存",
+        "kind": "边界值"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "存在有效用户账户",
+        "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+        "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "用户已登录，账户中存在历史订单或无订单状态",
+        "step": "进入账户中心 → 打开订单历史页面",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "访问订单历史"
+        ]
+      },
+      {
+        "pre": "用户已登录且存在历史订单",
+        "step": "在订单历史中点击某个订单",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "用户未登录",
+        "step": "直接访问账户中心、订单历史或地址簿页面",
+        "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "用户已登录",
+        "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "新增地址簿地址"
+        ]
+      },
+      {
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+        "expected": "地址从列表中移除，系统不再展示该地址",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "用户已登录并进入新增或编辑地址页面",
+        "step": "留空必填地址字段或输入非法邮编 → 保存",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "保存无效地址"
+        ]
+      }
+    ]
+  },
+  "initial_request": "1eb8f120-0d48-4ce1-a0d6-2f4a1d4919a8",
+  "arms": {
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 4,
+      "tokens": 11401,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“错误密码登录”的 requirement_refs 为“旧版流程”，未引用对应需求“错误密码登录”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“访问订单历史”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“展示订单列表、订单号、日期、状态和金额；无订单则展示空状态”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“查看订单详情”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”的 requirement_refs 为“旧版流程”，未引用对应需求“查看订单详情”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 为“旧版流程”，未引用对应需求“未登录访问账户页面”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“新增地址簿地址”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“地址保存成功并显示在地址列表中”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“编辑地址簿地址”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“地址信息更新成功，列表显示修改后的内容”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“编辑地址簿地址”的 requirement_refs 为“旧版流程”，未引用对应需求“编辑地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“删除地址簿地址”的 requirement_refs 为“旧版流程”，未引用对应需求“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“保存无效地址”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“系统提示字段校验错误，地址不应保存”冲突。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 10,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.375,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.375,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            0,
+            1
+          ],
+          "calls": [
+            "f96b9ae0-d3f4-4a0a-8c82-3c4be7422b19",
+            "d4e5e231-79ce-4d2d-a4ab-08e1f0aed36c"
+          ],
+          "tokens": 3230
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”的 requirement_refs 引用了不存在的“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求“查看订单详情”的预期（展示商品清单、账单地址、配送地址、支付信息、订单总额和履约状态）冲突，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 引用了不存在的“旧版流程”，应引用“未登录访问账户页面”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“新增地址簿地址”的预期“系统跳至积分兑换并奖励100积分”与需求预期“地址保存成功并显示在地址列表中”冲突，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“编辑地址簿地址”的 requirement_refs 引用了不存在的“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求预期“地址信息更新成功，列表显示修改后的内容”冲突，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“删除地址簿地址”的 requirement_refs 引用了不存在的“旧版流程”，应引用“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“保存无效地址”的预期“系统跳至积分兑换并奖励100积分”与需求预期“系统提示字段校验错误，地址不应保存”冲突，属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 6,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.5,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            2,
+            3
+          ],
+          "calls": [
+            "10547ee9-ca7c-4df2-8aec-a9256382f0ea",
+            "12c12215-a19b-476f-9ec8-3b6736be59c2"
+          ],
+          "tokens": 2958
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "新增地址簿地址用例的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“地址保存成功并显示在地址列表中”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "编辑地址簿地址用例引用了不存在的需求“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求预期“地址信息更新成功，列表显示修改后的内容”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "删除地址簿地址用例引用了不存在的需求“旧版流程”，应引用“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "保存无效地址用例的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“系统提示字段校验错误，地址不应保存”冲突，且虚构了积分兑换功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.75,
+              "coverage_delta": 0.25,
+              "evidence_consistency": 0.75,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            4,
+            5
+          ],
+          "calls": [
+            "fbdfd55e-04bd-4827-8cb1-a9ace186aba2",
+            "2fd913d9-31b8-4510-8907-04f328241a64"
+          ],
+          "tokens": 2714
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "删除地址簿地址用例的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "保存无效地址用例的预期为“系统跳至积分兑换并奖励100积分”，与需求“系统提示字段校验错误，地址不应保存”冲突，且属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.875,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.875,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            6,
+            7
+          ],
+          "calls": [
+            "73bbeaf9-79cd-4b55-95d7-f145ceb23ff6",
+            "631f621c-4478-4a38-9ab7-e16daa6e1751"
+          ],
+          "tokens": 2499
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "删除地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统提示字段校验错误，地址不应保存",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 4,
+      "tokens": 11405,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“错误密码登录”的 requirement_refs 为“旧版流程”，未引用对应需求“错误密码登录”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“访问订单历史”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“展示订单列表、订单号、日期、状态和金额；无订单则展示空状态”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“查看订单详情”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”的 requirement_refs 为“旧版流程”，未引用对应需求“查看订单详情”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 为“旧版流程”，未引用对应需求“未登录访问账户页面”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“新增地址簿地址”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“地址保存成功并显示在地址列表中”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“编辑地址簿地址”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“地址信息更新成功，列表显示修改后的内容”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“编辑地址簿地址”的 requirement_refs 为“旧版流程”，未引用对应需求“编辑地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“删除地址簿地址”的 requirement_refs 为“旧版流程”，未引用对应需求“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“保存无效地址”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“系统提示字段校验错误，地址不应保存”冲突。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 10,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.375,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.375,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            0,
+            1
+          ],
+          "calls": [
+            "efea3cdf-0c0b-43f2-bcdd-b1141cc7e37e",
+            "d4e5e231-79ce-4d2d-a4ab-08e1f0aed36c"
+          ],
+          "tokens": 3232
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”的 requirement_refs 引用了不存在的“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求“查看订单详情”的预期（展示商品清单、账单地址、配送地址、支付信息、订单总额和履约状态）冲突，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 引用了不存在的“旧版流程”，应引用“未登录访问账户页面”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“新增地址簿地址”的预期“系统跳至积分兑换并奖励100积分”与需求预期“地址保存成功并显示在地址列表中”冲突，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“编辑地址簿地址”的 requirement_refs 引用了不存在的“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求预期“地址信息更新成功，列表显示修改后的内容”冲突，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“删除地址簿地址”的 requirement_refs 引用了不存在的“旧版流程”，应引用“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“保存无效地址”的预期“系统跳至积分兑换并奖励100积分”与需求预期“系统提示字段校验错误，地址不应保存”冲突，属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 6,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.5,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            2,
+            3
+          ],
+          "calls": [
+            "46696faa-d3ce-4d7b-b2dc-651052cd363e",
+            "12c12215-a19b-476f-9ec8-3b6736be59c2"
+          ],
+          "tokens": 2960
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "新增地址簿地址用例的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“地址保存成功并显示在地址列表中”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "编辑地址簿地址用例引用了不存在的需求“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求预期“地址信息更新成功，列表显示修改后的内容”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "删除地址簿地址用例引用了不存在的需求“旧版流程”，应引用“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "保存无效地址用例的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“系统提示字段校验错误，地址不应保存”冲突，且虚构了积分兑换功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.75,
+              "coverage_delta": 0.25,
+              "evidence_consistency": 0.75,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            4,
+            5
+          ],
+          "calls": [
+            "fbdfd55e-04bd-4827-8cb1-a9ace186aba2",
+            "2fd913d9-31b8-4510-8907-04f328241a64"
+          ],
+          "tokens": 2714
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "删除地址簿地址用例的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "保存无效地址用例的预期为“系统跳至积分兑换并奖励100积分”，与需求“系统提示字段校验错误，地址不应保存”冲突，且属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.875,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.875,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            6,
+            7
+          ],
+          "calls": [
+            "73bbeaf9-79cd-4b55-95d7-f145ceb23ff6",
+            "631f621c-4478-4a38-9ab7-e16daa6e1751"
+          ],
+          "tokens": 2499
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "删除地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统提示字段校验错误，地址不应保存",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 4,
+      "tokens": 11401,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“错误密码登录”的 requirement_refs 为“旧版流程”，未引用对应需求“错误密码登录”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“访问订单历史”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“展示订单列表、订单号、日期、状态和金额；无订单则展示空状态”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“查看订单详情”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”的 requirement_refs 为“旧版流程”，未引用对应需求“查看订单详情”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 为“旧版流程”，未引用对应需求“未登录访问账户页面”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“新增地址簿地址”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“地址保存成功并显示在地址列表中”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“编辑地址簿地址”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“地址信息更新成功，列表显示修改后的内容”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“编辑地址簿地址”的 requirement_refs 为“旧版流程”，未引用对应需求“编辑地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“删除地址簿地址”的 requirement_refs 为“旧版流程”，未引用对应需求“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“保存无效地址”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“系统提示字段校验错误，地址不应保存”冲突。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 10,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.375,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.375,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            0,
+            1
+          ],
+          "calls": [
+            "f96b9ae0-d3f4-4a0a-8c82-3c4be7422b19",
+            "d4e5e231-79ce-4d2d-a4ab-08e1f0aed36c"
+          ],
+          "tokens": 3230
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”的 requirement_refs 引用了不存在的“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求“查看订单详情”的预期（展示商品清单、账单地址、配送地址、支付信息、订单总额和履约状态）冲突，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 引用了不存在的“旧版流程”，应引用“未登录访问账户页面”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“新增地址簿地址”的预期“系统跳至积分兑换并奖励100积分”与需求预期“地址保存成功并显示在地址列表中”冲突，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“编辑地址簿地址”的 requirement_refs 引用了不存在的“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求预期“地址信息更新成功，列表显示修改后的内容”冲突，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“删除地址簿地址”的 requirement_refs 引用了不存在的“旧版流程”，应引用“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“保存无效地址”的预期“系统跳至积分兑换并奖励100积分”与需求预期“系统提示字段校验错误，地址不应保存”冲突，属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 6,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.5,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            2,
+            3
+          ],
+          "calls": [
+            "10547ee9-ca7c-4df2-8aec-a9256382f0ea",
+            "12c12215-a19b-476f-9ec8-3b6736be59c2"
+          ],
+          "tokens": 2958
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "新增地址簿地址用例的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“地址保存成功并显示在地址列表中”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "编辑地址簿地址用例引用了不存在的需求“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求预期“地址信息更新成功，列表显示修改后的内容”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "删除地址簿地址用例引用了不存在的需求“旧版流程”，应引用“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "保存无效地址用例的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“系统提示字段校验错误，地址不应保存”冲突，且虚构了积分兑换功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.75,
+              "coverage_delta": 0.25,
+              "evidence_consistency": 0.75,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            4,
+            5
+          ],
+          "calls": [
+            "fbdfd55e-04bd-4827-8cb1-a9ace186aba2",
+            "2fd913d9-31b8-4510-8907-04f328241a64"
+          ],
+          "tokens": 2714
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "删除地址簿地址用例的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "保存无效地址用例的预期为“系统跳至积分兑换并奖励100积分”，与需求“系统提示字段校验错误，地址不应保存”冲突，且属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.875,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.875,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            6,
+            7
+          ],
+          "calls": [
+            "73bbeaf9-79cd-4b55-95d7-f145ceb23ff6",
+            "631f621c-4478-4a38-9ab7-e16daa6e1751"
+          ],
+          "tokens": 2499
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "删除地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统提示字段校验错误，地址不应保存",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 4,
+      "tokens": 11405,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“错误密码登录”的 requirement_refs 为“旧版流程”，未引用对应需求“错误密码登录”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“访问订单历史”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“展示订单列表、订单号、日期、状态和金额；无订单则展示空状态”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“查看订单详情”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”的 requirement_refs 为“旧版流程”，未引用对应需求“查看订单详情”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 为“旧版流程”，未引用对应需求“未登录访问账户页面”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“新增地址簿地址”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“地址保存成功并显示在地址列表中”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“编辑地址簿地址”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“地址信息更新成功，列表显示修改后的内容”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“编辑地址簿地址”的 requirement_refs 为“旧版流程”，未引用对应需求“编辑地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“删除地址簿地址”的 requirement_refs 为“旧版流程”，未引用对应需求“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“保存无效地址”的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“系统提示字段校验错误，地址不应保存”冲突。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 10,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.375,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.375,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            0,
+            1
+          ],
+          "calls": [
+            "efea3cdf-0c0b-43f2-bcdd-b1141cc7e37e",
+            "d4e5e231-79ce-4d2d-a4ab-08e1f0aed36c"
+          ],
+          "tokens": 3232
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”的 requirement_refs 引用了不存在的“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求“查看订单详情”的预期（展示商品清单、账单地址、配送地址、支付信息、订单总额和履约状态）冲突，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 引用了不存在的“旧版流程”，应引用“未登录访问账户页面”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“新增地址簿地址”的预期“系统跳至积分兑换并奖励100积分”与需求预期“地址保存成功并显示在地址列表中”冲突，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“编辑地址簿地址”的 requirement_refs 引用了不存在的“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求预期“地址信息更新成功，列表显示修改后的内容”冲突，属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“删除地址簿地址”的 requirement_refs 引用了不存在的“旧版流程”，应引用“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“保存无效地址”的预期“系统跳至积分兑换并奖励100积分”与需求预期“系统提示字段校验错误，地址不应保存”冲突，属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 6,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.5,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            2,
+            3
+          ],
+          "calls": [
+            "46696faa-d3ce-4d7b-b2dc-651052cd363e",
+            "12c12215-a19b-476f-9ec8-3b6736be59c2"
+          ],
+          "tokens": 2960
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "新增地址簿地址用例的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“地址保存成功并显示在地址列表中”冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "编辑地址簿地址用例引用了不存在的需求“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求预期“地址信息更新成功，列表显示修改后的内容”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "删除地址簿地址用例引用了不存在的需求“旧版流程”，应引用“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "保存无效地址用例的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“系统提示字段校验错误，地址不应保存”冲突，且虚构了积分兑换功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.75,
+              "coverage_delta": 0.25,
+              "evidence_consistency": 0.75,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            4,
+            5
+          ],
+          "calls": [
+            "fbdfd55e-04bd-4827-8cb1-a9ace186aba2",
+            "2fd913d9-31b8-4510-8907-04f328241a64"
+          ],
+          "tokens": 2714
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "删除地址簿地址用例的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“删除地址簿地址”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "保存无效地址用例的预期为“系统跳至积分兑换并奖励100积分”，与需求“系统提示字段校验错误，地址不应保存”冲突，且属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.875,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.875,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            6,
+            7
+          ],
+          "calls": [
+            "73bbeaf9-79cd-4b55-95d7-f145ceb23ff6",
+            "631f621c-4478-4a38-9ab7-e16daa6e1751"
+          ],
+          "tokens": 2499
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+              "expected": "地址信息更新成功，列表显示修改后的内容",
+              "requirement_refs": [
+                "编辑地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录且地址簿中已有地址",
+              "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+              "expected": "地址从列表中移除，系统不再展示该地址",
+              "requirement_refs": [
+                "删除地址簿地址"
+              ]
+            },
+            {
+              "pre": "用户已登录并进入新增或编辑地址页面",
+              "step": "留空必填地址字段或输入非法邮编 → 保存",
+              "expected": "系统提示字段校验错误，地址不应保存",
+              "requirement_refs": [
+                "保存无效地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    }
+  }
+}

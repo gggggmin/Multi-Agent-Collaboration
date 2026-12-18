@@ -1,0 +1,55 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 550,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是 Web 自动化测试审查专家。请审查已有候选断言，思考是否遗漏了重要的业务验收点或存在过于宽松的比较条件。\n只返回需要补充的新断言或更严格的断言（不要重复已有完全相同的断言），格式 JSON：{\"checks\":[...]}。\nfield 取自 allowed_fields，ref 取自 references，op 仅支持 eq、ne、gt、ge、lt、le。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"用户在目录页输入最低价门槛并查看筛选后的商品。\", \"allowed_fields\": {\"price_chip\": \"价格筛选标记是否出现\", \"below_min\": \"低于输入下限的商品数\", \"result_count\": \"可见商品数\", \"min_price\": \"最低可见商品价（美分）\"}, \"references\": {\"min_allowed\": \"输入的价格下限（美分）\"}, \"existing_checks\": [{\"field\": \"price_chip\", \"op\": \"eq\", \"value\": true}, {\"field\": \"below_min\", \"op\": \"eq\", \"value\": 0}, {\"field\": \"min_price\", \"op\": \"ge\", \"ref\": \"min_allowed\"}, {\"field\": \"result_count\", \"op\": \"gt\", \"value\": 0}]}"
+      }
+    ]
+  },
+  "request_id": "7d3b1953-f841-4c1f-a89a-4fbc50520319",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"min_price\",\"op\":\"ne\",\"value\":0},{\"field\":\"below_min\",\"op\":\"le\",\"value\":0}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "min_price",
+        "op": "ne",
+        "value": 0
+      },
+      {
+        "field": "below_min",
+        "op": "le",
+        "value": 0
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 280,
+    "total_tokens": 311,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 280
+  }
+}

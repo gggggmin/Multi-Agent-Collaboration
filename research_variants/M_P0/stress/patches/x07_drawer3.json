@@ -1,0 +1,21 @@
+{
+  "id": "x07_drawer3",
+  "hash": "85364626d448c14e4d3013f4243de05f874513b4e4e9d11d149fe7ba938aba3b",
+  "request_id": "1f511cf7-3c75-4d5d-ad62-8b5d34749c00",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"]) span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "$49.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"]) span.px-3.py-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 793
+}

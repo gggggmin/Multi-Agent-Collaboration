@@ -1,0 +1,94 @@
+{
+  "job": {
+    "id": "fresh_00",
+    "family": "page3",
+    "products": [
+      {
+        "name": "Steam Iron 2400W",
+        "slug": "steam-iron",
+        "price": "$59.99"
+      },
+      {
+        "name": "Drip Coffee Maker 1.5L",
+        "slug": "drip-coffee-maker",
+        "price": "$89.99"
+      },
+      {
+        "name": "High Speed Blender 2.0L",
+        "slug": "high-speed-blender",
+        "price": "$199.99"
+      }
+    ],
+    "target": {
+      "name": "Drip Coffee Maker 1.5L",
+      "slug": "drip-coffee-maker",
+      "price": "$89.99"
+    },
+    "twin": {
+      "name": "Steam Iron 2400W",
+      "slug": "steam-iron",
+      "price": "$59.99"
+    },
+    "quantity": "2",
+    "expected_price": "89.99"
+  },
+  "patch": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Drip Coffee Maker 1.5L\"]) p.font-semibold",
+      "read": "money",
+      "expected": "89.99",
+      "assert": "exact"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Drip Coffee Maker 1.5L\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "expected": "2",
+      "assert": "exact"
+    }
+  ],
+  "probes": [
+    {
+      "mode": "clean",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "bad",
+      "field": 0,
+      "expected": false,
+      "strong": false,
+      "crossed_row": false
+    },
+    {
+      "mode": "bad",
+      "field": 1,
+      "expected": false,
+      "strong": false,
+      "crossed_row": true
+    },
+    {
+      "mode": "move",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "end",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "format",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    }
+  ],
+  "browser": "145.0.7632.6"
+}

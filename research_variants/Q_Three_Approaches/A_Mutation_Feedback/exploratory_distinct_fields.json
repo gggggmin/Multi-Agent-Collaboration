@@ -1,0 +1,540 @@
+[
+  {
+    "id": "hit_2",
+    "checks": [
+      {
+        "field": "result_count",
+        "op": "ge",
+        "value": 1
+      },
+      {
+        "field": "target_link",
+        "op": "eq",
+        "ref": "target_path"
+      },
+      {
+        "field": "unrelated_count",
+        "op": "eq",
+        "value": 0
+      }
+    ],
+    "added": 1,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced",
+      "invalid_price_format"
+    ],
+    "detected": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced"
+    ]
+  },
+  {
+    "id": "hit_3",
+    "checks": [
+      {
+        "field": "result_count",
+        "op": "gt",
+        "value": 0
+      },
+      {
+        "field": "target_link",
+        "op": "eq",
+        "ref": "target_path"
+      },
+      {
+        "field": "target_found",
+        "op": "eq",
+        "value": true
+      }
+    ],
+    "added": 1,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced",
+      "invalid_price_format"
+    ],
+    "detected": [
+      "wrong_link_destination",
+      "target_replaced"
+    ]
+  },
+  {
+    "id": "hit_4",
+    "checks": [
+      {
+        "field": "result_count",
+        "op": "ge",
+        "value": 1
+      },
+      {
+        "field": "target_link",
+        "op": "eq",
+        "ref": "target_path"
+      },
+      {
+        "field": "unrelated_count",
+        "op": "eq",
+        "value": 0
+      }
+    ],
+    "added": 1,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced",
+      "invalid_price_format"
+    ],
+    "detected": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced"
+    ]
+  },
+  {
+    "id": "hit_5",
+    "checks": [
+      {
+        "field": "result_count",
+        "op": "ge",
+        "value": 1
+      },
+      {
+        "field": "target_link",
+        "op": "eq",
+        "ref": "target_path"
+      },
+      {
+        "field": "unrelated_count",
+        "op": "eq",
+        "value": 0
+      }
+    ],
+    "added": 1,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced",
+      "invalid_price_format"
+    ],
+    "detected": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced"
+    ]
+  },
+  {
+    "id": "increase_2",
+    "checks": [
+      {
+        "field": "target_qty",
+        "op": "eq",
+        "ref": "incremented_target_qty"
+      },
+      {
+        "field": "other_qty",
+        "op": "eq",
+        "ref": "prior_other_qty"
+      },
+      {
+        "field": "total",
+        "op": "eq",
+        "ref": "increase_total"
+      }
+    ],
+    "added": 0,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "wrong_item_increment",
+      "subtotal_uses_unit_price",
+      "total_uses_wrong_multiplier",
+      "lost_untouched_item"
+    ],
+    "detected": [
+      "wrong_item_increment",
+      "total_uses_wrong_multiplier",
+      "lost_untouched_item"
+    ]
+  },
+  {
+    "id": "increase_3",
+    "checks": [
+      {
+        "field": "target_qty",
+        "op": "eq",
+        "ref": "incremented_target_qty"
+      },
+      {
+        "field": "other_qty",
+        "op": "eq",
+        "ref": "prior_other_qty"
+      },
+      {
+        "field": "total",
+        "op": "eq",
+        "ref": "increase_total"
+      }
+    ],
+    "added": 0,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "wrong_item_increment",
+      "subtotal_uses_unit_price",
+      "total_uses_wrong_multiplier",
+      "lost_untouched_item"
+    ],
+    "detected": [
+      "wrong_item_increment",
+      "total_uses_wrong_multiplier",
+      "lost_untouched_item"
+    ]
+  },
+  {
+    "id": "increase_4",
+    "checks": [
+      {
+        "field": "target_qty",
+        "op": "eq",
+        "ref": "incremented_target_qty"
+      },
+      {
+        "field": "other_qty",
+        "op": "eq",
+        "ref": "prior_other_qty"
+      },
+      {
+        "field": "total",
+        "op": "eq",
+        "ref": "increase_total"
+      }
+    ],
+    "added": 0,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "wrong_item_increment",
+      "subtotal_uses_unit_price",
+      "total_uses_wrong_multiplier",
+      "lost_untouched_item"
+    ],
+    "detected": [
+      "wrong_item_increment",
+      "total_uses_wrong_multiplier",
+      "lost_untouched_item"
+    ]
+  },
+  {
+    "id": "increase_5",
+    "checks": [
+      {
+        "field": "target_qty",
+        "op": "eq",
+        "ref": "incremented_target_qty"
+      },
+      {
+        "field": "other_qty",
+        "op": "eq",
+        "ref": "prior_other_qty"
+      },
+      {
+        "field": "total",
+        "op": "eq",
+        "ref": "increase_total"
+      }
+    ],
+    "added": 0,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "wrong_item_increment",
+      "subtotal_uses_unit_price",
+      "total_uses_wrong_multiplier",
+      "lost_untouched_item"
+    ],
+    "detected": [
+      "wrong_item_increment",
+      "total_uses_wrong_multiplier",
+      "lost_untouched_item"
+    ]
+  },
+  {
+    "id": "miss_2",
+    "checks": [
+      {
+        "field": "empty_message",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "result_count",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "target_found",
+        "op": "eq",
+        "value": false
+      }
+    ],
+    "added": 2,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "empty_notice_with_unrelated_row",
+      "incorrect_exact_match",
+      "blank_content_without_explanation"
+    ],
+    "detected": [
+      "empty_notice_with_unrelated_row",
+      "incorrect_exact_match",
+      "blank_content_without_explanation"
+    ]
+  },
+  {
+    "id": "miss_3",
+    "checks": [
+      {
+        "field": "empty_message",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "result_count",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "target_found",
+        "op": "eq",
+        "value": false
+      }
+    ],
+    "added": 2,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "empty_notice_with_unrelated_row",
+      "incorrect_exact_match",
+      "blank_content_without_explanation"
+    ],
+    "detected": [
+      "empty_notice_with_unrelated_row",
+      "incorrect_exact_match",
+      "blank_content_without_explanation"
+    ]
+  },
+  {
+    "id": "miss_4",
+    "checks": [
+      {
+        "field": "result_count",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "unrelated_count",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "target_link",
+        "op": "eq",
+        "value": ""
+      }
+    ],
+    "added": 2,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "empty_notice_with_unrelated_row",
+      "incorrect_exact_match",
+      "blank_content_without_explanation"
+    ],
+    "detected": [
+      "empty_notice_with_unrelated_row",
+      "incorrect_exact_match"
+    ]
+  },
+  {
+    "id": "miss_5",
+    "checks": [
+      {
+        "field": "empty_message",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "result_count",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "target_found",
+        "op": "eq",
+        "value": false
+      }
+    ],
+    "added": 2,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "empty_notice_with_unrelated_row",
+      "incorrect_exact_match",
+      "blank_content_without_explanation"
+    ],
+    "detected": [
+      "empty_notice_with_unrelated_row",
+      "incorrect_exact_match",
+      "blank_content_without_explanation"
+    ]
+  },
+  {
+    "id": "remove_2",
+    "checks": [
+      {
+        "field": "target_present",
+        "op": "eq",
+        "value": false
+      },
+      {
+        "field": "other_qty",
+        "op": "eq",
+        "ref": "prior_other_qty"
+      },
+      {
+        "field": "subtotal",
+        "op": "eq",
+        "ref": "remaining_other_total"
+      }
+    ],
+    "added": 0,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "removed_wrong_item",
+      "all_items_removed",
+      "total_excludes_remaining_item",
+      "subtotal_counts_deleted_item"
+    ],
+    "detected": [
+      "removed_wrong_item",
+      "all_items_removed",
+      "subtotal_counts_deleted_item"
+    ]
+  },
+  {
+    "id": "remove_3",
+    "checks": [
+      {
+        "field": "target_qty",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "other_qty",
+        "op": "eq",
+        "ref": "prior_other_qty"
+      },
+      {
+        "field": "subtotal",
+        "op": "eq",
+        "ref": "remaining_other_total"
+      }
+    ],
+    "added": 0,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "removed_wrong_item",
+      "all_items_removed",
+      "total_excludes_remaining_item",
+      "subtotal_counts_deleted_item"
+    ],
+    "detected": [
+      "removed_wrong_item",
+      "all_items_removed",
+      "subtotal_counts_deleted_item"
+    ]
+  },
+  {
+    "id": "remove_4",
+    "checks": [
+      {
+        "field": "target_qty",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "other_qty",
+        "op": "eq",
+        "ref": "prior_other_qty"
+      },
+      {
+        "field": "subtotal",
+        "op": "eq",
+        "ref": "remaining_other_total"
+      }
+    ],
+    "added": 0,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "removed_wrong_item",
+      "all_items_removed",
+      "total_excludes_remaining_item",
+      "subtotal_counts_deleted_item"
+    ],
+    "detected": [
+      "removed_wrong_item",
+      "all_items_removed",
+      "subtotal_counts_deleted_item"
+    ]
+  },
+  {
+    "id": "remove_5",
+    "checks": [
+      {
+        "field": "other_qty",
+        "op": "eq",
+        "ref": "prior_other_qty"
+      },
+      {
+        "field": "subtotal",
+        "op": "eq",
+        "ref": "remaining_other_total"
+      },
+      {
+        "field": "target_present",
+        "op": "eq",
+        "value": false
+      }
+    ],
+    "added": 0,
+    "development_gain": 0,
+    "clean": true,
+    "mutants": [
+      "removed_wrong_item",
+      "all_items_removed",
+      "total_excludes_remaining_item",
+      "subtotal_counts_deleted_item"
+    ],
+    "detected": [
+      "removed_wrong_item",
+      "all_items_removed",
+      "subtotal_counts_deleted_item"
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "按审计问题和指定修订重点改写一个业务测试用例。必须给出前置、操作、可核验业务预期与准确功能名引用。仅返回 JSON {\"case\":{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"...\"]}}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"最低价筛选\", \"pre\": \"商品目录存在多个价位的商品\", \"step\": \"在目录设置最低价并查看筛选结果\", \"expected\": \"筛选条件应可见。结果非空时每件商品的页面价格都不能低于设定下限。本次测试输入有已知符合的商品。\"}], \"fixture\": {\"price_band\": [100, null]}, \"case\": {\"pre\": \"商品目录存在多个价位的商品\", \"step\": \"在目录设置最低价并查看筛选结果\", \"expected\": \"页面显示价格筛选标记。\", \"requirement_refs\": [\"最低价筛选\"]}, \"issues\": [{\"severity\": \"error\", \"type\": \"coverage\", \"message\": \"用例预期仅检查“页面显示价格筛选标记”，遗漏了需求明示的主要业务结果：结果非空时每件商品的页面价格都不能低于设定下限（本次输入有已知符合的商品，结果应非空）。\"}, {\"severity\": \"warning\", \"type\": \"consistency\", \"message\": \"用例预期未体现需求中“筛选条件应可见”的检查点，仅以“价格筛选标记”替代，覆盖不完整。\"}], \"focus\": \"修正一致性与审计错误\"}"
+      }
+    ]
+  },
+  "request_id": "edf659b5-30a2-464a-9544-8138f07df142",
+  "model": "deepseek-flash",
+  "raw": "{\"case\":{\"pre\":\"商品目录存在多个价位的商品，且本次测试输入包含已知符合最低价下限的商品。\",\"step\":\"在目录设置最低价下限为100，并查看筛选结果。\",\"expected\":\"筛选条件应可见；筛选结果非空；结果中每件商品的页面价格均不低于设定下限100。\",\"requirement_refs\":[\"最低价筛选\"]}}",
+  "result": {
+    "case": {
+      "pre": "商品目录存在多个价位的商品，且本次测试输入包含已知符合最低价下限的商品。",
+      "step": "在目录设置最低价下限为100，并查看筛选结果。",
+      "expected": "筛选条件应可见；筛选结果非空；结果中每件商品的页面价格均不低于设定下限100。",
+      "requirement_refs": [
+        "最低价筛选"
+      ]
+    }
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 80,
+    "prompt_tokens": 350,
+    "total_tokens": 430,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 350
+  }
+}

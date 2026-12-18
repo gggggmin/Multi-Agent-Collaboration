@@ -1,0 +1,85 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 750,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "依据业务契约编写可执行的业务断言，允许最多 10 个候选，按重要性排序。使用输入字段与参考量。\n写跨字段关系时使用 ref，常量使用 value。禁止凭空固定有效页面可能变化的目录条数或商品价格。\n仅返回 JSON {\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"ref\":\"参考量名\"},{\"field\":\"字段名\",\"op\":\"ge\",\"value\":1}]}。\nop 仅支持 eq、ne、lt、le、gt、ge。金额为美分。"
+      },
+      {
+        "role": "user",
+        "content": "{\"contract\": \"搜索词存在。标题显示搜索词，至少有一条相关结果，无重复商品。价格可见，第一项链接打开相符详情且价格一致。结果规模和无语义影响的格式可变。\", \"fixture\": {\"keyword\": \"Coffee\"}, \"fields\": {\"heading_mentions_query\": \"搜索标题是否包含输入词\", \"visible_count\": \"实际可见商品条数\", \"irrelevant_titles\": \"不匹配关键词的标题数\", \"first_link_ok\": \"首个结果链接所达详情与商品标题是否一致\", \"first_listed_price\": \"首个商品列表标价（美分）\", \"missing_prices\": \"可见商品中缺失价格的条数\", \"duplicate_links\": \"重复商品链接数\"}, \"references\": {\"visible_count\": \"当前可见商品条数\", \"detail_price\": \"实际打开的商品详情价格（美分），无有效详情时为-1\"}}"
+      }
+    ]
+  },
+  "request_id": "9d87755a-1e43-4bce-92be-3c24c7dfd001",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"heading_mentions_query\",\"op\":\"eq\",\"value\":true},{\"field\":\"visible_count\",\"op\":\"ge\",\"value\":1},{\"field\":\"irrelevant_titles\",\"op\":\"eq\",\"value\":0},{\"field\":\"duplicate_links\",\"op\":\"eq\",\"value\":0},{\"field\":\"missing_prices\",\"op\":\"eq\",\"value\":0},{\"field\":\"first_link_ok\",\"op\":\"eq\",\"value\":true},{\"field\":\"first_listed_price\",\"op\":\"eq\",\"ref\":\"detail_price\"},{\"field\":\"visible_count\",\"op\":\"eq\",\"ref\":\"visible_count\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "heading_mentions_query",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "visible_count",
+        "op": "ge",
+        "value": 1
+      },
+      {
+        "field": "irrelevant_titles",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "duplicate_links",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "missing_prices",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "first_link_ok",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "first_listed_price",
+        "op": "eq",
+        "ref": "detail_price"
+      },
+      {
+        "field": "visible_count",
+        "op": "eq",
+        "ref": "visible_count"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 125,
+    "prompt_tokens": 335,
+    "total_tokens": 460,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 335
+  }
+}

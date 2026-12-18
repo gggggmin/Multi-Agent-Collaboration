@@ -1,0 +1,21 @@
+{
+  "id": "x34_page3",
+  "hash": "8c1119459e8ba60b6b2513f3aee772e26110b27962cd8d26b1edf26eaf38e05d",
+  "request_id": "8adc51b6-5ccd-403e-80ec-ea43da812a16",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main .grid > div:nth-of-type(3) p.mt-2.text-lg",
+      "read": "money",
+      "assert": "exact",
+      "expected": "149.99"
+    },
+    {
+      "selector": "main .grid > div:nth-of-type(3) span.px-3.py-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 2420
+}

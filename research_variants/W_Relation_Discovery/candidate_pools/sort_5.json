@@ -1,0 +1,513 @@
+{
+  "job": {
+    "id": "sort_5",
+    "family": "sort",
+    "split": "holdout",
+    "category": "air-and-climate/air-purifiers",
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ],
+    "index": 5
+  },
+  "initial": [
+    {
+      "left": [
+        "asc",
+        [
+          "seq",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "desc",
+        [
+          "seq",
+          "b",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "seq",
+          "a",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "seq",
+          "b",
+          "id"
+        ]
+      ]
+    }
+  ],
+  "generic": [
+    {
+      "left": [
+        "asc",
+        [
+          "seq",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "desc",
+        [
+          "seq",
+          "b",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "seq",
+          "a",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "seq",
+          "b",
+          "id"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "path"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "path"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "path"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "input",
+        "path"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "qty"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "qty"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "amount"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "amount"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "subtotal"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "total"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "discount"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "discount"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "paths"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "paths"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "paths"
+      ],
+      "op": "contains",
+      "right": [
+        "field",
+        "input",
+        "path"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "paths"
+      ],
+      "op": "contains",
+      "right": [
+        "field",
+        "input",
+        "path"
+      ]
+    }
+  ],
+  "guided": [
+    {
+      "left": [
+        "asc",
+        [
+          "seq",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "desc",
+        [
+          "seq",
+          "b",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": true
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "seq",
+          "a",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "seq",
+          "b",
+          "id"
+        ]
+      ]
+    }
+  ],
+  "raw_guided": [
+    {
+      "left": [
+        "map",
+        "a",
+        [
+          "add",
+          [
+            "mul",
+            "qty",
+            "price"
+          ],
+          "amount"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        [
+          "add",
+          [
+            "mul",
+            "qty",
+            "price"
+          ],
+          "amount"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "qty"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "qty"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "amount"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "amount"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "subtotal"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "total"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "discount"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "discount"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "paths"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "b",
+        "paths"
+      ]
+    }
+  ],
+  "admitted": [],
+  "gaps": 0,
+  "cost": {
+    "initial": {
+      "id": "4961f9a4-32f7-45e8-bc1f-6889651b6a4a",
+      "tokens": 2183
+    },
+    "generic": {
+      "id": "4dc6fe3f-a204-4447-af28-0486139b7c47",
+      "tokens": 2499
+    },
+    "guided": {
+      "id": "dc6bd1bd-cafe-4b5c-bb72-a8aafd2be6e7",
+      "tokens": 2510
+    }
+  }
+}

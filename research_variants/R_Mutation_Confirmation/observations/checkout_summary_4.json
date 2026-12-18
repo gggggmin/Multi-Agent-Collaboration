@@ -1,0 +1,53 @@
+{
+  "after": {
+    "target_present": true,
+    "other_present": true,
+    "target_qty": 1,
+    "target_line_cents": 3999,
+    "subtotal_cents": 23998,
+    "total_cents": 23998
+  },
+  "oracle": {
+    "target_present": true,
+    "other_present": true,
+    "target_qty": 1,
+    "target_line_cents": 3999,
+    "subtotal_cents": 23998,
+    "total_cents": 23998
+  },
+  "refs": {
+    "target_unit_cents": 3999,
+    "expected_qty": 1,
+    "expected_subtotal": 23998
+  },
+  "source": {
+    "prices": [
+      3999,
+      19999
+    ]
+  },
+  "job": {
+    "id": "checkout_summary_4",
+    "family": "checkout_summary",
+    "index": 4,
+    "seed": 414,
+    "split": "holdout",
+    "band": [
+      83,
+      144
+    ],
+    "products": [
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-4"
+  },
+  "chromium": "145.0.7632.6",
+  "mismatches": {}
+}

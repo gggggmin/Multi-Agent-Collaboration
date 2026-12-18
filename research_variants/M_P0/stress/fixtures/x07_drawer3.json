@@ -1,0 +1,178 @@
+{
+  "id": "x07_drawer3",
+  "block": 3,
+  "family": "drawer3",
+  "level": 4,
+  "product": {
+    "name": "Handheld Garment Steamer",
+    "slug": "handheld-garment-steamer",
+    "price": "$49.99"
+  },
+  "items": [
+    "handheld-garment-steamer",
+    "air-purifier-tower",
+    "electric-kettle-1-7l"
+  ],
+  "route": "/products/electric-kettle-1-7l",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"]) div.text-sm.font-medium span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "49.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/handheld-garment-steamer\"])",
+  "broken": [
+    {
+      "selector": "[role=\"dialog\"] li p",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02",
+      "index": 1
+    },
+    {
+      "selector": "[role=\"dialog\"] li span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5",
+      "index": 1
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "data",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "button",
+      "group/button.inline-flex",
+      "Close cart"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/handheld-garment-steamer"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/handheld-garment-steamer"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Handheld Garment Steamer"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$49.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/air-purifier-tower"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/air-purifier-tower"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Air Purifier Tower"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$349.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/electric-kettle-1-7l"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/electric-kettle-1-7l"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Electric Kettle 1.7L"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$44.99"
+    ],
+    [
+      "span",
+      "",
+      "$444.97"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

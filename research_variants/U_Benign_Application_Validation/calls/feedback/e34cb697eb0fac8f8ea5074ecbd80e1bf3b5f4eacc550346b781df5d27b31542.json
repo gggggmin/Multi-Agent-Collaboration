@@ -1,0 +1,50 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 750,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "复核首批断言，从契约发现遗漏和可变字段上的过强或过弱断言。只返回新候选，格式 JSON {\"checks\":[]}。使用同一字段和参照量。输入还包含从独立开发正常轨迹生成、仍未被首批断言拒绝的反事实探针。\n结合合同和可接受的开发变化判断其业务意义，补充应捕获的跨字段错误。保持符合契约的业务变化可以通过。"
+      },
+      {
+        "role": "user",
+        "content": "{\"contract\": \"搜索词存在。标题显示搜索词，至少有一条相关结果，无重复商品。价格可见，第一项链接打开相符详情且价格一致。结果规模和无语义影响的格式可变。\", \"fixture\": {\"keyword\": \"Air Fryer\"}, \"fields\": {\"heading_mentions_query\": \"搜索标题是否包含输入词\", \"visible_count\": \"实际可见商品条数\", \"irrelevant_titles\": \"不匹配关键词的标题数\", \"first_link_ok\": \"首个结果链接所达详情与商品标题是否一致\", \"first_listed_price\": \"首个商品列表标价（美分）\", \"missing_prices\": \"可见商品中缺失价格的条数\", \"duplicate_links\": \"重复商品链接数\"}, \"references\": {\"visible_count\": \"当前可见商品条数\", \"detail_price\": \"实际打开的商品详情价格（美分），无有效详情时为-1\"}, \"previous\": [[\"heading_mentions_query\", \"eq\", true], [\"visible_count\", \"ge\", 1], [\"irrelevant_titles\", \"eq\", 0], [\"duplicate_links\", \"eq\", 0], [\"missing_prices\", \"eq\", 0], [\"first_link_ok\", \"eq\", true], [\"first_listed_price\", \"eq\", \"@detail_price\"], [\"visible_count\", \"eq\", \"@visible_count\"]], \"surviving_fields\": {}, \"allowed_development_changes\": [{\"visible_count\": 1, \"missing_prices\": 0, \"duplicate_links\": 0, \"heading_mentions_query\": true, \"irrelevant_titles\": 0, \"first_link_ok\": true, \"first_listed_price\": 4499}, {\"visible_count\": 2, \"missing_prices\": 0, \"duplicate_links\": 0, \"heading_mentions_query\": true, \"irrelevant_titles\": 0, \"first_link_ok\": true, \"first_listed_price\": 4499}, {\"visible_count\": 1, \"missing_prices\": 0, \"duplicate_links\": 0, \"heading_mentions_query\": true, \"irrelevant_titles\": 0, \"first_link_ok\": true, \"first_listed_price\": 3999}, {\"visible_count\": 2, \"missing_prices\": 0, \"duplicate_links\": 0, \"heading_mentions_query\": true, \"irrelevant_titles\": 0, \"first_link_ok\": true, \"first_listed_price\": 3999}]}"
+      }
+    ]
+  },
+  "request_id": "daf630f9-e444-46e0-8d14-3f5e8b9bce8c",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[[\"first_listed_price\",\"gt\",0]]}",
+  "result": {
+    "checks": [
+      [
+        "first_listed_price",
+        "gt",
+        0
+      ]
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 14,
+    "prompt_tokens": 662,
+    "total_tokens": 676,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 662
+  }
+}

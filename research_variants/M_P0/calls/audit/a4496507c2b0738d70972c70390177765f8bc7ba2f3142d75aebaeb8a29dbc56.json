@@ -1,0 +1,50 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"空购物车进入结算\", \"pre\": \"购物车为空\", \"step\": \"直接访问结算页面或点击结算入口\", \"expected\": \"系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单\", \"kind\": \"边界值\"}, {\"name\": \"填写有效配送地址\", \"pre\": \"结算页已打开\", \"step\": \"填写姓名、地址、城市、国家、邮编、电话等必填配送信息 → 保存或进入下一步\", \"expected\": \"地址信息通过校验，配送方式区域可继续操作，订单摘要保持正确\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"购物车为空\", \"step\": \"直接访问结算页面或点击结算入口\", \"expected\": \"系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单\", \"requirement_refs\": [\"空购物车进入结算\"]}]}"
+      }
+    ]
+  },
+  "request_id": "99d9386b-3bcf-43fa-937a-0dd796f5fac2",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[{\"severity\":\"error\",\"type\":\"coverage\",\"message\":\"需求“填写有效配送地址”未被任何测试用例覆盖，缺少对必填配送信息校验、配送方式区域可继续操作及订单摘要正确性的验证。\"}]}",
+  "result": {
+    "issues": [
+      {
+        "severity": "error",
+        "type": "coverage",
+        "message": "需求“填写有效配送地址”未被任何测试用例覆盖，缺少对必填配送信息校验、配送方式区域可继续操作及订单摘要正确性的验证。"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 52,
+    "prompt_tokens": 325,
+    "total_tokens": 377,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 325
+  }
+}

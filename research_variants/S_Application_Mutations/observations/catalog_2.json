@@ -1,0 +1,63 @@
+{
+  "job": {
+    "id": "catalog_2",
+    "family": "catalog",
+    "i": 2,
+    "split": "holdout",
+    "floor": 36,
+    "term": "Blender",
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ]
+  },
+  "control": {
+    "nonempty": true,
+    "all_prices": true,
+    "unique_links": true,
+    "filter_visible": true,
+    "under_floor": true,
+    "count_consistent": true
+  },
+  "mutants": {
+    "catalog-bad-count": {
+      "nonempty": true,
+      "all_prices": true,
+      "unique_links": true,
+      "filter_visible": true,
+      "under_floor": true,
+      "count_consistent": false
+    },
+    "catalog-duplicate": {
+      "nonempty": true,
+      "all_prices": true,
+      "unique_links": false,
+      "filter_visible": true,
+      "under_floor": true,
+      "count_consistent": true
+    },
+    "catalog-no-price": {
+      "nonempty": true,
+      "all_prices": false,
+      "unique_links": true,
+      "filter_visible": true,
+      "under_floor": true,
+      "count_consistent": true
+    }
+  },
+  "restoration": {
+    "nonempty": true,
+    "all_prices": true,
+    "unique_links": true,
+    "filter_visible": true,
+    "under_floor": true,
+    "count_consistent": true
+  },
+  "chromium": "145.0.7632.6"
+}

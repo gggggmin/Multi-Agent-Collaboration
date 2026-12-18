@@ -1,0 +1,45 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 310,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核测试用例。输入为业务需求与候选用例。判断该用例是否完整体现前置条件、操作、关键预期，是否引入需求没有的功能。允许忠实改述，原文给出多种可选表现时可以选择一种。输出 JSON {\"pass\":true,\"reason\":\"理由\"} 或 {\"pass\":false,\"reason\":\"理由\"}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"空购物车进入结算\", \"pre\": \"购物车为空\", \"step\": \"直接访问结算页面或点击结算入口\", \"expected\": \"系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单\", \"kind\": \"边界值\"}, \"case\": {\"pre\": \"购物车为空\", \"step\": \"直接访问结算页面或点击结算入口\", \"expected\": \"系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单\"}}"
+      }
+    ]
+  },
+  "request_id": "e12cfbcf-2554-4d80-8370-78b4474e29c3",
+  "model": "deepseek-flash",
+  "raw": "{\"pass\":true,\"reason\":\"用例完整复述了需求的前置条件（购物车为空）、操作（直接访问结算页面或点击结算入口）和关键预期（阻止结算、重定向或提示、不生成订单），未引入需求之外的功能。\"}",
+  "result": {
+    "pass": true,
+    "reason": "用例完整复述了需求的前置条件（购物车为空）、操作（直接访问结算页面或点击结算入口）和关键预期（阻止结算、重定向或提示、不生成订单），未引入需求之外的功能。"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 55,
+    "prompt_tokens": 214,
+    "total_tokens": 269,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 214
+  }
+}

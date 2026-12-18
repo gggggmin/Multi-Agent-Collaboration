@@ -1,0 +1,45 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 310,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核测试用例。输入为业务需求与候选用例。判断该用例是否完整体现前置条件、操作、关键预期，是否引入需求没有的功能。允许忠实改述，原文给出多种可选表现时可以选择一种。输出 JSON {\"pass\":true,\"reason\":\"理由\"} 或 {\"pass\":false,\"reason\":\"理由\"}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"新增地址簿地址\", \"pre\": \"用户已登录\", \"step\": \"进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存\", \"expected\": \"地址保存成功并显示在地址列表中\", \"kind\": \"正向\"}, \"case\": {\"pre\": \"用户已登录\", \"step\": \"进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存\", \"expected\": \"地址保存成功并显示在地址列表中\"}}"
+      }
+    ]
+  },
+  "request_id": "6f78dfa6-fda2-45f6-888c-cf0bac290312",
+  "model": "deepseek-flash",
+  "raw": "{\"pass\":true,\"reason\":\"用例完整覆盖需求的前置条件（用户已登录）、操作步骤（进入地址簿页面→点击新增地址→填写有效地址信息→保存）和关键预期（地址保存成功并显示在地址列表中），与需求一致，未引入额外功能。\"}",
+  "result": {
+    "pass": true,
+    "reason": "用例完整覆盖需求的前置条件（用户已登录）、操作步骤（进入地址簿页面→点击新增地址→填写有效地址信息→保存）和关键预期（地址保存成功并显示在地址列表中），与需求一致，未引入额外功能。"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 61,
+    "prompt_tokens": 210,
+    "total_tokens": 271,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 210
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "m13_search",
+  "hash": "ce76caae25e9ed74f777bfabaff68cef47a295058b5617916e66320d27713b56",
+  "request_id": "cbf0c7e3-3acb-4d1e-b955-115e9b46ba63",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Search results for \"Toaster\""
+    },
+    {
+      "selector": "main a[href*=\"/products/4-slice-toaster\"] h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "4-Slice Toaster"
+    }
+  ],
+  "tokens": 751
+}

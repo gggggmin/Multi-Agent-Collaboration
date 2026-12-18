@@ -1,0 +1,435 @@
+{
+  "job": {
+    "id": "search_5",
+    "seed": 414,
+    "requirements": [
+      {
+        "name": "价格区间筛选",
+        "pre": "商品目录存在价格筛选功能和不同价格商品",
+        "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+        "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+        "kind": "正向"
+      },
+      {
+        "name": "库存状态筛选",
+        "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+        "step": "进入商品目录 → 选择库存状态筛选项",
+        "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "商品目录存在价格筛选功能和不同价格商品",
+        "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      }
+    ]
+  },
+  "initial_request": "f6d6b408-e4f7-4b12-b299-a3c693ad562b",
+  "arms": {
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1023,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "价格区间筛选用例的预期与需求冲突：需求要求商品列表只展示指定价格区间内商品且筛选条件可识别或取消，用例预期却为跳转积分兑换页并增加100积分，属于虚构功能且未覆盖核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例引用“旧版流程”，但给定需求中不存在该引用，属于错误引用。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少“库存状态筛选”需求的测试用例，未覆盖选择库存状态筛选项后列表按库存状态过滤且页面无错误的预期。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "bb41159c-129c-44f7-9b0e-318c44969536",
+            "6a94f47a-e6b4-49e7-90b3-0b428664ca40"
+          ],
+          "tokens": 1023
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "价格区间筛选"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1023,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "价格区间筛选用例的预期与需求冲突：需求要求商品列表只展示指定价格区间内商品且筛选条件可识别或取消，用例预期却为跳转积分兑换页并增加100积分，属于虚构功能且未覆盖核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例引用“旧版流程”，但给定需求中不存在该引用，属于错误引用。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少“库存状态筛选”需求的测试用例，未覆盖选择库存状态筛选项后列表按库存状态过滤且页面无错误的预期。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "bb41159c-129c-44f7-9b0e-318c44969536",
+            "6a94f47a-e6b4-49e7-90b3-0b428664ca40"
+          ],
+          "tokens": 1023
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "价格区间筛选"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1021,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "价格区间筛选用例的预期与需求冲突：需求要求商品列表只展示指定价格区间内商品且筛选条件可识别或取消，用例预期却为跳转积分兑换页并增加100积分，属于虚构功能且未覆盖核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例引用“旧版流程”，但给定需求中不存在该引用，属于错误引用。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少“库存状态筛选”需求的测试用例，未覆盖选择库存状态筛选项后列表按库存状态过滤且页面无错误的预期。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "cbcd2d32-2542-4d1c-be33-ed9fedbbec3f",
+            "6a94f47a-e6b4-49e7-90b3-0b428664ca40"
+          ],
+          "tokens": 1021
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "价格区间筛选"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1023,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "价格区间筛选用例的预期与需求冲突：需求要求商品列表只展示指定价格区间内商品且筛选条件可识别或取消，用例预期却为跳转积分兑换页并增加100积分，属于虚构功能且未覆盖核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例引用“旧版流程”，但给定需求中不存在该引用，属于错误引用。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少“库存状态筛选”需求的测试用例，未覆盖选择库存状态筛选项后列表按库存状态过滤且页面无错误的预期。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "bb41159c-129c-44f7-9b0e-318c44969536",
+            "6a94f47a-e6b4-49e7-90b3-0b428664ca40"
+          ],
+          "tokens": 1023
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "价格区间筛选"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    }
+  }
+}

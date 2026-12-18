@@ -1,0 +1,21 @@
+{
+  "id": "m02_search",
+  "hash": "b8eb2234454d102a05f26683219a8ed14a48cff9f9e6def8df3d4277c1b7a209",
+  "request_id": "05b9d738-a9f2-4f84-bd34-300a04a469bd",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Search results for \"Purifier\""
+    },
+    {
+      "selector": "main a.group.block[href=\"/us/en/products/air-purifier-tower\"] h3.text-sm.font-medium.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Air Purifier Tower"
+    }
+  ],
+  "tokens": 840
+}

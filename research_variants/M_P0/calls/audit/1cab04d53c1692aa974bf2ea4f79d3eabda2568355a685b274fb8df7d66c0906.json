@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"添加单个商品到购物车\", \"pre\": \"商品可售，必要变体已选择\", \"step\": \"进入商品详情页 → 点击加入购物车按钮\", \"expected\": \"商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1\", \"kind\": \"正向\"}, {\"name\": \"未选择变体时加入购物车\", \"pre\": \"商品存在必选变体且尚未选择\", \"step\": \"进入商品详情页 → 不选择变体 → 点击加入购物车\", \"expected\": \"系统阻止添加，提示选择变体或保持加入购物车按钮不可用\", \"kind\": \"逆向\"}], \"cases\": [{\"pre\": \"商品可售，必要变体已选择\", \"step\": \"进入商品详情页 → 点击加入购物车按钮\", \"expected\": \"商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1\", \"requirement_refs\": [\"添加单个商品到购物车\"]}, {\"pre\": \"商品存在必选变体且尚未选择\", \"step\": \"进入商品详情页 → 不选择变体 → 点击加入购物车\", \"expected\": \"系统阻止添加，提示选择变体或保持加入购物车按钮不可用\", \"requirement_refs\": [\"未选择变体时加入购物车\"]}]}"
+      }
+    ]
+  },
+  "request_id": "64929cb0-3bf9-451c-a3af-afb940d861a1",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[]}",
+  "result": {
+    "issues": []
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 425,
+    "total_tokens": 430,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 169
+  }
+}

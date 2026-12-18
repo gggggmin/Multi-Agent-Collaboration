@@ -1,0 +1,178 @@
+{
+  "id": "x25_drawer3",
+  "block": 12,
+  "family": "drawer3",
+  "level": 4,
+  "product": {
+    "name": "Temperature Control Kettle 1.7L",
+    "slug": "temperature-control-kettle",
+    "price": "$79.99"
+  },
+  "items": [
+    "temperature-control-kettle",
+    "handheld-garment-steamer",
+    "high-speed-blender"
+  ],
+  "route": "/products/high-speed-blender",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/temperature-control-kettle\"]) div.text-sm.font-medium span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "79.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/temperature-control-kettle\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/temperature-control-kettle\"])",
+  "broken": [
+    {
+      "selector": "[role=\"dialog\"] li p",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02",
+      "index": 1
+    },
+    {
+      "selector": "[role=\"dialog\"] li span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5",
+      "index": 1
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "data",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "button",
+      "group/button.inline-flex",
+      "Close cart"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/temperature-control-kettle"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/temperature-control-kettle"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Temperature Control Kettle 1.7L"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$79.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/handheld-garment-steamer"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/handheld-garment-steamer"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Handheld Garment Steamer"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$49.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/high-speed-blender"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/high-speed-blender"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove High Speed Blender 2.0L"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$199.99"
+    ],
+    [
+      "span",
+      "",
+      "$329.97"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

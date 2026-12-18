@@ -1,0 +1,176 @@
+{
+  "id": "x23_drawer3",
+  "block": 11,
+  "family": "drawer3",
+  "level": 4,
+  "product": {
+    "name": "Semi-Automatic Espresso Machine",
+    "slug": "semi-automatic-espresso-machine",
+    "price": "$549.99"
+  },
+  "items": [
+    "pedestal-fan",
+    "food-processor-3l",
+    "semi-automatic-espresso-machine"
+  ],
+  "route": "/products/semi-automatic-espresso-machine",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/semi-automatic-espresso-machine\"]) div.text-sm.font-medium span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "549.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/semi-automatic-espresso-machine\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/semi-automatic-espresso-machine\"])",
+  "broken": [
+    {
+      "selector": "[role=\"dialog\"] li:nth-child(1) .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:nth-child(1) .count",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5"
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "button",
+      "group/button.inline-flex",
+      "Close cart"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/pedestal-fan"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/pedestal-fan"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Pedestal Fan 40cm"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$59.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/food-processor-3l"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/food-processor-3l"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Food Processor 3.0L"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$149.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/semi-automatic-espresso-machine"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/semi-automatic-espresso-machine"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Semi-Automatic Espresso Machine"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$549.99"
+    ],
+    [
+      "span",
+      "",
+      "$759.97"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "job": {
+    "id": "sort_0",
+    "family": "sort",
+    "split": "development",
+    "category": "kitchen/air-fryers",
+    "products": [
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ],
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ]
+    ],
+    "index": 0
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "digital-air-fryer-4l",
+          "name": "Digital Air Fryer 4.2L",
+          "price": 11999
+        },
+        {
+          "id": "digital-air-fryer-6l",
+          "name": "Digital Air Fryer 6.2L",
+          "price": 17999
+        },
+        {
+          "id": "dual-basket-air-fryer",
+          "name": "Dual Basket Air Fryer 8L",
+          "price": 24999
+        }
+      ]
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "dual-basket-air-fryer",
+          "name": "Dual Basket Air Fryer 8L",
+          "price": 24999
+        },
+        {
+          "id": "digital-air-fryer-6l",
+          "name": "Digital Air Fryer 6.2L",
+          "price": 17999
+        },
+        {
+          "id": "digital-air-fryer-4l",
+          "name": "Digital Air Fryer 4.2L",
+          "price": 11999
+        }
+      ]
+    },
+    "input": {
+      "path": "/us/en/c/kitchen/air-fryers"
+    }
+  },
+  "benign": {
+    "w-valid-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "digital-air-fryer-4l",
+            "name": "Digital Air Fryer 4.2L",
+            "price": 11999
+          },
+          {
+            "id": "digital-air-fryer-6l",
+            "name": "Digital Air Fryer 6.2L",
+            "price": 17999
+          },
+          {
+            "id": "dual-basket-air-fryer",
+            "name": "Dual Basket Air Fryer 8L",
+            "price": 24999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "dual-basket-air-fryer",
+            "name": "Dual Basket Air Fryer 8L",
+            "price": 24999
+          },
+          {
+            "id": "digital-air-fryer-6l",
+            "name": "Digital Air Fryer 6.2L",
+            "price": 17999
+          },
+          {
+            "id": "digital-air-fryer-4l",
+            "name": "Digital Air Fryer 4.2L",
+            "price": 11999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/air-fryers"
+      }
+    },
+    "w-valid-ties": {
+      "a": {
+        "rows": [
+          {
+            "id": "dual-basket-air-fryer",
+            "name": "Dual Basket Air Fryer 8L",
+            "price": 11999
+          },
+          {
+            "id": "digital-air-fryer-6l",
+            "name": "Digital Air Fryer 6.2L",
+            "price": 11999
+          },
+          {
+            "id": "digital-air-fryer-4l",
+            "name": "Digital Air Fryer 4.2L",
+            "price": 11999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "digital-air-fryer-4l",
+            "name": "Digital Air Fryer 4.2L",
+            "price": 11999
+          },
+          {
+            "id": "digital-air-fryer-6l",
+            "name": "Digital Air Fryer 6.2L",
+            "price": 11999
+          },
+          {
+            "id": "dual-basket-air-fryer",
+            "name": "Dual Basket Air Fryer 8L",
+            "price": 11999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/air-fryers"
+      }
+    },
+    "w-valid-reprice": {
+      "a": {
+        "rows": [
+          {
+            "id": "digital-air-fryer-4l",
+            "name": "Digital Air Fryer 4.2L",
+            "price": 12499
+          },
+          {
+            "id": "digital-air-fryer-6l",
+            "name": "Digital Air Fryer 6.2L",
+            "price": 18499
+          },
+          {
+            "id": "dual-basket-air-fryer",
+            "name": "Dual Basket Air Fryer 8L",
+            "price": 25499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "dual-basket-air-fryer",
+            "name": "Dual Basket Air Fryer 8L",
+            "price": 25499
+          },
+          {
+            "id": "digital-air-fryer-6l",
+            "name": "Digital Air Fryer 6.2L",
+            "price": 18499
+          },
+          {
+            "id": "digital-air-fryer-4l",
+            "name": "Digital Air Fryer 4.2L",
+            "price": 12499
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/air-fryers"
+      }
+    }
+  },
+  "faults": {
+    "w-sort-rotate": {
+      "a": {
+        "rows": [
+          {
+            "id": "digital-air-fryer-4l",
+            "name": "Digital Air Fryer 4.2L",
+            "price": 11999
+          },
+          {
+            "id": "digital-air-fryer-6l",
+            "name": "Digital Air Fryer 6.2L",
+            "price": 17999
+          },
+          {
+            "id": "dual-basket-air-fryer",
+            "name": "Dual Basket Air Fryer 8L",
+            "price": 24999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "digital-air-fryer-6l",
+            "name": "Digital Air Fryer 6.2L",
+            "price": 17999
+          },
+          {
+            "id": "digital-air-fryer-4l",
+            "name": "Digital Air Fryer 4.2L",
+            "price": 11999
+          },
+          {
+            "id": "dual-basket-air-fryer",
+            "name": "Dual Basket Air Fryer 8L",
+            "price": 24999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/air-fryers"
+      }
+    },
+    "w-sort-price-shift": {
+      "a": {
+        "rows": [
+          {
+            "id": "digital-air-fryer-4l",
+            "name": "Digital Air Fryer 4.2L",
+            "price": 11999
+          },
+          {
+            "id": "digital-air-fryer-6l",
+            "name": "Digital Air Fryer 6.2L",
+            "price": 17999
+          },
+          {
+            "id": "dual-basket-air-fryer",
+            "name": "Dual Basket Air Fryer 8L",
+            "price": 24999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "dual-basket-air-fryer",
+            "name": "Dual Basket Air Fryer 8L",
+            "price": 25346
+          },
+          {
+            "id": "digital-air-fryer-6l",
+            "name": "Digital Air Fryer 6.2L",
+            "price": 18346
+          },
+          {
+            "id": "digital-air-fryer-4l",
+            "name": "Digital Air Fryer 4.2L",
+            "price": 12346
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/air-fryers"
+      }
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

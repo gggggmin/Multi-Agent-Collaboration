@@ -1,0 +1,772 @@
+{
+  "comparisons": {
+    "3": {
+      "methods": {
+        "snapshot": {
+          "killed": 48,
+          "kills_with_all_benign_pass": 48
+        },
+        "single": {
+          "killed": 13,
+          "kills_with_all_benign_pass": 13
+        },
+        "generic": {
+          "killed": 48,
+          "kills_with_all_benign_pass": 48,
+          "selected_novel_fields": 0
+        },
+        "feedback": {
+          "killed": 48,
+          "kills_with_all_benign_pass": 48,
+          "selected_novel_fields": 0
+        },
+        "authored_contract": {
+          "killed": 12,
+          "kills_with_all_benign_pass": 12
+        },
+        "snapshot_unfiltered": {
+          "killed": 18,
+          "kills_with_all_benign_pass": 6
+        }
+      },
+      "families": {
+        "snapshot": {
+          "catalog": {
+            "killed": 12,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 18,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "single": {
+          "catalog": {
+            "killed": 7,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 0,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 6,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "generic": {
+          "catalog": {
+            "killed": 12,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 18,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "feedback": {
+          "catalog": {
+            "killed": 12,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 18,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "authored_contract": {
+          "catalog": {
+            "killed": 6,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 0,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 6,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "snapshot_unfiltered": {
+          "catalog": {
+            "killed": 12,
+            "total": 24,
+            "benign": 6,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 0,
+            "total": 18,
+            "benign": 4,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 6,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        }
+      }
+    },
+    "4": {
+      "methods": {
+        "snapshot": {
+          "killed": 48,
+          "kills_with_all_benign_pass": 48
+        },
+        "single": {
+          "killed": 30,
+          "kills_with_all_benign_pass": 30
+        },
+        "generic": {
+          "killed": 54,
+          "kills_with_all_benign_pass": 54,
+          "selected_novel_fields": 0
+        },
+        "feedback": {
+          "killed": 54,
+          "kills_with_all_benign_pass": 54,
+          "selected_novel_fields": 0
+        },
+        "authored_contract": {
+          "killed": 42,
+          "kills_with_all_benign_pass": 42
+        },
+        "snapshot_unfiltered": {
+          "killed": 42,
+          "kills_with_all_benign_pass": 18
+        }
+      },
+      "families": {
+        "snapshot": {
+          "catalog": {
+            "killed": 12,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 18,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "single": {
+          "catalog": {
+            "killed": 12,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 0,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 18,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "generic": {
+          "catalog": {
+            "killed": 18,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 18,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "feedback": {
+          "catalog": {
+            "killed": 18,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 18,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "authored_contract": {
+          "catalog": {
+            "killed": 12,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 12,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 18,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "snapshot_unfiltered": {
+          "catalog": {
+            "killed": 18,
+            "total": 24,
+            "benign": 6,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 6,
+            "total": 18,
+            "benign": 4,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 18,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        }
+      }
+    },
+    "5": {
+      "methods": {
+        "snapshot": {
+          "killed": 54,
+          "kills_with_all_benign_pass": 54
+        },
+        "single": {
+          "killed": 48,
+          "kills_with_all_benign_pass": 48
+        },
+        "generic": {
+          "killed": 60,
+          "kills_with_all_benign_pass": 60,
+          "selected_novel_fields": 0
+        },
+        "feedback": {
+          "killed": 60,
+          "kills_with_all_benign_pass": 60,
+          "selected_novel_fields": 0
+        },
+        "authored_contract": {
+          "killed": 60,
+          "kills_with_all_benign_pass": 60
+        },
+        "snapshot_unfiltered": {
+          "killed": 51,
+          "kills_with_all_benign_pass": 24
+        }
+      },
+      "families": {
+        "snapshot": {
+          "catalog": {
+            "killed": 12,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 24,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "single": {
+          "catalog": {
+            "killed": 18,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 6,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 24,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "generic": {
+          "catalog": {
+            "killed": 18,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 24,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "feedback": {
+          "catalog": {
+            "killed": 18,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 24,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "authored_contract": {
+          "catalog": {
+            "killed": 18,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 24,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "snapshot_unfiltered": {
+          "catalog": {
+            "killed": 18,
+            "total": 24,
+            "benign": 6,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 9,
+            "total": 18,
+            "benign": 4,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 24,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        }
+      }
+    },
+    "6": {
+      "methods": {
+        "snapshot": {
+          "killed": 60,
+          "kills_with_all_benign_pass": 60
+        },
+        "single": {
+          "killed": 60,
+          "kills_with_all_benign_pass": 60
+        },
+        "generic": {
+          "killed": 72,
+          "kills_with_all_benign_pass": 72,
+          "selected_novel_fields": 0
+        },
+        "feedback": {
+          "killed": 72,
+          "kills_with_all_benign_pass": 72,
+          "selected_novel_fields": 0
+        },
+        "authored_contract": {
+          "killed": 72,
+          "kills_with_all_benign_pass": 72
+        },
+        "snapshot_unfiltered": {
+          "killed": 57,
+          "kills_with_all_benign_pass": 30
+        }
+      },
+      "families": {
+        "snapshot": {
+          "catalog": {
+            "killed": 12,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 30,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "single": {
+          "catalog": {
+            "killed": 24,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 12,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 24,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "generic": {
+          "catalog": {
+            "killed": 24,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 30,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "feedback": {
+          "catalog": {
+            "killed": 24,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 30,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "authored_contract": {
+          "catalog": {
+            "killed": 24,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 30,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "snapshot_unfiltered": {
+          "catalog": {
+            "killed": 18,
+            "total": 24,
+            "benign": 6,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 9,
+            "total": 18,
+            "benign": 4,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 30,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        }
+      }
+    },
+    "all": {
+      "methods": {
+        "snapshot": {
+          "killed": 60,
+          "kills_with_all_benign_pass": 60
+        },
+        "single": {
+          "killed": 72,
+          "kills_with_all_benign_pass": 72
+        },
+        "generic": {
+          "killed": 72,
+          "kills_with_all_benign_pass": 72,
+          "selected_novel_fields": 0
+        },
+        "feedback": {
+          "killed": 72,
+          "kills_with_all_benign_pass": 72,
+          "selected_novel_fields": 0
+        },
+        "authored_contract": {
+          "killed": 72,
+          "kills_with_all_benign_pass": 72
+        },
+        "snapshot_unfiltered": {
+          "killed": 57,
+          "kills_with_all_benign_pass": 30
+        }
+      },
+      "families": {
+        "snapshot": {
+          "catalog": {
+            "killed": 12,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 30,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "single": {
+          "catalog": {
+            "killed": 24,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 30,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "generic": {
+          "catalog": {
+            "killed": 24,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 30,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "feedback": {
+          "catalog": {
+            "killed": 24,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 30,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "authored_contract": {
+          "catalog": {
+            "killed": 24,
+            "total": 24,
+            "benign": 12,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 18,
+            "total": 18,
+            "benign": 11,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 30,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        },
+        "snapshot_unfiltered": {
+          "catalog": {
+            "killed": 18,
+            "total": 24,
+            "benign": 6,
+            "benign_total": 12
+          },
+          "search": {
+            "killed": 9,
+            "total": 18,
+            "benign": 4,
+            "benign_total": 11
+          },
+          "checkout": {
+            "killed": 30,
+            "total": 30,
+            "benign": 12,
+            "benign_total": 12
+          }
+        }
+      }
+    }
+  },
+  "absent_benign_cases": [
+    [
+      "search_4",
+      "benign-search-subset"
+    ]
+  ],
+  "unique_responses": 72,
+  "actual_tokens": 36742
+}

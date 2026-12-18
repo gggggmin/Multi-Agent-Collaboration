@@ -1,0 +1,35 @@
+{
+  "id": "basket-09",
+  "fixture_hash": "d9fdee2d80c2ba419612decac554178ec2a3de9eda47f95e4e6a784094a9512e",
+  "patch": [
+    {
+      "selector": "h3.text-lg.font-medium.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Tower Fan 100cm",
+      "index": 0
+    },
+    {
+      "selector": "p.mt-2.text-lg.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "89.99",
+      "index": 0
+    }
+  ],
+  "request_id": "bbf0cca4-d858-40ef-9eb2-810a97bb06bd",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 100,
+    "prompt_tokens": 753,
+    "total_tokens": 853,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 753
+  },
+  "response": "{\"type\": \"json_object\", \"checks\": [{\"selector\": \"h3.text-lg.font-medium.text-gray-900\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"Tower Fan 100cm\", \"index\": 0}, {\"selector\": \"p.mt-2.text-lg.font-semibold\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"89.99\", \"index\": 0}]}"
+}

@@ -1,0 +1,111 @@
+{
+  "id": "m13_search",
+  "family": "search",
+  "block": 13,
+  "level": 2,
+  "route": "/products?q=Toaster",
+  "items": [],
+  "product": {
+    "name": "4-Slice Toaster",
+    "slug": "4-slice-toaster",
+    "price": "$64.99"
+  },
+  "row": "main a[href^=\"/us/en/products/4-slice-toaster\"]:has(h3)",
+  "fields": [
+    "search heading",
+    "target card title"
+  ],
+  "contract": "搜索结果的标题及指定商品卡片的商品名",
+  "gold": [
+    {
+      "selector": "main h1",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Search results for \"Toaster\""
+    },
+    {
+      "selector": "main a[href^=\"/us/en/products/4-slice-toaster\"]:has(h3) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "4-Slice Toaster"
+    }
+  ],
+  "broken": [
+    {
+      "selector": "main h1",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Search results for \"Toaster\""
+    },
+    {
+      "selector": "main .retired-amount",
+      "read": "text",
+      "assert": "exact",
+      "expected": "legacy"
+    }
+  ],
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Search results for \"Toaster\"",
+      "div.mb-8",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Color",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Price",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Availability",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Sort",
+      "div.flex.items-center.gap-3",
+      "div.hidden.items-center.justify-between"
+    ],
+    [
+      "a.group.block",
+      "/us/en/products/2-slice-toaster",
+      "div.grid.grid-cols-2.gap-6",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "h3.text-sm.font-medium.text-gray-900",
+      "2-Slice Toaster",
+      "div.p-4",
+      "a.group.block"
+    ],
+    [
+      "a.group.block",
+      "/us/en/products/4-slice-toaster",
+      "div.grid.grid-cols-2.gap-6",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "h3.text-sm.font-medium.text-gray-900",
+      "4-Slice Toaster",
+      "div.p-4",
+      "a.group.block"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

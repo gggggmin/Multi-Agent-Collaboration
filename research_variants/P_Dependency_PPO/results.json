@@ -1,0 +1,428 @@
+{
+  "regular": {
+    "n": 450,
+    "means": {
+      "audit": {
+        "passed_pct": 68.222,
+        "cost": 3.2661,
+        "residual": 0.6533,
+        "projected": 0,
+        "seed_pass_pct": [
+          68.222
+        ]
+      },
+      "defects": {
+        "passed_pct": 57.333,
+        "cost": 3.5052,
+        "residual": 0.8622,
+        "projected": 0,
+        "seed_pass_pct": [
+          57.333
+        ]
+      },
+      "one_step": {
+        "passed_pct": 65.778,
+        "cost": 3.4136,
+        "residual": 0.5467,
+        "projected": 0,
+        "seed_pass_pct": [
+          65.778
+        ]
+      },
+      "two_step": {
+        "passed_pct": 67.111,
+        "cost": 3.3946,
+        "residual": 0.5333,
+        "projected": 0,
+        "seed_pass_pct": [
+          67.111
+        ]
+      },
+      "full_horizon": {
+        "passed_pct": 67.556,
+        "cost": 3.3976,
+        "residual": 0.5311,
+        "projected": 0,
+        "seed_pass_pct": [
+          67.556
+        ]
+      },
+      "aggregate_bc": {
+        "passed_pct": 64.222,
+        "cost": 3.3591,
+        "residual": 0.6011,
+        "projected": 0,
+        "seed_pass_pct": [
+          62.889,
+          64.0,
+          64.0,
+          66.0
+        ]
+      },
+      "aggregate_ppo": {
+        "passed_pct": 66.444,
+        "cost": 3.3096,
+        "residual": 0.5917,
+        "projected": 0,
+        "seed_pass_pct": [
+          66.889,
+          66.444,
+          64.889,
+          67.556
+        ]
+      },
+      "dependency_bc": {
+        "passed_pct": 65.722,
+        "cost": 3.3352,
+        "residual": 0.5422,
+        "projected": 0,
+        "seed_pass_pct": [
+          65.778,
+          66.0,
+          65.556,
+          65.556
+        ]
+      },
+      "dependency_ppo": {
+        "passed_pct": 67.5,
+        "cost": 3.3742,
+        "residual": 0.5844,
+        "projected": 0,
+        "seed_pass_pct": [
+          67.333,
+          67.111,
+          67.556,
+          68.0
+        ]
+      }
+    },
+    "dependency_ppo_minus": {
+      "audit": {
+        "delta": -0.722,
+        "interval": [
+          -3.833,
+          2.278
+        ]
+      },
+      "defects": {
+        "delta": 10.167,
+        "interval": [
+          6.388,
+          14.056
+        ]
+      },
+      "one_step": {
+        "delta": 1.722,
+        "interval": [
+          -1.057,
+          4.611
+        ]
+      },
+      "two_step": {
+        "delta": 0.389,
+        "interval": [
+          -2.444,
+          3.278
+        ]
+      },
+      "aggregate_ppo": {
+        "delta": 1.056,
+        "interval": [
+          -1.057,
+          3.389
+        ]
+      },
+      "dependency_bc": {
+        "delta": 1.778,
+        "interval": [
+          -0.889,
+          4.611
+        ]
+      }
+    }
+  },
+  "shift": {
+    "n": 450,
+    "means": {
+      "audit": {
+        "passed_pct": 20.0,
+        "cost": 2.8079,
+        "residual": 2.8667,
+        "projected": 0,
+        "seed_pass_pct": [
+          20.0
+        ]
+      },
+      "defects": {
+        "passed_pct": 14.889,
+        "cost": 3.5547,
+        "residual": 3.44,
+        "projected": 0,
+        "seed_pass_pct": [
+          14.889
+        ]
+      },
+      "one_step": {
+        "passed_pct": 17.333,
+        "cost": 3.22,
+        "residual": 2.4978,
+        "projected": 0,
+        "seed_pass_pct": [
+          17.333
+        ]
+      },
+      "two_step": {
+        "passed_pct": 18.0,
+        "cost": 3.2019,
+        "residual": 2.48,
+        "projected": 0,
+        "seed_pass_pct": [
+          18.0
+        ]
+      },
+      "full_horizon": {
+        "passed_pct": 18.222,
+        "cost": 3.1989,
+        "residual": 2.48,
+        "projected": 0,
+        "seed_pass_pct": [
+          18.222
+        ]
+      },
+      "aggregate_bc": {
+        "passed_pct": 16.944,
+        "cost": 3.1682,
+        "residual": 2.6433,
+        "projected": 0,
+        "seed_pass_pct": [
+          16.889,
+          16.444,
+          16.444,
+          18.0
+        ]
+      },
+      "aggregate_ppo": {
+        "passed_pct": 19.222,
+        "cost": 3.0172,
+        "residual": 2.6639,
+        "projected": 0,
+        "seed_pass_pct": [
+          19.556,
+          19.556,
+          18.222,
+          19.556
+        ]
+      },
+      "dependency_bc": {
+        "passed_pct": 17.389,
+        "cost": 3.1532,
+        "residual": 2.6056,
+        "projected": 0,
+        "seed_pass_pct": [
+          17.111,
+          17.556,
+          17.778,
+          17.111
+        ]
+      },
+      "dependency_ppo": {
+        "passed_pct": 18.0,
+        "cost": 3.1404,
+        "residual": 2.6311,
+        "projected": 0,
+        "seed_pass_pct": [
+          17.778,
+          16.667,
+          18.222,
+          19.333
+        ]
+      }
+    },
+    "dependency_ppo_minus": {
+      "audit": {
+        "delta": -2.0,
+        "interval": [
+          -4.39,
+          0.5
+        ]
+      },
+      "defects": {
+        "delta": 3.111,
+        "interval": [
+          0.167,
+          6.0
+        ]
+      },
+      "one_step": {
+        "delta": 0.667,
+        "interval": [
+          -1.833,
+          3.057
+        ]
+      },
+      "two_step": {
+        "delta": 0.0,
+        "interval": [
+          -2.278,
+          2.278
+        ]
+      },
+      "aggregate_ppo": {
+        "delta": -1.222,
+        "interval": [
+          -2.667,
+          0.278
+        ]
+      },
+      "dependency_bc": {
+        "delta": 0.611,
+        "interval": [
+          -1.389,
+          2.668
+        ]
+      }
+    }
+  },
+  "short": {
+    "n": 450,
+    "means": {
+      "audit": {
+        "passed_pct": 19.111,
+        "cost": 1.9278,
+        "residual": 2.0333,
+        "projected": 0,
+        "seed_pass_pct": [
+          19.111
+        ]
+      },
+      "defects": {
+        "passed_pct": 14.0,
+        "cost": 2.3493,
+        "residual": 2.36,
+        "projected": 0,
+        "seed_pass_pct": [
+          14.0
+        ]
+      },
+      "one_step": {
+        "passed_pct": 19.111,
+        "cost": 2.2822,
+        "residual": 1.7022,
+        "projected": 0,
+        "seed_pass_pct": [
+          19.111
+        ]
+      },
+      "two_step": {
+        "passed_pct": 19.111,
+        "cost": 2.2812,
+        "residual": 1.6956,
+        "projected": 0,
+        "seed_pass_pct": [
+          19.111
+        ]
+      },
+      "full_horizon": {
+        "passed_pct": 19.111,
+        "cost": 2.2812,
+        "residual": 1.6956,
+        "projected": 0,
+        "seed_pass_pct": [
+          19.111
+        ]
+      },
+      "aggregate_bc": {
+        "passed_pct": 18.889,
+        "cost": 2.136,
+        "residual": 1.8556,
+        "projected": 0,
+        "seed_pass_pct": [
+          18.667,
+          18.0,
+          19.111,
+          19.778
+        ]
+      },
+      "aggregate_ppo": {
+        "passed_pct": 18.722,
+        "cost": 2.0398,
+        "residual": 1.9111,
+        "projected": 0,
+        "seed_pass_pct": [
+          19.556,
+          18.222,
+          18.0,
+          19.111
+        ]
+      },
+      "dependency_bc": {
+        "passed_pct": 19.111,
+        "cost": 2.167,
+        "residual": 1.7517,
+        "projected": 0,
+        "seed_pass_pct": [
+          19.333,
+          18.889,
+          19.111,
+          19.111
+        ]
+      },
+      "dependency_ppo": {
+        "passed_pct": 18.722,
+        "cost": 2.2135,
+        "residual": 1.8544,
+        "projected": 0,
+        "seed_pass_pct": [
+          18.222,
+          17.333,
+          19.333,
+          20.0
+        ]
+      }
+    },
+    "dependency_ppo_minus": {
+      "audit": {
+        "delta": -0.389,
+        "interval": [
+          -2.557,
+          1.722
+        ]
+      },
+      "defects": {
+        "delta": 4.722,
+        "interval": [
+          1.778,
+          7.722
+        ]
+      },
+      "one_step": {
+        "delta": -0.389,
+        "interval": [
+          -2.278,
+          1.5
+        ]
+      },
+      "two_step": {
+        "delta": -0.389,
+        "interval": [
+          -2.278,
+          1.5
+        ]
+      },
+      "aggregate_ppo": {
+        "delta": 0.0,
+        "interval": [
+          -1.278,
+          1.279
+        ]
+      },
+      "dependency_bc": {
+        "delta": -0.389,
+        "interval": [
+          -2.333,
+          1.5
+        ]
+      }
+    }
+  }
+}

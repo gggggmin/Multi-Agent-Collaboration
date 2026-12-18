@@ -1,0 +1,202 @@
+{
+  "all": {
+    "audit_rule": {
+      "n": 25,
+      "passed": 25,
+      "within_two": 5,
+      "rounds": 3.2,
+      "residual": 0
+    },
+    "defects_first": {
+      "n": 25,
+      "passed": 25,
+      "within_two": 5,
+      "rounds": 3.2,
+      "residual": 0
+    },
+    "bc_only": {
+      "n": 25,
+      "passed": 25,
+      "within_two": 5,
+      "rounds": 3.2,
+      "residual": 0
+    },
+    "safe_bc_ppo": {
+      "n": 25,
+      "passed": 25,
+      "within_two": 5,
+      "rounds": 3.2,
+      "residual": 0
+    }
+  },
+  "evidence": {
+    "audit_rule": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 3,
+      "residual": 0
+    },
+    "defects_first": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 3,
+      "residual": 0
+    },
+    "bc_only": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 3,
+      "residual": 0
+    },
+    "safe_bc_ppo": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 3,
+      "residual": 0
+    }
+  },
+  "consistency": {
+    "audit_rule": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 3,
+      "residual": 0
+    },
+    "defects_first": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 3,
+      "residual": 0
+    },
+    "bc_only": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 3,
+      "residual": 0
+    },
+    "safe_bc_ppo": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 3,
+      "residual": 0
+    }
+  },
+  "mixed_disjoint": {
+    "audit_rule": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 4,
+      "residual": 0
+    },
+    "defects_first": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 4,
+      "residual": 0
+    },
+    "bc_only": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 4,
+      "residual": 0
+    },
+    "safe_bc_ppo": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 4,
+      "residual": 0
+    }
+  },
+  "mixed_overlap": {
+    "audit_rule": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 4,
+      "residual": 0
+    },
+    "defects_first": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 4,
+      "residual": 0
+    },
+    "bc_only": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 4,
+      "residual": 0
+    },
+    "safe_bc_ppo": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 0,
+      "rounds": 4,
+      "residual": 0
+    }
+  },
+  "coverage": {
+    "audit_rule": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 5,
+      "rounds": 2,
+      "residual": 0
+    },
+    "defects_first": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 5,
+      "rounds": 2,
+      "residual": 0
+    },
+    "bc_only": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 5,
+      "rounds": 2,
+      "residual": 0
+    },
+    "safe_bc_ppo": {
+      "n": 5,
+      "passed": 5,
+      "within_two": 5,
+      "rounds": 2,
+      "residual": 0
+    }
+  },
+  "action_contrast": {
+    "audit_rule": {
+      "different_first_fields": 15,
+      "different_final": 0,
+      "win": 0,
+      "loss": 0
+    },
+    "defects_first": {
+      "different_first_fields": 0,
+      "different_final": 0,
+      "win": 0,
+      "loss": 0
+    },
+    "bc_only": {
+      "different_first_fields": 13,
+      "different_final": 0,
+      "win": 0,
+      "loss": 0
+    }
+  }
+}

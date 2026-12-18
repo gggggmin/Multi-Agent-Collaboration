@@ -1,0 +1,65 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "请输出 JSON {\"checks\":[{\"field\":\"字段\",\"op\":\"eq\",\"value\":1}]}，列出 5 至 10 条按重要性排列的业务断言，每条只查一个字段。field 必须取自字段字典。数字 op 可选 eq、lt、le、gt、ge，布尔值只允许 eq。绑定测试数据时用 ref 表达期望，取自引用字典，例如 {\"field\":\"total_cents\",\"op\":\"eq\",\"ref\":\"expected_subtotal\"}。从需求与现有用例推导；不要用当前浏览器结果当预期。 请补充现有候选遗漏的行为。"
+      },
+      {
+        "role": "user",
+        "content": "{\"fields\": {\"price_chip\": \"价格筛选标记是否出现\", \"below_min\": \"低于输入下限的商品数\", \"result_count\": \"可见商品数\", \"min_price\": \"最低可见商品价（美分）\"}, \"refs\": {\"min_allowed\": \"输入的价格下限（美分）\"}, \"requirement\": {\"name\": \"最低价筛选\", \"pre\": \"商品目录存在多个价位的商品\", \"step\": \"在目录设置最低价并查看筛选结果\", \"expected\": \"筛选条件应可见。结果非空时每件商品的页面价格都不能低于设定下限。本次测试输入有已知符合的商品。\"}, \"draft\": {\"pre\": \"商品目录存在多个价位的商品\", \"step\": \"在目录设置最低价并查看筛选结果\", \"expected\": \"页面显示价格筛选标记。\", \"requirement_refs\": [\"最低价筛选\"]}, \"fixture\": {\"price_band\": [58, null]}, \"existing\": [{\"field\": \"price_chip\", \"op\": \"eq\", \"value\": true}, {\"field\": \"below_min\", \"op\": \"eq\", \"value\": 0}, {\"field\": \"result_count\", \"op\": \"gt\", \"value\": 0}, {\"field\": \"min_price\", \"op\": \"ge\", \"ref\": \"min_allowed\"}]}"
+      }
+    ]
+  },
+  "request_id": "83e8bff9-9fac-45b2-b6ba-188c00e9731a",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"price_chip\",\"op\":\"eq\",\"value\":true},{\"field\":\"below_min\",\"op\":\"eq\",\"value\":0},{\"field\":\"result_count\",\"op\":\"gt\",\"value\":0},{\"field\":\"min_price\",\"op\":\"ge\",\"ref\":\"min_allowed\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "price_chip",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "below_min",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "result_count",
+        "op": "gt",
+        "value": 0
+      },
+      {
+        "field": "min_price",
+        "op": "ge",
+        "ref": "min_allowed"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 61,
+    "prompt_tokens": 441,
+    "total_tokens": 502,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 313
+  }
+}

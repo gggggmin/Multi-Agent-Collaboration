@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 360,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "恢复商城测试用例的预期字段。参照提供的需求证据，结合前置和操作，输出 JSON {\"expected\":\"可观察、可验证的结果\"}。如果证据与操作无关、无法可靠推断业务预期，输出 {\"expected\":null}。不要假设隐藏需求。"
+      },
+      {
+        "role": "user",
+        "content": "{\"case\": {\"pre\": \"Spree sample data 已加载，商品目录中存在可搜索商品\", \"step\": \"在搜索框输入存在的商品关键词 → 提交搜索\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\"}, \"evidence\": {\"name\": \"关键词搜索商品\", \"pre\": \"Spree sample data 已加载，商品目录中存在可搜索商品\", \"step\": \"在搜索框输入存在的商品关键词 → 提交搜索\", \"expected\": \"搜索结果页展示与关键词相关的商品，结果项包含商品名称、价格和商品链接\", \"kind\": \"正向\"}}"
+      }
+    ]
+  },
+  "request_id": "0d980064-a6fe-4c8f-bdf2-53c80829c3e0",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":\"搜索结果页展示与关键词相关的商品，结果项包含商品名称、价格和商品链接\"}",
+  "result": {
+    "expected": "搜索结果页展示与关键词相关的商品，结果项包含商品名称、价格和商品链接"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 22,
+    "prompt_tokens": 214,
+    "total_tokens": 236,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 214
+  }
+}

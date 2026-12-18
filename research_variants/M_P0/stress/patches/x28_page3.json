@@ -1,0 +1,23 @@
+{
+  "id": "x28_page3",
+  "hash": "9bbbe8ee4c9697d7f61514a94eb97abfdab4e497bcf1d77c0141c5b814310d3c",
+  "request_id": "dad43a30-f15f-46f5-9742-51a9ba3351b4",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main div.flex p",
+      "read": "money",
+      "assert": "exact",
+      "expected": "549.99",
+      "index": 2
+    },
+    {
+      "selector": "main div.flex span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1",
+      "index": 2
+    }
+  ],
+  "tokens": 620
+}

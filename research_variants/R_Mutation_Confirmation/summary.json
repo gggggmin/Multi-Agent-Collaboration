@@ -1,0 +1,773 @@
+{
+  "arms": {
+    "model_rank": {
+      "totals": {
+        "clean": 24,
+        "killed": 60,
+        "faults": 102,
+        "tokens": 26540,
+        "calls": 48,
+        "requirement_accepted": 0,
+        "revisions": 0
+      },
+      "by_family": {
+        "checkout_summary": {
+          "clean": 6,
+          "killed": 12,
+          "faults": 30,
+          "tokens": 7702,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        },
+        "clear_filter": {
+          "clean": 6,
+          "killed": 18,
+          "faults": 24,
+          "tokens": 5844,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        },
+        "invalid_coupon": {
+          "clean": 6,
+          "killed": 12,
+          "faults": 30,
+          "tokens": 7462,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        },
+        "price_floor": {
+          "clean": 6,
+          "killed": 18,
+          "faults": 18,
+          "tokens": 5532,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        }
+      },
+      "by_mechanism": {
+        "checkout_summary.missing_companion": {
+          "killed": 6,
+          "total": 6
+        },
+        "checkout_summary.wrong_qty_badge": {
+          "killed": 6,
+          "total": 6
+        },
+        "checkout_summary.other_line_used_for_target": {
+          "killed": 0,
+          "total": 6
+        },
+        "checkout_summary.double_charged_total": {
+          "killed": 0,
+          "total": 6
+        },
+        "checkout_summary.stale_subtotal_only": {
+          "killed": 0,
+          "total": 6
+        },
+        "clear_filter.same_count_wrong_products": {
+          "killed": 6,
+          "total": 6
+        },
+        "clear_filter.restored_products_wrong_price": {
+          "killed": 0,
+          "total": 6
+        },
+        "clear_filter.silently_retains_filter": {
+          "killed": 6,
+          "total": 6
+        },
+        "clear_filter.stale_marker_after_results_restore": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.error_displayed_but_total_changes": {
+          "killed": 0,
+          "total": 6
+        },
+        "invalid_coupon.applied_chip_without_discount": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.visual_discount_without_application": {
+          "killed": 0,
+          "total": 6
+        },
+        "invalid_coupon.missing_visible_error_only": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.subtotal_drifts": {
+          "killed": 0,
+          "total": 6
+        },
+        "price_floor.empty_with_active_filter": {
+          "killed": 6,
+          "total": 6
+        },
+        "price_floor.one_below_boundary": {
+          "killed": 6,
+          "total": 6
+        },
+        "price_floor.missing_filter_indicator": {
+          "killed": 6,
+          "total": 6
+        }
+      }
+    },
+    "greedy": {
+      "totals": {
+        "clean": 24,
+        "killed": 30,
+        "faults": 102,
+        "tokens": 26540,
+        "calls": 48,
+        "requirement_accepted": 0,
+        "revisions": 0
+      },
+      "by_family": {
+        "checkout_summary": {
+          "clean": 6,
+          "killed": 6,
+          "faults": 30,
+          "tokens": 7702,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        },
+        "clear_filter": {
+          "clean": 6,
+          "killed": 6,
+          "faults": 24,
+          "tokens": 5844,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        },
+        "invalid_coupon": {
+          "clean": 6,
+          "killed": 6,
+          "faults": 30,
+          "tokens": 7462,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        },
+        "price_floor": {
+          "clean": 6,
+          "killed": 12,
+          "faults": 18,
+          "tokens": 5532,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        }
+      },
+      "by_mechanism": {
+        "checkout_summary.missing_companion": {
+          "killed": 0,
+          "total": 6
+        },
+        "checkout_summary.wrong_qty_badge": {
+          "killed": 0,
+          "total": 6
+        },
+        "checkout_summary.other_line_used_for_target": {
+          "killed": 0,
+          "total": 6
+        },
+        "checkout_summary.double_charged_total": {
+          "killed": 0,
+          "total": 6
+        },
+        "checkout_summary.stale_subtotal_only": {
+          "killed": 6,
+          "total": 6
+        },
+        "clear_filter.same_count_wrong_products": {
+          "killed": 0,
+          "total": 6
+        },
+        "clear_filter.restored_products_wrong_price": {
+          "killed": 0,
+          "total": 6
+        },
+        "clear_filter.silently_retains_filter": {
+          "killed": 0,
+          "total": 6
+        },
+        "clear_filter.stale_marker_after_results_restore": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.error_displayed_but_total_changes": {
+          "killed": 0,
+          "total": 6
+        },
+        "invalid_coupon.applied_chip_without_discount": {
+          "killed": 0,
+          "total": 6
+        },
+        "invalid_coupon.visual_discount_without_application": {
+          "killed": 0,
+          "total": 6
+        },
+        "invalid_coupon.missing_visible_error_only": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.subtotal_drifts": {
+          "killed": 0,
+          "total": 6
+        },
+        "price_floor.empty_with_active_filter": {
+          "killed": 0,
+          "total": 6
+        },
+        "price_floor.one_below_boundary": {
+          "killed": 6,
+          "total": 6
+        },
+        "price_floor.missing_filter_indicator": {
+          "killed": 6,
+          "total": 6
+        }
+      }
+    },
+    "distinct": {
+      "totals": {
+        "clean": 24,
+        "killed": 60,
+        "faults": 102,
+        "tokens": 26540,
+        "calls": 48,
+        "requirement_accepted": 0,
+        "revisions": 0
+      },
+      "by_family": {
+        "checkout_summary": {
+          "clean": 6,
+          "killed": 12,
+          "faults": 30,
+          "tokens": 7702,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        },
+        "clear_filter": {
+          "clean": 6,
+          "killed": 18,
+          "faults": 24,
+          "tokens": 5844,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        },
+        "invalid_coupon": {
+          "clean": 6,
+          "killed": 12,
+          "faults": 30,
+          "tokens": 7462,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        },
+        "price_floor": {
+          "clean": 6,
+          "killed": 18,
+          "faults": 18,
+          "tokens": 5532,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        }
+      },
+      "by_mechanism": {
+        "checkout_summary.missing_companion": {
+          "killed": 6,
+          "total": 6
+        },
+        "checkout_summary.wrong_qty_badge": {
+          "killed": 0,
+          "total": 6
+        },
+        "checkout_summary.other_line_used_for_target": {
+          "killed": 0,
+          "total": 6
+        },
+        "checkout_summary.double_charged_total": {
+          "killed": 0,
+          "total": 6
+        },
+        "checkout_summary.stale_subtotal_only": {
+          "killed": 6,
+          "total": 6
+        },
+        "clear_filter.same_count_wrong_products": {
+          "killed": 6,
+          "total": 6
+        },
+        "clear_filter.restored_products_wrong_price": {
+          "killed": 0,
+          "total": 6
+        },
+        "clear_filter.silently_retains_filter": {
+          "killed": 6,
+          "total": 6
+        },
+        "clear_filter.stale_marker_after_results_restore": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.error_displayed_but_total_changes": {
+          "killed": 0,
+          "total": 6
+        },
+        "invalid_coupon.applied_chip_without_discount": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.visual_discount_without_application": {
+          "killed": 0,
+          "total": 6
+        },
+        "invalid_coupon.missing_visible_error_only": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.subtotal_drifts": {
+          "killed": 0,
+          "total": 6
+        },
+        "price_floor.empty_with_active_filter": {
+          "killed": 6,
+          "total": 6
+        },
+        "price_floor.one_below_boundary": {
+          "killed": 6,
+          "total": 6
+        },
+        "price_floor.missing_filter_indicator": {
+          "killed": 6,
+          "total": 6
+        }
+      }
+    },
+    "generic_distinct": {
+      "totals": {
+        "clean": 24,
+        "killed": 60,
+        "faults": 102,
+        "tokens": 26295,
+        "calls": 48,
+        "requirement_accepted": 0,
+        "revisions": 0
+      },
+      "by_family": {
+        "checkout_summary": {
+          "clean": 6,
+          "killed": 12,
+          "faults": 30,
+          "tokens": 7642,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        },
+        "clear_filter": {
+          "clean": 6,
+          "killed": 18,
+          "faults": 24,
+          "tokens": 5784,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        },
+        "invalid_coupon": {
+          "clean": 6,
+          "killed": 12,
+          "faults": 30,
+          "tokens": 7402,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        },
+        "price_floor": {
+          "clean": 6,
+          "killed": 18,
+          "faults": 18,
+          "tokens": 5467,
+          "calls": 12,
+          "requirement_accepted": 0,
+          "revisions": 0
+        }
+      },
+      "by_mechanism": {
+        "checkout_summary.missing_companion": {
+          "killed": 6,
+          "total": 6
+        },
+        "checkout_summary.wrong_qty_badge": {
+          "killed": 0,
+          "total": 6
+        },
+        "checkout_summary.other_line_used_for_target": {
+          "killed": 0,
+          "total": 6
+        },
+        "checkout_summary.double_charged_total": {
+          "killed": 0,
+          "total": 6
+        },
+        "checkout_summary.stale_subtotal_only": {
+          "killed": 6,
+          "total": 6
+        },
+        "clear_filter.same_count_wrong_products": {
+          "killed": 6,
+          "total": 6
+        },
+        "clear_filter.restored_products_wrong_price": {
+          "killed": 0,
+          "total": 6
+        },
+        "clear_filter.silently_retains_filter": {
+          "killed": 6,
+          "total": 6
+        },
+        "clear_filter.stale_marker_after_results_restore": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.error_displayed_but_total_changes": {
+          "killed": 0,
+          "total": 6
+        },
+        "invalid_coupon.applied_chip_without_discount": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.visual_discount_without_application": {
+          "killed": 0,
+          "total": 6
+        },
+        "invalid_coupon.missing_visible_error_only": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.subtotal_drifts": {
+          "killed": 0,
+          "total": 6
+        },
+        "price_floor.empty_with_active_filter": {
+          "killed": 6,
+          "total": 6
+        },
+        "price_floor.one_below_boundary": {
+          "killed": 6,
+          "total": 6
+        },
+        "price_floor.missing_filter_indicator": {
+          "killed": 6,
+          "total": 6
+        }
+      }
+    },
+    "safe_bc_ppo": {
+      "totals": {
+        "clean": 24,
+        "killed": 57,
+        "faults": 102,
+        "tokens": 32271,
+        "calls": 90,
+        "requirement_accepted": 24,
+        "revisions": 21
+      },
+      "by_family": {
+        "checkout_summary": {
+          "clean": 6,
+          "killed": 12,
+          "faults": 30,
+          "tokens": 9129,
+          "calls": 24,
+          "requirement_accepted": 6,
+          "revisions": 6
+        },
+        "clear_filter": {
+          "clean": 6,
+          "killed": 18,
+          "faults": 24,
+          "tokens": 7686,
+          "calls": 24,
+          "requirement_accepted": 6,
+          "revisions": 6
+        },
+        "invalid_coupon": {
+          "clean": 6,
+          "killed": 9,
+          "faults": 30,
+          "tokens": 6949,
+          "calls": 18,
+          "requirement_accepted": 6,
+          "revisions": 3
+        },
+        "price_floor": {
+          "clean": 6,
+          "killed": 18,
+          "faults": 18,
+          "tokens": 8507,
+          "calls": 24,
+          "requirement_accepted": 6,
+          "revisions": 6
+        }
+      },
+      "by_mechanism": {
+        "checkout_summary.missing_companion": {
+          "killed": 2,
+          "total": 6
+        },
+        "checkout_summary.wrong_qty_badge": {
+          "killed": 6,
+          "total": 6
+        },
+        "checkout_summary.other_line_used_for_target": {
+          "killed": 4,
+          "total": 6
+        },
+        "checkout_summary.double_charged_total": {
+          "killed": 0,
+          "total": 6
+        },
+        "checkout_summary.stale_subtotal_only": {
+          "killed": 0,
+          "total": 6
+        },
+        "clear_filter.same_count_wrong_products": {
+          "killed": 6,
+          "total": 6
+        },
+        "clear_filter.restored_products_wrong_price": {
+          "killed": 0,
+          "total": 6
+        },
+        "clear_filter.silently_retains_filter": {
+          "killed": 6,
+          "total": 6
+        },
+        "clear_filter.stale_marker_after_results_restore": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.error_displayed_but_total_changes": {
+          "killed": 0,
+          "total": 6
+        },
+        "invalid_coupon.applied_chip_without_discount": {
+          "killed": 3,
+          "total": 6
+        },
+        "invalid_coupon.visual_discount_without_application": {
+          "killed": 0,
+          "total": 6
+        },
+        "invalid_coupon.missing_visible_error_only": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.subtotal_drifts": {
+          "killed": 0,
+          "total": 6
+        },
+        "price_floor.empty_with_active_filter": {
+          "killed": 6,
+          "total": 6
+        },
+        "price_floor.one_below_boundary": {
+          "killed": 6,
+          "total": 6
+        },
+        "price_floor.missing_filter_indicator": {
+          "killed": 6,
+          "total": 6
+        }
+      }
+    },
+    "audit_rule": {
+      "totals": {
+        "clean": 24,
+        "killed": 57,
+        "faults": 102,
+        "tokens": 32271,
+        "calls": 90,
+        "requirement_accepted": 24,
+        "revisions": 21
+      },
+      "by_family": {
+        "checkout_summary": {
+          "clean": 6,
+          "killed": 12,
+          "faults": 30,
+          "tokens": 9129,
+          "calls": 24,
+          "requirement_accepted": 6,
+          "revisions": 6
+        },
+        "clear_filter": {
+          "clean": 6,
+          "killed": 18,
+          "faults": 24,
+          "tokens": 7686,
+          "calls": 24,
+          "requirement_accepted": 6,
+          "revisions": 6
+        },
+        "invalid_coupon": {
+          "clean": 6,
+          "killed": 9,
+          "faults": 30,
+          "tokens": 6949,
+          "calls": 18,
+          "requirement_accepted": 6,
+          "revisions": 3
+        },
+        "price_floor": {
+          "clean": 6,
+          "killed": 18,
+          "faults": 18,
+          "tokens": 8507,
+          "calls": 24,
+          "requirement_accepted": 6,
+          "revisions": 6
+        }
+      },
+      "by_mechanism": {
+        "checkout_summary.missing_companion": {
+          "killed": 2,
+          "total": 6
+        },
+        "checkout_summary.wrong_qty_badge": {
+          "killed": 6,
+          "total": 6
+        },
+        "checkout_summary.other_line_used_for_target": {
+          "killed": 4,
+          "total": 6
+        },
+        "checkout_summary.double_charged_total": {
+          "killed": 0,
+          "total": 6
+        },
+        "checkout_summary.stale_subtotal_only": {
+          "killed": 0,
+          "total": 6
+        },
+        "clear_filter.same_count_wrong_products": {
+          "killed": 6,
+          "total": 6
+        },
+        "clear_filter.restored_products_wrong_price": {
+          "killed": 0,
+          "total": 6
+        },
+        "clear_filter.silently_retains_filter": {
+          "killed": 6,
+          "total": 6
+        },
+        "clear_filter.stale_marker_after_results_restore": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.error_displayed_but_total_changes": {
+          "killed": 0,
+          "total": 6
+        },
+        "invalid_coupon.applied_chip_without_discount": {
+          "killed": 3,
+          "total": 6
+        },
+        "invalid_coupon.visual_discount_without_application": {
+          "killed": 0,
+          "total": 6
+        },
+        "invalid_coupon.missing_visible_error_only": {
+          "killed": 6,
+          "total": 6
+        },
+        "invalid_coupon.subtotal_drifts": {
+          "killed": 0,
+          "total": 6
+        },
+        "price_floor.empty_with_active_filter": {
+          "killed": 6,
+          "total": 6
+        },
+        "price_floor.one_below_boundary": {
+          "killed": 6,
+          "total": 6
+        },
+        "price_floor.missing_filter_indicator": {
+          "killed": 6,
+          "total": 6
+        }
+      }
+    }
+  },
+  "paired": {
+    "model_rank": {
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0,
+      "ties": 24
+    },
+    "greedy": {
+      "delta_pp": 30.833333333333336,
+      "ci95_pp": [
+        30.833333333333336,
+        30.833333333333336
+      ],
+      "wins": 24,
+      "losses": 0,
+      "ties": 0
+    },
+    "generic_distinct": {
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0,
+      "ties": 24
+    },
+    "safe_bc_ppo": {
+      "delta_pp": 2.5,
+      "ci95_pp": [
+        0.8333333333333334,
+        4.166666666666667
+      ],
+      "wins": 3,
+      "losses": 0,
+      "ties": 21
+    },
+    "audit_rule": {
+      "delta_pp": 2.5,
+      "ci95_pp": [
+        0.8333333333333334,
+        4.166666666666667
+      ],
+      "wins": 3,
+      "losses": 0,
+      "ties": 21
+    }
+  },
+  "n": 24,
+  "unique_calls": 162,
+  "actual_tokens": 73408
+}

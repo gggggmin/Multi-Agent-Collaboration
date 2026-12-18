@@ -1,0 +1,4731 @@
+{
+  "benchmark": "live_creator_auditor_generation",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "max_tokens_per_call": 8192,
+  "temperature": 0.3,
+  "deepseek_thinking": "disabled",
+  "reference_matching": "normalized_exact_title_or_full_heading",
+  "requirements_dir": "experiments\\requirements",
+  "modules": [
+    "search"
+  ],
+  "repeats": 1,
+  "policy_checkpoints": {
+    "safe_ppo_0": "artifacts\\experiments\\ppo_20261120\\generation_ppo_seed_0.zip"
+  },
+  "planned_trials": 2,
+  "trials": [
+    {
+      "repeat": 0,
+      "module": "search",
+      "arm": "safe_ppo_0",
+      "total_iterations": 6,
+      "passed": false,
+      "accepted": false,
+      "eligible_for_codegen": false,
+      "termination_status": "failed_max_iterations",
+      "cases": [
+        {
+          "test_id": "TC-SEARCH-001",
+          "module": "search",
+          "title": "按关键词搜索-存在匹配商品",
+          "precondition": "商品列表中存在匹配商品（华为MateBook X Pro）",
+          "steps": [
+            "在首页搜索框输入\"华为\"",
+            "点击搜索按钮"
+          ],
+          "expected": "页面显示包含\"华为\"的商品，至少包含华为MateBook X Pro",
+          "requirement_refs": [
+            "按关键词搜索（正向）"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-002",
+          "module": "search",
+          "title": "按关键词搜索-无匹配结果",
+          "precondition": "不存在匹配商品",
+          "steps": [
+            "在首页搜索框输入\"不存在的商品xyz\"",
+            "点击搜索按钮"
+          ],
+          "expected": "页面显示\"没有找到匹配的商品\"提示",
+          "requirement_refs": [
+            "按关键词搜索-无结果"
+          ],
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-SEARCH-003",
+          "module": "search",
+          "title": "按分类筛选-手机分类（含排除笔记本验证）",
+          "precondition": "系统有多个分类的商品；搜索框为空",
+          "steps": [
+            "确认搜索框为空",
+            "在首页分类下拉框选择\"手机\"",
+            "点击搜索按钮",
+            "检查结果列表中是否包含华为MateBook X Pro"
+          ],
+          "expected": "只显示手机类商品：iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra；结果列表中不显示华为MateBook X Pro（笔记本商品被排除）",
+          "requirement_refs": [
+            "按分类筛选（正向）",
+            "手机分类排除笔记本"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-004",
+          "module": "search",
+          "title": "按分类筛选-笔记本分类",
+          "precondition": "系统有笔记本分类商品；搜索框为空",
+          "steps": [
+            "确认搜索框为空",
+            "在首页分类下拉框选择\"笔记本\"",
+            "点击搜索按钮"
+          ],
+          "expected": "只显示笔记本类商品：华为MateBook、MacBook Air、ThinkPad",
+          "requirement_refs": [
+            "按分类筛选-笔记本"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-005",
+          "module": "search",
+          "title": "关键词+分类组合搜索",
+          "precondition": "存在匹配商品（Apple品牌笔记本）",
+          "steps": [
+            "在搜索框输入\"Apple\"",
+            "分类下拉框选择\"笔记本\"",
+            "点击搜索按钮"
+          ],
+          "expected": "显示Apple品牌的笔记本：MacBook Air M3",
+          "requirement_refs": [
+            "关键词+分类组合搜索"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-006",
+          "module": "search",
+          "title": "空关键词搜索-全部分类",
+          "precondition": "商品列表不为空",
+          "steps": [
+            "保持搜索框为空",
+            "分类下拉框选择\"全部\"",
+            "点击搜索按钮"
+          ],
+          "expected": "显示所有商品",
+          "requirement_refs": [
+            "空关键词搜索"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-SEARCH-007",
+          "module": "search",
+          "title": "搜索无货商品",
+          "precondition": "存在库存为0的商品（ThinkPad X1 Carbon）",
+          "steps": [
+            "在搜索框输入\"ThinkPad\"",
+            "点击搜索按钮"
+          ],
+          "expected": "显示ThinkPad X1 Carbon，并标注\"无货\"",
+          "requirement_refs": [
+            "搜索无货商品"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-008",
+          "module": "search",
+          "title": "分类筛选-耳机分类（含无货商品）",
+          "precondition": "耳机分类包含有货和无货商品；搜索框为空",
+          "steps": [
+            "确认搜索框为空",
+            "在首页分类下拉框选择\"耳机\"",
+            "点击搜索按钮"
+          ],
+          "expected": "显示耳机类商品：Sony WH-1000XM6（有货）、AirPods Pro 3（无货）",
+          "requirement_refs": [
+            "分类筛选-耳机（含无货商品）"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-009",
+          "module": "search",
+          "title": "搜索空字符串（仅单个空格）",
+          "precondition": "无",
+          "steps": [
+            "在搜索框输入一个空格",
+            "点击搜索按钮"
+          ],
+          "expected": "显示所有商品（空格trim后为空）",
+          "requirement_refs": [
+            "搜索空字符串"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-SEARCH-010",
+          "module": "search",
+          "title": "搜索空字符串（多个连续空格）",
+          "precondition": "无",
+          "steps": [
+            "在搜索框输入多个连续空格（如三个空格）",
+            "点击搜索按钮"
+          ],
+          "expected": "显示所有商品（多个空格trim后为空）",
+          "requirement_refs": [
+            "搜索空字符串"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-SEARCH-011",
+          "module": "search",
+          "title": "搜索关键词前后带空格",
+          "precondition": "存在匹配商品（华为MateBook X Pro）",
+          "steps": [
+            "在搜索框输入\" 华为 \"（前后各带一个空格）",
+            "点击搜索按钮"
+          ],
+          "expected": "页面显示包含\"华为\"的商品，至少包含华为MateBook X Pro（前后空格被trim后正常匹配）",
+          "requirement_refs": [
+            "搜索空字符串"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-SEARCH-012",
+          "module": "search",
+          "title": "搜索Apple关键词",
+          "precondition": "存在Apple品牌商品",
+          "steps": [
+            "在首页搜索框输入\"Apple\"",
+            "点击搜索按钮"
+          ],
+          "expected": "显示Apple MacBook Air M3",
+          "requirement_refs": [
+            "搜索Apple关键词"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-013",
+          "module": "search",
+          "title": "搜索小米关键词",
+          "precondition": "存在小米商品",
+          "steps": [
+            "在首页搜索框输入\"小米\"",
+            "点击搜索按钮"
+          ],
+          "expected": "显示小米14 Ultra",
+          "requirement_refs": [
+            "搜索小米关键词"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-014",
+          "module": "search",
+          "title": "搜索Samsung关键词",
+          "precondition": "存在Samsung商品",
+          "steps": [
+            "在首页搜索框输入\"Samsung\"",
+            "点击搜索按钮"
+          ],
+          "expected": "显示Samsung Galaxy S25",
+          "requirement_refs": [
+            "搜索Samsung关键词"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-015",
+          "module": "search",
+          "title": "关键词大小写不敏感搜索-小写输入",
+          "precondition": "存在iPhone商品",
+          "steps": [
+            "在首页搜索框输入\"iphone\"",
+            "点击搜索按钮"
+          ],
+          "expected": "显示iPhone 16 Pro",
+          "requirement_refs": [
+            "关键词大小写不敏感搜索"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-016",
+          "module": "search",
+          "title": "搜索Sony关键词",
+          "precondition": "存在Sony商品",
+          "steps": [
+            "在首页搜索框输入\"Sony\"",
+            "点击搜索按钮"
+          ],
+          "expected": "显示Sony WH-1000XM6",
+          "requirement_refs": [
+            "搜索Sony关键词"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-017",
+          "module": "search",
+          "title": "搜索AirPods关键词（无货商品）",
+          "precondition": "存在AirPods商品",
+          "steps": [
+            "在首页搜索框输入\"AirPods\"",
+            "点击搜索按钮"
+          ],
+          "expected": "显示AirPods Pro 3，并标注无货",
+          "requirement_refs": [
+            "搜索AirPods关键词"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-018",
+          "module": "search",
+          "title": "关键词与分类不匹配搜索",
+          "precondition": "Apple商品属于笔记本分类",
+          "steps": [
+            "在搜索框输入\"Apple\"",
+            "分类下拉框选择\"手机\"",
+            "点击搜索按钮"
+          ],
+          "expected": "显示\"没有找到匹配的商品\"",
+          "requirement_refs": [
+            "关键词与分类不匹配"
+          ],
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-SEARCH-019",
+          "module": "search",
+          "title": "搜索结果页搜索框回显关键词",
+          "precondition": "存在匹配商品（华为MateBook X Pro）",
+          "steps": [
+            "在搜索框输入\"华为\"",
+            "点击搜索按钮",
+            "观察结果页搜索框内容"
+          ],
+          "expected": "结果页搜索框中保留\"华为\"",
+          "requirement_refs": [
+            "搜索结果保留关键词"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-020",
+          "module": "search",
+          "title": "全部分类显示所有商品（数量断言）",
+          "precondition": "商品列表不为空，系统共8个商品",
+          "steps": [
+            "分类下拉框选择\"全部\"",
+            "点击搜索按钮",
+            "统计结果列表中的商品数量"
+          ],
+          "expected": "显示全部8个商品",
+          "requirement_refs": [
+            "全部分类显示所有商品"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-SEARCH-021",
+          "module": "search",
+          "title": "搜索特殊字符输入容错",
+          "precondition": "无",
+          "steps": [
+            "在搜索框输入\"@#$%\"",
+            "点击搜索按钮"
+          ],
+          "expected": "页面显示\"没有找到匹配的商品\"提示，系统不报错、不崩溃",
+          "requirement_refs": [
+            "按关键词搜索-无结果"
+          ],
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-SEARCH-022",
+          "module": "search",
+          "title": "搜索超长关键词容错",
+          "precondition": "无",
+          "steps": [
+            "在搜索框输入超长字符串（如200个字符）",
+            "点击搜索按钮"
+          ],
+          "expected": "页面显示\"没有找到匹配的商品\"提示，系统不报错、不崩溃",
+          "requirement_refs": [
+            "按关键词搜索-无结果"
+          ],
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-SEARCH-023",
+          "module": "search",
+          "title": "搜索SQL注入类输入容错",
+          "precondition": "无",
+          "steps": [
+            "在搜索框输入\"' OR '1'='1\"",
+            "点击搜索按钮"
+          ],
+          "expected": "页面显示\"没有找到匹配的商品\"提示，系统不报错、不泄露数据",
+          "requirement_refs": [
+            "按关键词搜索-无结果"
+          ],
+          "type": "逆向"
+        }
+      ],
+      "audit_summary": "存在多处需求外幻觉用例（多空格、前后空格trim、特殊字符、超长、SQL注入），且部分用例预期与需求列举商品数量存在矛盾，需删除幻觉用例并核对数量断言后重新生成。",
+      "history": [
+        {
+          "iteration": 1,
+          "cases": [
+            {
+              "test_id": "TC-SEARCH-001",
+              "module": "search",
+              "title": "按关键词搜索-存在匹配商品",
+              "precondition": "商品列表中存在匹配商品（华为MateBook X Pro）",
+              "steps": [
+                "在首页搜索框输入\"华为\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示包含\"华为\"的商品，包含华为MateBook X Pro",
+              "requirement_refs": [
+                "按关键词搜索（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-002",
+              "module": "search",
+              "title": "按关键词搜索-无匹配结果",
+              "precondition": "不存在匹配商品",
+              "steps": [
+                "在首页搜索框输入\"不存在的商品xyz\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示\"没有找到匹配的商品\"提示",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-003",
+              "module": "search",
+              "title": "按分类筛选-手机分类",
+              "precondition": "系统有多个分类的商品",
+              "steps": [
+                "在首页分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示手机类商品：iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra",
+              "requirement_refs": [
+                "按分类筛选（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-004",
+              "module": "search",
+              "title": "按分类筛选-笔记本分类",
+              "precondition": "系统有笔记本分类商品",
+              "steps": [
+                "在首页分类下拉框选择\"笔记本\"",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示笔记本类商品：华为MateBook、MacBook Air、ThinkPad",
+              "requirement_refs": [
+                "按分类筛选-笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-005",
+              "module": "search",
+              "title": "关键词+分类组合搜索",
+              "precondition": "存在匹配商品（Apple品牌笔记本）",
+              "steps": [
+                "在搜索框输入\"Apple\"",
+                "分类下拉框选择\"笔记本\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple品牌的笔记本：MacBook Air M3",
+              "requirement_refs": [
+                "关键词+分类组合搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-006",
+              "module": "search",
+              "title": "空关键词搜索-全部分类",
+              "precondition": "无",
+              "steps": [
+                "保持搜索框为空",
+                "分类下拉框选择\"全部\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示所有商品",
+              "requirement_refs": [
+                "空关键词搜索"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-007",
+              "module": "search",
+              "title": "搜索无货商品",
+              "precondition": "存在库存为0的商品（ThinkPad X1 Carbon）",
+              "steps": [
+                "在搜索框输入\"ThinkPad\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示ThinkPad X1 Carbon，并标注\"无货\"",
+              "requirement_refs": [
+                "搜索无货商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-008",
+              "module": "search",
+              "title": "分类筛选-耳机分类（含无货商品）",
+              "precondition": "耳机分类包含有货和无货商品",
+              "steps": [
+                "在首页分类下拉框选择\"耳机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示耳机类商品：Sony WH-1000XM6（有货）、AirPods Pro 3（无货）",
+              "requirement_refs": [
+                "分类筛选-耳机（含无货商品）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-009",
+              "module": "search",
+              "title": "搜索空字符串（仅空格）",
+              "precondition": "无",
+              "steps": [
+                "在搜索框输入空格",
+                "点击搜索按钮"
+              ],
+              "expected": "显示所有商品（空格trim后为空）",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-010",
+              "module": "search",
+              "title": "搜索Apple关键词",
+              "precondition": "存在Apple品牌商品",
+              "steps": [
+                "在首页搜索框输入\"Apple\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple MacBook Air M3",
+              "requirement_refs": [
+                "搜索Apple关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-011",
+              "module": "search",
+              "title": "搜索小米关键词",
+              "precondition": "存在小米商品",
+              "steps": [
+                "在首页搜索框输入\"小米\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示小米14 Ultra",
+              "requirement_refs": [
+                "搜索小米关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-012",
+              "module": "search",
+              "title": "搜索Samsung关键词",
+              "precondition": "存在Samsung商品",
+              "steps": [
+                "在首页搜索框输入\"Samsung\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Samsung Galaxy S25",
+              "requirement_refs": [
+                "搜索Samsung关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-013",
+              "module": "search",
+              "title": "关键词大小写不敏感搜索",
+              "precondition": "存在iPhone商品",
+              "steps": [
+                "在首页搜索框输入\"iphone\"（小写）",
+                "点击搜索按钮"
+              ],
+              "expected": "显示iPhone 16 Pro",
+              "requirement_refs": [
+                "关键词大小写不敏感搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-014",
+              "module": "search",
+              "title": "手机分类排除笔记本商品",
+              "precondition": "系统存在手机和笔记本商品",
+              "steps": [
+                "分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示手机商品，不显示华为MateBook X Pro",
+              "requirement_refs": [
+                "手机分类排除笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-015",
+              "module": "search",
+              "title": "搜索Sony关键词",
+              "precondition": "存在Sony商品",
+              "steps": [
+                "在首页搜索框输入\"Sony\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Sony WH-1000XM6",
+              "requirement_refs": [
+                "搜索Sony关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-016",
+              "module": "search",
+              "title": "搜索AirPods关键词（无货商品）",
+              "precondition": "存在AirPods商品",
+              "steps": [
+                "在首页搜索框输入\"AirPods\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示AirPods Pro 3，并标注无货",
+              "requirement_refs": [
+                "搜索AirPods关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-017",
+              "module": "search",
+              "title": "关键词与分类不匹配搜索",
+              "precondition": "Apple商品属于笔记本分类",
+              "steps": [
+                "在搜索框输入\"Apple\"",
+                "分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示\"没有找到匹配的商品\"",
+              "requirement_refs": [
+                "关键词与分类不匹配"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-018",
+              "module": "search",
+              "title": "搜索结果保留关键词",
+              "precondition": "存在匹配商品",
+              "steps": [
+                "在搜索框输入\"华为\"",
+                "点击搜索按钮"
+              ],
+              "expected": "搜索框中保留\"华为\"",
+              "requirement_refs": [
+                "搜索结果保留关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-019",
+              "module": "search",
+              "title": "全部分类显示所有商品",
+              "precondition": "商品列表不为空",
+              "steps": [
+                "分类下拉框选择\"全部\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示全部8个商品",
+              "requirement_refs": [
+                "全部分类显示所有商品"
+              ],
+              "type": "边界值"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-013",
+                "description": "需求中未提及\"关键词大小写不敏感搜索\"这一功能，用例测试了需求中不存在的行为（输入小写\"iphone\"匹配\"iPhone 16 Pro\"）。",
+                "suggestion": "删除该用例，或在需求中补充大小写不敏感搜索的功能描述后再保留。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-018",
+                "description": "需求中未提及\"搜索结果保留关键词\"这一功能，用例测试了需求中不存在的搜索框回填行为。",
+                "suggestion": "删除该用例，或在需求中补充搜索框保留关键词的功能描述后再保留。"
+              },
+              {
+                "severity": "error",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-019",
+                "description": "需求功能19仅要求\"显示全部商品\"，未给出商品总数为8；用例硬编码\"显示全部8个商品\"，属于需求未提供的具体数据。",
+                "suggestion": "将预期结果改为\"显示全部商品\"，或确认商品总数为8后再保留具体数字。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-002",
+                "description": "逆向场景仅覆盖了\"关键词无结果\"，未覆盖\"分类无结果\"及\"关键词+分类组合无结果\"的边界（如空分类下无商品）。",
+                "suggestion": "补充分类筛选无结果、组合搜索无结果的逆向用例。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-006",
+                "description": "边界值仅覆盖空关键词+全部分类、空格关键词，未覆盖\"空关键词+指定分类\"（如空关键词+手机分类应显示所有手机）的边界场景。",
+                "suggestion": "补充空关键词+指定分类的边界用例。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-001",
+                "description": "正向关键词搜索仅覆盖\"华为\"，未覆盖特殊字符/超长关键词等边界输入（需求虽未明确，但属常见边界）。",
+                "suggestion": "如需求允许，补充特殊字符或超长关键词的边界用例；否则在需求中明确不支持。"
+              }
+            ],
+            "summary": "存在2处幻觉用例（大小写不敏感、关键词保留）和1处硬编码数据不一致，且逆向/边界场景覆盖不完整，需修正后重新提交。"
+          },
+          "coverage_estimate": 0.8421052631578947,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 3,
+              "num_hallucinations": 2,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "safe_ppo"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "safe_ppo"
+        },
+        {
+          "iteration": 2,
+          "cases": [
+            {
+              "test_id": "TC-SEARCH-001",
+              "module": "search",
+              "title": "按关键词搜索-存在匹配商品",
+              "precondition": "商品列表中存在匹配商品（华为MateBook X Pro）",
+              "steps": [
+                "在首页搜索框输入\"华为\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示包含\"华为\"的商品，包含华为MateBook X Pro",
+              "requirement_refs": [
+                "按关键词搜索（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-002",
+              "module": "search",
+              "title": "按关键词搜索-无匹配结果",
+              "precondition": "不存在匹配商品",
+              "steps": [
+                "在首页搜索框输入\"不存在的商品xyz\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示\"没有找到匹配的商品\"提示",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-003",
+              "module": "search",
+              "title": "按分类筛选-手机分类",
+              "precondition": "系统有多个分类的商品",
+              "steps": [
+                "在首页分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示手机类商品：iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra",
+              "requirement_refs": [
+                "按分类筛选（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-004",
+              "module": "search",
+              "title": "按分类筛选-笔记本分类",
+              "precondition": "系统有笔记本分类商品",
+              "steps": [
+                "在首页分类下拉框选择\"笔记本\"",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示笔记本类商品：华为MateBook、MacBook Air、ThinkPad",
+              "requirement_refs": [
+                "按分类筛选-笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-005",
+              "module": "search",
+              "title": "关键词+分类组合搜索",
+              "precondition": "存在匹配商品（Apple品牌笔记本）",
+              "steps": [
+                "在搜索框输入\"Apple\"",
+                "分类下拉框选择\"笔记本\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple品牌的笔记本：MacBook Air M3",
+              "requirement_refs": [
+                "关键词+分类组合搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-006",
+              "module": "search",
+              "title": "空关键词搜索-全部分类",
+              "precondition": "无",
+              "steps": [
+                "保持搜索框为空",
+                "分类下拉框选择\"全部\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示所有商品",
+              "requirement_refs": [
+                "空关键词搜索"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-007",
+              "module": "search",
+              "title": "搜索无货商品",
+              "precondition": "存在库存为0的商品（ThinkPad X1 Carbon）",
+              "steps": [
+                "在搜索框输入\"ThinkPad\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示ThinkPad X1 Carbon，并标注\"无货\"",
+              "requirement_refs": [
+                "搜索无货商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-008",
+              "module": "search",
+              "title": "分类筛选-耳机分类（含无货商品）",
+              "precondition": "耳机分类包含有货和无货商品",
+              "steps": [
+                "在首页分类下拉框选择\"耳机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示耳机类商品：Sony WH-1000XM6（有货）、AirPods Pro 3（无货）",
+              "requirement_refs": [
+                "分类筛选-耳机（含无货商品）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-009",
+              "module": "search",
+              "title": "搜索空字符串（仅空格）",
+              "precondition": "无",
+              "steps": [
+                "在搜索框输入空格",
+                "点击搜索按钮"
+              ],
+              "expected": "显示所有商品（空格trim后为空）",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-010",
+              "module": "search",
+              "title": "搜索Apple关键词",
+              "precondition": "存在Apple品牌商品",
+              "steps": [
+                "在首页搜索框输入\"Apple\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple MacBook Air M3",
+              "requirement_refs": [
+                "搜索Apple关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-011",
+              "module": "search",
+              "title": "搜索小米关键词",
+              "precondition": "存在小米商品",
+              "steps": [
+                "在首页搜索框输入\"小米\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示小米14 Ultra",
+              "requirement_refs": [
+                "搜索小米关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-012",
+              "module": "search",
+              "title": "搜索Samsung关键词",
+              "precondition": "存在Samsung商品",
+              "steps": [
+                "在首页搜索框输入\"Samsung\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Samsung Galaxy S25",
+              "requirement_refs": [
+                "搜索Samsung关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-013",
+              "module": "search",
+              "title": "手机分类排除笔记本商品",
+              "precondition": "系统存在手机和笔记本商品",
+              "steps": [
+                "分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示手机商品，不显示华为MateBook X Pro",
+              "requirement_refs": [
+                "手机分类排除笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-014",
+              "module": "search",
+              "title": "搜索Sony关键词",
+              "precondition": "存在Sony商品",
+              "steps": [
+                "在首页搜索框输入\"Sony\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Sony WH-1000XM6",
+              "requirement_refs": [
+                "搜索Sony关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-015",
+              "module": "search",
+              "title": "搜索AirPods关键词（无货商品）",
+              "precondition": "存在AirPods商品",
+              "steps": [
+                "在首页搜索框输入\"AirPods\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示AirPods Pro 3，并标注无货",
+              "requirement_refs": [
+                "搜索AirPods关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-016",
+              "module": "search",
+              "title": "关键词与分类不匹配搜索",
+              "precondition": "Apple商品属于笔记本分类",
+              "steps": [
+                "在搜索框输入\"Apple\"",
+                "分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示\"没有找到匹配的商品\"",
+              "requirement_refs": [
+                "关键词与分类不匹配"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-017",
+              "module": "search",
+              "title": "全部分类显示所有商品",
+              "precondition": "商品列表不为空",
+              "steps": [
+                "分类下拉框选择\"全部\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示全部商品",
+              "requirement_refs": [
+                "全部分类显示所有商品"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-018",
+              "module": "search",
+              "title": "空关键词+指定分类筛选",
+              "precondition": "系统存在手机分类商品",
+              "steps": [
+                "保持搜索框为空",
+                "分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示所有手机类商品（iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra）",
+              "requirement_refs": [
+                "空关键词搜索",
+                "按分类筛选（正向）"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-019",
+              "module": "search",
+              "title": "分类筛选无结果",
+              "precondition": "所选分类下不存在任何商品",
+              "steps": [
+                "在首页分类下拉框选择无商品的分类",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示\"没有找到匹配的商品\"提示",
+              "requirement_refs": [
+                "按关键词搜索-无结果",
+                "按分类筛选（正向）"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-020",
+              "module": "search",
+              "title": "关键词+分类组合搜索无结果",
+              "precondition": "存在关键词与分类组合不匹配的场景（Apple属于笔记本分类）",
+              "steps": [
+                "在搜索框输入\"Apple\"",
+                "分类下拉框选择\"耳机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示\"没有找到匹配的商品\"提示",
+              "requirement_refs": [
+                "关键词与分类不匹配"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-021",
+              "module": "search",
+              "title": "特殊字符关键词搜索",
+              "precondition": "商品列表中不存在名称含特殊字符的商品",
+              "steps": [
+                "在搜索框输入\"@#$%^&*\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示\"没有找到匹配的商品\"提示，系统不报错",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-022",
+              "module": "search",
+              "title": "超长关键词搜索",
+              "precondition": "商品列表中不存在匹配的超长关键词商品",
+              "steps": [
+                "在搜索框输入超过常规长度的字符串（如200个字符）",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示\"没有找到匹配的商品\"提示，系统不报错",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "边界值"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-013",
+                "description": "需求[14]描述的是'手机分类排除笔记本'，本质与需求[3]'按分类筛选-手机'是同一场景的重复表述，用例TC-SEARCH-013与TC-SEARCH-003高度重复，且'不显示华为MateBook X Pro'的断言在需求[3]中并未明确提及（需求[3]只列出应显示的手机商品）。属于对需求的重复扩展。",
+                "suggestion": "删除TC-SEARCH-013，或将其合并到TC-SEARCH-003中作为补充断言；若保留需明确其需求依据为[14]。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-018",
+                "description": "需求中不存在'空关键词+指定分类筛选'的场景。需求[6]是空关键词+全部分类，需求[3]是分类筛选（未提及关键词为空）。该用例组合了两个需求但产生了新的未定义行为，属于幻觉。",
+                "suggestion": "删除该用例，或确认需求是否支持空关键词+指定分类组合；若需求未定义则不应生成。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-019",
+                "description": "需求中不存在'分类筛选无结果'的场景。需求[2]是无关键词匹配结果，需求[3][4][8]的分类均有商品。该用例假设存在'无商品的分类'，需求未定义此场景，属于幻觉。",
+                "suggestion": "删除该用例，或补充需求后再生成。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-021",
+                "description": "需求中未提及特殊字符搜索场景，'系统不报错'的预期也无需求依据。属于对需求的过度扩展（幻觉）。",
+                "suggestion": "删除该用例，或作为探索性测试单独标注，不计入需求覆盖。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-022",
+                "description": "需求中未提及超长关键词搜索场景，'200个字符'及'系统不报错'均无需求依据。属于幻觉。",
+                "suggestion": "删除该用例，或作为探索性测试单独标注。"
+              },
+              {
+                "severity": "error",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-013",
+                "description": "需求[13]'关键词大小写不敏感搜索'（输入'iphone'显示iPhone 16 Pro）在生成的用例中完全缺失，属于关键正向场景遗漏。",
+                "suggestion": "补充用例：搜索框输入'iphone' → 点击搜索 → 预期显示iPhone 16 Pro。"
+              },
+              {
+                "severity": "error",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-018",
+                "description": "需求[18]'搜索结果保留关键词'（搜索后搜索框保留'华为'）在生成的用例中完全缺失，属于关键正向场景遗漏。",
+                "suggestion": "补充用例：搜索框输入'华为' → 点击搜索 → 预期搜索框中保留'华为'。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-017",
+                "description": "需求[19]明确预期'显示全部 8 个商品'，但用例TC-SEARCH-017预期仅写'显示全部商品'，丢失了数量断言，与需求不一致。",
+                "suggestion": "将expected改为'显示全部8个商品'，与需求[19]保持一致。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-006",
+                "description": "需求[6]预期'显示所有商品'，用例TC-SEARCH-006描述一致，但未明确商品数量；与需求[19]的'8个商品'存在潜在不一致（同一'全部'场景数量断言口径不同）。",
+                "suggestion": "统一'全部'场景的数量断言口径，建议明确为'显示全部8个商品'。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-001",
+                "description": "需求[1]预期'页面显示包含\"华为\"的商品（华为MateBook X Pro）'，用例TC-SEARCH-001的expected写'包含华为MateBook X Pro'，表述基本一致，但未覆盖'页面显示包含华为的商品'这一整体断言（可能还有其他华为商品）。属轻微完备性问题。",
+                "suggestion": "建议expected明确为'页面显示包含\"华为\"的商品，至少包含华为MateBook X Pro'。"
+              }
+            ],
+            "summary": "存在5处幻觉用例（TC-013/018/019/021/022）、2处关键需求遗漏（需求13大小写不敏感、需求18保留关键词）及若干断言不一致，需修正后重新生成。"
+          },
+          "coverage_estimate": 0.7727272727272727,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 7,
+              "num_warnings": 3,
+              "num_hallucinations": 5,
+              "coverage": 0.8947368421052632,
+              "coverage_delta": -0.10526315789473684,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "safe_ppo"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "safe_ppo"
+        },
+        {
+          "iteration": 3,
+          "cases": [
+            {
+              "test_id": "TC-SEARCH-001",
+              "module": "search",
+              "title": "按关键词搜索-存在匹配商品",
+              "precondition": "商品列表中存在匹配商品（华为MateBook X Pro）",
+              "steps": [
+                "在首页搜索框输入\"华为\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示包含\"华为\"的商品，至少包含华为MateBook X Pro",
+              "requirement_refs": [
+                "按关键词搜索（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-002",
+              "module": "search",
+              "title": "按关键词搜索-无匹配结果",
+              "precondition": "不存在匹配商品",
+              "steps": [
+                "在首页搜索框输入\"不存在的商品xyz\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示\"没有找到匹配的商品\"提示",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-003",
+              "module": "search",
+              "title": "按分类筛选-手机分类",
+              "precondition": "系统有多个分类的商品",
+              "steps": [
+                "在首页分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示手机类商品：iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra；不显示华为MateBook X Pro等笔记本商品",
+              "requirement_refs": [
+                "按分类筛选（正向）",
+                "手机分类排除笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-004",
+              "module": "search",
+              "title": "按分类筛选-笔记本分类",
+              "precondition": "系统有笔记本分类商品",
+              "steps": [
+                "在首页分类下拉框选择\"笔记本\"",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示笔记本类商品：华为MateBook、MacBook Air、ThinkPad",
+              "requirement_refs": [
+                "按分类筛选-笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-005",
+              "module": "search",
+              "title": "关键词+分类组合搜索",
+              "precondition": "存在匹配商品（Apple品牌笔记本）",
+              "steps": [
+                "在搜索框输入\"Apple\"",
+                "分类下拉框选择\"笔记本\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple品牌的笔记本：MacBook Air M3",
+              "requirement_refs": [
+                "关键词+分类组合搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-006",
+              "module": "search",
+              "title": "空关键词搜索-全部分类",
+              "precondition": "商品列表不为空",
+              "steps": [
+                "保持搜索框为空",
+                "分类下拉框选择\"全部\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示全部8个商品",
+              "requirement_refs": [
+                "空关键词搜索"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-007",
+              "module": "search",
+              "title": "搜索无货商品",
+              "precondition": "存在库存为0的商品（ThinkPad X1 Carbon）",
+              "steps": [
+                "在搜索框输入\"ThinkPad\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示ThinkPad X1 Carbon，并标注\"无货\"",
+              "requirement_refs": [
+                "搜索无货商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-008",
+              "module": "search",
+              "title": "分类筛选-耳机分类（含无货商品）",
+              "precondition": "耳机分类包含有货和无货商品",
+              "steps": [
+                "在首页分类下拉框选择\"耳机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示耳机类商品：Sony WH-1000XM6（有货）、AirPods Pro 3（无货）",
+              "requirement_refs": [
+                "分类筛选-耳机（含无货商品）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-009",
+              "module": "search",
+              "title": "搜索空字符串（仅空格）",
+              "precondition": "无",
+              "steps": [
+                "在搜索框输入空格",
+                "点击搜索按钮"
+              ],
+              "expected": "显示所有商品（空格trim后为空）",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-010",
+              "module": "search",
+              "title": "搜索Apple关键词",
+              "precondition": "存在Apple品牌商品",
+              "steps": [
+                "在首页搜索框输入\"Apple\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple MacBook Air M3",
+              "requirement_refs": [
+                "搜索Apple关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-011",
+              "module": "search",
+              "title": "搜索小米关键词",
+              "precondition": "存在小米商品",
+              "steps": [
+                "在首页搜索框输入\"小米\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示小米14 Ultra",
+              "requirement_refs": [
+                "搜索小米关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-012",
+              "module": "search",
+              "title": "搜索Samsung关键词",
+              "precondition": "存在Samsung商品",
+              "steps": [
+                "在首页搜索框输入\"Samsung\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Samsung Galaxy S25",
+              "requirement_refs": [
+                "搜索Samsung关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-013",
+              "module": "search",
+              "title": "关键词大小写不敏感搜索",
+              "precondition": "存在iPhone商品",
+              "steps": [
+                "在首页搜索框输入\"iphone\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示iPhone 16 Pro",
+              "requirement_refs": [
+                "关键词大小写不敏感搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-014",
+              "module": "search",
+              "title": "搜索Sony关键词",
+              "precondition": "存在Sony商品",
+              "steps": [
+                "在首页搜索框输入\"Sony\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Sony WH-1000XM6",
+              "requirement_refs": [
+                "搜索Sony关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-015",
+              "module": "search",
+              "title": "搜索AirPods关键词（无货商品）",
+              "precondition": "存在AirPods商品",
+              "steps": [
+                "在首页搜索框输入\"AirPods\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示AirPods Pro 3，并标注无货",
+              "requirement_refs": [
+                "搜索AirPods关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-016",
+              "module": "search",
+              "title": "关键词与分类不匹配搜索",
+              "precondition": "Apple商品属于笔记本分类",
+              "steps": [
+                "在搜索框输入\"Apple\"",
+                "分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示\"没有找到匹配的商品\"",
+              "requirement_refs": [
+                "关键词与分类不匹配"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-017",
+              "module": "search",
+              "title": "搜索结果保留关键词",
+              "precondition": "存在匹配商品（华为MateBook X Pro）",
+              "steps": [
+                "在搜索框输入\"华为\"",
+                "点击搜索按钮"
+              ],
+              "expected": "搜索框中保留\"华为\"",
+              "requirement_refs": [
+                "搜索结果保留关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-018",
+              "module": "search",
+              "title": "全部分类显示所有商品",
+              "precondition": "商品列表不为空",
+              "steps": [
+                "分类下拉框选择\"全部\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示全部8个商品",
+              "requirement_refs": [
+                "全部分类显示所有商品"
+              ],
+              "type": "边界值"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-006",
+                "description": "需求[6]空关键词搜索的预期结果为\"显示所有商品\"，未指定具体数量；用例预期写死为\"显示全部8个商品\"，属于需求未提供的具体数据，存在过度具体化风险（与需求[19]的8个商品数量混淆）。",
+                "suggestion": "将预期改为\"显示所有商品\"，或明确引用需求[19]的商品总数依据；若需求未定义商品总数，不应写死数量。"
+              },
+              {
+                "severity": "error",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-018",
+                "description": "需求[19]预期为\"显示全部 8 个商品\"，用例一致；但需求[6]与[19]在\"空关键词+全部\"与\"全部+空关键词\"场景高度重叠，TC-SEARCH-006 与 TC-SEARCH-018 步骤几乎相同（仅搜索框是否显式为空），存在重复用例，且两者预期数量口径不一致（006写8个但需求[6]未给数量）。",
+                "suggestion": "合并或明确区分 TC-SEARCH-006 与 TC-SEARCH-018 的测试意图；统一预期数量口径，均以需求[19]的\"8个商品\"为准或均不写死数量。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-003",
+                "description": "需求[3]与需求[14]均涉及手机分类筛选，用例合并引用两条需求，但需求[14]明确要求验证\"不显示华为MateBook X Pro\"，用例预期中已包含该断言，基本覆盖；然而缺少对\"分类筛选后关键词框为空\"这一前置状态的显式说明，可能导致执行歧义。",
+                "suggestion": "在步骤中显式说明搜索框为空，或在precondition中注明\"搜索框为空\"，确保分类单独筛选场景清晰。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-009",
+                "description": "需求[9]仅描述输入空格后trim为空显示所有商品，但未覆盖\"纯空格与空字符串等价性\"的边界对比；同时缺少\"多个空格\"或\"前后带空格的关键词（如' 华为 '）\"的trim边界场景，边界值覆盖不充分。",
+                "suggestion": "补充\"前后带空格的关键词（如' 华为 '）应能正常搜索到华为商品\"的边界用例，验证trim逻辑对有效关键词同样生效。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-013",
+                "description": "需求[13]为大小写不敏感搜索，用例仅覆盖小写'iphone'匹配'iPhone'一个方向；未覆盖大写输入（如'IPHONE'）或混合大小写（如'Iphone'）的对称场景，逆向覆盖不足。",
+                "suggestion": "补充大写或混合大小写输入（如'IPHONE'、'Iphone'）的用例，验证大小写不敏感的对称性。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-016",
+                "description": "需求[17]关键词与分类不匹配为逆向场景，用例已覆盖；但缺少\"关键词存在但分类下无该商品\"与\"分类存在但关键词无匹配\"的区分验证，且未覆盖\"关键词+分类均无匹配\"的组合逆向边界。",
+                "suggestion": "可补充\"关键词与分类均无匹配\"的组合逆向用例，增强逆向场景完备性。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-007",
+                "description": "需求[7]搜索无货商品，用例覆盖了ThinkPad无货标注；但需求[8]/[16]中AirPods Pro 3无货场景在TC-SEARCH-015已覆盖，整体无货商品覆盖尚可；然而缺少\"无货商品在分类筛选中与有货商品混合展示顺序/标注一致性\"的验证（需求[8]要求同时展示有货与无货）。",
+                "suggestion": "在TC-SEARCH-008中补充断言：有货与无货商品均展示且无货商品标注\"无货\"，确保混合展示场景完整。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-017",
+                "description": "需求[18]预期为\"搜索框中保留'华为'\"，用例一致；但该用例与TC-SEARCH-001步骤完全相同，仅预期侧重点不同（001看结果列表，017看输入框保留），存在用例冗余，且未说明是否需在结果页验证输入框状态。",
+                "suggestion": "明确TC-SEARCH-017为\"结果页搜索框回显\"专项断言，或在TC-SEARCH-001中合并该断言，避免重复执行。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-004",
+                "description": "需求[4]笔记本分类预期列出华为MateBook、MacBook Air、ThinkPad，用例一致；但需求[5]中Apple笔记本为MacBook Air M3，与需求[4]的\"MacBook Air\"命名不完全一致，用例未澄清是否为同一商品，存在数据口径歧义。",
+                "suggestion": "在precondition或预期中澄清\"MacBook Air\"与\"MacBook Air M3\"的对应关系，避免商品数据歧义。"
+              }
+            ],
+            "summary": "用例整体覆盖了需求中的主要正向、逆向与边界场景，但存在数量写死口径不一致（006/018重复且数量依据不足）、大小写与trim边界覆盖不充分、部分用例冗余及商品命名口径歧义等问题，需修正后通过。"
+          },
+          "coverage_estimate": 0.75,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 2,
+              "num_warnings": 7,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.10526315789473684,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "safe_ppo"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "safe_ppo"
+        },
+        {
+          "iteration": 4,
+          "cases": [
+            {
+              "test_id": "TC-SEARCH-001",
+              "module": "search",
+              "title": "按关键词搜索-存在匹配商品",
+              "precondition": "商品列表中存在匹配商品（华为MateBook X Pro）",
+              "steps": [
+                "在首页搜索框输入\"华为\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示包含\"华为\"的商品，至少包含华为MateBook X Pro",
+              "requirement_refs": [
+                "按关键词搜索（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-002",
+              "module": "search",
+              "title": "按关键词搜索-无匹配结果",
+              "precondition": "不存在匹配商品",
+              "steps": [
+                "在首页搜索框输入\"不存在的商品xyz\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示\"没有找到匹配的商品\"提示",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-003",
+              "module": "search",
+              "title": "按分类筛选-手机分类（排除笔记本）",
+              "precondition": "系统有多个分类的商品；搜索框为空",
+              "steps": [
+                "确认搜索框为空",
+                "在首页分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示手机类商品：iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra；不显示华为MateBook X Pro等笔记本商品",
+              "requirement_refs": [
+                "按分类筛选（正向）",
+                "手机分类排除笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-004",
+              "module": "search",
+              "title": "按分类筛选-笔记本分类",
+              "precondition": "系统有笔记本分类商品；搜索框为空；商品数据中\"MacBook Air\"与需求[5]中的\"MacBook Air M3\"为同一商品（以实际商品数据为准）",
+              "steps": [
+                "确认搜索框为空",
+                "在首页分类下拉框选择\"笔记本\"",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示笔记本类商品：华为MateBook、MacBook Air（即MacBook Air M3）、ThinkPad",
+              "requirement_refs": [
+                "按分类筛选-笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-005",
+              "module": "search",
+              "title": "关键词+分类组合搜索",
+              "precondition": "存在匹配商品（Apple品牌笔记本）",
+              "steps": [
+                "在搜索框输入\"Apple\"",
+                "分类下拉框选择\"笔记本\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple品牌的笔记本：MacBook Air M3",
+              "requirement_refs": [
+                "关键词+分类组合搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-006",
+              "module": "search",
+              "title": "空关键词搜索-全部分类",
+              "precondition": "商品列表不为空",
+              "steps": [
+                "保持搜索框为空",
+                "分类下拉框选择\"全部\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示所有商品（依据需求[19]，全部商品共8个）",
+              "requirement_refs": [
+                "空关键词搜索",
+                "全部分类显示所有商品"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-007",
+              "module": "search",
+              "title": "搜索无货商品",
+              "precondition": "存在库存为0的商品（ThinkPad X1 Carbon）",
+              "steps": [
+                "在搜索框输入\"ThinkPad\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示ThinkPad X1 Carbon，并标注\"无货\"",
+              "requirement_refs": [
+                "搜索无货商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-008",
+              "module": "search",
+              "title": "分类筛选-耳机分类（含无货商品混合展示）",
+              "precondition": "耳机分类包含有货和无货商品；搜索框为空",
+              "steps": [
+                "确认搜索框为空",
+                "在首页分类下拉框选择\"耳机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示耳机类商品：Sony WH-1000XM6（有货）、AirPods Pro 3（无货）；有货与无货商品均展示，且AirPods Pro 3标注\"无货\"",
+              "requirement_refs": [
+                "分类筛选-耳机（含无货商品）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-009",
+              "module": "search",
+              "title": "搜索空字符串（仅空格）",
+              "precondition": "无",
+              "steps": [
+                "在搜索框输入空格",
+                "点击搜索按钮"
+              ],
+              "expected": "显示所有商品（空格trim后为空）",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-010",
+              "module": "search",
+              "title": "搜索Apple关键词",
+              "precondition": "存在Apple品牌商品",
+              "steps": [
+                "在首页搜索框输入\"Apple\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple MacBook Air M3",
+              "requirement_refs": [
+                "搜索Apple关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-011",
+              "module": "search",
+              "title": "搜索小米关键词",
+              "precondition": "存在小米商品",
+              "steps": [
+                "在首页搜索框输入\"小米\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示小米14 Ultra",
+              "requirement_refs": [
+                "搜索小米关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-012",
+              "module": "search",
+              "title": "搜索Samsung关键词",
+              "precondition": "存在Samsung商品",
+              "steps": [
+                "在首页搜索框输入\"Samsung\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Samsung Galaxy S25",
+              "requirement_refs": [
+                "搜索Samsung关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-013",
+              "module": "search",
+              "title": "关键词大小写不敏感搜索-小写输入",
+              "precondition": "存在iPhone商品",
+              "steps": [
+                "在首页搜索框输入\"iphone\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示iPhone 16 Pro",
+              "requirement_refs": [
+                "关键词大小写不敏感搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-014",
+              "module": "search",
+              "title": "关键词大小写不敏感搜索-大写输入",
+              "precondition": "存在iPhone商品",
+              "steps": [
+                "在首页搜索框输入\"IPHONE\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示iPhone 16 Pro",
+              "requirement_refs": [
+                "关键词大小写不敏感搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-015",
+              "module": "search",
+              "title": "关键词大小写不敏感搜索-混合大小写输入",
+              "precondition": "存在iPhone商品",
+              "steps": [
+                "在首页搜索框输入\"Iphone\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示iPhone 16 Pro",
+              "requirement_refs": [
+                "关键词大小写不敏感搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-016",
+              "module": "search",
+              "title": "搜索Sony关键词",
+              "precondition": "存在Sony商品",
+              "steps": [
+                "在首页搜索框输入\"Sony\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Sony WH-1000XM6",
+              "requirement_refs": [
+                "搜索Sony关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-017",
+              "module": "search",
+              "title": "搜索AirPods关键词（无货商品）",
+              "precondition": "存在AirPods商品",
+              "steps": [
+                "在首页搜索框输入\"AirPods\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示AirPods Pro 3，并标注无货",
+              "requirement_refs": [
+                "搜索AirPods关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-018",
+              "module": "search",
+              "title": "关键词与分类不匹配搜索",
+              "precondition": "Apple商品属于笔记本分类",
+              "steps": [
+                "在搜索框输入\"Apple\"",
+                "分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示\"没有找到匹配的商品\"",
+              "requirement_refs": [
+                "关键词与分类不匹配"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-019",
+              "module": "search",
+              "title": "关键词与分类均无匹配的组合逆向搜索",
+              "precondition": "系统中不存在同时满足关键词与分类的商品",
+              "steps": [
+                "在搜索框输入\"不存在的商品xyz\"",
+                "分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示\"没有找到匹配的商品\"",
+              "requirement_refs": [
+                "关键词与分类不匹配"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-020",
+              "module": "search",
+              "title": "搜索结果页搜索框回显关键词",
+              "precondition": "存在匹配商品（华为MateBook X Pro）",
+              "steps": [
+                "在搜索框输入\"华为\"",
+                "点击搜索按钮",
+                "观察结果页搜索框内容"
+              ],
+              "expected": "结果页搜索框中保留\"华为\"",
+              "requirement_refs": [
+                "搜索结果保留关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-021",
+              "module": "search",
+              "title": "全部分类显示所有商品",
+              "precondition": "商品列表不为空",
+              "steps": [
+                "分类下拉框选择\"全部\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示全部8个商品",
+              "requirement_refs": [
+                "全部分类显示所有商品"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-022",
+              "module": "search",
+              "title": "关键词前后带空格的trim边界搜索",
+              "precondition": "存在匹配商品（华为MateBook X Pro）",
+              "steps": [
+                "在搜索框输入\" 华为 \"（前后各带一个空格）",
+                "点击搜索按钮"
+              ],
+              "expected": "trim后按\"华为\"搜索，显示包含\"华为\"的商品，至少包含华为MateBook X Pro",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-014",
+                "description": "需求[13]仅要求验证大小写不敏感搜索，示例为输入\"iphone\"。用例额外生成\"IPHONE\"大写输入场景，属于对需求未明确行为的扩展测试，虽合理但超出原始需求范围。",
+                "suggestion": "如需保留，应标注为补充探索性用例；否则删除或合并到TC-SEARCH-013中作为数据驱动变体，避免被误认为需求明确要求。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-015",
+                "description": "同TC-SEARCH-014，\"Iphone\"混合大小写输入场景在原始需求中未提及，属于对大小写不敏感行为的额外推断。",
+                "suggestion": "合并为TC-SEARCH-013的数据驱动变体，或明确标注为补充用例。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-019",
+                "description": "需求[17]仅定义\"Apple\"+\"手机\"分类不匹配场景。用例自行构造\"不存在的商品xyz\"+\"手机\"组合，属于需求未覆盖的新场景，且与需求[2]（无结果）语义重叠。",
+                "suggestion": "删除该用例，或改为需求[17]的等价类补充并明确标注来源；避免虚构需求未定义的行为。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-022",
+                "description": "需求[9]仅定义\"输入空格\"（全空格）场景，未定义\"前后带空格的关键词trim\"行为。用例推断trim逻辑并验证\" 华为 \"，属于需求未明确的行为。",
+                "suggestion": "标注为补充边界用例，或删除；若保留需在需求中补充trim规则依据。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-004",
+                "description": "需求[4]预期商品为\"MacBook Air\"，需求[5]为\"MacBook Air M3\"。用例在precondition中自行声明二者为同一商品，属于对需求数据的推断性合并，缺乏依据。",
+                "suggestion": "不应在用例中擅自等同两个商品名；应分别按需求原文断言，或向需求方确认商品命名。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-006",
+                "description": "需求[6]预期为\"显示所有商品\"，未给出数量。用例引用需求[19]的\"8个商品\"作为断言，将两个需求的预期耦合，若商品数据变化会导致误判。",
+                "suggestion": "TC-SEARCH-006断言\"显示所有商品\"即可，数量断言仅保留在TC-SEARCH-021中。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-008",
+                "description": "需求[8]预期仅列出Sony WH-1000XM6（有货）和AirPods Pro 3（无货）。用例额外断言\"有货与无货商品均展示\"的展示规则，该规则需求未明确。",
+                "suggestion": "断言应严格限定为需求列出的商品及无货标注，删除对\"均展示\"规则的推断性断言。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-003",
+                "description": "需求[3]与需求[14]被合并为一个用例，但需求[14]的\"不显示华为MateBook X Pro\"是独立验证点。合并后若失败难以定位是分类筛选错误还是排除逻辑错误。",
+                "suggestion": "建议拆分为两个用例，或至少在expected中明确区分两个断言点以便定位。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-021",
+                "description": "需求[19]为边界值用例，但用例未覆盖\"全部\"分类下搜索框非空时的行为（即全部+关键词组合），该边界组合需求未明确但属常见边界。",
+                "suggestion": "可补充\"全部\"分类+关键词的边界组合用例，或明确说明该场景不在本次范围。"
+              }
+            ],
+            "summary": "用例整体覆盖了需求主要正向与逆向场景，但存在多处对需求未定义行为的推断性扩展（大小写变体、trim、组合无结果）以及商品命名/数量的推断性合并，需清理幻觉并拆分耦合断言。"
+          },
+          "coverage_estimate": 0.7954545454545454,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 4,
+              "num_warnings": 5,
+              "num_hallucinations": 4,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "safe_ppo"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "safe_ppo"
+        },
+        {
+          "iteration": 5,
+          "cases": [
+            {
+              "test_id": "TC-SEARCH-001",
+              "module": "search",
+              "title": "按关键词搜索-存在匹配商品",
+              "precondition": "商品列表中存在匹配商品（华为MateBook X Pro）",
+              "steps": [
+                "在首页搜索框输入\"华为\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示包含\"华为\"的商品，至少包含华为MateBook X Pro",
+              "requirement_refs": [
+                "按关键词搜索（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-002",
+              "module": "search",
+              "title": "按关键词搜索-无匹配结果",
+              "precondition": "不存在匹配商品",
+              "steps": [
+                "在首页搜索框输入\"不存在的商品xyz\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示\"没有找到匹配的商品\"提示",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-003",
+              "module": "search",
+              "title": "按分类筛选-手机分类",
+              "precondition": "系统有多个分类的商品；搜索框为空",
+              "steps": [
+                "确认搜索框为空",
+                "在首页分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示手机类商品：iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra",
+              "requirement_refs": [
+                "按分类筛选（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-004",
+              "module": "search",
+              "title": "手机分类筛选排除笔记本商品",
+              "precondition": "系统存在手机和笔记本商品；搜索框为空",
+              "steps": [
+                "确认搜索框为空",
+                "在首页分类下拉框选择\"手机\"",
+                "点击搜索按钮",
+                "检查结果列表中是否包含华为MateBook X Pro"
+              ],
+              "expected": "结果列表中不显示华为MateBook X Pro（笔记本商品被排除）",
+              "requirement_refs": [
+                "手机分类排除笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-005",
+              "module": "search",
+              "title": "按分类筛选-笔记本分类",
+              "precondition": "系统有笔记本分类商品；搜索框为空",
+              "steps": [
+                "确认搜索框为空",
+                "在首页分类下拉框选择\"笔记本\"",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示笔记本类商品：华为MateBook、MacBook Air、ThinkPad",
+              "requirement_refs": [
+                "按分类筛选-笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-006",
+              "module": "search",
+              "title": "关键词+分类组合搜索",
+              "precondition": "存在匹配商品（Apple品牌笔记本）",
+              "steps": [
+                "在搜索框输入\"Apple\"",
+                "分类下拉框选择\"笔记本\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple品牌的笔记本：MacBook Air M3",
+              "requirement_refs": [
+                "关键词+分类组合搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-007",
+              "module": "search",
+              "title": "空关键词搜索-全部分类",
+              "precondition": "商品列表不为空",
+              "steps": [
+                "保持搜索框为空",
+                "分类下拉框选择\"全部\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示所有商品",
+              "requirement_refs": [
+                "空关键词搜索"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-008",
+              "module": "search",
+              "title": "搜索无货商品",
+              "precondition": "存在库存为0的商品（ThinkPad X1 Carbon）",
+              "steps": [
+                "在搜索框输入\"ThinkPad\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示ThinkPad X1 Carbon，并标注\"无货\"",
+              "requirement_refs": [
+                "搜索无货商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-009",
+              "module": "search",
+              "title": "分类筛选-耳机分类（含无货商品）",
+              "precondition": "耳机分类包含有货和无货商品；搜索框为空",
+              "steps": [
+                "确认搜索框为空",
+                "在首页分类下拉框选择\"耳机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示耳机类商品：Sony WH-1000XM6（有货）、AirPods Pro 3（无货，标注\"无货\"）",
+              "requirement_refs": [
+                "分类筛选-耳机（含无货商品）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-010",
+              "module": "search",
+              "title": "搜索空字符串（仅空格）",
+              "precondition": "无",
+              "steps": [
+                "在搜索框输入空格",
+                "点击搜索按钮"
+              ],
+              "expected": "显示所有商品（空格trim后为空）",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-011",
+              "module": "search",
+              "title": "搜索Apple关键词",
+              "precondition": "存在Apple品牌商品",
+              "steps": [
+                "在首页搜索框输入\"Apple\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple MacBook Air M3",
+              "requirement_refs": [
+                "搜索Apple关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-012",
+              "module": "search",
+              "title": "搜索小米关键词",
+              "precondition": "存在小米商品",
+              "steps": [
+                "在首页搜索框输入\"小米\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示小米14 Ultra",
+              "requirement_refs": [
+                "搜索小米关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-013",
+              "module": "search",
+              "title": "搜索Samsung关键词",
+              "precondition": "存在Samsung商品",
+              "steps": [
+                "在首页搜索框输入\"Samsung\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Samsung Galaxy S25",
+              "requirement_refs": [
+                "搜索Samsung关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-014",
+              "module": "search",
+              "title": "关键词大小写不敏感搜索-小写输入",
+              "precondition": "存在iPhone商品",
+              "steps": [
+                "在首页搜索框输入\"iphone\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示iPhone 16 Pro",
+              "requirement_refs": [
+                "关键词大小写不敏感搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-015",
+              "module": "search",
+              "title": "搜索Sony关键词",
+              "precondition": "存在Sony商品",
+              "steps": [
+                "在首页搜索框输入\"Sony\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Sony WH-1000XM6",
+              "requirement_refs": [
+                "搜索Sony关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-016",
+              "module": "search",
+              "title": "搜索AirPods关键词（无货商品）",
+              "precondition": "存在AirPods商品",
+              "steps": [
+                "在首页搜索框输入\"AirPods\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示AirPods Pro 3，并标注无货",
+              "requirement_refs": [
+                "搜索AirPods关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-017",
+              "module": "search",
+              "title": "关键词与分类不匹配搜索",
+              "precondition": "Apple商品属于笔记本分类",
+              "steps": [
+                "在搜索框输入\"Apple\"",
+                "分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示\"没有找到匹配的商品\"",
+              "requirement_refs": [
+                "关键词与分类不匹配"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-018",
+              "module": "search",
+              "title": "搜索结果页搜索框回显关键词",
+              "precondition": "存在匹配商品（华为MateBook X Pro）",
+              "steps": [
+                "在搜索框输入\"华为\"",
+                "点击搜索按钮",
+                "观察结果页搜索框内容"
+              ],
+              "expected": "结果页搜索框中保留\"华为\"",
+              "requirement_refs": [
+                "搜索结果保留关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-019",
+              "module": "search",
+              "title": "全部分类显示所有商品",
+              "precondition": "商品列表不为空",
+              "steps": [
+                "分类下拉框选择\"全部\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示全部8个商品",
+              "requirement_refs": [
+                "全部分类显示所有商品"
+              ],
+              "type": "边界值"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-014",
+                "description": "需求[13]描述的是'关键词大小写不敏感搜索'，但原始需求中并未明确声明搜索是大小写不敏感的。需求[13]本身即为需求，但需注意：需求[13]确实存在（功能13），因此该用例有需求依据。但需核实：需求[13]的预期结果是'显示 iPhone 16 Pro'，用例一致。此项实际无问题，撤回。",
+                "suggestion": "无需修改"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-003",
+                "description": "需求[3]的操作路径为'首页 → 分类下拉选择\"手机\" → 点击搜索按钮'，未提及搜索框为空的前置条件。用例增加了'确认搜索框为空'步骤，属于合理补充，但需求未明确。此外，需求[14]（手机分类排除笔记本）与需求[3]高度重叠，TC-SEARCH-004 与 TC-SEARCH-003 存在冗余。",
+                "suggestion": "可保留，但建议合并 TC-SEARCH-003 与 TC-SEARCH-004，避免重复覆盖同一场景。"
+              },
+              {
+                "severity": "error",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-009",
+                "description": "需求[8]预期结果为'显示耳机类商品（Sony WH-1000XM6有货，AirPods Pro 3无货）'，用例预期增加了'标注\"无货\"'的描述。需求[8]原文仅说明 AirPods Pro 3 无货，未明确要求页面标注'无货'字样（该标注仅在需求[7]和[16]中明确）。此处属于对预期结果的过度推断。",
+                "suggestion": "将预期结果改为与需求[8]一致：'显示耳机类商品：Sony WH-1000XM6（有货）、AirPods Pro 3（无货）'，去掉'标注无货'的额外断言，或将其标注为待确认。"
+              },
+              {
+                "severity": "error",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-019",
+                "description": "需求[19]预期结果为'显示全部 8 个商品'，用例预期为'显示全部8个商品'，一致。但需求[6]（空关键词搜索）预期为'显示所有商品'，TC-SEARCH-007 与 TC-SEARCH-019 场景高度重叠（均为全部分类+空关键词），存在冗余。此外，'8个商品'的具体数量在需求中仅出现于[19]，需确认商品总数确实为8。",
+                "suggestion": "保留 TC-SEARCH-019 作为数量断言用例，TC-SEARCH-007 可合并或删除以避免重复。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-010",
+                "description": "需求[9]为'搜索空字符串'（输入空格），用例覆盖了该边界值。但缺少对'纯空格被trim'与'空关键词搜索'（需求[6]）之间差异的明确区分验证，且未覆盖'多个空格'或'前后空格'等边界变体。",
+                "suggestion": "可补充'输入多个空格'或'关键词前后带空格'的边界用例，验证trim逻辑的健壮性。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-002",
+                "description": "逆向用例仅覆盖了'无匹配结果'一种错误场景。缺少其他常见逆向场景，如：搜索特殊字符（如'@#$%'）、超长关键词、SQL注入类输入等异常输入的容错验证。",
+                "suggestion": "补充特殊字符/超长关键词的逆向用例，验证系统对异常输入的健壮性。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-017",
+                "description": "需求[17]为关键词与分类不匹配的逆向场景，用例覆盖正确。但整体逆向覆盖仍偏少，缺少'分类选择后关键词为空但分类无商品'等组合边界。",
+                "suggestion": "可补充分类无商品时的空结果提示用例。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-018",
+                "description": "需求[18]明确要求'搜索框中保留\"华为\"'，用例一致，无幻觉。但需注意：需求[18]的预期仅描述搜索框保留关键词，用例增加了'观察结果页搜索框内容'步骤，属于合理操作细化，可接受。此项实际无问题，撤回。",
+                "suggestion": "无需修改"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-001",
+                "description": "正向搜索用例仅验证了'华为'一个关键词。虽然需求[10][11][12][15][16]分别覆盖了Apple/小米/Samsung/Sony/AirPods，但均为单关键词正向，缺少'关键词部分匹配'（如输入'Mate'匹配'MateBook'）的验证。",
+                "suggestion": "可补充部分关键词匹配用例，验证模糊搜索能力（若需求支持）。"
+              }
+            ],
+            "summary": "用例整体覆盖了需求中的主要正向、逆向和边界场景，但存在个别预期结果过度推断（TC-SEARCH-009标注无货）、用例冗余（TC-SEARCH-003/004、007/019）以及逆向/边界场景覆盖不足的问题，需修正后通过。"
+          },
+          "coverage_estimate": 0.7631578947368421,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 4,
+              "num_warnings": 5,
+              "num_hallucinations": 2,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "safe_ppo"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "safe_ppo"
+        },
+        {
+          "iteration": 6,
+          "cases": [
+            {
+              "test_id": "TC-SEARCH-001",
+              "module": "search",
+              "title": "按关键词搜索-存在匹配商品",
+              "precondition": "商品列表中存在匹配商品（华为MateBook X Pro）",
+              "steps": [
+                "在首页搜索框输入\"华为\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示包含\"华为\"的商品，至少包含华为MateBook X Pro",
+              "requirement_refs": [
+                "按关键词搜索（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-002",
+              "module": "search",
+              "title": "按关键词搜索-无匹配结果",
+              "precondition": "不存在匹配商品",
+              "steps": [
+                "在首页搜索框输入\"不存在的商品xyz\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示\"没有找到匹配的商品\"提示",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-003",
+              "module": "search",
+              "title": "按分类筛选-手机分类（含排除笔记本验证）",
+              "precondition": "系统有多个分类的商品；搜索框为空",
+              "steps": [
+                "确认搜索框为空",
+                "在首页分类下拉框选择\"手机\"",
+                "点击搜索按钮",
+                "检查结果列表中是否包含华为MateBook X Pro"
+              ],
+              "expected": "只显示手机类商品：iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra；结果列表中不显示华为MateBook X Pro（笔记本商品被排除）",
+              "requirement_refs": [
+                "按分类筛选（正向）",
+                "手机分类排除笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-004",
+              "module": "search",
+              "title": "按分类筛选-笔记本分类",
+              "precondition": "系统有笔记本分类商品；搜索框为空",
+              "steps": [
+                "确认搜索框为空",
+                "在首页分类下拉框选择\"笔记本\"",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示笔记本类商品：华为MateBook、MacBook Air、ThinkPad",
+              "requirement_refs": [
+                "按分类筛选-笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-005",
+              "module": "search",
+              "title": "关键词+分类组合搜索",
+              "precondition": "存在匹配商品（Apple品牌笔记本）",
+              "steps": [
+                "在搜索框输入\"Apple\"",
+                "分类下拉框选择\"笔记本\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple品牌的笔记本：MacBook Air M3",
+              "requirement_refs": [
+                "关键词+分类组合搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-006",
+              "module": "search",
+              "title": "空关键词搜索-全部分类",
+              "precondition": "商品列表不为空",
+              "steps": [
+                "保持搜索框为空",
+                "分类下拉框选择\"全部\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示所有商品",
+              "requirement_refs": [
+                "空关键词搜索"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-007",
+              "module": "search",
+              "title": "搜索无货商品",
+              "precondition": "存在库存为0的商品（ThinkPad X1 Carbon）",
+              "steps": [
+                "在搜索框输入\"ThinkPad\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示ThinkPad X1 Carbon，并标注\"无货\"",
+              "requirement_refs": [
+                "搜索无货商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-008",
+              "module": "search",
+              "title": "分类筛选-耳机分类（含无货商品）",
+              "precondition": "耳机分类包含有货和无货商品；搜索框为空",
+              "steps": [
+                "确认搜索框为空",
+                "在首页分类下拉框选择\"耳机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示耳机类商品：Sony WH-1000XM6（有货）、AirPods Pro 3（无货）",
+              "requirement_refs": [
+                "分类筛选-耳机（含无货商品）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-009",
+              "module": "search",
+              "title": "搜索空字符串（仅单个空格）",
+              "precondition": "无",
+              "steps": [
+                "在搜索框输入一个空格",
+                "点击搜索按钮"
+              ],
+              "expected": "显示所有商品（空格trim后为空）",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-010",
+              "module": "search",
+              "title": "搜索空字符串（多个连续空格）",
+              "precondition": "无",
+              "steps": [
+                "在搜索框输入多个连续空格（如三个空格）",
+                "点击搜索按钮"
+              ],
+              "expected": "显示所有商品（多个空格trim后为空）",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-011",
+              "module": "search",
+              "title": "搜索关键词前后带空格",
+              "precondition": "存在匹配商品（华为MateBook X Pro）",
+              "steps": [
+                "在搜索框输入\" 华为 \"（前后各带一个空格）",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示包含\"华为\"的商品，至少包含华为MateBook X Pro（前后空格被trim后正常匹配）",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-012",
+              "module": "search",
+              "title": "搜索Apple关键词",
+              "precondition": "存在Apple品牌商品",
+              "steps": [
+                "在首页搜索框输入\"Apple\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple MacBook Air M3",
+              "requirement_refs": [
+                "搜索Apple关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-013",
+              "module": "search",
+              "title": "搜索小米关键词",
+              "precondition": "存在小米商品",
+              "steps": [
+                "在首页搜索框输入\"小米\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示小米14 Ultra",
+              "requirement_refs": [
+                "搜索小米关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-014",
+              "module": "search",
+              "title": "搜索Samsung关键词",
+              "precondition": "存在Samsung商品",
+              "steps": [
+                "在首页搜索框输入\"Samsung\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Samsung Galaxy S25",
+              "requirement_refs": [
+                "搜索Samsung关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-015",
+              "module": "search",
+              "title": "关键词大小写不敏感搜索-小写输入",
+              "precondition": "存在iPhone商品",
+              "steps": [
+                "在首页搜索框输入\"iphone\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示iPhone 16 Pro",
+              "requirement_refs": [
+                "关键词大小写不敏感搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-016",
+              "module": "search",
+              "title": "搜索Sony关键词",
+              "precondition": "存在Sony商品",
+              "steps": [
+                "在首页搜索框输入\"Sony\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Sony WH-1000XM6",
+              "requirement_refs": [
+                "搜索Sony关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-017",
+              "module": "search",
+              "title": "搜索AirPods关键词（无货商品）",
+              "precondition": "存在AirPods商品",
+              "steps": [
+                "在首页搜索框输入\"AirPods\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示AirPods Pro 3，并标注无货",
+              "requirement_refs": [
+                "搜索AirPods关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-018",
+              "module": "search",
+              "title": "关键词与分类不匹配搜索",
+              "precondition": "Apple商品属于笔记本分类",
+              "steps": [
+                "在搜索框输入\"Apple\"",
+                "分类下拉框选择\"手机\"",
+                "点击搜索按钮"
+              ],
+              "expected": "显示\"没有找到匹配的商品\"",
+              "requirement_refs": [
+                "关键词与分类不匹配"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-019",
+              "module": "search",
+              "title": "搜索结果页搜索框回显关键词",
+              "precondition": "存在匹配商品（华为MateBook X Pro）",
+              "steps": [
+                "在搜索框输入\"华为\"",
+                "点击搜索按钮",
+                "观察结果页搜索框内容"
+              ],
+              "expected": "结果页搜索框中保留\"华为\"",
+              "requirement_refs": [
+                "搜索结果保留关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-020",
+              "module": "search",
+              "title": "全部分类显示所有商品（数量断言）",
+              "precondition": "商品列表不为空，系统共8个商品",
+              "steps": [
+                "分类下拉框选择\"全部\"",
+                "点击搜索按钮",
+                "统计结果列表中的商品数量"
+              ],
+              "expected": "显示全部8个商品",
+              "requirement_refs": [
+                "全部分类显示所有商品"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-021",
+              "module": "search",
+              "title": "搜索特殊字符输入容错",
+              "precondition": "无",
+              "steps": [
+                "在搜索框输入\"@#$%\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示\"没有找到匹配的商品\"提示，系统不报错、不崩溃",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-022",
+              "module": "search",
+              "title": "搜索超长关键词容错",
+              "precondition": "无",
+              "steps": [
+                "在搜索框输入超长字符串（如200个字符）",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示\"没有找到匹配的商品\"提示，系统不报错、不崩溃",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-023",
+              "module": "search",
+              "title": "搜索SQL注入类输入容错",
+              "precondition": "无",
+              "steps": [
+                "在搜索框输入\"' OR '1'='1\"",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示\"没有找到匹配的商品\"提示，系统不报错、不泄露数据",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-010",
+                "description": "需求[9]仅描述输入单个空格（'搜索框输入空格'），未提及多个连续空格的处理行为。用例测试'多个连续空格trim后为空'属于需求未定义的行为，是幻觉。",
+                "suggestion": "删除该用例，或将其降级为探索性测试并明确标注'需求未覆盖，建议补充需求'。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-011",
+                "description": "需求中没有任何关于'关键词前后带空格被trim'的描述。需求[9]只涉及纯空格输入，不涉及' 华为 '这类带内容关键词的trim行为。用例预期'前后空格被trim后正常匹配'属于凭空推断。",
+                "suggestion": "删除该用例，或先向需求方确认trim规则后再补充。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-021",
+                "description": "需求未定义特殊字符（@#$%）的搜索行为。虽然可归为'无结果'场景，但'系统不报错、不崩溃'的容错预期是需求外的推断。",
+                "suggestion": "若保留，应标注为需求外补充用例并说明依据；或删除。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-022",
+                "description": "需求未定义超长关键词（200字符）的边界行为，'不报错不崩溃'为需求外推断。",
+                "suggestion": "删除或标注为需求外探索性用例。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-023",
+                "description": "需求完全未涉及SQL注入/安全场景，'不泄露数据'为需求外推断，属于幻觉。",
+                "suggestion": "删除该用例，安全测试应单独立项，不应挂靠在搜索功能需求下。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-003",
+                "description": "需求[3]与需求[14]是两个独立功能点，用例将二者合并为一个用例（分类筛选+排除笔记本验证）。合并本身可接受，但requirement_refs同时引用两条，需确认合并是否掩盖了独立验证点。此外需求[3]操作路径未要求'确认搜索框为空'，属合理补充但需注意。",
+                "suggestion": "可保留合并，但建议拆分为TC-SEARCH-003（分类筛选正向）与独立用例（排除笔记本），或在描述中明确合并依据。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-006",
+                "description": "需求[6]前置条件为'无'，操作为'搜索框为空→分类全部→搜索'，预期'显示所有商品'。用例将前置条件改为'商品列表不为空'，与需求'无'不完全一致，但为合理补充。同时需求[19]也测试'全部显示所有商品'，TC-006与TC-020存在重叠。",
+                "suggestion": "明确TC-006与TC-020的区分：TC-006侧重空关键词+全部，TC-020侧重数量断言。可在标题/描述中区分，避免重复。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-020",
+                "description": "需求[19]预期'显示全部8个商品'，但需求中列举的商品（华为MateBook X Pro、iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra、华为MateBook、MacBook Air、ThinkPad、Sony WH-1000XM6、AirPods Pro 3）已超过8个，数量断言'8个'与需求列举存在潜在矛盾，用例未核实商品总数。",
+                "suggestion": "核对商品总数，若需求列举商品数≠8，应修正预期或标注需求歧义。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-001",
+                "description": "需求[1]预期'页面显示包含华为的商品（华为MateBook X Pro）'。用例预期'至少包含华为MateBook X Pro'，措辞弱化了需求中'包含华为的商品'的完整性要求（是否应只显示华为商品？）。",
+                "suggestion": "明确预期：是'仅显示华为相关商品'还是'至少包含'，与需求对齐。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-004",
+                "description": "需求[4]预期笔记本商品为'华为MateBook, MacBook Air, ThinkPad'，但需求[7]中ThinkPad X1 Carbon为无货商品，需求[5]中MacBook Air M3为Apple笔记本。用例未说明笔记本分类下无货商品（ThinkPad）是否仍显示，存在边界遗漏。",
+                "suggestion": "补充说明笔记本分类下无货商品是否显示，或增加断言。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-015",
+                "description": "需求[13]为'关键词大小写不敏感搜索'，用例仅测试小写'iphone'匹配'iPhone'。大小写不敏感应双向验证（如大写'IPHONE'也应匹配），当前仅覆盖单向。",
+                "suggestion": "补充大写输入'IPHONE'的用例，或说明单向覆盖即可。"
+              }
+            ],
+            "summary": "存在多处需求外幻觉用例（多空格、前后空格trim、特殊字符、超长、SQL注入），且部分用例预期与需求列举商品数量存在矛盾，需删除幻觉用例并核对数量断言后重新生成。"
+          },
+          "coverage_estimate": 0.7608695652173914,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 6,
+              "num_errors": 5,
+              "num_warnings": 6,
+              "num_hallucinations": 5,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 5.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "safe_ppo"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "safe_ppo"
+        }
+      ],
+      "use_rl": true,
+      "creator_usage": [
+        {
+          "input_tokens": 2025,
+          "output_tokens": 2090,
+          "total_tokens": 4115,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4315,
+          "output_tokens": 2589,
+          "total_tokens": 6904,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 5293,
+          "output_tokens": 2082,
+          "total_tokens": 7375,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4968,
+          "output_tokens": 2706,
+          "total_tokens": 7674,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 5319,
+          "output_tokens": 2262,
+          "total_tokens": 7581,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 5084,
+          "output_tokens": 2787,
+          "total_tokens": 7871,
+          "finish_reason": "stop"
+        }
+      ],
+      "auditor_usage": [
+        {
+          "input_tokens": 4034,
+          "output_tokens": 642,
+          "total_tokens": 4676,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4457,
+          "output_tokens": 1207,
+          "total_tokens": 5664,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 3950,
+          "output_tokens": 1398,
+          "total_tokens": 5348,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4574,
+          "output_tokens": 1120,
+          "total_tokens": 5694,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4130,
+          "output_tokens": 1337,
+          "total_tokens": 5467,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4655,
+          "output_tokens": 1413,
+          "total_tokens": 6068,
+          "finish_reason": "stop"
+        }
+      ],
+      "seconds": 88.982
+    },
+    {
+      "repeat": 0,
+      "module": "search",
+      "arm": "audit_threshold_rule",
+      "total_iterations": 3,
+      "passed": true,
+      "accepted": true,
+      "eligible_for_codegen": true,
+      "termination_status": "accepted_policy",
+      "cases": [
+        {
+          "test_id": "TC-SEARCH-001",
+          "module": "search",
+          "title": "按关键词搜索-存在匹配商品",
+          "precondition": "商品列表中存在包含关键词“华为”的商品（华为MateBook X Pro）",
+          "steps": [
+            "进入首页",
+            "在搜索框输入“华为”",
+            "点击搜索按钮"
+          ],
+          "expected": "页面显示包含“华为”的商品，列表中包含华为MateBook X Pro",
+          "requirement_refs": [
+            "按关键词搜索（正向）"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-002",
+          "module": "search",
+          "title": "按关键词搜索-无匹配商品",
+          "precondition": "商品列表中不存在与关键词“不存在的商品xyz”匹配的商品",
+          "steps": [
+            "进入首页",
+            "在搜索框输入“不存在的商品xyz”",
+            "点击搜索按钮"
+          ],
+          "expected": "页面显示“没有找到匹配的商品”提示",
+          "requirement_refs": [
+            "按关键词搜索-无结果"
+          ],
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-SEARCH-003",
+          "module": "search",
+          "title": "按分类筛选-手机分类",
+          "precondition": "系统存在多个分类的商品，手机分类包含iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra",
+          "steps": [
+            "进入首页",
+            "在分类下拉框中选择“手机”",
+            "点击搜索按钮"
+          ],
+          "expected": "只显示手机类商品，包含iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra",
+          "requirement_refs": [
+            "按分类筛选（正向）"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-004",
+          "module": "search",
+          "title": "按分类筛选-笔记本分类",
+          "precondition": "系统存在笔记本分类商品，包含华为MateBook、MacBook Air、ThinkPad",
+          "steps": [
+            "进入首页",
+            "在分类下拉框中选择“笔记本”",
+            "点击搜索按钮"
+          ],
+          "expected": "只显示笔记本类商品，包含华为MateBook、MacBook Air、ThinkPad",
+          "requirement_refs": [
+            "按分类筛选-笔记本"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-005",
+          "module": "search",
+          "title": "关键词与分类组合搜索-Apple+笔记本",
+          "precondition": "存在Apple品牌且属于笔记本分类的商品（MacBook Air M3）",
+          "steps": [
+            "进入首页",
+            "在搜索框输入“Apple”",
+            "在分类下拉框中选择“笔记本”",
+            "点击搜索按钮"
+          ],
+          "expected": "显示Apple品牌的笔记本商品，包含MacBook Air M3",
+          "requirement_refs": [
+            "关键词+分类组合搜索"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-006",
+          "module": "search",
+          "title": "空关键词搜索-分类为全部",
+          "precondition": "商品列表不为空",
+          "steps": [
+            "进入首页",
+            "保持搜索框为空",
+            "在分类下拉框中选择“全部”",
+            "点击搜索按钮"
+          ],
+          "expected": "页面显示所有商品",
+          "requirement_refs": [
+            "空关键词搜索"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-SEARCH-007",
+          "module": "search",
+          "title": "搜索无货商品-ThinkPad",
+          "precondition": "存在库存为0的商品ThinkPad X1 Carbon",
+          "steps": [
+            "进入首页",
+            "在搜索框输入“ThinkPad”",
+            "点击搜索按钮"
+          ],
+          "expected": "显示ThinkPad X1 Carbon，并标注“无货”",
+          "requirement_refs": [
+            "搜索无货商品"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-008",
+          "module": "search",
+          "title": "分类筛选-耳机分类含无货商品",
+          "precondition": "耳机分类包含有货商品Sony WH-1000XM6和无货商品AirPods Pro 3",
+          "steps": [
+            "进入首页",
+            "在分类下拉框中选择“耳机”",
+            "点击搜索按钮"
+          ],
+          "expected": "显示耳机类商品，包含Sony WH-1000XM6（有货）和AirPods Pro 3（无货）",
+          "requirement_refs": [
+            "分类筛选-耳机（含无货商品）"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-009",
+          "module": "search",
+          "title": "搜索空字符串（单个空格）",
+          "precondition": "无",
+          "steps": [
+            "进入首页",
+            "在搜索框输入一个空格",
+            "点击搜索按钮"
+          ],
+          "expected": "页面显示所有商品（空格trim后为空，按空关键词处理）",
+          "requirement_refs": [
+            "搜索空字符串"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-SEARCH-010",
+          "module": "search",
+          "title": "搜索Apple关键词",
+          "precondition": "存在Apple品牌商品MacBook Air M3",
+          "steps": [
+            "进入首页",
+            "在搜索框输入“Apple”",
+            "点击搜索按钮"
+          ],
+          "expected": "显示Apple MacBook Air M3",
+          "requirement_refs": [
+            "搜索Apple关键词"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-011",
+          "module": "search",
+          "title": "搜索小米关键词",
+          "precondition": "存在小米商品小米14 Ultra",
+          "steps": [
+            "进入首页",
+            "在搜索框输入“小米”",
+            "点击搜索按钮"
+          ],
+          "expected": "显示小米14 Ultra",
+          "requirement_refs": [
+            "搜索小米关键词"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-012",
+          "module": "search",
+          "title": "搜索Samsung关键词",
+          "precondition": "存在Samsung商品Samsung Galaxy S25",
+          "steps": [
+            "进入首页",
+            "在搜索框输入“Samsung”",
+            "点击搜索按钮"
+          ],
+          "expected": "显示Samsung Galaxy S25",
+          "requirement_refs": [
+            "搜索Samsung关键词"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-013",
+          "module": "search",
+          "title": "关键词大小写不敏感搜索-小写iphone",
+          "precondition": "存在iPhone商品iPhone 16 Pro",
+          "steps": [
+            "进入首页",
+            "在搜索框输入小写“iphone”",
+            "点击搜索按钮"
+          ],
+          "expected": "显示iPhone 16 Pro（大小写不敏感匹配）",
+          "requirement_refs": [
+            "关键词大小写不敏感搜索"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-014",
+          "module": "search",
+          "title": "手机分类筛选排除笔记本商品",
+          "precondition": "系统存在手机和笔记本商品，包含华为MateBook X Pro（笔记本）",
+          "steps": [
+            "进入首页",
+            "在分类下拉框中选择“手机”",
+            "点击搜索按钮"
+          ],
+          "expected": "显示手机商品，不显示华为MateBook X Pro",
+          "requirement_refs": [
+            "手机分类排除笔记本"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-015",
+          "module": "search",
+          "title": "搜索Sony关键词",
+          "precondition": "存在Sony商品Sony WH-1000XM6",
+          "steps": [
+            "进入首页",
+            "在搜索框输入“Sony”",
+            "点击搜索按钮"
+          ],
+          "expected": "显示Sony WH-1000XM6",
+          "requirement_refs": [
+            "搜索Sony关键词"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-016",
+          "module": "search",
+          "title": "搜索AirPods关键词-无货标注",
+          "precondition": "存在AirPods商品AirPods Pro 3且库存为0",
+          "steps": [
+            "进入首页",
+            "在搜索框输入“AirPods”",
+            "点击搜索按钮"
+          ],
+          "expected": "显示AirPods Pro 3，并标注无货",
+          "requirement_refs": [
+            "搜索AirPods关键词"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-017",
+          "module": "search",
+          "title": "关键词与分类不匹配搜索-Apple+手机",
+          "precondition": "Apple商品属于笔记本分类，手机分类下无Apple商品",
+          "steps": [
+            "进入首页",
+            "在搜索框输入“Apple”",
+            "在分类下拉框中选择“手机”",
+            "点击搜索按钮"
+          ],
+          "expected": "页面显示“没有找到匹配的商品”提示",
+          "requirement_refs": [
+            "关键词与分类不匹配"
+          ],
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-SEARCH-018",
+          "module": "search",
+          "title": "搜索结果保留关键词",
+          "precondition": "存在匹配关键词“华为”的商品",
+          "steps": [
+            "进入首页",
+            "在搜索框输入“华为”",
+            "点击搜索按钮"
+          ],
+          "expected": "搜索结果页面搜索框中仍保留“华为”",
+          "requirement_refs": [
+            "搜索结果保留关键词"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-SEARCH-019",
+          "module": "search",
+          "title": "全部分类显示所有商品",
+          "precondition": "商品列表不为空，共8个商品",
+          "steps": [
+            "进入首页",
+            "在分类下拉框中选择“全部”",
+            "点击搜索按钮"
+          ],
+          "expected": "页面显示全部8个商品",
+          "requirement_refs": [
+            "全部分类显示所有商品"
+          ],
+          "type": "边界值"
+        }
+      ],
+      "audit_summary": "19条用例与需求逐条对应、无幻觉与不一致，正向与主要逆向/边界场景覆盖良好，仅存在少量边界值扩展的完备性改进空间。",
+      "history": [
+        {
+          "iteration": 1,
+          "cases": [
+            {
+              "test_id": "TC-SEARCH-001",
+              "module": "search",
+              "title": "按关键词搜索-存在匹配商品",
+              "precondition": "商品列表中存在包含关键词“华为”的商品（华为MateBook X Pro）",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“华为”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示包含“华为”的商品，列表中包含华为MateBook X Pro",
+              "requirement_refs": [
+                "按关键词搜索（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-002",
+              "module": "search",
+              "title": "按关键词搜索-无匹配商品",
+              "precondition": "商品列表中不存在与关键词“不存在的商品xyz”匹配的商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“不存在的商品xyz”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示“没有找到匹配的商品”提示",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-003",
+              "module": "search",
+              "title": "按分类筛选-手机分类",
+              "precondition": "系统存在多个分类的商品，手机分类包含iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“手机”",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示手机类商品，包含iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra",
+              "requirement_refs": [
+                "按分类筛选（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-004",
+              "module": "search",
+              "title": "按分类筛选-笔记本分类",
+              "precondition": "系统存在笔记本分类商品，包含华为MateBook、MacBook Air、ThinkPad",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“笔记本”",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示笔记本类商品，包含华为MateBook、MacBook Air、ThinkPad",
+              "requirement_refs": [
+                "按分类筛选-笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-005",
+              "module": "search",
+              "title": "关键词与分类组合搜索",
+              "precondition": "存在Apple品牌且属于笔记本分类的商品（MacBook Air M3）",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Apple”",
+                "在分类下拉框中选择“笔记本”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple品牌的笔记本商品，包含MacBook Air M3",
+              "requirement_refs": [
+                "关键词+分类组合搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-006",
+              "module": "search",
+              "title": "空关键词搜索-分类为全部",
+              "precondition": "无",
+              "steps": [
+                "进入首页",
+                "保持搜索框为空",
+                "在分类下拉框中选择“全部”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示所有商品",
+              "requirement_refs": [
+                "空关键词搜索"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-007",
+              "module": "search",
+              "title": "搜索无货商品",
+              "precondition": "存在库存为0的商品ThinkPad X1 Carbon",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“ThinkPad”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示ThinkPad X1 Carbon，并标注“无货”",
+              "requirement_refs": [
+                "搜索无货商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-008",
+              "module": "search",
+              "title": "分类筛选-耳机分类含无货商品",
+              "precondition": "耳机分类包含有货商品Sony WH-1000XM6和无货商品AirPods Pro 3",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“耳机”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示耳机类商品，包含Sony WH-1000XM6（有货）和AirPods Pro 3（无货）",
+              "requirement_refs": [
+                "分类筛选-耳机（含无货商品）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-009",
+              "module": "search",
+              "title": "搜索空字符串（仅空格）",
+              "precondition": "无",
+              "steps": [
+                "进入首页",
+                "在搜索框输入一个空格",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示所有商品（空格trim后为空，按空关键词处理）",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-010",
+              "module": "search",
+              "title": "搜索Apple关键词",
+              "precondition": "存在Apple品牌商品MacBook Air M3",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Apple”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple MacBook Air M3",
+              "requirement_refs": [
+                "搜索Apple关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-011",
+              "module": "search",
+              "title": "搜索小米关键词",
+              "precondition": "存在小米商品小米14 Ultra",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“小米”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示小米14 Ultra",
+              "requirement_refs": [
+                "搜索小米关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-012",
+              "module": "search",
+              "title": "搜索Samsung关键词",
+              "precondition": "存在Samsung商品Samsung Galaxy S25",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Samsung”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Samsung Galaxy S25",
+              "requirement_refs": [
+                "搜索Samsung关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-013",
+              "module": "search",
+              "title": "关键词大小写不敏感搜索",
+              "precondition": "存在iPhone商品iPhone 16 Pro",
+              "steps": [
+                "进入首页",
+                "在搜索框输入小写“iphone”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示iPhone 16 Pro（大小写不敏感匹配）",
+              "requirement_refs": [
+                "关键词大小写不敏感搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-014",
+              "module": "search",
+              "title": "手机分类筛选排除笔记本商品",
+              "precondition": "系统存在手机和笔记本商品，包含华为MateBook X Pro（笔记本）",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“手机”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示手机商品，不显示华为MateBook X Pro",
+              "requirement_refs": [
+                "手机分类排除笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-015",
+              "module": "search",
+              "title": "搜索Sony关键词",
+              "precondition": "存在Sony商品Sony WH-1000XM6",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Sony”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Sony WH-1000XM6",
+              "requirement_refs": [
+                "搜索Sony关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-016",
+              "module": "search",
+              "title": "搜索AirPods关键词-无货标注",
+              "precondition": "存在AirPods商品AirPods Pro 3且库存为0",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“AirPods”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示AirPods Pro 3，并标注无货",
+              "requirement_refs": [
+                "搜索AirPods关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-017",
+              "module": "search",
+              "title": "关键词与分类不匹配搜索",
+              "precondition": "Apple商品属于笔记本分类，手机分类下无Apple商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Apple”",
+                "在分类下拉框中选择“手机”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示“没有找到匹配的商品”提示",
+              "requirement_refs": [
+                "关键词与分类不匹配"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-018",
+              "module": "search",
+              "title": "搜索结果保留关键词",
+              "precondition": "存在匹配关键词“华为”的商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“华为”",
+                "点击搜索按钮"
+              ],
+              "expected": "搜索结果页面搜索框中仍保留“华为”",
+              "requirement_refs": [
+                "搜索结果保留关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-019",
+              "module": "search",
+              "title": "全部分类显示所有商品",
+              "precondition": "商品列表不为空，共8个商品",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“全部”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示全部8个商品",
+              "requirement_refs": [
+                "全部分类显示所有商品"
+              ],
+              "type": "边界值"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-001",
+                "description": "正向关键词搜索仅覆盖“华为”一个关键词，未覆盖需求中其他品牌关键词（Apple、小米、Samsung、Sony、AirPods 等）的通用搜索能力验证；虽然 TC-010~016 单独覆盖了各品牌，但缺少对“关键词部分匹配/模糊匹配”的边界验证（如输入“华为Mate”或“Mate”）。",
+                "suggestion": "补充关键词部分匹配/模糊匹配用例，验证搜索是否支持子串匹配，而非仅精确品牌名匹配。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-002",
+                "description": "逆向无结果用例仅覆盖一个不存在的关键词，未覆盖特殊字符、超长字符串、SQL 注入类字符等异常输入场景。",
+                "suggestion": "补充特殊字符（如 @#$%）、超长关键词、纯数字等异常输入的搜索用例，验证系统健壮性。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-006",
+                "description": "空关键词搜索仅覆盖“分类=全部”场景，未覆盖“空关键词+指定分类（如手机）”的边界场景，需求功能6仅描述全部，但组合边界缺失。",
+                "suggestion": "补充“空关键词+选择手机分类”用例，验证空关键词时分类筛选是否仍生效。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-009",
+                "description": "空字符串用例仅覆盖单个空格，未覆盖多个空格、全角空格、Tab 等空白字符场景。",
+                "suggestion": "补充多个空格、全角空格、Tab 字符的搜索用例，验证 trim 逻辑的完整性。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-013",
+                "description": "大小写不敏感用例仅覆盖小写“iphone”匹配大写“iPhone”，未覆盖全大写“IPHONE”及混合大小写“IPhone”场景。",
+                "suggestion": "补充全大写和混合大小写关键词的搜索用例，完整验证大小写不敏感逻辑。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-017",
+                "description": "关键词与分类不匹配逆向用例仅覆盖 Apple+手机 一种组合，未覆盖其他不匹配组合（如“华为”+耳机、“小米”+笔记本）。",
+                "suggestion": "补充至少一个其他关键词与分类不匹配的组合用例，增强逆向覆盖。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-019",
+                "description": "全部分类用例断言“显示全部8个商品”，但需求未明确商品总数为8，该数字为推断值，存在与真实数据不一致的风险；且未覆盖“全部+关键词”组合场景。",
+                "suggestion": "将断言改为“显示全部商品（数量与商品列表总数一致）”，避免硬编码数字；补充“全部分类+关键词”组合用例。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-008",
+                "description": "耳机分类用例覆盖了有货/无货混合，但未验证无货商品是否可点击/加购等交互限制（需求未明确，属可选补充）。",
+                "suggestion": "如需求后续明确无货商品交互限制，补充对应用例；当前可保留。"
+              }
+            ],
+            "summary": "19 个用例与需求基本一致、无幻觉，但边界值与逆向场景覆盖不足（特殊字符、多空格、大小写变体、多组合不匹配、硬编码商品总数），建议补充后通过。"
+          },
+          "coverage_estimate": 0.7894736842105263,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 0,
+              "num_warnings": 8,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "accept",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "audit_threshold_rule"
+        },
+        {
+          "iteration": 2,
+          "cases": [
+            {
+              "test_id": "TC-SEARCH-001",
+              "module": "search",
+              "title": "按关键词搜索-存在匹配商品",
+              "precondition": "商品列表中存在包含关键词“华为”的商品（华为MateBook X Pro）",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“华为”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示包含“华为”的商品，列表中包含华为MateBook X Pro",
+              "requirement_refs": [
+                "按关键词搜索（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-002",
+              "module": "search",
+              "title": "按关键词搜索-无匹配商品",
+              "precondition": "商品列表中不存在与关键词“不存在的商品xyz”匹配的商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“不存在的商品xyz”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示“没有找到匹配的商品”提示",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-003",
+              "module": "search",
+              "title": "按分类筛选-手机分类",
+              "precondition": "系统存在多个分类的商品，手机分类包含iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“手机”",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示手机类商品，包含iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra",
+              "requirement_refs": [
+                "按分类筛选（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-004",
+              "module": "search",
+              "title": "按分类筛选-笔记本分类",
+              "precondition": "系统存在笔记本分类商品，包含华为MateBook、MacBook Air、ThinkPad",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“笔记本”",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示笔记本类商品，包含华为MateBook、MacBook Air、ThinkPad",
+              "requirement_refs": [
+                "按分类筛选-笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-005",
+              "module": "search",
+              "title": "关键词与分类组合搜索",
+              "precondition": "存在Apple品牌且属于笔记本分类的商品（MacBook Air M3）",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Apple”",
+                "在分类下拉框中选择“笔记本”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple品牌的笔记本商品，包含MacBook Air M3",
+              "requirement_refs": [
+                "关键词+分类组合搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-006",
+              "module": "search",
+              "title": "空关键词搜索-分类为全部",
+              "precondition": "无",
+              "steps": [
+                "进入首页",
+                "保持搜索框为空",
+                "在分类下拉框中选择“全部”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示所有商品",
+              "requirement_refs": [
+                "空关键词搜索"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-007",
+              "module": "search",
+              "title": "搜索无货商品",
+              "precondition": "存在库存为0的商品ThinkPad X1 Carbon",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“ThinkPad”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示ThinkPad X1 Carbon，并标注“无货”",
+              "requirement_refs": [
+                "搜索无货商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-008",
+              "module": "search",
+              "title": "分类筛选-耳机分类含无货商品",
+              "precondition": "耳机分类包含有货商品Sony WH-1000XM6和无货商品AirPods Pro 3",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“耳机”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示耳机类商品，包含Sony WH-1000XM6（有货）和AirPods Pro 3（无货）",
+              "requirement_refs": [
+                "分类筛选-耳机（含无货商品）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-009",
+              "module": "search",
+              "title": "搜索空字符串（仅空格）",
+              "precondition": "无",
+              "steps": [
+                "进入首页",
+                "在搜索框输入一个空格",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示所有商品（空格trim后为空，按空关键词处理）",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-010",
+              "module": "search",
+              "title": "搜索Apple关键词",
+              "precondition": "存在Apple品牌商品MacBook Air M3",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Apple”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple MacBook Air M3",
+              "requirement_refs": [
+                "搜索Apple关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-011",
+              "module": "search",
+              "title": "搜索小米关键词",
+              "precondition": "存在小米商品小米14 Ultra",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“小米”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示小米14 Ultra",
+              "requirement_refs": [
+                "搜索小米关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-012",
+              "module": "search",
+              "title": "搜索Samsung关键词",
+              "precondition": "存在Samsung商品Samsung Galaxy S25",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Samsung”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Samsung Galaxy S25",
+              "requirement_refs": [
+                "搜索Samsung关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-013",
+              "module": "search",
+              "title": "关键词大小写不敏感搜索-小写",
+              "precondition": "存在iPhone商品iPhone 16 Pro",
+              "steps": [
+                "进入首页",
+                "在搜索框输入小写“iphone”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示iPhone 16 Pro（大小写不敏感匹配）",
+              "requirement_refs": [
+                "关键词大小写不敏感搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-014",
+              "module": "search",
+              "title": "手机分类筛选排除笔记本商品",
+              "precondition": "系统存在手机和笔记本商品，包含华为MateBook X Pro（笔记本）",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“手机”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示手机商品，不显示华为MateBook X Pro",
+              "requirement_refs": [
+                "手机分类排除笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-015",
+              "module": "search",
+              "title": "搜索Sony关键词",
+              "precondition": "存在Sony商品Sony WH-1000XM6",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Sony”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Sony WH-1000XM6",
+              "requirement_refs": [
+                "搜索Sony关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-016",
+              "module": "search",
+              "title": "搜索AirPods关键词-无货标注",
+              "precondition": "存在AirPods商品AirPods Pro 3且库存为0",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“AirPods”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示AirPods Pro 3，并标注无货",
+              "requirement_refs": [
+                "搜索AirPods关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-017",
+              "module": "search",
+              "title": "关键词与分类不匹配搜索-Apple+手机",
+              "precondition": "Apple商品属于笔记本分类，手机分类下无Apple商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Apple”",
+                "在分类下拉框中选择“手机”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示“没有找到匹配的商品”提示",
+              "requirement_refs": [
+                "关键词与分类不匹配"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-018",
+              "module": "search",
+              "title": "搜索结果保留关键词",
+              "precondition": "存在匹配关键词“华为”的商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“华为”",
+                "点击搜索按钮"
+              ],
+              "expected": "搜索结果页面搜索框中仍保留“华为”",
+              "requirement_refs": [
+                "搜索结果保留关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-019",
+              "module": "search",
+              "title": "全部分类显示所有商品",
+              "precondition": "商品列表不为空",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“全部”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示全部商品，商品数量与商品列表总数一致",
+              "requirement_refs": [
+                "全部分类显示所有商品"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-020",
+              "module": "search",
+              "title": "关键词部分匹配-输入“Mate”",
+              "precondition": "商品列表中存在华为MateBook X Pro",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Mate”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示包含“Mate”子串的商品，列表中包含华为MateBook X Pro",
+              "requirement_refs": [
+                "按关键词搜索（正向）"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-021",
+              "module": "search",
+              "title": "关键词部分匹配-输入“华为Mate”",
+              "precondition": "商品列表中存在华为MateBook X Pro",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“华为Mate”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示包含“华为Mate”子串的商品，列表中包含华为MateBook X Pro",
+              "requirement_refs": [
+                "按关键词搜索（正向）"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-022",
+              "module": "search",
+              "title": "特殊字符关键词搜索",
+              "precondition": "商品列表中不存在名称包含“@#$%”的商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“@#$%”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示“没有找到匹配的商品”提示，系统不报错、不崩溃",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-023",
+              "module": "search",
+              "title": "超长关键词搜索",
+              "precondition": "商品列表中不存在与超长字符串匹配的商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入一个超过200个字符的超长字符串",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示“没有找到匹配的商品”提示，系统不报错、不崩溃",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-024",
+              "module": "search",
+              "title": "纯数字关键词搜索",
+              "precondition": "商品列表中不存在名称包含“123456”的商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“123456”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示“没有找到匹配的商品”提示",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-025",
+              "module": "search",
+              "title": "SQL注入类字符关键词搜索",
+              "precondition": "商品列表中不存在与注入字符串匹配的商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“' OR '1'='1”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示“没有找到匹配的商品”提示，系统不报错、不泄露数据",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-026",
+              "module": "search",
+              "title": "空关键词+指定手机分类",
+              "precondition": "系统存在手机分类商品",
+              "steps": [
+                "进入首页",
+                "保持搜索框为空",
+                "在分类下拉框中选择“手机”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面只显示手机类商品，分类筛选在空关键词时仍生效",
+              "requirement_refs": [
+                "空关键词搜索",
+                "按分类筛选（正向）"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-027",
+              "module": "search",
+              "title": "搜索多个空格字符串",
+              "precondition": "无",
+              "steps": [
+                "进入首页",
+                "在搜索框输入三个连续空格“   ”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示所有商品（多个空格trim后为空，按空关键词处理）",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-028",
+              "module": "search",
+              "title": "搜索全角空格字符串",
+              "precondition": "无",
+              "steps": [
+                "进入首页",
+                "在搜索框输入全角空格“　”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示所有商品（全角空格trim后为空，按空关键词处理）",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-029",
+              "module": "search",
+              "title": "搜索Tab字符字符串",
+              "precondition": "无",
+              "steps": [
+                "进入首页",
+                "在搜索框输入Tab字符",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示所有商品（Tab字符trim后为空，按空关键词处理）",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-030",
+              "module": "search",
+              "title": "关键词大小写不敏感搜索-全大写",
+              "precondition": "存在iPhone商品iPhone 16 Pro",
+              "steps": [
+                "进入首页",
+                "在搜索框输入全大写“IPHONE”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示iPhone 16 Pro（大小写不敏感匹配）",
+              "requirement_refs": [
+                "关键词大小写不敏感搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-031",
+              "module": "search",
+              "title": "关键词大小写不敏感搜索-混合大小写",
+              "precondition": "存在iPhone商品iPhone 16 Pro",
+              "steps": [
+                "进入首页",
+                "在搜索框输入混合大小写“IPhone”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示iPhone 16 Pro（大小写不敏感匹配）",
+              "requirement_refs": [
+                "关键词大小写不敏感搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-032",
+              "module": "search",
+              "title": "关键词与分类不匹配搜索-华为+耳机",
+              "precondition": "华为商品属于笔记本分类，耳机分类下无华为商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“华为”",
+                "在分类下拉框中选择“耳机”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示“没有找到匹配的商品”提示",
+              "requirement_refs": [
+                "关键词与分类不匹配"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-033",
+              "module": "search",
+              "title": "关键词与分类不匹配搜索-小米+笔记本",
+              "precondition": "小米商品属于手机分类，笔记本分类下无小米商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“小米”",
+                "在分类下拉框中选择“笔记本”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示“没有找到匹配的商品”提示",
+              "requirement_refs": [
+                "关键词与分类不匹配"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-034",
+              "module": "search",
+              "title": "全部分类+关键词组合搜索",
+              "precondition": "存在匹配关键词“华为”的商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“华为”",
+                "在分类下拉框中选择“全部”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示包含“华为”的商品，列表中包含华为MateBook X Pro",
+              "requirement_refs": [
+                "全部分类显示所有商品",
+                "按关键词搜索（正向）"
+              ],
+              "type": "正向"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-020",
+                "description": "需求未定义关键词为子串/部分匹配的行为。需求功能1仅描述输入完整关键词“华为”匹配到华为MateBook X Pro，未说明“Mate”这类部分子串匹配规则。用例凭空假设了子串匹配行为。",
+                "suggestion": "删除该用例，或先向需求方确认部分匹配规则后再补充。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-021",
+                "description": "同TC-SEARCH-020，需求未定义“华为Mate”这类部分子串匹配行为，属于凭空假设的匹配规则。",
+                "suggestion": "删除该用例，或先确认部分匹配规则。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-022",
+                "description": "需求未提及特殊字符处理及“系统不报错、不崩溃”的健壮性要求，预期结果中新增了需求未定义的行为约束。",
+                "suggestion": "若需保留，应作为探索性/健壮性用例单独标注，不应引用“按关键词搜索-无结果”作为需求依据；或删除。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-023",
+                "description": "需求未定义超长关键词（200字符）的边界及处理行为，属于凭空构造的边界条件。",
+                "suggestion": "删除，或确认输入长度限制需求后再补充。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-024",
+                "description": "需求未定义纯数字关键词场景，属于需求外的扩展场景。",
+                "suggestion": "删除，或归入通用无结果场景并说明来源。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-025",
+                "description": "需求未提及SQL注入及“不泄露数据”的安全要求，属于需求外新增的安全测试场景。",
+                "suggestion": "若需保留应作为安全专项用例单独管理，不应引用功能需求作为依据；或删除。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-026",
+                "description": "需求功能6仅定义“空关键词+全部”场景，未定义“空关键词+指定分类”的行为。用例假设空关键词时分类筛选仍生效，属需求未覆盖的推断行为。",
+                "suggestion": "删除，或确认空关键词与分类组合的预期行为后再补充。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-027",
+                "description": "需求功能9仅定义单个空格trim后为空，未定义多个连续空格的trim行为，属推断扩展。",
+                "suggestion": "删除，或与功能9合并为空格处理用例并确认规则。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-028",
+                "description": "需求未定义全角空格的trim行为，属凭空假设。",
+                "suggestion": "删除，或确认trim规则是否包含全角空格。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-029",
+                "description": "需求未定义Tab字符的trim行为，属凭空假设。",
+                "suggestion": "删除，或确认trim规则是否包含Tab字符。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-030",
+                "description": "需求功能13仅以“iphone”小写为例，未明确全大写“IPHONE”场景。虽大小写不敏感可推断，但用例将推断行为作为独立正向用例，超出需求明确描述范围。",
+                "suggestion": "可保留但降级为warning，或与TC-SEARCH-013合并为大小写不敏感的参数化用例。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-031",
+                "description": "同TC-SEARCH-030，混合大小写“IPhone”为需求未明确列举的推断场景。",
+                "suggestion": "合并到大小写不敏感的参数化用例中。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-032",
+                "description": "需求功能17仅定义“Apple+手机”不匹配场景，未定义“华为+耳机”组合。用例构造了需求未列举的组合，且前置条件“华为商品属于笔记本分类”与需求功能1中“华为MateBook X Pro”为笔记本一致，但组合本身属扩展。",
+                "suggestion": "可保留为等价类扩展，但应标注为扩展场景而非直接引用需求；或删除。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-SEARCH-033",
+                "description": "同TC-SEARCH-032，需求未定义“小米+笔记本”组合，属扩展构造场景。",
+                "suggestion": "同上，标注为扩展或删除。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-019",
+                "description": "需求功能19明确预期“显示全部 8 个商品”，用例预期改为“商品数量与商品列表总数一致”，弱化了需求中明确的“8个”数量断言。",
+                "suggestion": "预期结果应明确为“显示全部8个商品”，与需求保持一致。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-SEARCH-034",
+                "description": "需求未定义“全部”分类与关键词组合的搜索行为（功能5仅定义“笔记本”分类组合）。用例引用“全部分类显示所有商品”作为依据，但该需求描述的是无关键词场景，组合行为属推断。",
+                "suggestion": "确认“全部+关键词”行为后再保留，或标注为扩展场景。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-006",
+                "description": "空关键词搜索（功能6）与全部分类显示所有商品（功能19）场景高度重叠，但用例未覆盖“空关键词+全部”与“仅选全部不输入”的区分验证，且未验证空关键词时是否触发搜索的边界。",
+                "suggestion": "可合并TC-SEARCH-006与TC-SEARCH-019，避免重复；并补充空关键词时搜索按钮是否可点击/是否触发请求的边界验证（若需求允许）。"
+              }
+            ],
+            "summary": "用例大量引入需求未定义的部分匹配、特殊字符、超长输入、安全注入、多种空白字符等场景（幻觉），且部分预期弱化或偏离需求原文，需删除或标注扩展场景并修正不一致项后重新提交。"
+          },
+          "coverage_estimate": 0.75,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 14,
+              "num_warnings": 3,
+              "num_hallucinations": 14,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "audit_threshold_rule"
+        },
+        {
+          "iteration": 3,
+          "cases": [
+            {
+              "test_id": "TC-SEARCH-001",
+              "module": "search",
+              "title": "按关键词搜索-存在匹配商品",
+              "precondition": "商品列表中存在包含关键词“华为”的商品（华为MateBook X Pro）",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“华为”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示包含“华为”的商品，列表中包含华为MateBook X Pro",
+              "requirement_refs": [
+                "按关键词搜索（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-002",
+              "module": "search",
+              "title": "按关键词搜索-无匹配商品",
+              "precondition": "商品列表中不存在与关键词“不存在的商品xyz”匹配的商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“不存在的商品xyz”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示“没有找到匹配的商品”提示",
+              "requirement_refs": [
+                "按关键词搜索-无结果"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-003",
+              "module": "search",
+              "title": "按分类筛选-手机分类",
+              "precondition": "系统存在多个分类的商品，手机分类包含iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“手机”",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示手机类商品，包含iPhone 16 Pro、Samsung Galaxy S25、小米14 Ultra",
+              "requirement_refs": [
+                "按分类筛选（正向）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-004",
+              "module": "search",
+              "title": "按分类筛选-笔记本分类",
+              "precondition": "系统存在笔记本分类商品，包含华为MateBook、MacBook Air、ThinkPad",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“笔记本”",
+                "点击搜索按钮"
+              ],
+              "expected": "只显示笔记本类商品，包含华为MateBook、MacBook Air、ThinkPad",
+              "requirement_refs": [
+                "按分类筛选-笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-005",
+              "module": "search",
+              "title": "关键词与分类组合搜索-Apple+笔记本",
+              "precondition": "存在Apple品牌且属于笔记本分类的商品（MacBook Air M3）",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Apple”",
+                "在分类下拉框中选择“笔记本”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple品牌的笔记本商品，包含MacBook Air M3",
+              "requirement_refs": [
+                "关键词+分类组合搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-006",
+              "module": "search",
+              "title": "空关键词搜索-分类为全部",
+              "precondition": "商品列表不为空",
+              "steps": [
+                "进入首页",
+                "保持搜索框为空",
+                "在分类下拉框中选择“全部”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示所有商品",
+              "requirement_refs": [
+                "空关键词搜索"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-007",
+              "module": "search",
+              "title": "搜索无货商品-ThinkPad",
+              "precondition": "存在库存为0的商品ThinkPad X1 Carbon",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“ThinkPad”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示ThinkPad X1 Carbon，并标注“无货”",
+              "requirement_refs": [
+                "搜索无货商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-008",
+              "module": "search",
+              "title": "分类筛选-耳机分类含无货商品",
+              "precondition": "耳机分类包含有货商品Sony WH-1000XM6和无货商品AirPods Pro 3",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“耳机”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示耳机类商品，包含Sony WH-1000XM6（有货）和AirPods Pro 3（无货）",
+              "requirement_refs": [
+                "分类筛选-耳机（含无货商品）"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-009",
+              "module": "search",
+              "title": "搜索空字符串（单个空格）",
+              "precondition": "无",
+              "steps": [
+                "进入首页",
+                "在搜索框输入一个空格",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示所有商品（空格trim后为空，按空关键词处理）",
+              "requirement_refs": [
+                "搜索空字符串"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-SEARCH-010",
+              "module": "search",
+              "title": "搜索Apple关键词",
+              "precondition": "存在Apple品牌商品MacBook Air M3",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Apple”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Apple MacBook Air M3",
+              "requirement_refs": [
+                "搜索Apple关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-011",
+              "module": "search",
+              "title": "搜索小米关键词",
+              "precondition": "存在小米商品小米14 Ultra",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“小米”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示小米14 Ultra",
+              "requirement_refs": [
+                "搜索小米关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-012",
+              "module": "search",
+              "title": "搜索Samsung关键词",
+              "precondition": "存在Samsung商品Samsung Galaxy S25",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Samsung”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Samsung Galaxy S25",
+              "requirement_refs": [
+                "搜索Samsung关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-013",
+              "module": "search",
+              "title": "关键词大小写不敏感搜索-小写iphone",
+              "precondition": "存在iPhone商品iPhone 16 Pro",
+              "steps": [
+                "进入首页",
+                "在搜索框输入小写“iphone”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示iPhone 16 Pro（大小写不敏感匹配）",
+              "requirement_refs": [
+                "关键词大小写不敏感搜索"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-014",
+              "module": "search",
+              "title": "手机分类筛选排除笔记本商品",
+              "precondition": "系统存在手机和笔记本商品，包含华为MateBook X Pro（笔记本）",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“手机”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示手机商品，不显示华为MateBook X Pro",
+              "requirement_refs": [
+                "手机分类排除笔记本"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-015",
+              "module": "search",
+              "title": "搜索Sony关键词",
+              "precondition": "存在Sony商品Sony WH-1000XM6",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Sony”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示Sony WH-1000XM6",
+              "requirement_refs": [
+                "搜索Sony关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-016",
+              "module": "search",
+              "title": "搜索AirPods关键词-无货标注",
+              "precondition": "存在AirPods商品AirPods Pro 3且库存为0",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“AirPods”",
+                "点击搜索按钮"
+              ],
+              "expected": "显示AirPods Pro 3，并标注无货",
+              "requirement_refs": [
+                "搜索AirPods关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-017",
+              "module": "search",
+              "title": "关键词与分类不匹配搜索-Apple+手机",
+              "precondition": "Apple商品属于笔记本分类，手机分类下无Apple商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“Apple”",
+                "在分类下拉框中选择“手机”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示“没有找到匹配的商品”提示",
+              "requirement_refs": [
+                "关键词与分类不匹配"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-SEARCH-018",
+              "module": "search",
+              "title": "搜索结果保留关键词",
+              "precondition": "存在匹配关键词“华为”的商品",
+              "steps": [
+                "进入首页",
+                "在搜索框输入“华为”",
+                "点击搜索按钮"
+              ],
+              "expected": "搜索结果页面搜索框中仍保留“华为”",
+              "requirement_refs": [
+                "搜索结果保留关键词"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-SEARCH-019",
+              "module": "search",
+              "title": "全部分类显示所有商品",
+              "precondition": "商品列表不为空，共8个商品",
+              "steps": [
+                "进入首页",
+                "在分类下拉框中选择“全部”",
+                "点击搜索按钮"
+              ],
+              "expected": "页面显示全部8个商品",
+              "requirement_refs": [
+                "全部分类显示所有商品"
+              ],
+              "type": "边界值"
+            }
+          ],
+          "audit_result": {
+            "passed": true,
+            "issues": [
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-009",
+                "description": "需求[9]仅描述输入“空格”后trim为空显示所有商品，但未覆盖多个空格、全角空格、Tab等空白字符的边界情况，边界值覆盖不够充分。",
+                "suggestion": "可补充多个连续空格或全角空格的边界用例，或明确当前用例已代表该类边界。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-006",
+                "description": "空关键词+全部分类显示所有商品，但未覆盖“空关键词+指定分类”的组合边界（如空关键词+手机分类应只显示手机商品），该组合场景在需求中虽未显式列出，但属于组合搜索的合理边界。",
+                "suggestion": "可补充空关键词+指定分类的边界用例，或在需求中明确该场景不在范围内。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-SEARCH-017",
+                "description": "逆向场景仅覆盖了“关键词与分类不匹配”，未覆盖分类为空/未选择分类时的默认行为、以及关键词含特殊字符（如SQL注入字符、超长字符串）等常见错误场景。",
+                "suggestion": "可补充特殊字符/超长关键词的逆向或边界用例，提升逆向覆盖度。"
+              }
+            ],
+            "summary": "19条用例与需求逐条对应、无幻觉与不一致，正向与主要逆向/边界场景覆盖良好，仅存在少量边界值扩展的完备性改进空间。"
+          },
+          "coverage_estimate": 0.9210526315789473,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 0,
+              "num_warnings": 3,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          },
+          "decision": "accept",
+          "decision_source": "audit_threshold_rule"
+        }
+      ],
+      "use_rl": false,
+      "creator_usage": [
+        {
+          "input_tokens": 2025,
+          "output_tokens": 2328,
+          "total_tokens": 4353,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4842,
+          "output_tokens": 4357,
+          "total_tokens": 9199,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 7566,
+          "output_tokens": 2423,
+          "total_tokens": 9989,
+          "finish_reason": "stop"
+        }
+      ],
+      "auditor_usage": [
+        {
+          "input_tokens": 4272,
+          "output_tokens": 939,
+          "total_tokens": 5211,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 6225,
+          "output_tokens": 1716,
+          "total_tokens": 7941,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4291,
+          "output_tokens": 397,
+          "total_tokens": 4688,
+          "finish_reason": "stop"
+        }
+      ],
+      "seconds": 47.305
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"排序商品列表\", \"pre\": \"商品列表存在排序控件\", \"step\": \"选择价格、名称或默认排序方式\", \"expected\": \"商品列表按照所选排序方式重新排列，排序控件显示当前选中项\", \"kind\": \"正向\"}, {\"name\": \"组合筛选无结果\", \"pre\": \"商品目录存在多个筛选条件\", \"step\": \"组合选择互斥或极窄筛选条件\", \"expected\": \"页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件\", \"kind\": \"边界值\"}], \"cases\": [{\"pre\": \"商品列表存在排序控件\", \"step\": \"选择价格、名称或默认排序方式\", \"expected\": \"商品列表按照所选排序方式重新排列，排序控件显示当前选中项\", \"requirement_refs\": [\"排序商品列表\"]}, {\"pre\": \"商品目录存在多个筛选条件\", \"step\": \"组合选择互斥或极窄筛选条件\", \"expected\": \"页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件\", \"requirement_refs\": [\"组合筛选无结果\"]}]}"
+      }
+    ]
+  },
+  "request_id": "6e21593b-65f4-41fb-8e25-947809ff18a4",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[]}",
+  "result": {
+    "issues": []
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 364,
+    "total_tokens": 369,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 236
+  }
+}

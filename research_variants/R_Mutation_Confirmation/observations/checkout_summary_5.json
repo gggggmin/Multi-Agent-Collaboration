@@ -1,0 +1,53 @@
+{
+  "after": {
+    "target_present": true,
+    "other_present": true,
+    "target_qty": 1,
+    "target_line_cents": 6499,
+    "subtotal_cents": 18498,
+    "total_cents": 18498
+  },
+  "oracle": {
+    "target_present": true,
+    "other_present": true,
+    "target_qty": 1,
+    "target_line_cents": 6499,
+    "subtotal_cents": 18498,
+    "total_cents": 18498
+  },
+  "refs": {
+    "target_unit_cents": 6499,
+    "expected_qty": 1,
+    "expected_subtotal": 18498
+  },
+  "source": {
+    "prices": [
+      6499,
+      11999
+    ]
+  },
+  "job": {
+    "id": "checkout_summary_5",
+    "family": "checkout_summary",
+    "index": 5,
+    "seed": 415,
+    "split": "holdout",
+    "band": [
+      100,
+      225
+    ],
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-5"
+  },
+  "chromium": "145.0.7632.6",
+  "mismatches": {}
+}

@@ -1,0 +1,41 @@
+{
+  "pair": {
+    "id": "search_1",
+    "truth": {
+      "name": "清除筛选条件",
+      "pre": "当前商品列表已应用一个或多个筛选条件",
+      "step": "点击清除筛选条件或移除筛选标签",
+      "expected": "筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态",
+      "kind": "正向"
+    },
+    "stale": {
+      "name": "空关键词搜索",
+      "pre": "Storefront 正常访问",
+      "step": "搜索框为空 → 提交搜索或访问搜索页面",
+      "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+      "kind": "边界值"
+    },
+    "draft": {
+      "pre": "当前商品列表已应用一个或多个筛选条件",
+      "step": "点击清除筛选条件或移除筛选标签",
+      "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+      "requirement_refs": [
+        "过期需求编号"
+      ]
+    }
+  },
+  "arms": {
+    "stale": {
+      "result": "abstain",
+      "request_id": "fd6b736d-5d22-440a-be27-77d71f849f85",
+      "audit_id": null,
+      "outcome": null
+    },
+    "truth": {
+      "result": "pass",
+      "request_id": "ef16fd2b-78a4-4753-befb-9507bf3c6004",
+      "audit_id": "ba872668-ed03-4e14-bc5a-20ad553d1575",
+      "outcome": "筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态"
+    }
+  }
+}

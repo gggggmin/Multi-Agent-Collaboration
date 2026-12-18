@@ -1,0 +1,21 @@
+{
+  "id": "x02_page3",
+  "hash": "102071bf15cc55289f0cd3f9ad235bba68fb7a1ca4824174c17023b85d445df6",
+  "request_id": "dce918b5-8a92-4cc2-a1e8-2e746be5f006",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main .grid.grid-cols-1.gap-8 > div:nth-child(2) p.mt-2.text-lg.font-semibold.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "$39.99"
+    },
+    {
+      "selector": "main .grid.grid-cols-1.gap-8 > div:nth-child(2) span.px-3.py-2.text-sm.font-medium.text-center.tabular-nums",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 2461
+}

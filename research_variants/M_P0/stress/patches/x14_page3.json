@@ -1,0 +1,21 @@
+{
+  "id": "x14_page3",
+  "hash": "33bb70676ec6b5b974e883a1a0b8ceaca0ea8edccb312a7636216055573ae8f5",
+  "request_id": "697137dd-8090-417b-9541-2ccf7de7a889",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main [data-sku=\"smart-humidifier-4l\"] .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "129.99"
+    },
+    {
+      "selector": "main [data-sku=\"smart-humidifier-4l\"] .quantity",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 680
+}

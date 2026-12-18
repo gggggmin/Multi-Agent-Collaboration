@@ -1,0 +1,130 @@
+{
+  "initial": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "generic": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "feedback": [
+    [
+      "filter_visible",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "minimum_price",
+      "ge",
+      "@floor_cents"
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "reported_count",
+      "ge",
+      "@visible_count"
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "bd12755f-9c12-4b2c-8800-7db891c3561a",
+      "tokens": 405
+    },
+    "generic": {
+      "id": "0fb75dd4-2000-464e-aa69-178c7480da91",
+      "tokens": 337
+    },
+    "feedback": {
+      "id": "859d2706-5a7a-439b-bded-0333f02f8cef",
+      "tokens": 597
+    }
+  },
+  "job": {
+    "id": "catalog_7",
+    "family": "catalog",
+    "i": 7,
+    "split": "holdout",
+    "floor": 123,
+    "term": "Steamer",
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ]
+    ]
+  }
+}

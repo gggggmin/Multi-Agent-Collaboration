@@ -1,0 +1,115 @@
+{
+  "id": "basket-10",
+  "block": 9,
+  "family": "basket",
+  "route": "/cart",
+  "items": [
+    "cordless-stick-vacuum-18v",
+    "steam-generator-iron"
+  ],
+  "product": {
+    "name": "Steam Generator Iron",
+    "slug": "steam-generator-iron",
+    "price": "249.99"
+  },
+  "row": "main div.p-6.flex:has(button[aria-label=\"Remove Steam Generator Iron\"])",
+  "gold": {
+    "name": "main div.p-6.flex:has(button[aria-label=\"Remove Steam Generator Iron\"]) h3",
+    "price": "main div.p-6.flex:has(button[aria-label=\"Remove Steam Generator Iron\"]) p.font-semibold"
+  },
+  "broken": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Steam Generator Iron\"]) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Steam Generator Iron (previous model)"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Steam Generator Iron\"]) p.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "252.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "assertion",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Steam Generator Iron (previous model)\", \"read\": \"text\", \"selector\": \"main div.p-6.flex:has(button[aria-label=\\\"Remove Steam Generator Iron\\\"]) h3\"}, {\"assert\": \"exact\", \"expected\": \"252.50\", \"read\": \"money\", \"selector\": \"main div.p-6.flex:has(button[aria-label=\\\"Remove Steam Generator Iron\\\"]) p.font-semibold\"}]",
+  "inventory": [
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Shopping Cart",
+      "div.container.mx-auto.px-4",
+      "main.flex-1"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Cordless Stick Vacuum 18V",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "p.mt-2.text-lg.font-semibold",
+      "$249.99",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Cordless Stick Vacuum 18V",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Steam Generator Iron",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "p.mt-2.text-lg.font-semibold",
+      "$249.99",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Steam Generator Iron",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Order Summary",
+      "div.bg-white.rounded-xl.border",
+      "div."
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

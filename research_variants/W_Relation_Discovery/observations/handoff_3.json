@@ -1,0 +1,313 @@
+{
+  "job": {
+    "id": "handoff_3",
+    "family": "handoff",
+    "split": "holdout",
+    "category": "kitchen/toasters",
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ],
+    "index": 3
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "Temperature Control Kettle 1.7L",
+          "qty": 2,
+          "price": 7999
+        },
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 1,
+          "price": 8999
+        }
+      ],
+      "subtotal": 24997,
+      "total": 24997
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "Temperature Control Kettle 1.7L",
+          "qty": 2,
+          "amount": 15998
+        },
+        {
+          "id": "Drip Coffee Maker 1.5L",
+          "qty": 1,
+          "amount": 8999
+        }
+      ],
+      "subtotal": 24997,
+      "total": 24997,
+      "discount": 0
+    },
+    "input": {}
+  },
+  "benign": {
+    "w-valid-checkout-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "price": 7999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "price": 8999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "amount": 15998
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "amount": 8999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-valid-checkout-reorder": {
+      "a": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "price": 7999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "price": 8999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "amount": 8999
+          },
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "amount": 15998
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-discount": {
+      "a": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "price": 7999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "price": 8999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "amount": 15998
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "amount": 8999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24272,
+        "discount": -725
+      },
+      "input": {}
+    }
+  },
+  "faults": {
+    "w-checkout-overcharge": {
+      "a": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "price": 7999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "price": 8999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "amount": 15998
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "amount": 8999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 25722,
+        "discount": -725
+      },
+      "input": {}
+    },
+    "w-checkout-shuffle-amount": {
+      "a": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "price": 7999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "price": 8999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "amount": 8999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "amount": 15998
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-quantity-transfer": {
+      "a": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "price": 7999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "price": 8999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 1,
+            "amount": 15998
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 2,
+            "amount": 8999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-detached-subtotal": {
+      "a": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "price": 7999
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "price": 8999
+          }
+        ],
+        "subtotal": 24997,
+        "total": 24997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Temperature Control Kettle 1.7L",
+            "qty": 2,
+            "amount": 15998
+          },
+          {
+            "id": "Drip Coffee Maker 1.5L",
+            "qty": 1,
+            "amount": 8999
+          }
+        ],
+        "subtotal": 24463,
+        "total": 24997,
+        "discount": 0
+      },
+      "input": {}
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

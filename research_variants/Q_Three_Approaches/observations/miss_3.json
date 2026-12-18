@@ -1,0 +1,42 @@
+{
+  "before": {},
+  "after": {
+    "result_count": 0,
+    "target_found": false,
+    "target_link": "",
+    "target_price": false,
+    "empty_message": true,
+    "unrelated_count": 0
+  },
+  "oracle": {
+    "target_found": false,
+    "empty_message": true,
+    "unrelated_count": 0,
+    "result_count": 0
+  },
+  "inputs": {
+    "keyword": "codex-missing-item-7793",
+    "target": "Automatic Espresso Machine",
+    "target_path": "/us/en/products/automatic-espresso-machine",
+    "known_product_in_catalog": true
+  },
+  "job": {
+    "id": "miss_3",
+    "family": "miss",
+    "target": [
+      "automatic-espresso-machine",
+      "Automatic Espresso Machine",
+      "Espresso"
+    ],
+    "other": [
+      "professional-garment-steamer",
+      "Professional Garment Steamer",
+      "Steamer"
+    ],
+    "split": "heldout",
+    "index": 3
+  },
+  "chromium": "145.0.7632.6",
+  "url": "http://127.0.0.1:3001/us/en/products?q=codex-missing-item-7793",
+  "mismatches": {}
+}

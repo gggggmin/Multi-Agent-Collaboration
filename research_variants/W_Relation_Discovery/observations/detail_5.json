@@ -1,0 +1,184 @@
+{
+  "job": {
+    "id": "detail_5",
+    "family": "detail",
+    "split": "holdout",
+    "category": "air-and-climate/air-purifiers",
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ],
+    "index": 5
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "air-purifier-compact",
+          "name": "Air Purifier Compact",
+          "price": 14999
+        }
+      ]
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "air-purifier-compact",
+          "name": "Air Purifier Compact",
+          "price": 14999
+        }
+      ],
+      "paths": [
+        "/us/en/c/air-and-climate",
+        "/us/en/c/air-and-climate/air-purifiers"
+      ]
+    },
+    "input": {
+      "path": "/us/en/c/air-and-climate/air-purifiers"
+    }
+  },
+  "benign": {
+    "w-valid-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          }
+        ],
+        "paths": [
+          "/us/en/c/air-and-climate",
+          "/us/en/c/air-and-climate/air-purifiers"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/air-purifiers"
+      }
+    },
+    "w-valid-reprice": {
+      "a": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 15499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 15499
+          }
+        ],
+        "paths": [
+          "/us/en/c/air-and-climate",
+          "/us/en/c/air-and-climate/air-purifiers"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/air-purifiers"
+      }
+    }
+  },
+  "faults": {
+    "w-detail-joint": {
+      "a": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Mismatched · Air Purifier Compact",
+            "price": 15912
+          }
+        ],
+        "paths": [
+          "/us/en/c/air-and-climate",
+          "/us/en/c/air-and-climate/air-purifiers"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/air-purifiers"
+      }
+    },
+    "w-detail-missing-breadcrumb": {
+      "a": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          }
+        ],
+        "paths": []
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/air-purifiers"
+      }
+    },
+    "w-detail-wrong-category": {
+      "a": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          }
+        ],
+        "paths": [
+          "/us/en/c/air-and-climate",
+          "/us/en/c/wrong-demo-category"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/air-purifiers"
+      }
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

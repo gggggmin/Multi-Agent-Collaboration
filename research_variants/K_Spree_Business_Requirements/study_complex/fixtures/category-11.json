@@ -1,0 +1,100 @@
+{
+  "id": "category-11",
+  "block": 10,
+  "family": "category",
+  "route": "/c/garment-care/handheld-steamers",
+  "items": [],
+  "product": {
+    "name": "Handheld Garment Steamer",
+    "slug": "handheld-garment-steamer",
+    "price": "49.99"
+  },
+  "row": "main a[href^=\"/us/en/products/handheld-garment-steamer\"]:has(h3)",
+  "gold": {
+    "name": "main a[href^=\"/us/en/products/handheld-garment-steamer\"]:has(h3) h3",
+    "price": "main a[href^=\"/us/en/products/handheld-garment-steamer\"]:has(h3) span.font-semibold"
+  },
+  "broken": [
+    {
+      "selector": "main h3:nth-of-type(2)",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Handheld Garment Steamer (previous model)"
+    },
+    {
+      "selector": "main a[href^=\"/us/en/products/handheld-garment-steamer\"]:has(h3) span.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "52.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "data",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Handheld Garment Steamer (previous model)\", \"read\": \"text\", \"selector\": \"main h3:nth-of-type(2)\"}, {\"assert\": \"exact\", \"expected\": \"52.50\", \"read\": \"money\", \"selector\": \"main a[href^=\\\"/us/en/products/handheld-garment-steamer\\\"]:has(h3) span.font-semibold\"}]",
+  "inventory": [
+    [
+      "h1.text-4xl.font-bold.text-gray-900",
+      "Handheld Steamers",
+      "div.mb-4",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "a.group.block",
+      "/us/en/products/handheld-garment-steamer",
+      "div.grid.grid-cols-2.gap-6",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "img.object-cover.transition-transform.duration-300",
+      "Handheld Garment Steamer",
+      "div.relative.aspect-square.bg-gray-100",
+      "a.group.block"
+    ],
+    [
+      "h3.text-sm.font-medium.text-gray-900",
+      "Handheld Garment Steamer",
+      "div.p-4",
+      "a.group.block"
+    ],
+    [
+      "span.text-lg.font-semibold.text-gray-900",
+      "$49.99",
+      "div.mt-2.flex.items-center",
+      "div.p-4"
+    ],
+    [
+      "a.group.block",
+      "/us/en/products/professional-garment-steamer",
+      "div.grid.grid-cols-2.gap-6",
+      "div.container.mx-auto.px-4"
+    ],
+    [
+      "img.object-cover.transition-transform.duration-300",
+      "Professional Garment Steamer",
+      "div.relative.aspect-square.bg-gray-100",
+      "a.group.block"
+    ],
+    [
+      "h3.text-sm.font-medium.text-gray-900",
+      "Professional Garment Steamer",
+      "div.p-4",
+      "a.group.block"
+    ],
+    [
+      "span.text-lg.font-semibold.text-gray-900",
+      "$100.00",
+      "div.mt-2.flex.items-center",
+      "div.p-4"
+    ],
+    [
+      "span.text-sm.text-gray-500.line-through",
+      "$129.99",
+      "div.mt-2.flex.items-center",
+      "div.p-4"
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

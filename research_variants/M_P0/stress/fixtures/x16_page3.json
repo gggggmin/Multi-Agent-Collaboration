@@ -1,0 +1,151 @@
+{
+  "id": "x16_page3",
+  "block": 8,
+  "family": "page3",
+  "level": 4,
+  "product": {
+    "name": "Professional Garment Steamer",
+    "slug": "professional-garment-steamer",
+    "price": "$129.99"
+  },
+  "items": [
+    "pedestal-fan",
+    "ultrasonic-humidifier-2l",
+    "professional-garment-steamer"
+  ],
+  "route": "/cart",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Professional Garment Steamer\"]) p.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "100.00"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Professional Garment Steamer\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "main div.p-6.flex:has(button[aria-label=\"Remove Professional Garment Steamer\"])",
+  "broken": [
+    {
+      "selector": "[data-sku=\"pedestal-fan\"] .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02"
+    },
+    {
+      "selector": "[data-sku=\"ultrasonic-humidifier-2l\"] .quantity",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5"
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Pedestal Fan 40cm"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$59.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Pedestal Fan 40cm"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Ultrasonic Humidifier 2.0L"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$69.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Ultrasonic Humidifier 2.0L"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Professional Garment Steamer"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$100.00"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Professional Garment Steamer"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

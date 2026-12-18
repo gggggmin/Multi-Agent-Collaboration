@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"添加超过库存的商品数量\", \"pre\": \"商品库存有限\", \"step\": \"反复增加购物车中同一商品数量直到超过库存限制\", \"expected\": \"系统阻止超库存数量，显示库存不足、数量上限或操作失败提示\", \"kind\": \"边界值\"}, {\"name\": \"购物车状态刷新后保持\", \"pre\": \"购物车中已有商品\", \"step\": \"刷新页面或跳转到其他页面后再次打开购物车\", \"expected\": \"购物车商品和数量仍然保持，除非用户主动清空或 session/token 失效\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"商品库存有限\", \"step\": \"反复增加购物车中同一商品数量直到超过库存限制\", \"expected\": \"系统阻止超库存数量，显示库存不足、数量上限或操作失败提示\", \"requirement_refs\": [\"添加超过库存的商品数量\"]}, {\"pre\": \"购物车中已有商品\", \"step\": \"刷新页面或跳转到其他页面后再次打开购物车\", \"expected\": \"购物车商品和数量仍然保持，除非用户主动清空或 session/token 失效\", \"requirement_refs\": [\"购物车状态刷新后保持\"]}]}"
+      }
+    ]
+  },
+  "request_id": "3e787582-1e50-4772-bdae-a4daaf1ce734",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[]}",
+  "result": {
+    "issues": []
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 388,
+    "total_tokens": 393,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 260
+  }
+}

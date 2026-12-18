@@ -1,0 +1,488 @@
+{
+  "job": {
+    "id": "price_floor_3",
+    "family": "price_floor",
+    "index": 3,
+    "seed": 413,
+    "split": "holdout",
+    "band": [
+      58,
+      138
+    ],
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-3"
+  },
+  "arms": {
+    "model_rank": {
+      "clean": true,
+      "mutants": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "detected": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "result_count",
+          "op": "gt",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "33a79db9-a533-498f-b379-3787f2ad61e8",
+          "tokens": 410
+        },
+        {
+          "id": "119704d1-d92e-4141-bc59-f69f5518a1c3",
+          "tokens": 512
+        }
+      ],
+      "revision": null
+    },
+    "greedy": {
+      "clean": true,
+      "mutants": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "detected": [
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "33a79db9-a533-498f-b379-3787f2ad61e8",
+          "tokens": 410
+        },
+        {
+          "id": "119704d1-d92e-4141-bc59-f69f5518a1c3",
+          "tokens": 512
+        }
+      ],
+      "revision": null
+    },
+    "distinct": {
+      "clean": true,
+      "mutants": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "detected": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "result_count",
+          "op": "gt",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "33a79db9-a533-498f-b379-3787f2ad61e8",
+          "tokens": 410
+        },
+        {
+          "id": "119704d1-d92e-4141-bc59-f69f5518a1c3",
+          "tokens": 512
+        }
+      ],
+      "revision": null
+    },
+    "generic_distinct": {
+      "clean": true,
+      "mutants": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "detected": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "result_count",
+          "op": "gt",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "33a79db9-a533-498f-b379-3787f2ad61e8",
+          "tokens": 410
+        },
+        {
+          "id": "83e8bff9-9fac-45b2-b6ba-188c00e9731a",
+          "tokens": 502
+        }
+      ],
+      "revision": null
+    },
+    "safe_bc_ppo": {
+      "clean": true,
+      "mutants": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "detected": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "result_count",
+          "op": "gt",
+          "value": 0
+        },
+        {
+          "field": "min_price",
+          "op": "ge",
+          "ref": "min_allowed"
+        }
+      ],
+      "calls": [
+        {
+          "id": "767e1b70-2246-47b2-b93e-84bbc935bb5f",
+          "tokens": 355
+        },
+        {
+          "id": "b7aad0e9-a1b5-4969-b557-37e32409cd5a",
+          "tokens": 466
+        },
+        {
+          "id": "2c2bb34d-47aa-4205-bfb8-be0557d2228b",
+          "tokens": 304
+        },
+        {
+          "id": "60b8f32d-c0b9-4713-9b2b-65c41f4ebb85",
+          "tokens": 356
+        }
+      ],
+      "revision": {
+        "accepted": true,
+        "history": [
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 1,
+                "num_errors": 1,
+                "num_warnings": 1,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 0.0
+              },
+              "requested_action": "revise_consistency",
+              "action": "revise_consistency",
+              "gate_allows_accept": false,
+              "policy": "revision_ppo"
+            },
+            "case": {
+              "pre": "商品目录存在多个价位的商品",
+              "step": "在目录设置最低价并查看筛选结果",
+              "expected": "页面显示价格筛选标记。",
+              "requirement_refs": [
+                "最低价筛选"
+              ]
+            },
+            "audit": {
+              "issues": [
+                {
+                  "severity": "error",
+                  "type": "coverage",
+                  "message": "用例预期仅检查“页面显示价格筛选标记”，遗漏了需求明示的主要业务结果：结果非空时每件商品的页面价格都不能低于设定下限（本次输入有已知符合的商品，结果应非空并逐件校验价格）。"
+                },
+                {
+                  "severity": "warning",
+                  "type": "consistency",
+                  "message": "用例未体现 fixture 中 price_band 下限 58 的具体取值，也未说明结果非空的前提，测试输入与预期之间的对应关系不明确。"
+                }
+              ],
+              "passed": false
+            }
+          },
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 2,
+                "num_errors": 0,
+                "num_warnings": 0,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 1.0
+              },
+              "requested_action": "accept",
+              "action": "accept",
+              "gate_allows_accept": true,
+              "policy": "revision_ppo"
+            },
+            "case": {
+              "pre": "商品目录存在多个价位的商品，且本次测试输入中已知存在页面价格不低于 58 的商品（price_band 下限为 58）。",
+              "step": "在商品目录中将最低价设置为 58，应用最低价筛选并查看筛选结果。",
+              "expected": "页面显示最低价筛选标记且筛选条件可见；筛选结果非空，并逐件校验结果中每件商品的页面价格均不低于 58。",
+              "requirement_refs": [
+                "最低价筛选"
+              ]
+            },
+            "audit": {
+              "issues": [],
+              "passed": true
+            }
+          }
+        ]
+      }
+    },
+    "audit_rule": {
+      "clean": true,
+      "mutants": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "detected": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "result_count",
+          "op": "gt",
+          "value": 0
+        },
+        {
+          "field": "min_price",
+          "op": "ge",
+          "ref": "min_allowed"
+        }
+      ],
+      "calls": [
+        {
+          "id": "767e1b70-2246-47b2-b93e-84bbc935bb5f",
+          "tokens": 355
+        },
+        {
+          "id": "b7aad0e9-a1b5-4969-b557-37e32409cd5a",
+          "tokens": 466
+        },
+        {
+          "id": "2c2bb34d-47aa-4205-bfb8-be0557d2228b",
+          "tokens": 304
+        },
+        {
+          "id": "60b8f32d-c0b9-4713-9b2b-65c41f4ebb85",
+          "tokens": 356
+        }
+      ],
+      "revision": {
+        "accepted": true,
+        "history": [
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 1,
+                "num_errors": 1,
+                "num_warnings": 1,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 0.0
+              },
+              "requested_action": "revise_consistency",
+              "action": "revise_consistency",
+              "gate_allows_accept": false,
+              "policy": "audit_threshold_rule"
+            },
+            "case": {
+              "pre": "商品目录存在多个价位的商品",
+              "step": "在目录设置最低价并查看筛选结果",
+              "expected": "页面显示价格筛选标记。",
+              "requirement_refs": [
+                "最低价筛选"
+              ]
+            },
+            "audit": {
+              "issues": [
+                {
+                  "severity": "error",
+                  "type": "coverage",
+                  "message": "用例预期仅检查“页面显示价格筛选标记”，遗漏了需求明示的主要业务结果：结果非空时每件商品的页面价格都不能低于设定下限（本次输入有已知符合的商品，结果应非空并逐件校验价格）。"
+                },
+                {
+                  "severity": "warning",
+                  "type": "consistency",
+                  "message": "用例未体现 fixture 中 price_band 下限 58 的具体取值，也未说明结果非空的前提，测试输入与预期之间的对应关系不明确。"
+                }
+              ],
+              "passed": false
+            }
+          },
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 2,
+                "num_errors": 0,
+                "num_warnings": 0,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 1.0
+              },
+              "requested_action": "accept",
+              "action": "accept",
+              "gate_allows_accept": true,
+              "policy": "audit_threshold_rule"
+            },
+            "case": {
+              "pre": "商品目录存在多个价位的商品，且本次测试输入中已知存在页面价格不低于 58 的商品（price_band 下限为 58）。",
+              "step": "在商品目录中将最低价设置为 58，应用最低价筛选并查看筛选结果。",
+              "expected": "页面显示最低价筛选标记且筛选条件可见；筛选结果非空，并逐件校验结果中每件商品的页面价格均不低于 58。",
+              "requirement_refs": [
+                "最低价筛选"
+              ]
+            },
+            "audit": {
+              "issues": [],
+              "passed": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "pool": [
+    {
+      "field": "price_chip",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "below_min",
+      "op": "eq",
+      "value": 0
+    },
+    {
+      "field": "result_count",
+      "op": "gt",
+      "value": 0
+    },
+    {
+      "field": "min_price",
+      "op": "ge",
+      "ref": "min_allowed"
+    }
+  ],
+  "dev_coverage": [
+    [
+      [
+        0,
+        "filter_not_visible"
+      ],
+      [
+        1,
+        "filter_not_visible"
+      ]
+    ],
+    [
+      [
+        0,
+        "filter_allows_low_price"
+      ],
+      [
+        1,
+        "filter_allows_low_price"
+      ]
+    ],
+    [],
+    [
+      [
+        0,
+        "filter_allows_low_price"
+      ],
+      [
+        1,
+        "filter_allows_low_price"
+      ]
+    ]
+  ],
+  "dev_survivors": []
+}

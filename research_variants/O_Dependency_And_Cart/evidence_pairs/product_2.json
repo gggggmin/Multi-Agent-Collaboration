@@ -1,0 +1,41 @@
+{
+  "pair": {
+    "id": "product_2",
+    "truth": {
+      "name": "浏览商品目录",
+      "pre": "Spree 已加载 sample data，存在可售商品",
+      "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+      "expected": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图",
+      "kind": "正向"
+    },
+    "stale": {
+      "name": "未选择必需变体时尝试加入购物车",
+      "pre": "当前商品存在必选变体",
+      "step": "进入商品详情页 → 不选择必需变体 → 点击加入购物车",
+      "expected": "系统阻止加入购物车，并提示用户选择必需选项，购物车数量不应增加",
+      "kind": "逆向"
+    },
+    "draft": {
+      "pre": "Spree 已加载 sample data，存在可售商品",
+      "step": "从首页进入商品列表或集合页面 → 浏览商品卡片",
+      "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+      "requirement_refs": [
+        "过期需求编号"
+      ]
+    }
+  },
+  "arms": {
+    "truth": {
+      "result": "pass",
+      "request_id": "4d7c29bb-81cb-498d-9fb5-85ee70bd06a2",
+      "audit_id": "009bd5e9-7cc6-404f-b790-2128b676ca78",
+      "outcome": "页面展示多个商品卡片，每个商品至少包含商品名称、价格和商品图片或占位图"
+    },
+    "stale": {
+      "result": "abstain",
+      "request_id": "b929d3d7-1a48-4a66-849d-1ba1f458920e",
+      "audit_id": null,
+      "outcome": null
+    }
+  }
+}

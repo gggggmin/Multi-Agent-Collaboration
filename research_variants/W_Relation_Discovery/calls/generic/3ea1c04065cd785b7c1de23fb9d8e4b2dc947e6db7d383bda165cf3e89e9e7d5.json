@@ -1,0 +1,64 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 1400,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "复核已有候选，补充当前缺少的有效关系，特别留意关系成立的业务条件。只返回额外候选 JSON。\n输入 a、b 为流程两个阶段，input.path 是测试的分类路由（若适用）。rows 为原始项，每条可有 id、name、price（单价）、qty、amount（行金额）。subtotal,total,discount 为整数美分，discount 为负数或0；paths 为可见导航路径。\n输出 JSON {\"checks\":[{\"left\":表达式,\"op\":\"eq\",\"right\":表达式}]}。\n表达式允许整数、布尔值、作用于 map 或 seq 的行字段 \"id\",\"name\",\"price\",\"qty\",\"amount\"。\n[\"field\",\"a或b或input\",\"subtotal或total或discount或paths或path\"] 读标量或路径列表。\n[\"seq\",\"a或b\",表达式] 保留原行顺序的列，例如 [\"seq\",\"b\",\"price\"]。\n[\"map\",\"a或b\",表达式] 将表达式作用于每行，返回按商品身份排序的 (id,value) 多重集，例如 [\"map\",\"a\",[\"mul\",\"qty\",\"price\"]]。\n[\"asc\",表达式] 和 [\"desc\",表达式] 判断列表是否单调，允许相等。\n[\"sum\",表达式]，[\"len\",表达式]，[\"mul\",表达式,表达式]，[\"add\",表达式,表达式]，[\"sub\",表达式,表达式]。\n比较 op 支持 eq,ne,lt,le,gt,ge,contains（左边为列表）。不允许执行脚本。只写在任意合法样本上成立的要求，禁止固定商品名、价格、顺序等非必要细节。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"用户从分类商品卡进入详情。保持商品身份、名称、价格和来自的分类线索。允许等价格式和前后一致的合法调价。\", \"workflow\": \"detail\", \"scenario\": \"air-and-climate/fans\", \"development\": [{\"normal\": {\"a\": {\"rows\": [{\"id\": \"digital-air-fryer-4l\", \"name\": \"Digital Air Fryer 4.2L\", \"price\": 11999}]}, \"b\": {\"rows\": [{\"id\": \"digital-air-fryer-4l\", \"name\": \"Digital Air Fryer 4.2L\", \"price\": 11999}], \"paths\": [\"/us/en/c/kitchen\", \"/us/en/c/kitchen/air-fryers\"]}, \"input\": {\"path\": \"/us/en/c/kitchen/air-fryers\"}}, \"benign\": [{\"a\": {\"rows\": [{\"id\": \"digital-air-fryer-4l\", \"name\": \"Digital Air Fryer 4.2L\", \"price\": 11999}]}, \"b\": {\"rows\": [{\"id\": \"digital-air-fryer-4l\", \"name\": \"Digital Air Fryer 4.2L\", \"price\": 11999}], \"paths\": [\"/us/en/c/kitchen\", \"/us/en/c/kitchen/air-fryers\"]}, \"input\": {\"path\": \"/us/en/c/kitchen/air-fryers\"}}, {\"a\": {\"rows\": [{\"id\": \"digital-air-fryer-4l\", \"name\": \"Digital Air Fryer 4.2L\", \"price\": 12499}]}, \"b\": {\"rows\": [{\"id\": \"digital-air-fryer-4l\", \"name\": \"Digital Air Fryer 4.2L\", \"price\": 12499}], \"paths\": [\"/us/en/c/kitchen\", \"/us/en/c/kitchen/air-fryers\"]}, \"input\": {\"path\": \"/us/en/c/kitchen/air-fryers\"}}]}, {\"normal\": {\"a\": {\"rows\": [{\"id\": \"personal-blender\", \"name\": \"Personal Blender 600ml\", \"price\": 4999}]}, \"b\": {\"rows\": [{\"id\": \"personal-blender\", \"name\": \"Personal Blender 600ml\", \"price\": 4999}], \"paths\": [\"/us/en/c/kitchen\", \"/us/en/c/kitchen/blenders\"]}, \"input\": {\"path\": \"/us/en/c/kitchen/blenders\"}}, \"benign\": [{\"a\": {\"rows\": [{\"id\": \"personal-blender\", \"name\": \"Personal Blender 600ml\", \"price\": 4999}]}, \"b\": {\"rows\": [{\"id\": \"personal-blender\", \"name\": \"Personal Blender 600ml\", \"price\": 4999}], \"paths\": [\"/us/en/c/kitchen\", \"/us/en/c/kitchen/blenders\"]}, \"input\": {\"path\": \"/us/en/c/kitchen/blenders\"}}, {\"a\": {\"rows\": [{\"id\": \"personal-blender\", \"name\": \"Personal Blender 600ml\", \"price\": 5499}]}, \"b\": {\"rows\": [{\"id\": \"personal-blender\", \"name\": \"Personal Blender 600ml\", \"price\": 5499}], \"paths\": [\"/us/en/c/kitchen\", \"/us/en/c/kitchen/blenders\"]}, \"input\": {\"path\": \"/us/en/c/kitchen/blenders\"}}]}], \"previous\": [{\"left\": [\"map\", \"b\", \"id\"], \"op\": \"eq\", \"right\": [\"map\", \"a\", \"id\"]}, {\"left\": [\"map\", \"b\", \"name\"], \"op\": \"eq\", \"right\": [\"map\", \"a\", \"name\"]}, {\"left\": [\"map\", \"b\", \"price\"], \"op\": \"eq\", \"right\": [\"map\", \"a\", \"price\"]}, {\"left\": [\"field\", \"b\", \"paths\"], \"op\": \"contains\", \"right\": [\"field\", \"input\", \"path\"]}, {\"left\": [\"len\", [\"field\", \"b\", \"paths\"]], \"op\": \"ge\", \"right\": 1}, {\"left\": [\"len\", [\"field\", \"b\", \"paths\"]], \"op\": \"le\", \"right\": [\"len\", [\"field\", \"a\", \"paths\"]]}]}"
+      }
+    ]
+  },
+  "request_id": "5591f245-f4c7-446d-98df-49783348203e",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"left\":[\"len\",[\"field\",\"b\",\"paths\"]],\"op\":\"ge\",\"right\":[\"len\",[\"field\",\"a\",\"paths\"]]}]}",
+  "result": {
+    "checks": [
+      {
+        "left": [
+          "len",
+          [
+            "field",
+            "b",
+            "paths"
+          ]
+        ],
+        "op": "ge",
+        "right": [
+          "len",
+          [
+            "field",
+            "a",
+            "paths"
+          ]
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 36,
+    "prompt_tokens": 1361,
+    "total_tokens": 1397,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 1105
+  }
+}

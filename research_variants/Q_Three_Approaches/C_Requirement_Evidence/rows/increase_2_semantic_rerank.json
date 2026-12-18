@@ -1,0 +1,112 @@
+{
+  "name": "semantic_rerank",
+  "checks": [
+    {
+      "field": "target_qty",
+      "op": "eq",
+      "ref": "incremented_target_qty"
+    },
+    {
+      "field": "other_qty",
+      "op": "eq",
+      "ref": "prior_other_qty"
+    },
+    {
+      "field": "subtotal",
+      "op": "eq",
+      "ref": "increase_total"
+    }
+  ],
+  "heldout": {
+    "id": "increase_2",
+    "clean": true,
+    "mutants": [
+      "wrong_item_increment",
+      "subtotal_uses_unit_price",
+      "total_uses_wrong_multiplier",
+      "lost_untouched_item"
+    ],
+    "detected": [
+      "wrong_item_increment",
+      "subtotal_uses_unit_price",
+      "lost_untouched_item"
+    ]
+  },
+  "development": [
+    {
+      "id": "increase_0",
+      "clean": true,
+      "mutants": [
+        "stale_quantity",
+        "stale_subtotal",
+        "stale_total",
+        "other_row_changed"
+      ],
+      "detected": [
+        "stale_quantity",
+        "stale_subtotal",
+        "other_row_changed"
+      ]
+    },
+    {
+      "id": "increase_1",
+      "clean": true,
+      "mutants": [
+        "stale_quantity",
+        "stale_subtotal",
+        "stale_total",
+        "other_row_changed"
+      ],
+      "detected": [
+        "stale_quantity",
+        "stale_subtotal",
+        "other_row_changed"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "70bea057-43ef-4d60-ab3d-cb866756c42c",
+      "model": "deepseek-flash",
+      "completion_tokens": 29,
+      "prompt_tokens": 681,
+      "total_tokens": 710,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 681
+    },
+    {
+      "id": "63e7c193-1ea2-49d5-9e40-ab6d6bbc85f0",
+      "model": "deepseek-flash",
+      "completion_tokens": 133,
+      "prompt_tokens": 533,
+      "total_tokens": 666,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 277
+    }
+  ],
+  "retrieved": [
+    "增加购物车商品数量",
+    "减少购物车商品数量"
+  ],
+  "retrieved_gold": true,
+  "rank8": [
+    "增加购物车商品数量",
+    "减少购物车商品数量",
+    "删除购物车商品",
+    "添加单个商品到购物车",
+    "从购物车进入结算",
+    "选择配送方式",
+    "完成测试支付并创建订单",
+    "未选择必需变体时尝试加入购物车"
+  ]
+}

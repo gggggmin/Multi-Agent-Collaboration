@@ -1,0 +1,448 @@
+{
+  "job": {
+    "id": "handoff_6",
+    "family": "handoff",
+    "split": "holdout",
+    "category": "air-and-climate/humidifiers",
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ]
+    ],
+    "index": 6
+  },
+  "initial": [
+    {
+      "left": [
+        "map",
+        "b",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "qty"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "qty"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "amount"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        [
+          "mul",
+          "qty",
+          "price"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "subtotal"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "sum",
+        [
+          "seq",
+          "b",
+          "amount"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "add",
+        [
+          "field",
+          "b",
+          "subtotal"
+        ],
+        [
+          "field",
+          "b",
+          "discount"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "discount"
+      ],
+      "op": "le",
+      "right": 0
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "total"
+      ],
+      "op": "le",
+      "right": [
+        "field",
+        "b",
+        "subtotal"
+      ]
+    }
+  ],
+  "generic": [
+    {
+      "left": [
+        "map",
+        "b",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "qty"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "qty"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "amount"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        [
+          "mul",
+          "qty",
+          "price"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "subtotal"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "sum",
+        [
+          "seq",
+          "b",
+          "amount"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "add",
+        [
+          "field",
+          "b",
+          "subtotal"
+        ],
+        [
+          "field",
+          "b",
+          "discount"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "discount"
+      ],
+      "op": "le",
+      "right": 0
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "total"
+      ],
+      "op": "le",
+      "right": [
+        "field",
+        "b",
+        "subtotal"
+      ]
+    }
+  ],
+  "guided": [
+    {
+      "left": [
+        "map",
+        "b",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "qty"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        "qty"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "b",
+        "amount"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "a",
+        [
+          "mul",
+          "qty",
+          "price"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "subtotal"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "sum",
+        [
+          "seq",
+          "b",
+          "amount"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "add",
+        [
+          "field",
+          "b",
+          "subtotal"
+        ],
+        [
+          "field",
+          "b",
+          "discount"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "discount"
+      ],
+      "op": "le",
+      "right": 0
+    },
+    {
+      "left": [
+        "field",
+        "b",
+        "total"
+      ],
+      "op": "le",
+      "right": [
+        "field",
+        "b",
+        "subtotal"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "subtotal"
+      ]
+    }
+  ],
+  "raw_guided": [
+    {
+      "left": [
+        "field",
+        "a",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "subtotal"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "a",
+        "subtotal"
+      ],
+      "op": "eq",
+      "right": [
+        "sum",
+        [
+          "seq",
+          "a",
+          [
+            "mul",
+            "qty",
+            "price"
+          ]
+        ]
+      ]
+    }
+  ],
+  "admitted": [
+    {
+      "left": [
+        "field",
+        "a",
+        "total"
+      ],
+      "op": "eq",
+      "right": [
+        "field",
+        "a",
+        "subtotal"
+      ]
+    }
+  ],
+  "gaps": 4,
+  "cost": {
+    "initial": {
+      "id": "fc0ec8ba-768d-4792-91ce-15f83643ca1c",
+      "tokens": 2020
+    },
+    "generic": {
+      "id": "abecb6fc-cbc0-40fe-b5ff-6aeed1276e6e",
+      "tokens": 2173
+    },
+    "guided": {
+      "id": "6558e3b3-ddd1-491c-a0f1-a53bd13a4eba",
+      "tokens": 2391
+    }
+  }
+}

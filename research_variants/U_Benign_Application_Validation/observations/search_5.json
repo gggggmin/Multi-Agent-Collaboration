@@ -1,0 +1,133 @@
+{
+  "job": {
+    "id": "search_5",
+    "family": "search",
+    "i": 5,
+    "split": "holdout",
+    "floor": 104,
+    "term": "Iron",
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ]
+  },
+  "control": {
+    "obs": {
+      "visible_count": 2,
+      "missing_prices": 0,
+      "duplicate_links": 0,
+      "heading_mentions_query": true,
+      "irrelevant_titles": 0,
+      "first_link_ok": true,
+      "first_listed_price": 24999
+    },
+    "refs": {
+      "visible_count": 2,
+      "detail_price": 24999
+    },
+    "changes": {
+      "first_title_raw": "Steam Generator Iron"
+    }
+  },
+  "benign": {
+    "benign-search-subset": {
+      "obs": {
+        "visible_count": 1,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": true,
+        "first_listed_price": 24999
+      },
+      "refs": {
+        "visible_count": 1,
+        "detail_price": 24999
+      },
+      "changes": {
+        "first_title_raw": "Steam Generator Iron"
+      }
+    },
+    "benign-search-spaces": {
+      "obs": {
+        "visible_count": 2,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": true,
+        "first_listed_price": 24999
+      },
+      "refs": {
+        "visible_count": 2,
+        "detail_price": 24999
+      },
+      "changes": {
+        "first_title_raw": "Steam  Generator  Iron"
+      }
+    }
+  },
+  "faults": {
+    "search-wrong-link": {
+      "obs": {
+        "visible_count": 2,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": false,
+        "first_listed_price": 24999
+      },
+      "refs": {
+        "visible_count": 2,
+        "detail_price": -1
+      },
+      "changes": {
+        "first_title_raw": "Steam Generator Iron"
+      }
+    },
+    "search-price": {
+      "obs": {
+        "visible_count": 2,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": true,
+        "first_listed_price": 25566
+      },
+      "refs": {
+        "visible_count": 2,
+        "detail_price": 24999
+      },
+      "changes": {
+        "first_title_raw": "Steam Generator Iron"
+      }
+    },
+    "search-joint-card": {
+      "obs": {
+        "visible_count": 2,
+        "missing_prices": 1,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": false,
+        "first_listed_price": 0
+      },
+      "refs": {
+        "visible_count": 2,
+        "detail_price": -1
+      },
+      "changes": {
+        "first_title_raw": "Steam Generator Iron"
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

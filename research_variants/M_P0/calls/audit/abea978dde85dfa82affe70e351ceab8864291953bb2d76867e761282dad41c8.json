@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"增加购物车商品数量\", \"pre\": \"购物车中已有某个商品，且库存允许继续增加\", \"step\": \"打开购物车 → 点击增加数量按钮或修改数量为更大值\", \"expected\": \"商品数量增加，小计、订单总价和购物车数量同步更新\", \"kind\": \"正向\"}, {\"name\": \"减少购物车商品数量\", \"pre\": \"购物车中某商品数量大于 1\", \"step\": \"打开购物车 → 点击减少数量按钮或修改数量为更小值\", \"expected\": \"商品数量减少，小计、订单总价和购物车数量同步更新\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"购物车中已有某个商品，且库存允许继续增加\", \"step\": \"打开购物车 → 点击增加数量按钮或修改数量为更大值\", \"expected\": \"商品数量增加，小计、订单总价和购物车数量同步更新\", \"requirement_refs\": [\"增加购物车商品数量\"]}, {\"pre\": \"购物车中某商品数量大于 1\", \"step\": \"打开购物车 → 点击减少数量按钮或修改数量为更小值\", \"expected\": \"商品数量减少，小计、订单总价和购物车数量同步更新\", \"requirement_refs\": [\"减少购物车商品数量\"]}]}"
+      }
+    ]
+  },
+  "request_id": "588b9f71-86d5-47e5-8f53-88a6c6bdf4af",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[]}",
+  "result": {
+    "issues": []
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 419,
+    "total_tokens": 424,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 291
+  }
+}

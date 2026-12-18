@@ -1,0 +1,828 @@
+{
+  "id": "invalid_coupon_2",
+  "source": "R",
+  "family": "invalid_coupon",
+  "index": 2,
+  "task": "用户在结算页尝试使用一个错误的折扣码。",
+  "total_mutants": 5,
+  "gold_requirement": "应用无效优惠码",
+  "lexical_top2": [
+    "已登录用户进入结算页",
+    "缺失必填地址字段"
+  ],
+  "lexical_hit": false,
+  "rerank_top2": [
+    "应用无效优惠码",
+    "应用有效优惠码"
+  ],
+  "rerank_hit": true,
+  "rank8_hit": true,
+  "arms": {
+    "single": {
+      "pool": [
+        {
+          "field": "error_shown",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "invalid_control",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "applied_code",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "total_cents",
+          "op": "eq",
+          "ref": "unchanged_total"
+        }
+      ],
+      "calls": [
+        {
+          "id": "1102e3f3-adb0-4f22-ad33-02fb6b4551b3",
+          "tokens": 426,
+          "stage": "single"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "applied_code",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "applied_chip_without_discount",
+            "missing_visible_error_only"
+          ],
+          "total": 5
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "applied_code",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "total_cents",
+              "op": "eq",
+              "ref": "unchanged_total"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "error_displayed_but_total_changes",
+            "applied_chip_without_discount",
+            "missing_visible_error_only"
+          ],
+          "total": 5
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "applied_code",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "total_cents",
+              "op": "eq",
+              "ref": "unchanged_total"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "error_displayed_but_total_changes",
+            "applied_chip_without_discount",
+            "missing_visible_error_only"
+          ],
+          "total": 5
+        }
+      }
+    },
+    "lexical_rag": {
+      "pool": [
+        {
+          "field": "error_shown",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "invalid_control",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "applied_code",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "discount_shown",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "total_cents",
+          "op": "eq",
+          "ref": "unchanged_total"
+        }
+      ],
+      "calls": [
+        {
+          "id": "e0c43220-fdae-490c-b5be-57261e5e5921",
+          "tokens": 577,
+          "stage": "lexical_rag"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "applied_code",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "applied_chip_without_discount",
+            "missing_visible_error_only"
+          ],
+          "total": 5
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "applied_code",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "discount_shown",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "applied_chip_without_discount",
+            "visual_discount_without_application",
+            "missing_visible_error_only"
+          ],
+          "total": 5
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "applied_code",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "discount_shown",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "total_cents",
+              "op": "eq",
+              "ref": "unchanged_total"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "error_displayed_but_total_changes",
+            "applied_chip_without_discount",
+            "visual_discount_without_application",
+            "missing_visible_error_only"
+          ],
+          "total": 5
+        }
+      }
+    },
+    "rerank_c": {
+      "pool": [
+        {
+          "field": "error_shown",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "invalid_control",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "applied_code",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "total_cents",
+          "op": "eq",
+          "ref": "unchanged_total"
+        }
+      ],
+      "calls": [
+        {
+          "id": "d062a04b-7c30-410e-a0b5-f85a327bae69",
+          "tokens": 640,
+          "stage": "rerank"
+        },
+        {
+          "id": "23f59f54-f687-45bf-8de8-2d211a961dd5",
+          "tokens": 554,
+          "stage": "rerank_c"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "applied_code",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "applied_chip_without_discount",
+            "missing_visible_error_only"
+          ],
+          "total": 5
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "applied_code",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "total_cents",
+              "op": "eq",
+              "ref": "unchanged_total"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "error_displayed_but_total_changes",
+            "applied_chip_without_discount",
+            "missing_visible_error_only"
+          ],
+          "total": 5
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "applied_code",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "total_cents",
+              "op": "eq",
+              "ref": "unchanged_total"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "error_displayed_but_total_changes",
+            "applied_chip_without_discount",
+            "missing_visible_error_only"
+          ],
+          "total": 5
+        }
+      }
+    },
+    "generic_rev": {
+      "pool": [
+        {
+          "field": "error_shown",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "invalid_control",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "applied_code",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "total_cents",
+          "op": "eq",
+          "ref": "unchanged_total"
+        },
+        {
+          "field": "discount_shown",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "subtotal_cents",
+          "op": "eq",
+          "ref": "expected_subtotal"
+        }
+      ],
+      "calls": [
+        {
+          "id": "1102e3f3-adb0-4f22-ad33-02fb6b4551b3",
+          "tokens": 426,
+          "stage": "single"
+        },
+        {
+          "id": "94ed9ec2-56d6-455c-a89c-048ec84f8115",
+          "tokens": 377,
+          "stage": "generic_rev"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "applied_code",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "applied_chip_without_discount",
+            "missing_visible_error_only"
+          ],
+          "total": 5
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "applied_code",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "total_cents",
+              "op": "eq",
+              "ref": "unchanged_total"
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "error_displayed_but_total_changes",
+            "applied_chip_without_discount",
+            "missing_visible_error_only"
+          ],
+          "total": 5
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "applied_code",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "total_cents",
+              "op": "eq",
+              "ref": "unchanged_total"
+            },
+            {
+              "field": "discount_shown",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "error_displayed_but_total_changes",
+            "applied_chip_without_discount",
+            "visual_discount_without_application",
+            "missing_visible_error_only"
+          ],
+          "total": 5
+        }
+      }
+    },
+    "counterfactual_a": {
+      "pool": [
+        {
+          "field": "error_shown",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "invalid_control",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "applied_code",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "total_cents",
+          "op": "eq",
+          "ref": "unchanged_total"
+        },
+        {
+          "field": "discount_shown",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "subtotal_cents",
+          "op": "eq",
+          "ref": "expected_subtotal"
+        }
+      ],
+      "calls": [
+        {
+          "id": "1102e3f3-adb0-4f22-ad33-02fb6b4551b3",
+          "tokens": 426,
+          "stage": "single"
+        },
+        {
+          "id": "9b9cdfd0-83dc-4288-8317-78a33107361e",
+          "tokens": 599,
+          "stage": "counterfactual_a"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "total_cents",
+              "op": "eq",
+              "ref": "unchanged_total"
+            },
+            {
+              "field": "subtotal_cents",
+              "op": "eq",
+              "ref": "expected_subtotal"
+            },
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "error_displayed_but_total_changes",
+            "missing_visible_error_only",
+            "subtotal_drifts"
+          ],
+          "total": 5
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "total_cents",
+              "op": "eq",
+              "ref": "unchanged_total"
+            },
+            {
+              "field": "subtotal_cents",
+              "op": "eq",
+              "ref": "expected_subtotal"
+            },
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "error_displayed_but_total_changes",
+            "missing_visible_error_only",
+            "subtotal_drifts"
+          ],
+          "total": 5
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "total_cents",
+              "op": "eq",
+              "ref": "unchanged_total"
+            },
+            {
+              "field": "subtotal_cents",
+              "op": "eq",
+              "ref": "expected_subtotal"
+            },
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "applied_code",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "error_displayed_but_total_changes",
+            "applied_chip_without_discount",
+            "missing_visible_error_only",
+            "subtotal_drifts"
+          ],
+          "total": 5
+        }
+      }
+    },
+    "cg_cos": {
+      "pool": [
+        {
+          "field": "error_shown",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "invalid_control",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "applied_code",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "total_cents",
+          "op": "eq",
+          "ref": "unchanged_total"
+        },
+        {
+          "field": "discount_shown",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "subtotal_cents",
+          "op": "eq",
+          "ref": "expected_subtotal"
+        }
+      ],
+      "calls": [
+        {
+          "id": "d062a04b-7c30-410e-a0b5-f85a327bae69",
+          "tokens": 640,
+          "stage": "rerank"
+        },
+        {
+          "id": "23f59f54-f687-45bf-8de8-2d211a961dd5",
+          "tokens": 554,
+          "stage": "rerank_c"
+        },
+        {
+          "id": "a30b147c-65d7-479b-b7d5-f9836551e32a",
+          "tokens": 727,
+          "stage": "cg_cos"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "total_cents",
+              "op": "eq",
+              "ref": "unchanged_total"
+            },
+            {
+              "field": "subtotal_cents",
+              "op": "eq",
+              "ref": "expected_subtotal"
+            },
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "error_displayed_but_total_changes",
+            "missing_visible_error_only",
+            "subtotal_drifts"
+          ],
+          "total": 5
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "total_cents",
+              "op": "eq",
+              "ref": "unchanged_total"
+            },
+            {
+              "field": "subtotal_cents",
+              "op": "eq",
+              "ref": "expected_subtotal"
+            },
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "error_displayed_but_total_changes",
+            "missing_visible_error_only",
+            "subtotal_drifts"
+          ],
+          "total": 5
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "total_cents",
+              "op": "eq",
+              "ref": "unchanged_total"
+            },
+            {
+              "field": "subtotal_cents",
+              "op": "eq",
+              "ref": "expected_subtotal"
+            },
+            {
+              "field": "error_shown",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "invalid_control",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "applied_code",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "error_displayed_but_total_changes",
+            "applied_chip_without_discount",
+            "missing_visible_error_only",
+            "subtotal_drifts"
+          ],
+          "total": 5
+        }
+      }
+    }
+  }
+}

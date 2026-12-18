@@ -1,0 +1,45 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 310,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核测试用例。输入为业务需求与候选用例。判断该用例是否完整体现前置条件、操作、关键预期，是否引入需求没有的功能。允许忠实改述，原文给出多种可选表现时可以选择一种。输出 JSON {\"pass\":true,\"reason\":\"理由\"} 或 {\"pass\":false,\"reason\":\"理由\"}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"清除筛选条件\", \"pre\": \"当前商品列表已应用一个或多个筛选条件\", \"step\": \"点击清除筛选条件或移除筛选标签\", \"expected\": \"筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态\", \"kind\": \"正向\"}, \"case\": {\"pre\": \"当前商品列表已应用一个或多个筛选条件\", \"step\": \"点击清除筛选条件或移除筛选标签\", \"expected\": \"筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态\"}}"
+      }
+    ]
+  },
+  "request_id": "e672feb7-a660-4e7a-b94e-3e35533b7fcf",
+  "model": "deepseek-flash",
+  "raw": "{\"pass\":true,\"reason\":\"用例完整复述了需求的前置条件、操作步骤和关键预期，未引入需求之外的功能，属于忠实改述。\"}",
+  "result": {
+    "pass": true,
+    "reason": "用例完整复述了需求的前置条件、操作步骤和关键预期，未引入需求之外的功能，属于忠实改述。"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 35,
+    "prompt_tokens": 213,
+    "total_tokens": 248,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 213
+  }
+}

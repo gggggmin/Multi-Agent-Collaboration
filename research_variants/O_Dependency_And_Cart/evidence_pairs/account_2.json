@@ -1,0 +1,41 @@
+{
+  "pair": {
+    "id": "account_2",
+    "truth": {
+      "name": "重复邮箱注册",
+      "pre": "系统中已存在某个邮箱账户",
+      "step": "使用同一邮箱再次注册",
+      "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+      "kind": "逆向"
+    },
+    "stale": {
+      "name": "访问订单历史",
+      "pre": "用户已登录，账户中存在历史订单或无订单状态",
+      "step": "进入账户中心 → 打开订单历史页面",
+      "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+      "kind": "正向"
+    },
+    "draft": {
+      "pre": "系统中已存在某个邮箱账户",
+      "step": "使用同一邮箱再次注册",
+      "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+      "requirement_refs": [
+        "过期需求编号"
+      ]
+    }
+  },
+  "arms": {
+    "stale": {
+      "result": "abstain",
+      "request_id": "b4b623ea-fb09-4e48-a06c-10981858a793",
+      "audit_id": null,
+      "outcome": null
+    },
+    "truth": {
+      "result": "pass",
+      "request_id": "b396ffff-c362-442c-8fc2-1e6995dfc5bd",
+      "audit_id": "85a84b3a-f355-4d38-a3bb-209a5355de3e",
+      "outcome": "系统阻止注册，提示邮箱已被使用或账户已存在"
+    }
+  }
+}

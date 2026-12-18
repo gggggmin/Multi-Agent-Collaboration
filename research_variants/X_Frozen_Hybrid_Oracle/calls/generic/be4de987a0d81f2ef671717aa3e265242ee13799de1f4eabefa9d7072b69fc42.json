@@ -1,0 +1,168 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 1500,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "复核首轮候选，补充业务目标没有覆盖的有效断言。只列新增候选。\n断言操作数取自 a（操作前）、b（重新打开的页面）、input（用户这次输入）。\ncontact/address 可以读取页面前后的 email,first,last,city,street,apt,zip,phone,country。\ninput 仅有本次修改项 email 或 zip，或者所选 rate。b 有 selected_rate, selected_cost, selected_count；\na、b 都有运费选项 rows，其中 id 为名称，price 为报价。subtotal,shipping,tax,discount,total 金额均为整数美分，优惠是有符号值。\n输入值已清理电话分隔符、邮箱域大小写与货币格式。\n表达式：[\"field\",\"a或b或input\",\"字段名\"]；整数、布尔常量；\n[\"seq\",\"a或b\",\"id或price\"]；[\"map\",\"a或b\",\"id或price\"] 得到按名称排序的 (id,value) 数组；\n[\"add\",表达式,表达式]、[\"sub\",表达式,表达式]、[\"sum\",表达式]、[\"len\",表达式]。\n仅输出 JSON {\"checks\":[{\"left\":表达式,\"op\":\"eq\",\"right\":表达式}]}。op 为 eq,ne,ge,gt,le,lt,contains。\n输出通用关系，避免固定具体邮箱、地址、金额或页面顺序。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"修改游客结算的联系邮箱后重新打开预览。新邮箱应保存，已有收货资料与可用运费选项保持一致。没有支付。电子邮件域大小写、电话标点和金额显示格式可能发生等价变化。\", \"scenario\": 6, \"development\": [{\"normal\": {\"a\": {\"email\": \"contact0-old@example.test\", \"first\": \"Test\", \"last\": \"Shopper\", \"street\": \"120 Example Street\", \"apt\": \"Apt 3\", \"city\": \"New York\", \"zip\": \"10001\", \"phone\": \"2125550100\", \"country\": \"US\", \"rows\": [{\"id\": \"UPS Ground (USD)\", \"price\": 500, \"selected\": true}, {\"id\": \"UPS Two Day (USD)\", \"price\": 1000, \"selected\": false}, {\"id\": \"UPS One Day (USD)\", \"price\": 1500, \"selected\": false}], \"subtotal\": 11999, \"shipping\": 500, \"tax\": 0, \"discount\": 0, \"total\": 12499, \"selected_rate\": \"UPS Ground (USD)\", \"selected_cost\": 500, \"selected_count\": 1}, \"b\": {\"email\": \"contact0-updated@example.test\", \"first\": \"Test\", \"last\": \"Shopper\", \"street\": \"120 Example Street\", \"apt\": \"Apt 3\", \"city\": \"New York\", \"zip\": \"10001\", \"phone\": \"2125550100\", \"country\": \"US\", \"rows\": [{\"id\": \"UPS Ground (USD)\", \"price\": 500, \"selected\": true}, {\"id\": \"UPS Two Day (USD)\", \"price\": 1000, \"selected\": false}, {\"id\": \"UPS One Day (USD)\", \"price\": 1500, \"selected\": false}], \"subtotal\": 11999, \"shipping\": 500, \"tax\": 0, \"discount\": 0, \"total\": 12499, \"selected_rate\": \"UPS Ground (USD)\", \"selected_cost\": 500, \"selected_count\": 1}, \"input\": {\"email\": \"contact0-updated@example.test\"}}, \"benign\": [{\"email\": \"contact0-updated@example.test\", \"first\": \"Test\", \"last\": \"Shopper\", \"street\": \"120 Example Street\", \"apt\": \"Apt 3\", \"city\": \"New York\", \"zip\": \"10001\", \"phone\": \"2125550100\", \"country\": \"US\", \"rows\": [{\"id\": \"UPS Ground (USD)\", \"price\": 500, \"selected\": true}, {\"id\": \"UPS Two Day (USD)\", \"price\": 1000, \"selected\": false}, {\"id\": \"UPS One Day (USD)\", \"price\": 1500, \"selected\": false}], \"subtotal\": 11999, \"shipping\": 500, \"tax\": 0, \"discount\": 0, \"total\": 12499, \"selected_rate\": \"UPS Ground (USD)\", \"selected_cost\": 500, \"selected_count\": 1}, {\"email\": \"contact0-updated@example.test\", \"first\": \"Test\", \"last\": \"Shopper\", \"street\": \"120 Example Street\", \"apt\": \"Apt 3\", \"city\": \"New York\", \"zip\": \"10001\", \"phone\": \"2125550100\", \"country\": \"US\", \"rows\": [{\"id\": \"UPS Ground (USD)\", \"price\": 500, \"selected\": true}, {\"id\": \"UPS Two Day (USD)\", \"price\": 1000, \"selected\": false}, {\"id\": \"UPS One Day (USD)\", \"price\": 1500, \"selected\": false}], \"subtotal\": 11999, \"shipping\": 500, \"tax\": 0, \"discount\": 0, \"total\": 12499, \"selected_rate\": \"UPS Ground (USD)\", \"selected_cost\": 500, \"selected_count\": 1}, {\"email\": \"contact0-updated@example.test\", \"first\": \"Test\", \"last\": \"Shopper\", \"street\": \"120 Example Street\", \"apt\": \"Apt 3\", \"city\": \"New York\", \"zip\": \"10001\", \"phone\": \"2125550100\", \"country\": \"US\", \"rows\": [{\"id\": \"UPS Ground (USD)\", \"price\": 500, \"selected\": true}, {\"id\": \"UPS Two Day (USD)\", \"price\": 1000, \"selected\": false}, {\"id\": \"UPS One Day (USD)\", \"price\": 1500, \"selected\": false}], \"subtotal\": 11999, \"shipping\": 500, \"tax\": 0, \"discount\": 0, \"total\": 12499, \"selected_rate\": \"UPS Ground (USD)\", \"selected_cost\": 500, \"selected_count\": 1}]}, {\"normal\": {\"a\": {\"email\": \"contact1-old@example.test\", \"first\": \"Test\", \"last\": \"Shopper\", \"street\": \"121 Example Street\", \"apt\": \"Apt 4\", \"city\": \"New York\", \"zip\": \"10001\", \"phone\": \"2125550101\", \"country\": \"US\", \"rows\": [{\"id\": \"UPS Ground (USD)\", \"price\": 500, \"selected\": true}, {\"id\": \"UPS Two Day (USD)\", \"price\": 1000, \"selected\": false}, {\"id\": \"UPS One Day (USD)\", \"price\": 1500, \"selected\": false}], \"subtotal\": 4999, \"shipping\": 500, \"tax\": 0, \"discount\": 0, \"total\": 5499, \"selected_rate\": \"UPS Ground (USD)\", \"selected_cost\": 500, \"selected_count\": 1}, \"b\": {\"email\": \"contact1-updated@example.test\", \"first\": \"Test\", \"last\": \"Shopper\", \"street\": \"121 Example Street\", \"apt\": \"Apt 4\", \"city\": \"New York\", \"zip\": \"10001\", \"phone\": \"2125550101\", \"country\": \"US\", \"rows\": [{\"id\": \"UPS Ground (USD)\", \"price\": 500, \"selected\": true}, {\"id\": \"UPS Two Day (USD)\", \"price\": 1000, \"selected\": false}, {\"id\": \"UPS One Day (USD)\", \"price\": 1500, \"selected\": false}], \"subtotal\": 4999, \"shipping\": 500, \"tax\": 0, \"discount\": 0, \"total\": 5499, \"selected_rate\": \"UPS Ground (USD)\", \"selected_cost\": 500, \"selected_count\": 1}, \"input\": {\"email\": \"contact1-updated@example.test\"}}, \"benign\": [{\"email\": \"contact1-updated@example.test\", \"first\": \"Test\", \"last\": \"Shopper\", \"street\": \"121 Example Street\", \"apt\": \"Apt 4\", \"city\": \"New York\", \"zip\": \"10001\", \"phone\": \"2125550101\", \"country\": \"US\", \"rows\": [{\"id\": \"UPS Ground (USD)\", \"price\": 500, \"selected\": true}, {\"id\": \"UPS Two Day (USD)\", \"price\": 1000, \"selected\": false}, {\"id\": \"UPS One Day (USD)\", \"price\": 1500, \"selected\": false}], \"subtotal\": 4999, \"shipping\": 500, \"tax\": 0, \"discount\": 0, \"total\": 5499, \"selected_rate\": \"UPS Ground (USD)\", \"selected_cost\": 500, \"selected_count\": 1}, {\"email\": \"contact1-updated@example.test\", \"first\": \"Test\", \"last\": \"Shopper\", \"street\": \"121 Example Street\", \"apt\": \"Apt 4\", \"city\": \"New York\", \"zip\": \"10001\", \"phone\": \"2125550101\", \"country\": \"US\", \"rows\": [{\"id\": \"UPS Ground (USD)\", \"price\": 500, \"selected\": true}, {\"id\": \"UPS Two Day (USD)\", \"price\": 1000, \"selected\": false}, {\"id\": \"UPS One Day (USD)\", \"price\": 1500, \"selected\": false}], \"subtotal\": 4999, \"shipping\": 500, \"tax\": 0, \"discount\": 0, \"total\": 5499, \"selected_rate\": \"UPS Ground (USD)\", \"selected_cost\": 500, \"selected_count\": 1}, {\"email\": \"contact1-updated@example.test\", \"first\": \"Test\", \"last\": \"Shopper\", \"street\": \"121 Example Street\", \"apt\": \"Apt 4\", \"city\": \"New York\", \"zip\": \"10001\", \"phone\": \"2125550101\", \"country\": \"US\", \"rows\": [{\"id\": \"UPS Ground (USD)\", \"price\": 500, \"selected\": true}, {\"id\": \"UPS Two Day (USD)\", \"price\": 1000, \"selected\": false}, {\"id\": \"UPS One Day (USD)\", \"price\": 1500, \"selected\": false}], \"subtotal\": 4999, \"shipping\": 500, \"tax\": 0, \"discount\": 0, \"total\": 5499, \"selected_rate\": \"UPS Ground (USD)\", \"selected_cost\": 500, \"selected_count\": 1}]}], \"previous\": [{\"left\": [\"field\", \"b\", \"email\"], \"op\": \"eq\", \"right\": [\"field\", \"input\", \"email\"]}, {\"left\": [\"field\", \"b\", \"first\"], \"op\": \"eq\", \"right\": [\"field\", \"a\", \"first\"]}, {\"left\": [\"field\", \"b\", \"last\"], \"op\": \"eq\", \"right\": [\"field\", \"a\", \"last\"]}, {\"left\": [\"field\", \"b\", \"street\"], \"op\": \"eq\", \"right\": [\"field\", \"a\", \"street\"]}, {\"left\": [\"field\", \"b\", \"apt\"], \"op\": \"eq\", \"right\": [\"field\", \"a\", \"apt\"]}, {\"left\": [\"field\", \"b\", \"city\"], \"op\": \"eq\", \"right\": [\"field\", \"a\", \"city\"]}, {\"left\": [\"field\", \"b\", \"zip\"], \"op\": \"eq\", \"right\": [\"field\", \"a\", \"zip\"]}, {\"left\": [\"field\", \"b\", \"phone\"], \"op\": \"eq\", \"right\": [\"field\", \"a\", \"phone\"]}, {\"left\": [\"field\", \"b\", \"country\"], \"op\": \"eq\", \"right\": [\"field\", \"a\", \"country\"]}, {\"left\": [\"map\", \"b\", \"id\"], \"op\": \"eq\", \"right\": [\"map\", \"a\", \"id\"]}, {\"left\": [\"map\", \"b\", \"price\"], \"op\": \"eq\", \"right\": [\"map\", \"a\", \"price\"]}, {\"left\": [\"field\", \"b\", \"selected_rate\"], \"op\": \"eq\", \"right\": [\"field\", \"a\", \"selected_rate\"]}]}"
+      }
+    ]
+  },
+  "request_id": "4d8e8e52-676b-441c-8e80-beed486e772d",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"left\":[\"field\",\"b\",\"selected_cost\"],\"op\":\"eq\",\"right\":[\"field\",\"a\",\"selected_cost\"]},{\"left\":[\"field\",\"b\",\"selected_count\"],\"op\":\"eq\",\"right\":[\"field\",\"a\",\"selected_count\"]},{\"left\":[\"field\",\"b\",\"subtotal\"],\"op\":\"eq\",\"right\":[\"field\",\"a\",\"subtotal\"]},{\"left\":[\"field\",\"b\",\"shipping\"],\"op\":\"eq\",\"right\":[\"field\",\"a\",\"shipping\"]},{\"left\":[\"field\",\"b\",\"tax\"],\"op\":\"eq\",\"right\":[\"field\",\"a\",\"tax\"]},{\"left\":[\"field\",\"b\",\"discount\"],\"op\":\"eq\",\"right\":[\"field\",\"a\",\"discount\"]},{\"left\":[\"field\",\"b\",\"total\"],\"op\":\"eq\",\"right\":[\"field\",\"a\",\"total\"]},{\"left\":[\"len\",[\"field\",\"b\",\"rows\"]],\"op\":\"eq\",\"right\":[\"len\",[\"field\",\"a\",\"rows\"]]},{\"left\":[\"field\",\"b\",\"email\"],\"op\":\"ne\",\"right\":[\"field\",\"a\",\"email\"]}]}",
+  "result": {
+    "checks": [
+      {
+        "left": [
+          "field",
+          "b",
+          "selected_cost"
+        ],
+        "op": "eq",
+        "right": [
+          "field",
+          "a",
+          "selected_cost"
+        ]
+      },
+      {
+        "left": [
+          "field",
+          "b",
+          "selected_count"
+        ],
+        "op": "eq",
+        "right": [
+          "field",
+          "a",
+          "selected_count"
+        ]
+      },
+      {
+        "left": [
+          "field",
+          "b",
+          "subtotal"
+        ],
+        "op": "eq",
+        "right": [
+          "field",
+          "a",
+          "subtotal"
+        ]
+      },
+      {
+        "left": [
+          "field",
+          "b",
+          "shipping"
+        ],
+        "op": "eq",
+        "right": [
+          "field",
+          "a",
+          "shipping"
+        ]
+      },
+      {
+        "left": [
+          "field",
+          "b",
+          "tax"
+        ],
+        "op": "eq",
+        "right": [
+          "field",
+          "a",
+          "tax"
+        ]
+      },
+      {
+        "left": [
+          "field",
+          "b",
+          "discount"
+        ],
+        "op": "eq",
+        "right": [
+          "field",
+          "a",
+          "discount"
+        ]
+      },
+      {
+        "left": [
+          "field",
+          "b",
+          "total"
+        ],
+        "op": "eq",
+        "right": [
+          "field",
+          "a",
+          "total"
+        ]
+      },
+      {
+        "left": [
+          "len",
+          [
+            "field",
+            "b",
+            "rows"
+          ]
+        ],
+        "op": "eq",
+        "right": [
+          "len",
+          [
+            "field",
+            "a",
+            "rows"
+          ]
+        ]
+      },
+      {
+        "left": [
+          "field",
+          "b",
+          "email"
+        ],
+        "op": "ne",
+        "right": [
+          "field",
+          "a",
+          "email"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 238,
+    "prompt_tokens": 2804,
+    "total_tokens": 3042,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2804
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 600,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Repair a test of one designated product in a three-product shopping cart. Only a flat list of visible elements is available [tag,first two classes,label or product link or text]. Other products can change positions or have the same quantity. Return JSON {\"checks\":[{\"selector\":\"CSS\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"decimal USD string\"},{\"selector\":\"CSS\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"quantity string\"}]}. Use Playwright CSS only, optional zero-based index. Scope is main on page3 and [role=\"dialog\"] on drawer3. No Python or JS."
+      },
+      {
+        "role": "user",
+        "content": "{\"family\": \"drawer3\", \"target\": \"Tower Fan 100cm\", \"slug\": \"tower-fan\", \"price\": \"89.99\", \"quantity\": \"1\", \"broken\": [{\"selector\": \"[data-sku=\\\"4-slice-toaster\\\"] .amount\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"0.02\"}, {\"selector\": \"[data-sku=\\\"cordless-stick-vacuum-25v\\\"] .quantity\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"5\"}], \"inventory\": [[\"button\", \"group/button.inline-flex\", \"Close cart\"], [\"a\", \"relative.w-24\", \"/us/en/products/4-slice-toaster\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/4-slice-toaster\"], [\"button\", \"group/button.inline-flex\", \"Remove 4-Slice Toaster\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$64.99\"], [\"a\", \"relative.w-24\", \"/us/en/products/tower-fan\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/tower-fan\"], [\"button\", \"group/button.inline-flex\", \"Remove Tower Fan 100cm\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$89.99\"], [\"a\", \"relative.w-24\", \"/us/en/products/cordless-stick-vacuum-25v\"], [\"a\", \"font-medium.text-gray-900\", \"/us/en/products/cordless-stick-vacuum-25v\"], [\"button\", \"group/button.inline-flex\", \"Remove Cordless Stick Vacuum 25V\"], [\"button\", \"group/button.inline-flex\", \"Decrease quantity\"], [\"span\", \"px-3.py-2\", \"1\"], [\"button\", \"group/button.inline-flex\", \"Increase quantity\"], [\"span\", \"text-gray-900\", \"$449.99\"], [\"span\", \"\", \"$604.97\"]]}"
+      }
+    ]
+  },
+  "request_id": "c5304297-69cf-4928-abcd-90622546d6f0",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"selector\":\"[role=\\\"dialog\\\"] a[href=\\\"/us/en/products/tower-fan\\\"] ~ span.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"$89.99\"},{\"selector\":\"[role=\\\"dialog\\\"] a[href=\\\"/us/en/products/tower-fan\\\"] ~ span.px-3.py-2\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"1\"}]}",
+  "result": {
+    "checks": [
+      {
+        "selector": "[role=\"dialog\"] a[href=\"/us/en/products/tower-fan\"] ~ span.text-gray-900",
+        "read": "money",
+        "assert": "exact",
+        "expected": "$89.99"
+      },
+      {
+        "selector": "[role=\"dialog\"] a[href=\"/us/en/products/tower-fan\"] ~ span.px-3.py-2",
+        "read": "text",
+        "assert": "exact",
+        "expected": "1"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 97,
+    "prompt_tokens": 683,
+    "total_tokens": 780,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 683
+  }
+}

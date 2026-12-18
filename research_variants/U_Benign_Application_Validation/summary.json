@@ -1,0 +1,719 @@
+{
+  "budgets": {
+    "3": {
+      "snapshot": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 48,
+        "total": 72,
+        "vs_single": {
+          "1": 17,
+          "0": 1,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "single": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 13,
+        "total": 72,
+        "vs_single": {
+          "1": 0,
+          "0": 18,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-joint-empty": 6,
+          "catalog-no-price": 1,
+          "summary-crossed-amounts": 6
+        }
+      },
+      "generic": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 48,
+        "total": 72,
+        "vs_single": {
+          "1": 17,
+          "0": 1,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "feedback": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 48,
+        "total": 72,
+        "vs_single": {
+          "1": 17,
+          "0": 1,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "authored_contract": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 12,
+        "total": 72,
+        "vs_single": {
+          "1": 0,
+          "0": 17,
+          "-1": 1
+        },
+        "by_mechanism_detected": {
+          "catalog-joint-empty": 6,
+          "summary-crossed-amounts": 6
+        }
+      },
+      "snapshot_unfiltered": {
+        "clean": 15,
+        "benign_pass": 22,
+        "benign_total": 35,
+        "killed": 18,
+        "total": 72,
+        "vs_single": {
+          "1": 5,
+          "0": 13,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "summary-crossed-amounts": 6
+        }
+      }
+    },
+    "4": {
+      "snapshot": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 48,
+        "total": 72,
+        "vs_single": {
+          "1": 6,
+          "0": 12,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "single": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 30,
+        "total": 72,
+        "vs_single": {
+          "1": 0,
+          "0": 18,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "generic": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 54,
+        "total": 72,
+        "vs_single": {
+          "1": 12,
+          "0": 6,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "feedback": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 54,
+        "total": 72,
+        "vs_single": {
+          "1": 12,
+          "0": 6,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "authored_contract": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 42,
+        "total": 72,
+        "vs_single": {
+          "1": 6,
+          "0": 12,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-bad-count": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 6,
+          "search-joint-card": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "snapshot_unfiltered": {
+        "clean": 15,
+        "benign_pass": 22,
+        "benign_total": 35,
+        "killed": 42,
+        "total": 72,
+        "vs_single": {
+          "1": 9,
+          "0": 9,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 3,
+          "search-joint-card": 3,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      }
+    },
+    "5": {
+      "snapshot": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 54,
+        "total": 72,
+        "vs_single": {
+          "1": 6,
+          "0": 6,
+          "-1": 6
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "single": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 48,
+        "total": 72,
+        "vs_single": {
+          "1": 0,
+          "0": 18,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "generic": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 60,
+        "total": 72,
+        "vs_single": {
+          "1": 6,
+          "0": 12,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "feedback": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 60,
+        "total": 72,
+        "vs_single": {
+          "1": 6,
+          "0": 12,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "authored_contract": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 60,
+        "total": 72,
+        "vs_single": {
+          "1": 6,
+          "0": 12,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-bad-count": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "snapshot_unfiltered": {
+        "clean": 15,
+        "benign_pass": 22,
+        "benign_total": 35,
+        "killed": 51,
+        "total": 72,
+        "vs_single": {
+          "1": 3,
+          "0": 12,
+          "-1": 3
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 3,
+          "search-price": 3,
+          "search-joint-card": 3,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      }
+    },
+    "6": {
+      "snapshot": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 60,
+        "total": 72,
+        "vs_single": {
+          "1": 12,
+          "0": 0,
+          "-1": 6
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-wrong-currency": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "single": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 60,
+        "total": 72,
+        "vs_single": {
+          "1": 0,
+          "0": 18,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-bad-count": 6,
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "generic": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 72,
+        "total": 72,
+        "vs_single": {
+          "1": 12,
+          "0": 6,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-bad-count": 6,
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-wrong-currency": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "feedback": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 72,
+        "total": 72,
+        "vs_single": {
+          "1": 12,
+          "0": 6,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-bad-count": 6,
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-wrong-currency": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "authored_contract": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 72,
+        "total": 72,
+        "vs_single": {
+          "1": 12,
+          "0": 6,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-bad-count": 6,
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-wrong-currency": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "snapshot_unfiltered": {
+        "clean": 15,
+        "benign_pass": 22,
+        "benign_total": 35,
+        "killed": 57,
+        "total": 72,
+        "vs_single": {
+          "1": 9,
+          "0": 0,
+          "-1": 9
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 3,
+          "search-price": 3,
+          "search-joint-card": 3,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-wrong-currency": 6,
+          "summary-joint-totals": 6
+        }
+      }
+    },
+    "all": {
+      "snapshot": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 60,
+        "total": 72,
+        "vs_single": {
+          "1": 0,
+          "0": 12,
+          "-1": 6
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-wrong-currency": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "single": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 72,
+        "total": 72,
+        "vs_single": {
+          "1": 0,
+          "0": 18,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-bad-count": 6,
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-wrong-currency": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "generic": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 72,
+        "total": 72,
+        "vs_single": {
+          "1": 0,
+          "0": 18,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-bad-count": 6,
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-wrong-currency": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "feedback": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 72,
+        "total": 72,
+        "vs_single": {
+          "1": 0,
+          "0": 18,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-bad-count": 6,
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-wrong-currency": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "authored_contract": {
+        "clean": 18,
+        "benign_pass": 35,
+        "benign_total": 35,
+        "killed": 72,
+        "total": 72,
+        "vs_single": {
+          "1": 0,
+          "0": 18,
+          "-1": 0
+        },
+        "by_mechanism_detected": {
+          "catalog-bad-count": 6,
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 6,
+          "search-price": 6,
+          "search-joint-card": 6,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-wrong-currency": 6,
+          "summary-joint-totals": 6
+        }
+      },
+      "snapshot_unfiltered": {
+        "clean": 15,
+        "benign_pass": 22,
+        "benign_total": 35,
+        "killed": 57,
+        "total": 72,
+        "vs_single": {
+          "1": 0,
+          "0": 9,
+          "-1": 9
+        },
+        "by_mechanism_detected": {
+          "catalog-duplicate": 6,
+          "catalog-no-price": 6,
+          "catalog-joint-empty": 6,
+          "search-wrong-link": 3,
+          "search-price": 3,
+          "search-joint-card": 3,
+          "summary-double-total": 6,
+          "summary-crossed-amounts": 6,
+          "summary-subtotal-only": 6,
+          "summary-wrong-currency": 6,
+          "summary-joint-totals": 6
+        }
+      }
+    }
+  },
+  "cost": {
+    "single": {
+      "calls": 18,
+      "tokens": 8376
+    },
+    "generic": {
+      "calls": 36,
+      "tokens": 15579
+    },
+    "feedback": {
+      "calls": 36,
+      "tokens": 20309
+    }
+  }
+}

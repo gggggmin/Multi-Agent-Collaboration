@@ -1,0 +1,40 @@
+{
+  "coverage": {
+    "total_requirements": 26,
+    "covered": 16,
+    "coverage_pct": 61.54,
+    "missing": [
+      "登出",
+      "登录后保持会话",
+      "按分类筛选-笔记本",
+      "关键词+分类组合搜索",
+      "搜索无货商品",
+      "减少购物车商品数量",
+      "删除购物车商品",
+      "空购物车页面",
+      "查看订单详情",
+      "未登录查看订单"
+    ]
+  },
+  "hallucination": {
+    "total_cases": 14,
+    "hallucinated": 8,
+    "valid": 6,
+    "hallucination_pct": 57.14,
+    "hallucinated_cases": [
+      "错误密码登录",
+      "空用户名登录",
+      "空密码登录",
+      "不存在用户登录",
+      "无结果搜索",
+      "添加商品到购物车",
+      "添加无货商品",
+      "空购物车"
+    ]
+  },
+  "healing": {
+    "total_attempts": 0,
+    "successful": 0,
+    "success_rate_pct": 0
+  }
+}

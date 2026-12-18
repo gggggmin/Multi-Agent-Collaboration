@@ -1,0 +1,94 @@
+{
+  "job": {
+    "id": "fresh_04",
+    "family": "page3",
+    "products": [
+      {
+        "name": "Food Processor 3.0L",
+        "slug": "food-processor-3l",
+        "price": "$149.99"
+      },
+      {
+        "name": "High Speed Blender 2.0L",
+        "slug": "high-speed-blender",
+        "price": "$199.99"
+      },
+      {
+        "name": "Robot Vacuum",
+        "slug": "robot-vacuum",
+        "price": "$349.99"
+      }
+    ],
+    "target": {
+      "name": "Food Processor 3.0L",
+      "slug": "food-processor-3l",
+      "price": "$149.99"
+    },
+    "twin": {
+      "name": "Robot Vacuum",
+      "slug": "robot-vacuum",
+      "price": "$349.99"
+    },
+    "quantity": "2",
+    "expected_price": "149.99"
+  },
+  "patch": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"]) p.font-semibold",
+      "read": "money",
+      "expected": "149.99",
+      "assert": "exact"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Food Processor 3.0L\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "expected": "2",
+      "assert": "exact"
+    }
+  ],
+  "probes": [
+    {
+      "mode": "clean",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "bad",
+      "field": 0,
+      "expected": false,
+      "strong": false,
+      "crossed_row": false
+    },
+    {
+      "mode": "bad",
+      "field": 1,
+      "expected": false,
+      "strong": false,
+      "crossed_row": true
+    },
+    {
+      "mode": "move",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "end",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "format",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    }
+  ],
+  "browser": "145.0.7632.6"
+}

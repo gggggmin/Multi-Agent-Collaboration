@@ -1,0 +1,5806 @@
+{
+  "flask": {
+    "summary": {
+      "action_only": {
+        "n": 12,
+        "auc": 7.939116666666668,
+        "bugs": 10.25,
+        "lines": 213.91666666666666,
+        "return_pct": 23.12666666666667,
+        "wall_sec": 4.988862391666619,
+        "error_pct": 0.0,
+        "covered": [
+          "NEW_FREE_SHIP_AFTER_SHRINK",
+          "NEW_GIFT_LOST_ON_PICKUP",
+          "NEW_OVERNIGHT_COST_AFTER_ADDRESS",
+          "PBUG_01_THRESHOLD_COUPON_RETAINED",
+          "PBUG_02_NEGATIVE_TOTAL",
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT",
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW",
+          "PBUG_07_REORDER_STOCK_BYPASS",
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500",
+          "PBUG_09_CANCEL_REFUNDED_ORDER",
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER",
+          "PBUG_11_POBOX_OVERNIGHT_500",
+          "PBUG_12_CATEGORY_COUPON_RETAINED"
+        ],
+        "profiles": {
+          "lower_price": {
+            "auc": 8.4265,
+            "bugs": 11.0
+          },
+          "mixed_price": {
+            "auc": 7.4533000000000005,
+            "bugs": 9.5
+          },
+          "premium_price": {
+            "auc": 7.93755,
+            "bugs": 10.25
+          }
+        }
+      },
+      "bfs": {
+        "n": 12,
+        "auc": 4.619466666666666,
+        "bugs": 6.0,
+        "lines": 162.83333333333334,
+        "return_pct": 19.24,
+        "wall_sec": 4.223247950000162,
+        "error_pct": 0.0,
+        "covered": [
+          "NEW_FREE_SHIP_AFTER_SHRINK",
+          "NEW_GIFT_LOST_ON_PICKUP",
+          "NEW_OVERNIGHT_COST_AFTER_ADDRESS",
+          "PBUG_01_THRESHOLD_COUPON_RETAINED",
+          "PBUG_02_NEGATIVE_TOTAL",
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT",
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED",
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500",
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER",
+          "PBUG_12_CATEGORY_COUPON_RETAINED"
+        ],
+        "profiles": {
+          "lower_price": {
+            "auc": 4.0236,
+            "bugs": 5.0
+          },
+          "mixed_price": {
+            "auc": 4.832,
+            "bugs": 6.25
+          },
+          "premium_price": {
+            "auc": 5.0028,
+            "bugs": 6.75
+          }
+        }
+      },
+      "count": {
+        "n": 12,
+        "auc": 6.76045,
+        "bugs": 9.833333333333334,
+        "lines": 202.83333333333334,
+        "return_pct": 28.255,
+        "wall_sec": 4.320704891666992,
+        "error_pct": 0.0,
+        "covered": [
+          "NEW_FREE_SHIP_AFTER_SHRINK",
+          "NEW_GIFT_LOST_ON_PICKUP",
+          "NEW_OVERNIGHT_COST_AFTER_ADDRESS",
+          "PBUG_01_THRESHOLD_COUPON_RETAINED",
+          "PBUG_02_NEGATIVE_TOTAL",
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT",
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED",
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW",
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500",
+          "PBUG_09_CANCEL_REFUNDED_ORDER",
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER",
+          "PBUG_11_POBOX_OVERNIGHT_500",
+          "PBUG_12_CATEGORY_COUPON_RETAINED"
+        ],
+        "profiles": {
+          "lower_price": {
+            "auc": 6.6663,
+            "bugs": 10.75
+          },
+          "mixed_price": {
+            "auc": 6.5719,
+            "bugs": 9.5
+          },
+          "premium_price": {
+            "auc": 7.04315,
+            "bugs": 9.25
+          }
+        }
+      },
+      "count_adaptive": {
+        "n": 12,
+        "auc": 6.8802666666666665,
+        "bugs": 9.416666666666666,
+        "lines": 202.0,
+        "return_pct": 24.843333333333334,
+        "wall_sec": 4.392486875000183,
+        "error_pct": 0.0,
+        "covered": [
+          "NEW_FREE_SHIP_AFTER_SHRINK",
+          "NEW_GIFT_LOST_ON_PICKUP",
+          "NEW_OVERNIGHT_COST_AFTER_ADDRESS",
+          "PBUG_01_THRESHOLD_COUPON_RETAINED",
+          "PBUG_02_NEGATIVE_TOTAL",
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT",
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED",
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW",
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500",
+          "PBUG_09_CANCEL_REFUNDED_ORDER",
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER",
+          "PBUG_11_POBOX_OVERNIGHT_500",
+          "PBUG_12_CATEGORY_COUPON_RETAINED"
+        ],
+        "profiles": {
+          "lower_price": {
+            "auc": 6.089600000000001,
+            "bugs": 8.5
+          },
+          "mixed_price": {
+            "auc": 7.23175,
+            "bugs": 10.0
+          },
+          "premium_price": {
+            "auc": 7.31945,
+            "bugs": 9.75
+          }
+        }
+      },
+      "full": {
+        "n": 12,
+        "auc": 6.861716666666667,
+        "bugs": 8.75,
+        "lines": 211.41666666666666,
+        "return_pct": 23.995,
+        "wall_sec": 5.568831266666621,
+        "error_pct": 0.0,
+        "covered": [
+          "NEW_FREE_SHIP_AFTER_SHRINK",
+          "NEW_GIFT_LOST_ON_PICKUP",
+          "NEW_OVERNIGHT_COST_AFTER_ADDRESS",
+          "PBUG_01_THRESHOLD_COUPON_RETAINED",
+          "PBUG_02_NEGATIVE_TOTAL",
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT",
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW",
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500",
+          "PBUG_09_CANCEL_REFUNDED_ORDER",
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER",
+          "PBUG_12_CATEGORY_COUPON_RETAINED"
+        ],
+        "profiles": {
+          "lower_price": {
+            "auc": 7.09785,
+            "bugs": 9.25
+          },
+          "mixed_price": {
+            "auc": 7.0033,
+            "bugs": 9.0
+          },
+          "premium_price": {
+            "auc": 6.484,
+            "bugs": 8.0
+          }
+        }
+      },
+      "no_adaptive": {
+        "n": 12,
+        "auc": 7.1184666666666665,
+        "bugs": 8.916666666666666,
+        "lines": 210.58333333333334,
+        "return_pct": 28.01833333333333,
+        "wall_sec": 5.489730550000331,
+        "error_pct": 0.0,
+        "covered": [
+          "NEW_FREE_SHIP_AFTER_SHRINK",
+          "NEW_OVERNIGHT_COST_AFTER_ADDRESS",
+          "PBUG_01_THRESHOLD_COUPON_RETAINED",
+          "PBUG_02_NEGATIVE_TOTAL",
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT",
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW",
+          "PBUG_07_REORDER_STOCK_BYPASS",
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500",
+          "PBUG_09_CANCEL_REFUNDED_ORDER",
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER",
+          "PBUG_11_POBOX_OVERNIGHT_500",
+          "PBUG_12_CATEGORY_COUPON_RETAINED"
+        ],
+        "profiles": {
+          "lower_price": {
+            "auc": 7.30065,
+            "bugs": 8.5
+          },
+          "mixed_price": {
+            "auc": 7.0344999999999995,
+            "bugs": 9.25
+          },
+          "premium_price": {
+            "auc": 7.02025,
+            "bugs": 9.0
+          }
+        }
+      },
+      "no_interaction": {
+        "n": 12,
+        "auc": 7.277783333333333,
+        "bugs": 9.0,
+        "lines": 211.58333333333334,
+        "return_pct": 22.833333333333332,
+        "wall_sec": 4.973688275000161,
+        "error_pct": 0.0,
+        "covered": [
+          "NEW_FREE_SHIP_AFTER_SHRINK",
+          "NEW_GIFT_LOST_ON_PICKUP",
+          "NEW_OVERNIGHT_COST_AFTER_ADDRESS",
+          "PBUG_01_THRESHOLD_COUPON_RETAINED",
+          "PBUG_02_NEGATIVE_TOTAL",
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT",
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED",
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW",
+          "PBUG_07_REORDER_STOCK_BYPASS",
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500",
+          "PBUG_09_CANCEL_REFUNDED_ORDER",
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER",
+          "PBUG_11_POBOX_OVERNIGHT_500",
+          "PBUG_12_CATEGORY_COUPON_RETAINED"
+        ],
+        "profiles": {
+          "lower_price": {
+            "auc": 7.199649999999999,
+            "bugs": 9.0
+          },
+          "mixed_price": {
+            "auc": 7.36905,
+            "bugs": 9.25
+          },
+          "premium_price": {
+            "auc": 7.26465,
+            "bugs": 8.75
+          }
+        }
+      },
+      "no_window": {
+        "n": 12,
+        "auc": 7.808949999999999,
+        "bugs": 10.583333333333334,
+        "lines": 214.33333333333334,
+        "return_pct": 23.713333333333335,
+        "wall_sec": 5.457595441666854,
+        "error_pct": 0.0,
+        "covered": [
+          "NEW_FREE_SHIP_AFTER_SHRINK",
+          "NEW_GIFT_LOST_ON_PICKUP",
+          "NEW_OVERNIGHT_COST_AFTER_ADDRESS",
+          "PBUG_01_THRESHOLD_COUPON_RETAINED",
+          "PBUG_02_NEGATIVE_TOTAL",
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT",
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED",
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW",
+          "PBUG_07_REORDER_STOCK_BYPASS",
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500",
+          "PBUG_09_CANCEL_REFUNDED_ORDER",
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER",
+          "PBUG_11_POBOX_OVERNIGHT_500",
+          "PBUG_12_CATEGORY_COUPON_RETAINED"
+        ],
+        "profiles": {
+          "lower_price": {
+            "auc": 7.3062000000000005,
+            "bugs": 9.75
+          },
+          "mixed_price": {
+            "auc": 8.460249999999998,
+            "bugs": 12.0
+          },
+          "premium_price": {
+            "auc": 7.660399999999999,
+            "bugs": 10.0
+          }
+        }
+      },
+      "z3": {
+        "n": 12,
+        "auc": 7.4883,
+        "bugs": 9.5,
+        "lines": 213.66666666666666,
+        "return_pct": 25.736666666666665,
+        "wall_sec": 4.979107774999799,
+        "error_pct": 0.0,
+        "covered": [
+          "NEW_FREE_SHIP_AFTER_SHRINK",
+          "NEW_GIFT_LOST_ON_PICKUP",
+          "NEW_OVERNIGHT_COST_AFTER_ADDRESS",
+          "PBUG_01_THRESHOLD_COUPON_RETAINED",
+          "PBUG_02_NEGATIVE_TOTAL",
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT",
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED",
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW",
+          "PBUG_07_REORDER_STOCK_BYPASS",
+          "PBUG_09_CANCEL_REFUNDED_ORDER",
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER",
+          "PBUG_11_POBOX_OVERNIGHT_500"
+        ],
+        "profiles": {
+          "lower_price": {
+            "auc": 7.5586,
+            "bugs": 9.25
+          },
+          "mixed_price": {
+            "auc": 7.728,
+            "bugs": 10.0
+          },
+          "premium_price": {
+            "auc": 7.1783,
+            "bugs": 9.25
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "action_only_vs_bfs": {
+        "bug_auc": {
+          "mean": 3.3196500000000007,
+          "ci95": [
+            2.7977,
+            3.8416000000000006
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 4.25,
+          "ci95": [
+            3.333333333333333,
+            5.250000000000001
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 51.083333333333336,
+          "ci95": [
+            44.83333333333333,
+            57.33333333333333
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 194.33333333333334,
+          "ci95": [
+            83.91666666666667,
+            301.4166666666667
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.7656144416664574,
+          "ci95": [
+            0.6326654500001798,
+            0.9167644749992784
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "action_only_vs_count": {
+        "bug_auc": {
+          "mean": 1.1786666666666668,
+          "ci95": [
+            0.4551666666666666,
+            2.0669000000000004
+          ],
+          "wins": 10,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 0.4166666666666667,
+          "ci95": [
+            -0.3333333333333333,
+            1.25
+          ],
+          "wins": 7,
+          "ties": 1,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 11.083333333333334,
+          "ci95": [
+            7.333333333333332,
+            14.833333333333332
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -256.4166666666667,
+          "ci95": [
+            -323.8333333333333,
+            -189.0
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.6681574999996277,
+          "ci95": [
+            0.587838499999331,
+            0.7777735666665345
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "action_only_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": 1.0588499999999998,
+          "ci95": [
+            0.6342666666666666,
+            1.5149500000000002
+          ],
+          "wins": 9,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 0.8333333333333334,
+          "ci95": [
+            -0.5,
+            2.3333333333333335
+          ],
+          "wins": 6,
+          "ties": 2,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 11.916666666666666,
+          "ci95": [
+            4.666666666666667,
+            22.250000000000004
+          ],
+          "wins": 9,
+          "ties": 2,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -85.83333333333333,
+          "ci95": [
+            -151.16666666666666,
+            -16.41666666666666
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 10,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.5963755166664365,
+          "ci95": [
+            0.5545312333333641,
+            0.6382197999995091
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "action_only_vs_z3": {
+        "bug_auc": {
+          "mean": 0.4508166666666667,
+          "ci95": [
+            -0.3215000000000002,
+            1.3862833333333335
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 0.75,
+          "ci95": [
+            -0.3333333333333333,
+            2.0
+          ],
+          "wins": 6,
+          "ties": 4,
+          "losses": 2,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 0.25,
+          "ci95": [
+            -0.16666666666666666,
+            0.5833333333333333
+          ],
+          "wins": 4,
+          "ties": 5,
+          "losses": 3,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -130.5,
+          "ci95": [
+            -197.5,
+            -16.666666666666664
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.009754616666820462,
+          "ci95": [
+            -0.04720456666624766,
+            0.06671379999988858
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 4
+        }
+      },
+      "action_only_vs_no_adaptive": {
+        "bug_auc": {
+          "mean": 0.8206500000000002,
+          "ci95": [
+            0.3876666666666664,
+            1.2536333333333338
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 1.3333333333333333,
+          "ci95": [
+            0.49999999999999994,
+            2.166666666666667
+          ],
+          "wins": 7,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 3.3333333333333335,
+          "ci95": [
+            2.333333333333333,
+            4.333333333333334
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -244.58333333333334,
+          "ci95": [
+            -317.8333333333333,
+            -171.33333333333331
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.5008681583337117,
+          "ci95": [
+            -0.5273851666667422,
+            -0.45012391666690144
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "action_only_vs_no_interaction": {
+        "bug_auc": {
+          "mean": 0.6613333333333334,
+          "ci95": [
+            0.08731666666666618,
+            1.131283333333334
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 1.25,
+          "ci95": [
+            0.7499999999999999,
+            2.0
+          ],
+          "wins": 9,
+          "ties": 1,
+          "losses": 2,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 2.3333333333333335,
+          "ci95": [
+            1.6666666666666665,
+            2.8333333333333335
+          ],
+          "wins": 10,
+          "ties": 1,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 14.666666666666666,
+          "ci95": [
+            -75.58333333333333,
+            69.08333333333334
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.015174116666457849,
+          "ci95": [
+            -0.04272942500059192,
+            0.11694144166631304
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        }
+      },
+      "action_only_vs_no_window": {
+        "bug_auc": {
+          "mean": 0.13016666666666685,
+          "ci95": [
+            -0.41773333333333307,
+            0.9102333333333334
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.3333333333333333,
+          "ci95": [
+            -1.5,
+            0.8333333333333333
+          ],
+          "wins": 4,
+          "ties": 2,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -0.4166666666666667,
+          "ci95": [
+            -0.8333333333333334,
+            0.08333333333333333
+          ],
+          "wins": 3,
+          "ties": 2,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -29.333333333333332,
+          "ci95": [
+            -182.83333333333334,
+            109.66666666666669
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.4687330500002342,
+          "ci95": [
+            -0.5353818333333038,
+            -0.40208426666716457
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "bfs_vs_count": {
+        "bug_auc": {
+          "mean": -2.1409833333333332,
+          "ci95": [
+            -2.6204,
+            -1.6615666666666669
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -3.8333333333333335,
+          "ci95": [
+            -4.0,
+            -3.6666666666666665
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -40.0,
+          "ci95": [
+            -46.16666666666667,
+            -31.250000000000004
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -450.75,
+          "ci95": [
+            -535.8333333333333,
+            -365.66666666666663
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.09745694166682976,
+          "ci95": [
+            -0.15495046666668105,
+            -0.025782200000018442
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        }
+      },
+      "bfs_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": -2.2608,
+          "ci95": [
+            -2.8575833333333334,
+            -1.7703666666666669
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -3.4166666666666665,
+          "ci95": [
+            -4.416666666666667,
+            -2.6666666666666665
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -39.166666666666664,
+          "ci95": [
+            -43.833333333333336,
+            -33.5
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -280.1666666666667,
+          "ci95": [
+            -318.0,
+            -225.16666666666669
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.16923892500002088,
+          "ci95": [
+            -0.3014390333328265,
+            -0.03703881666721524
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 10,
+          "seed_clusters": 4
+        }
+      },
+      "bfs_vs_z3": {
+        "bug_auc": {
+          "mean": -2.8688333333333333,
+          "ci95": [
+            -3.6471166666666663,
+            -2.274166666666667
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -3.5,
+          "ci95": [
+            -4.25,
+            -3.0
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -50.833333333333336,
+          "ci95": [
+            -56.833333333333336,
+            -44.83333333333333
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -324.8333333333333,
+          "ci95": [
+            -395.1666666666667,
+            -257.3333333333333
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.755859824999637,
+          "ci95": [
+            -0.8585572083325131,
+            -0.6713806166668898
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "bfs_vs_no_adaptive": {
+        "bug_auc": {
+          "mean": -2.499,
+          "ci95": [
+            -3.0097666666666667,
+            -1.9302666666666668
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -2.9166666666666665,
+          "ci95": [
+            -3.5,
+            -2.3333333333333335
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -47.75,
+          "ci95": [
+            -54.0,
+            -41.5
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -438.9166666666667,
+          "ci95": [
+            -498.5,
+            -365.75
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -1.2664826000001692,
+          "ci95": [
+            -1.3729145833334164,
+            -1.160050616666922
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "bfs_vs_no_interaction": {
+        "bug_auc": {
+          "mean": -2.6583166666666673,
+          "ci95": [
+            -2.858516666666667,
+            -2.3541
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -3.0,
+          "ci95": [
+            -3.3333333333333335,
+            -2.3333333333333335
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -48.75,
+          "ci95": [
+            -54.666666666666664,
+            -42.833333333333336
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -179.66666666666666,
+          "ci95": [
+            -239.25,
+            -138.75
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.7504403249999996,
+          "ci95": [
+            -0.8395255333334717,
+            -0.6613551166665275
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "bfs_vs_no_window": {
+        "bug_auc": {
+          "mean": -3.1894833333333334,
+          "ci95": [
+            -3.8593666666666664,
+            -2.7725333333333335
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -4.583333333333333,
+          "ci95": [
+            -5.583333333333333,
+            -3.833333333333333
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -51.5,
+          "ci95": [
+            -57.33333333333333,
+            -45.666666666666664
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -223.66666666666666,
+          "ci95": [
+            -271.33333333333337,
+            -176.0
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -1.2343474916666917,
+          "ci95": [
+            -1.3496185666663223,
+            -1.1380368416666897
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "count_vs_bfs": {
+        "bug_auc": {
+          "mean": 2.1409833333333332,
+          "ci95": [
+            1.6615666666666669,
+            2.6204
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 3.8333333333333335,
+          "ci95": [
+            3.6666666666666665,
+            4.0
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 40.0,
+          "ci95": [
+            31.250000000000004,
+            46.16666666666667
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 450.75,
+          "ci95": [
+            365.66666666666663,
+            535.8333333333333
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.09745694166682976,
+          "ci95": [
+            0.025782200000018442,
+            0.15495046666668105
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        }
+      },
+      "count_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": -0.11981666666666675,
+          "ci95": [
+            -0.5780500000000002,
+            0.4247333333333332
+          ],
+          "wins": 5,
+          "ties": 0,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 0.4166666666666667,
+          "ci95": [
+            -0.5,
+            1.1666666666666665
+          ],
+          "wins": 6,
+          "ties": 2,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 0.8333333333333334,
+          "ci95": [
+            -9.0,
+            10.5
+          ],
+          "wins": 6,
+          "ties": 1,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 170.58333333333334,
+          "ci95": [
+            80.75,
+            231.83333333333331
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.07178198333319112,
+          "ci95": [
+            -0.14662741666688817,
+            0.002924599999763208
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 9,
+          "seed_clusters": 4
+        }
+      },
+      "count_vs_z3": {
+        "bug_auc": {
+          "mean": -0.7278500000000001,
+          "ci95": [
+            -1.0433666666666666,
+            -0.5079666666666668
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 8,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 0.3333333333333333,
+          "ci95": [
+            -0.3333333333333333,
+            0.8333333333333334
+          ],
+          "wins": 6,
+          "ties": 1,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -10.833333333333334,
+          "ci95": [
+            -14.833333333333334,
+            -6.833333333333334
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 10,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 125.91666666666667,
+          "ci95": [
+            44.666666666666664,
+            206.75
+          ],
+          "wins": 10,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.6584028833328072,
+          "ci95": [
+            -0.7055949333328801,
+            -0.6240152999986701
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "count_vs_no_adaptive": {
+        "bug_auc": {
+          "mean": -0.35801666666666665,
+          "ci95": [
+            -0.9839500000000001,
+            0.10813333333333328
+          ],
+          "wins": 5,
+          "ties": 0,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 0.9166666666666666,
+          "ci95": [
+            0.49999999999999994,
+            1.3333333333333333
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -7.75,
+          "ci95": [
+            -12.5,
+            -3.0
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 8,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 11.833333333333334,
+          "ci95": [
+            -109.33333333333333,
+            85.5
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -1.1690256583333394,
+          "ci95": [
+            -1.228328133333586,
+            -1.1137426583327394
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "count_vs_no_interaction": {
+        "bug_auc": {
+          "mean": -0.5173333333333333,
+          "ci95": [
+            -1.0040666666666667,
+            -0.1548333333333332
+          ],
+          "wins": 5,
+          "ties": 0,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 0.8333333333333334,
+          "ci95": [
+            0.41666666666666663,
+            1.4166666666666667
+          ],
+          "wins": 7,
+          "ties": 1,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -8.75,
+          "ci95": [
+            -12.666666666666666,
+            -4.833333333333333
+          ],
+          "wins": 2,
+          "ties": 2,
+          "losses": 8,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 271.0833333333333,
+          "ci95": [
+            221.5,
+            328.0
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.6529833833331699,
+          "ci95": [
+            -0.6906976916666282,
+            -0.6113245416659083
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "count_vs_no_window": {
+        "bug_auc": {
+          "mean": -1.0485,
+          "ci95": [
+            -1.3382999999999998,
+            -0.5958
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 10,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.75,
+          "ci95": [
+            -1.5833333333333335,
+            -0.16666666666666666
+          ],
+          "wins": 5,
+          "ties": 1,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -11.5,
+          "ci95": [
+            -15.5,
+            -7.5
+          ],
+          "wins": 1,
+          "ties": 1,
+          "losses": 10,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 227.08333333333334,
+          "ci95": [
+            140.0,
+            315.08333333333337
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -1.1368905499998618,
+          "ci95": [
+            -1.1984927416668445,
+            -1.0840950416662356
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "count_adaptive_vs_bfs": {
+        "bug_auc": {
+          "mean": 2.2608,
+          "ci95": [
+            1.7703666666666669,
+            2.8575833333333334
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 3.4166666666666665,
+          "ci95": [
+            2.6666666666666665,
+            4.416666666666667
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 39.166666666666664,
+          "ci95": [
+            33.5,
+            43.833333333333336
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 280.1666666666667,
+          "ci95": [
+            225.16666666666669,
+            318.0
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.16923892500002088,
+          "ci95": [
+            0.03703881666721524,
+            0.3014390333328265
+          ],
+          "wins": 10,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 4
+        }
+      },
+      "count_adaptive_vs_count": {
+        "bug_auc": {
+          "mean": 0.11981666666666675,
+          "ci95": [
+            -0.4247333333333332,
+            0.5780500000000002
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.4166666666666667,
+          "ci95": [
+            -1.1666666666666665,
+            0.5
+          ],
+          "wins": 4,
+          "ties": 2,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -0.8333333333333334,
+          "ci95": [
+            -10.5,
+            9.0
+          ],
+          "wins": 5,
+          "ties": 1,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -170.58333333333334,
+          "ci95": [
+            -231.83333333333331,
+            -80.75
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.07178198333319112,
+          "ci95": [
+            -0.002924599999763208,
+            0.14662741666688817
+          ],
+          "wins": 9,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 4
+        }
+      },
+      "count_adaptive_vs_z3": {
+        "bug_auc": {
+          "mean": -0.6080333333333333,
+          "ci95": [
+            -1.0359833333333333,
+            -0.04651666666666655
+          ],
+          "wins": 5,
+          "ties": 0,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.08333333333333333,
+          "ci95": [
+            -0.3333333333333333,
+            0.16666666666666669
+          ],
+          "wins": 3,
+          "ties": 5,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -11.666666666666666,
+          "ci95": [
+            -21.916666666666664,
+            -4.666666666666667
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -44.666666666666664,
+          "ci95": [
+            -107.5,
+            2.5
+          ],
+          "wins": 5,
+          "ties": 0,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.5866208999996161,
+          "ci95": [
+            -0.6428311999992123,
+            -0.5304106000000199
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "count_adaptive_vs_no_adaptive": {
+        "bug_auc": {
+          "mean": -0.23819999999999988,
+          "ci95": [
+            -0.6053333333333331,
+            0.12893333333333334
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 0.5,
+          "ci95": [
+            -0.24999999999999997,
+            1.1666666666666665
+          ],
+          "wins": 6,
+          "ties": 3,
+          "losses": 3,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -8.583333333333334,
+          "ci95": [
+            -19.75,
+            -1.3333333333333333
+          ],
+          "wins": 5,
+          "ties": 0,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -158.75,
+          "ci95": [
+            -184.83333333333331,
+            -137.0
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -1.0972436750001482,
+          "ci95": [
+            -1.1446132499998687,
+            -1.0673020916668368
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "count_adaptive_vs_no_interaction": {
+        "bug_auc": {
+          "mean": -0.3975166666666666,
+          "ci95": [
+            -0.8800833333333333,
+            0.11819999999999993
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 0.4166666666666667,
+          "ci95": [
+            -0.3333333333333333,
+            1.25
+          ],
+          "wins": 8,
+          "ties": 0,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -9.583333333333334,
+          "ci95": [
+            -19.333333333333336,
+            -2.666666666666667
+          ],
+          "wins": 4,
+          "ties": 1,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 100.5,
+          "ci95": [
+            43.833333333333336,
+            157.16666666666666
+          ],
+          "wins": 8,
+          "ties": 0,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.5812013999999787,
+          "ci95": [
+            -0.6454333666661114,
+            -0.505518450000333
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "count_adaptive_vs_no_window": {
+        "bug_auc": {
+          "mean": -0.9286833333333333,
+          "ci95": [
+            -1.1370666666666664,
+            -0.6047166666666668
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 10,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -1.1666666666666667,
+          "ci95": [
+            -1.5000000000000002,
+            -1.0
+          ],
+          "wins": 1,
+          "ties": 3,
+          "losses": 8,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -12.333333333333334,
+          "ci95": [
+            -22.666666666666664,
+            -5.5
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 56.5,
+          "ci95": [
+            -34.08333333333333,
+            142.0
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -1.0651085666666706,
+          "ci95": [
+            -1.1310084666662683,
+            -0.9992086666670729
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "full_vs_bfs": {
+        "bug_auc": {
+          "mean": 2.2422500000000003,
+          "ci95": [
+            1.5491333333333337,
+            3.111833333333334
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 2.75,
+          "ci95": [
+            2.1666666666666665,
+            3.5833333333333335
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 48.583333333333336,
+          "ci95": [
+            42.5,
+            54.66666666666667
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 237.75,
+          "ci95": [
+            194.5,
+            268.16666666666663
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 1.3455833166664586,
+          "ci95": [
+            1.2688677000002522,
+            1.426985358332331
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "full_vs_count": {
+        "bug_auc": {
+          "mean": 0.10126666666666677,
+          "ci95": [
+            -0.5472333333333331,
+            0.7497666666666667
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -1.0833333333333333,
+          "ci95": [
+            -1.5833333333333335,
+            -0.3333333333333333
+          ],
+          "wins": 4,
+          "ties": 1,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 8.583333333333334,
+          "ci95": [
+            4.833333333333334,
+            12.416666666666668
+          ],
+          "wins": 8,
+          "ties": 1,
+          "losses": 3,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -213.0,
+          "ci95": [
+            -267.66666666666663,
+            -158.33333333333334
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 1.2481263749996288,
+          "ci95": [
+            1.2190756083327867,
+            1.2814817999994073
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "full_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": -0.018549999999999994,
+          "ci95": [
+            -0.3508166666666667,
+            0.27196666666666675
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.6666666666666666,
+          "ci95": [
+            -1.0,
+            -0.25
+          ],
+          "wins": 3,
+          "ties": 3,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 9.416666666666666,
+          "ci95": [
+            2.3333333333333335,
+            19.0
+          ],
+          "wins": 7,
+          "ties": 1,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -42.416666666666664,
+          "ci95": [
+            -116.83333333333334,
+            25.416666666666668
+          ],
+          "wins": 5,
+          "ties": 0,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 1.1763443916664376,
+          "ci95": [
+            1.120859899999838,
+            1.23385960833366
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "full_vs_z3": {
+        "bug_auc": {
+          "mean": -0.6265833333333333,
+          "ci95": [
+            -1.1271333333333333,
+            -0.11233333333333334
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 9,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.75,
+          "ci95": [
+            -1.0,
+            -0.49999999999999994
+          ],
+          "wins": 2,
+          "ties": 5,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -2.25,
+          "ci95": [
+            -2.833333333333333,
+            -1.6666666666666665
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -87.08333333333333,
+          "ci95": [
+            -165.66666666666669,
+            -8.499999999999998
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 10,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.5897234916668216,
+          "ci95": [
+            0.5714380916663989,
+            0.608734700000241
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "full_vs_no_adaptive": {
+        "bug_auc": {
+          "mean": -0.25674999999999987,
+          "ci95": [
+            -0.5821333333333332,
+            0.16980000000000003
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 8,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.16666666666666666,
+          "ci95": [
+            -0.5,
+            0.16666666666666666
+          ],
+          "wins": 5,
+          "ties": 1,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 0.8333333333333334,
+          "ci95": [
+            -0.75,
+            2.25
+          ],
+          "wins": 8,
+          "ties": 0,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -201.16666666666666,
+          "ci95": [
+            -301.66666666666663,
+            -115.16666666666666
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.07910071666628937,
+          "ci95": [
+            0.049384349999248414,
+            0.10881708333333032
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "full_vs_no_interaction": {
+        "bug_auc": {
+          "mean": -0.4160666666666666,
+          "ci95": [
+            -0.9403333333333332,
+            0.28471666666666673
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 8,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.25,
+          "ci95": [
+            -0.8333333333333333,
+            0.33333333333333337
+          ],
+          "wins": 3,
+          "ties": 2,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -0.16666666666666666,
+          "ci95": [
+            -0.3333333333333333,
+            0.16666666666666666
+          ],
+          "wins": 5,
+          "ties": 2,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 58.083333333333336,
+          "ci95": [
+            22.833333333333332,
+            93.33333333333334
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.5951429916664589,
+          "ci95": [
+            0.5548430249994757,
+            0.6233383833329451
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "full_vs_no_window": {
+        "bug_auc": {
+          "mean": -0.9472333333333331,
+          "ci95": [
+            -1.4074166666666663,
+            -0.5438999999999999
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 10,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -1.8333333333333333,
+          "ci95": [
+            -2.0,
+            -1.6666666666666667
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -2.9166666666666665,
+          "ci95": [
+            -3.6666666666666665,
+            -2.1666666666666665
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 14.083333333333334,
+          "ci95": [
+            -28.5,
+            65.25
+          ],
+          "wins": 8,
+          "ties": 0,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.11123582499976692,
+          "ci95": [
+            0.0714024499993684,
+            0.15106920000016544
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        }
+      },
+      "no_adaptive_vs_bfs": {
+        "bug_auc": {
+          "mean": 2.499,
+          "ci95": [
+            1.9302666666666668,
+            3.0097666666666667
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 2.9166666666666665,
+          "ci95": [
+            2.3333333333333335,
+            3.5
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 47.75,
+          "ci95": [
+            41.5,
+            54.0
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 438.9166666666667,
+          "ci95": [
+            365.75,
+            498.5
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 1.2664826000001692,
+          "ci95": [
+            1.160050616666922,
+            1.3729145833334164
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "no_adaptive_vs_count": {
+        "bug_auc": {
+          "mean": 0.35801666666666665,
+          "ci95": [
+            -0.10813333333333328,
+            0.9839500000000001
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.9166666666666666,
+          "ci95": [
+            -1.3333333333333333,
+            -0.49999999999999994
+          ],
+          "wins": 5,
+          "ties": 0,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 7.75,
+          "ci95": [
+            3.0,
+            12.5
+          ],
+          "wins": 8,
+          "ties": 0,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -11.833333333333334,
+          "ci95": [
+            -85.5,
+            109.33333333333333
+          ],
+          "wins": 5,
+          "ties": 0,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 1.1690256583333394,
+          "ci95": [
+            1.1137426583327394,
+            1.228328133333586
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "no_adaptive_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": 0.23819999999999988,
+          "ci95": [
+            -0.12893333333333334,
+            0.6053333333333331
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.5,
+          "ci95": [
+            -1.1666666666666665,
+            0.24999999999999997
+          ],
+          "wins": 3,
+          "ties": 3,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 8.583333333333334,
+          "ci95": [
+            1.3333333333333333,
+            19.75
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 158.75,
+          "ci95": [
+            137.0,
+            184.83333333333331
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 1.0972436750001482,
+          "ci95": [
+            1.0673020916668368,
+            1.1446132499998687
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "no_adaptive_vs_z3": {
+        "bug_auc": {
+          "mean": -0.3698333333333334,
+          "ci95": [
+            -0.8705333333333334,
+            0.3789499999999999
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 9,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.5833333333333334,
+          "ci95": [
+            -1.0,
+            0.0
+          ],
+          "wins": 2,
+          "ties": 3,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -3.0833333333333335,
+          "ci95": [
+            -3.833333333333333,
+            -2.1666666666666665
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 114.08333333333333,
+          "ci95": [
+            47.58333333333333,
+            176.5
+          ],
+          "wins": 10,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.5106227750005322,
+          "ci95": [
+            0.4794530833340408,
+            0.5433565416674355
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "no_adaptive_vs_no_interaction": {
+        "bug_auc": {
+          "mean": -0.1593166666666667,
+          "ci95": [
+            -0.5012333333333334,
+            0.18260000000000004
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.08333333333333333,
+          "ci95": [
+            -0.6666666666666667,
+            0.3333333333333333
+          ],
+          "wins": 4,
+          "ties": 4,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -1.0,
+          "ci95": [
+            -2.0833333333333335,
+            0.4166666666666667
+          ],
+          "wins": 3,
+          "ties": 3,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 259.25,
+          "ci95": [
+            191.33333333333331,
+            343.9166666666667
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.5160422750001695,
+          "ci95": [
+            0.48236596666689974,
+            0.5670653583332144
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "no_adaptive_vs_no_window": {
+        "bug_auc": {
+          "mean": -0.6904833333333332,
+          "ci95": [
+            -1.2234666666666665,
+            -0.1575000000000002
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 9,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -1.6666666666666667,
+          "ci95": [
+            -2.166666666666667,
+            -1.1666666666666665
+          ],
+          "wins": 0,
+          "ties": 2,
+          "losses": 10,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -3.75,
+          "ci95": [
+            -4.5,
+            -2.833333333333333
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 215.25,
+          "ci95": [
+            106.49999999999999,
+            322.5
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.03213510833347755,
+          "ci95": [
+            -0.026896175000274525,
+            0.09347271666714127
+          ],
+          "wins": 8,
+          "ties": 0,
+          "losses": 4,
+          "seed_clusters": 4
+        }
+      },
+      "no_interaction_vs_bfs": {
+        "bug_auc": {
+          "mean": 2.6583166666666673,
+          "ci95": [
+            2.3541,
+            2.858516666666667
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 3.0,
+          "ci95": [
+            2.3333333333333335,
+            3.3333333333333335
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 48.75,
+          "ci95": [
+            42.833333333333336,
+            54.666666666666664
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 179.66666666666666,
+          "ci95": [
+            138.75,
+            239.25
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.7504403249999996,
+          "ci95": [
+            0.6613551166665275,
+            0.8395255333334717
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "no_interaction_vs_count": {
+        "bug_auc": {
+          "mean": 0.5173333333333333,
+          "ci95": [
+            0.1548333333333332,
+            1.0040666666666667
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.8333333333333334,
+          "ci95": [
+            -1.4166666666666667,
+            -0.41666666666666663
+          ],
+          "wins": 4,
+          "ties": 1,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 8.75,
+          "ci95": [
+            4.833333333333333,
+            12.666666666666666
+          ],
+          "wins": 8,
+          "ties": 2,
+          "losses": 2,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -271.0833333333333,
+          "ci95": [
+            -328.0,
+            -221.5
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.6529833833331699,
+          "ci95": [
+            0.6113245416659083,
+            0.6906976916666282
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "no_interaction_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": 0.3975166666666666,
+          "ci95": [
+            -0.11819999999999993,
+            0.8800833333333333
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.4166666666666667,
+          "ci95": [
+            -1.25,
+            0.3333333333333333
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 8,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 9.583333333333334,
+          "ci95": [
+            2.666666666666667,
+            19.333333333333336
+          ],
+          "wins": 7,
+          "ties": 1,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -100.5,
+          "ci95": [
+            -157.16666666666666,
+            -43.833333333333336
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 8,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.5812013999999787,
+          "ci95": [
+            0.505518450000333,
+            0.6454333666661114
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "no_interaction_vs_z3": {
+        "bug_auc": {
+          "mean": -0.21051666666666669,
+          "ci95": [
+            -0.8936,
+            0.44884999999999986
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 8,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.5,
+          "ci95": [
+            -1.1666666666666665,
+            0.16666666666666666
+          ],
+          "wins": 3,
+          "ties": 2,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -2.0833333333333335,
+          "ci95": [
+            -2.5,
+            -1.6666666666666667
+          ],
+          "wins": 2,
+          "ties": 1,
+          "losses": 9,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -145.16666666666666,
+          "ci95": [
+            -236.5,
+            -53.83333333333333
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 9,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.005419499999637385,
+          "ci95": [
+            -0.05163527499977742,
+            0.05389167500076533
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        }
+      },
+      "no_interaction_vs_no_adaptive": {
+        "bug_auc": {
+          "mean": 0.1593166666666667,
+          "ci95": [
+            -0.18260000000000004,
+            0.5012333333333334
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 0.08333333333333333,
+          "ci95": [
+            -0.3333333333333333,
+            0.6666666666666667
+          ],
+          "wins": 4,
+          "ties": 4,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 1.0,
+          "ci95": [
+            -0.4166666666666667,
+            2.0833333333333335
+          ],
+          "wins": 6,
+          "ties": 3,
+          "losses": 3,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -259.25,
+          "ci95": [
+            -343.9166666666667,
+            -191.33333333333331
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.5160422750001695,
+          "ci95": [
+            -0.5670653583332144,
+            -0.48236596666689974
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "no_interaction_vs_no_window": {
+        "bug_auc": {
+          "mean": -0.5311666666666666,
+          "ci95": [
+            -1.0521333333333331,
+            -0.01020000000000006
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 10,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -1.5833333333333333,
+          "ci95": [
+            -2.25,
+            -1.0
+          ],
+          "wins": 1,
+          "ties": 1,
+          "losses": 10,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -2.75,
+          "ci95": [
+            -3.3333333333333335,
+            -2.166666666666667
+          ],
+          "wins": 1,
+          "ties": 1,
+          "losses": 10,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -44.0,
+          "ci95": [
+            -110.33333333333334,
+            36.5
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.48390716666669203,
+          "ci95": [
+            -0.5519359333335767,
+            -0.407314983333284
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "no_window_vs_bfs": {
+        "bug_auc": {
+          "mean": 3.1894833333333334,
+          "ci95": [
+            2.7725333333333335,
+            3.8593666666666664
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 4.583333333333333,
+          "ci95": [
+            3.833333333333333,
+            5.583333333333333
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 51.5,
+          "ci95": [
+            45.666666666666664,
+            57.33333333333333
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 223.66666666666666,
+          "ci95": [
+            176.0,
+            271.33333333333337
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 1.2343474916666917,
+          "ci95": [
+            1.1380368416666897,
+            1.3496185666663223
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "no_window_vs_count": {
+        "bug_auc": {
+          "mean": 1.0485,
+          "ci95": [
+            0.5958,
+            1.3382999999999998
+          ],
+          "wins": 10,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 0.75,
+          "ci95": [
+            0.16666666666666666,
+            1.5833333333333335
+          ],
+          "wins": 6,
+          "ties": 1,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 11.5,
+          "ci95": [
+            7.5,
+            15.5
+          ],
+          "wins": 10,
+          "ties": 1,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -227.08333333333334,
+          "ci95": [
+            -315.08333333333337,
+            -140.0
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 1.1368905499998618,
+          "ci95": [
+            1.0840950416662356,
+            1.1984927416668445
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "no_window_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": 0.9286833333333333,
+          "ci95": [
+            0.6047166666666668,
+            1.1370666666666664
+          ],
+          "wins": 10,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 1.1666666666666667,
+          "ci95": [
+            1.0,
+            1.5000000000000002
+          ],
+          "wins": 8,
+          "ties": 3,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 12.333333333333334,
+          "ci95": [
+            5.5,
+            22.666666666666664
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -56.5,
+          "ci95": [
+            -142.0,
+            34.08333333333333
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 1.0651085666666706,
+          "ci95": [
+            0.9992086666670729,
+            1.1310084666662683
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "no_window_vs_z3": {
+        "bug_auc": {
+          "mean": 0.3206499999999999,
+          "ci95": [
+            0.042499999999999837,
+            0.5987999999999999
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 1.0833333333333333,
+          "ci95": [
+            0.8333333333333333,
+            1.3333333333333333
+          ],
+          "wins": 7,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 0.6666666666666666,
+          "ci95": [
+            0.41666666666666663,
+            0.9166666666666666
+          ],
+          "wins": 6,
+          "ties": 5,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -101.16666666666667,
+          "ci95": [
+            -171.16666666666669,
+            -0.9999999999999964
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.4784876666670546,
+          "ci95": [
+            0.4550997500000449,
+            0.5018755833340643
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "no_window_vs_no_adaptive": {
+        "bug_auc": {
+          "mean": 0.6904833333333332,
+          "ci95": [
+            0.1575000000000002,
+            1.2234666666666665
+          ],
+          "wins": 9,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 1.6666666666666667,
+          "ci95": [
+            1.1666666666666665,
+            2.166666666666667
+          ],
+          "wins": 10,
+          "ties": 2,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 3.75,
+          "ci95": [
+            2.833333333333333,
+            4.5
+          ],
+          "wins": 11,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -215.25,
+          "ci95": [
+            -322.5,
+            -106.49999999999999
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 11,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.03213510833347755,
+          "ci95": [
+            -0.09347271666714127,
+            0.026896175000274525
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 8,
+          "seed_clusters": 4
+        }
+      },
+      "no_window_vs_no_interaction": {
+        "bug_auc": {
+          "mean": 0.5311666666666666,
+          "ci95": [
+            0.01020000000000006,
+            1.0521333333333331
+          ],
+          "wins": 10,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 1.5833333333333333,
+          "ci95": [
+            1.0,
+            2.25
+          ],
+          "wins": 10,
+          "ties": 1,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 2.75,
+          "ci95": [
+            2.166666666666667,
+            3.3333333333333335
+          ],
+          "wins": 10,
+          "ties": 1,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 44.0,
+          "ci95": [
+            -36.5,
+            110.33333333333334
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.48390716666669203,
+          "ci95": [
+            0.407314983333284,
+            0.5519359333335767
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "z3_vs_bfs": {
+        "bug_auc": {
+          "mean": 2.8688333333333333,
+          "ci95": [
+            2.274166666666667,
+            3.6471166666666663
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 3.5,
+          "ci95": [
+            3.0,
+            4.25
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 50.833333333333336,
+          "ci95": [
+            44.83333333333333,
+            56.833333333333336
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 324.8333333333333,
+          "ci95": [
+            257.3333333333333,
+            395.1666666666667
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.755859824999637,
+          "ci95": [
+            0.6713806166668898,
+            0.8585572083325131
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "z3_vs_count": {
+        "bug_auc": {
+          "mean": 0.7278500000000001,
+          "ci95": [
+            0.5079666666666668,
+            1.0433666666666666
+          ],
+          "wins": 8,
+          "ties": 0,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -0.3333333333333333,
+          "ci95": [
+            -0.8333333333333334,
+            0.3333333333333333
+          ],
+          "wins": 5,
+          "ties": 1,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 10.833333333333334,
+          "ci95": [
+            6.833333333333334,
+            14.833333333333334
+          ],
+          "wins": 10,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -125.91666666666667,
+          "ci95": [
+            -206.75,
+            -44.666666666666664
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 10,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.6584028833328072,
+          "ci95": [
+            0.6240152999986701,
+            0.7055949333328801
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "z3_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": 0.6080333333333333,
+          "ci95": [
+            0.04651666666666655,
+            1.0359833333333333
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 0.08333333333333333,
+          "ci95": [
+            -0.16666666666666669,
+            0.3333333333333333
+          ],
+          "wins": 4,
+          "ties": 5,
+          "losses": 3,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 11.666666666666666,
+          "ci95": [
+            4.666666666666667,
+            21.916666666666664
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 44.666666666666664,
+          "ci95": [
+            -2.5,
+            107.5
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.5866208999996161,
+          "ci95": [
+            0.5304106000000199,
+            0.6428311999992123
+          ],
+          "wins": 12,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 4
+        }
+      },
+      "z3_vs_no_adaptive": {
+        "bug_auc": {
+          "mean": 0.3698333333333334,
+          "ci95": [
+            -0.3789499999999999,
+            0.8705333333333334
+          ],
+          "wins": 9,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 0.5833333333333334,
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "wins": 7,
+          "ties": 3,
+          "losses": 2,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 3.0833333333333335,
+          "ci95": [
+            2.1666666666666665,
+            3.833333333333333
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": -114.08333333333333,
+          "ci95": [
+            -176.5,
+            -47.58333333333333
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 10,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.5106227750005322,
+          "ci95": [
+            -0.5433565416674355,
+            -0.4794530833340408
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      },
+      "z3_vs_no_interaction": {
+        "bug_auc": {
+          "mean": 0.21051666666666669,
+          "ci95": [
+            -0.44884999999999986,
+            0.8936
+          ],
+          "wins": 8,
+          "ties": 0,
+          "losses": 4,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": 0.5,
+          "ci95": [
+            -0.16666666666666666,
+            1.1666666666666665
+          ],
+          "wins": 7,
+          "ties": 2,
+          "losses": 3,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": 2.0833333333333335,
+          "ci95": [
+            1.6666666666666667,
+            2.5
+          ],
+          "wins": 9,
+          "ties": 1,
+          "losses": 2,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 145.16666666666666,
+          "ci95": [
+            53.83333333333333,
+            236.5
+          ],
+          "wins": 9,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": 0.005419499999637385,
+          "ci95": [
+            -0.05389167500076533,
+            0.05163527499977742
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 6,
+          "seed_clusters": 4
+        }
+      },
+      "z3_vs_no_window": {
+        "bug_auc": {
+          "mean": -0.3206499999999999,
+          "ci95": [
+            -0.5987999999999999,
+            -0.042499999999999837
+          ],
+          "wins": 5,
+          "ties": 0,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "bugs": {
+          "mean": -1.0833333333333333,
+          "ci95": [
+            -1.3333333333333333,
+            -0.8333333333333333
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 7,
+          "seed_clusters": 4
+        },
+        "lines": {
+          "mean": -0.6666666666666666,
+          "ci95": [
+            -0.9166666666666666,
+            -0.41666666666666663
+          ],
+          "wins": 1,
+          "ties": 5,
+          "losses": 6,
+          "seed_clusters": 4
+        },
+        "return_steps": {
+          "mean": 101.16666666666667,
+          "ci95": [
+            0.9999999999999964,
+            171.16666666666669
+          ],
+          "wins": 11,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 4
+        },
+        "wall_sec": {
+          "mean": -0.4784876666670546,
+          "ci95": [
+            -0.5018755833340643,
+            -0.4550997500000449
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 12,
+          "seed_clusters": 4
+        }
+      }
+    }
+  },
+  "spree": {
+    "summary": {
+      "bfs": {
+        "n": 1,
+        "auc": 0.0,
+        "bugs": 0.0,
+        "lines": 0.0,
+        "return_pct": 10.833333333333334,
+        "wall_sec": 363.39441200000147,
+        "error_pct": 0.0,
+        "covered": [],
+        "profiles": {
+          "spree_cart_catalog": {
+            "auc": 0.0,
+            "bugs": 0.0
+          }
+        }
+      },
+      "count": {
+        "n": 1,
+        "auc": 0.0,
+        "bugs": 0.0,
+        "lines": 0.0,
+        "return_pct": 34.166666666666664,
+        "wall_sec": 404.1675172999985,
+        "error_pct": 0.8333333333333334,
+        "covered": [],
+        "profiles": {
+          "spree_cart_catalog": {
+            "auc": 0.0,
+            "bugs": 0.0
+          }
+        }
+      },
+      "count_adaptive": {
+        "n": 1,
+        "auc": 0.0,
+        "bugs": 0.0,
+        "lines": 0.0,
+        "return_pct": 0.0,
+        "wall_sec": 359.4718823000003,
+        "error_pct": 0.0,
+        "covered": [],
+        "profiles": {
+          "spree_cart_catalog": {
+            "auc": 0.0,
+            "bugs": 0.0
+          }
+        }
+      },
+      "full": {
+        "n": 1,
+        "auc": 0.0,
+        "bugs": 0.0,
+        "lines": 0.0,
+        "return_pct": 7.5,
+        "wall_sec": 375.7448246999993,
+        "error_pct": 0.8333333333333334,
+        "covered": [],
+        "profiles": {
+          "spree_cart_catalog": {
+            "auc": 0.0,
+            "bugs": 0.0
+          }
+        }
+      },
+      "z3": {
+        "n": 1,
+        "auc": 0.0,
+        "bugs": 0.0,
+        "lines": 0.0,
+        "return_pct": 27.5,
+        "wall_sec": 422.55723209999996,
+        "error_pct": 1.6666666666666667,
+        "covered": [],
+        "profiles": {
+          "spree_cart_catalog": {
+            "auc": 0.0,
+            "bugs": 0.0
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "bfs_vs_count": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": -28.0,
+          "ci95": [
+            -28.0,
+            -28.0
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": -40.77310529999704,
+          "ci95": [
+            -40.77310529999704,
+            -40.77310529999704
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        }
+      },
+      "bfs_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": 13.0,
+          "ci95": [
+            13.0,
+            13.0
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": 3.922529700001178,
+          "ci95": [
+            3.922529700001178,
+            3.922529700001178
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        }
+      },
+      "bfs_vs_z3": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": -20.0,
+          "ci95": [
+            -20.0,
+            -20.0
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": -59.1628200999985,
+          "ci95": [
+            -59.1628200999985,
+            -59.1628200999985
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        }
+      },
+      "count_vs_bfs": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": 28.0,
+          "ci95": [
+            28.0,
+            28.0
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": 40.77310529999704,
+          "ci95": [
+            40.77310529999704,
+            40.77310529999704
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        }
+      },
+      "count_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": 41.0,
+          "ci95": [
+            41.0,
+            41.0
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": 44.69563499999822,
+          "ci95": [
+            44.69563499999822,
+            44.69563499999822
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        }
+      },
+      "count_vs_z3": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": 8.0,
+          "ci95": [
+            8.0,
+            8.0
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": -18.389714800001457,
+          "ci95": [
+            -18.389714800001457,
+            -18.389714800001457
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        }
+      },
+      "count_adaptive_vs_bfs": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": -13.0,
+          "ci95": [
+            -13.0,
+            -13.0
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": -3.922529700001178,
+          "ci95": [
+            -3.922529700001178,
+            -3.922529700001178
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        }
+      },
+      "count_adaptive_vs_count": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": -41.0,
+          "ci95": [
+            -41.0,
+            -41.0
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": -44.69563499999822,
+          "ci95": [
+            -44.69563499999822,
+            -44.69563499999822
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        }
+      },
+      "count_adaptive_vs_z3": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": -33.0,
+          "ci95": [
+            -33.0,
+            -33.0
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": -63.085349799999676,
+          "ci95": [
+            -63.085349799999676,
+            -63.085349799999676
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        }
+      },
+      "full_vs_bfs": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": -4.0,
+          "ci95": [
+            -4.0,
+            -4.0
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": 12.350412699997833,
+          "ci95": [
+            12.350412699997833,
+            12.350412699997833
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        }
+      },
+      "full_vs_count": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": -32.0,
+          "ci95": [
+            -32.0,
+            -32.0
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": -28.42269259999921,
+          "ci95": [
+            -28.42269259999921,
+            -28.42269259999921
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        }
+      },
+      "full_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": 9.0,
+          "ci95": [
+            9.0,
+            9.0
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": 16.27294239999901,
+          "ci95": [
+            16.27294239999901,
+            16.27294239999901
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        }
+      },
+      "full_vs_z3": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": -24.0,
+          "ci95": [
+            -24.0,
+            -24.0
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": -46.812407400000666,
+          "ci95": [
+            -46.812407400000666,
+            -46.812407400000666
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        }
+      },
+      "z3_vs_bfs": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": 20.0,
+          "ci95": [
+            20.0,
+            20.0
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": 59.1628200999985,
+          "ci95": [
+            59.1628200999985,
+            59.1628200999985
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        }
+      },
+      "z3_vs_count": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": -8.0,
+          "ci95": [
+            -8.0,
+            -8.0
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": 18.389714800001457,
+          "ci95": [
+            18.389714800001457,
+            18.389714800001457
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        }
+      },
+      "z3_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "return_steps": {
+          "mean": 33.0,
+          "ci95": [
+            33.0,
+            33.0
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        },
+        "wall_sec": {
+          "mean": 63.085349799999676,
+          "ci95": [
+            63.085349799999676,
+            63.085349799999676
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 1
+        }
+      }
+    }
+  },
+  "spree_cart": {
+    "summary": {
+      "action_only": {
+        "n": 5,
+        "auc": 0.45499999999999996,
+        "bugs": 2.0,
+        "lines": 0.0,
+        "return_pct": 0.0,
+        "wall_sec": 251.0595555400003,
+        "error_pct": 0.0,
+        "covered": [
+          "increment_delta",
+          "subtotal_conservation",
+          "wrong_item_removed"
+        ],
+        "profiles": {
+          "spree_seeded_cart": {
+            "auc": 0.45499999999999996,
+            "bugs": 2.0
+          }
+        }
+      },
+      "bfs": {
+        "n": 5,
+        "auc": 1.655,
+        "bugs": 3.2,
+        "lines": 0.0,
+        "return_pct": 0.0,
+        "wall_sec": 228.00701004000075,
+        "error_pct": 0.0,
+        "covered": [
+          "decrement_delta",
+          "increment_delta",
+          "subtotal_conservation",
+          "wrong_item_removed"
+        ],
+        "profiles": {
+          "spree_seeded_cart": {
+            "auc": 1.655,
+            "bugs": 3.2
+          }
+        }
+      },
+      "count": {
+        "n": 5,
+        "auc": 1.775,
+        "bugs": 2.4,
+        "lines": 0.0,
+        "return_pct": 17.0,
+        "wall_sec": 233.66532961999982,
+        "error_pct": 0.0,
+        "covered": [
+          "decrement_delta",
+          "increment_delta",
+          "subtotal_conservation",
+          "wrong_item_removed"
+        ],
+        "profiles": {
+          "spree_seeded_cart": {
+            "auc": 1.775,
+            "bugs": 2.4
+          }
+        }
+      },
+      "count_adaptive": {
+        "n": 5,
+        "auc": 1.8,
+        "bugs": 2.4,
+        "lines": 0.0,
+        "return_pct": 0.0,
+        "wall_sec": 238.8863477599989,
+        "error_pct": 0.0,
+        "covered": [
+          "decrement_delta",
+          "increment_delta",
+          "subtotal_conservation",
+          "wrong_item_removed"
+        ],
+        "profiles": {
+          "spree_seeded_cart": {
+            "auc": 1.8,
+            "bugs": 2.4
+          }
+        }
+      },
+      "full": {
+        "n": 5,
+        "auc": 2.005,
+        "bugs": 3.0,
+        "lines": 0.0,
+        "return_pct": 0.0,
+        "wall_sec": 225.18594561999925,
+        "error_pct": 0.0,
+        "covered": [
+          "decrement_delta",
+          "increment_delta",
+          "subtotal_conservation",
+          "wrong_item_removed"
+        ],
+        "profiles": {
+          "spree_seeded_cart": {
+            "auc": 2.005,
+            "bugs": 3.0
+          }
+        }
+      },
+      "z3": {
+        "n": 5,
+        "auc": 1.3050000000000002,
+        "bugs": 2.6,
+        "lines": 0.0,
+        "return_pct": 17.0,
+        "wall_sec": 238.3619002399988,
+        "error_pct": 0.0,
+        "covered": [
+          "decrement_delta",
+          "increment_delta",
+          "subtotal_conservation",
+          "wrong_item_removed"
+        ],
+        "profiles": {
+          "spree_seeded_cart": {
+            "auc": 1.3050000000000002,
+            "bugs": 2.6
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "action_only_vs_bfs": {
+        "bug_auc": {
+          "mean": -1.2,
+          "ci95": [
+            -1.85,
+            -0.55
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": -1.2,
+          "ci95": [
+            -2.4,
+            0.2
+          ],
+          "wins": 1,
+          "ties": 1,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": 23.052545499999542,
+          "ci95": [
+            -0.35498658000069555,
+            44.56930025999973
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 5
+        }
+      },
+      "action_only_vs_count": {
+        "bug_auc": {
+          "mean": -1.3199999999999998,
+          "ci95": [
+            -2.3899999999999997,
+            -0.07000000000000002
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 4,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": -0.4,
+          "ci95": [
+            -1.8,
+            1.0
+          ],
+          "wins": 1,
+          "ties": 2,
+          "losses": 2,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": -6.8,
+          "ci95": [
+            -9.6,
+            -3.2
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 4,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": 17.394225920000462,
+          "ci95": [
+            -26.655442359999142,
+            51.95808721999856
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 5
+        }
+      },
+      "action_only_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": -1.345,
+          "ci95": [
+            -2.3899999999999997,
+            -0.14500000000000002
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 4,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": -0.4,
+          "ci95": [
+            -1.8,
+            1.0
+          ],
+          "wins": 1,
+          "ties": 2,
+          "losses": 2,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": 12.173207780001395,
+          "ci95": [
+            -29.80380473999903,
+            43.19893796000106
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 5
+        }
+      },
+      "action_only_vs_z3": {
+        "bug_auc": {
+          "mean": -0.85,
+          "ci95": [
+            -1.295,
+            -0.39999999999999997
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 5,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": -0.6,
+          "ci95": [
+            -1.6,
+            0.4
+          ],
+          "wins": 1,
+          "ties": 2,
+          "losses": 2,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": -6.8,
+          "ci95": [
+            -11.4,
+            -2.2
+          ],
+          "wins": 0,
+          "ties": 2,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": 12.697655300001497,
+          "ci95": [
+            -14.596430799998052,
+            38.60291600000128
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 5
+        }
+      },
+      "bfs_vs_count": {
+        "bug_auc": {
+          "mean": -0.11999999999999997,
+          "ci95": [
+            -0.82,
+            0.7449999999999999
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": 0.8,
+          "ci95": [
+            0.2,
+            1.4
+          ],
+          "wins": 3,
+          "ties": 2,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": -6.8,
+          "ci95": [
+            -9.6,
+            -3.2
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 4,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": -5.658319579999079,
+          "ci95": [
+            -26.300455779998448,
+            6.751411179999559
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        }
+      },
+      "bfs_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": -0.14499999999999996,
+          "ci95": [
+            -0.82,
+            0.6699999999999999
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": 0.8,
+          "ci95": [
+            0.2,
+            1.4
+          ],
+          "wins": 3,
+          "ties": 2,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": -10.879337719998148,
+          "ci95": [
+            -29.97371025999819,
+            8.64169928000265
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 5
+        }
+      },
+      "bfs_vs_z3": {
+        "bug_auc": {
+          "mean": 0.35,
+          "ci95": [
+            -0.3450000000000001,
+            1.02
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": 0.6,
+          "ci95": [
+            -1.0,
+            2.2
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": -6.8,
+          "ci95": [
+            -11.4,
+            -2.2
+          ],
+          "wins": 0,
+          "ties": 2,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": -10.354890199998044,
+          "ci95": [
+            -21.57878549999732,
+            0.8690051000012318
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 5
+        }
+      },
+      "count_vs_bfs": {
+        "bug_auc": {
+          "mean": 0.11999999999999997,
+          "ci95": [
+            -0.7449999999999999,
+            0.82
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": -0.8,
+          "ci95": [
+            -1.4,
+            -0.2
+          ],
+          "wins": 0,
+          "ties": 2,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": 6.8,
+          "ci95": [
+            3.2,
+            9.6
+          ],
+          "wins": 4,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": 5.658319579999079,
+          "ci95": [
+            -6.751411179999559,
+            26.300455779998448
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 5
+        }
+      },
+      "count_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": -0.025,
+          "ci95": [
+            -0.075,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 4,
+          "losses": 1,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": 6.8,
+          "ci95": [
+            3.2,
+            9.6
+          ],
+          "wins": 4,
+          "ties": 1,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": -5.221018139999069,
+          "ci95": [
+            -18.798869959999866,
+            8.356833680001728
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 5
+        }
+      },
+      "count_vs_z3": {
+        "bug_auc": {
+          "mean": 0.4700000000000001,
+          "ci95": [
+            -0.5656249999999996,
+            1.31
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": -0.2,
+          "ci95": [
+            -1.4,
+            1.0
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": 0.0,
+          "ci95": [
+            -4.0,
+            5.2
+          ],
+          "wins": 1,
+          "ties": 1,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": -4.696570619998965,
+          "ci95": [
+            -21.998398458998306,
+            14.974220420000346
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 5
+        }
+      },
+      "count_adaptive_vs_bfs": {
+        "bug_auc": {
+          "mean": 0.14499999999999996,
+          "ci95": [
+            -0.6699999999999999,
+            0.82
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": -0.8,
+          "ci95": [
+            -1.4,
+            -0.2
+          ],
+          "wins": 0,
+          "ties": 2,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": 10.879337719998148,
+          "ci95": [
+            -8.64169928000265,
+            29.97371025999819
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        }
+      },
+      "count_adaptive_vs_count": {
+        "bug_auc": {
+          "mean": 0.025,
+          "ci95": [
+            0.0,
+            0.075
+          ],
+          "wins": 1,
+          "ties": 4,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": -6.8,
+          "ci95": [
+            -9.6,
+            -3.2
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 4,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": 5.221018139999069,
+          "ci95": [
+            -8.356833680001728,
+            18.798869959999866
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        }
+      },
+      "count_adaptive_vs_z3": {
+        "bug_auc": {
+          "mean": 0.4950000000000001,
+          "ci95": [
+            -0.515,
+            1.31
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": -0.2,
+          "ci95": [
+            -1.4,
+            1.0
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": -6.8,
+          "ci95": [
+            -11.4,
+            -2.2
+          ],
+          "wins": 0,
+          "ties": 2,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": 0.5244475200001034,
+          "ci95": [
+            -18.462661940000544,
+            21.07565456000084
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 5
+        }
+      },
+      "full_vs_bfs": {
+        "bug_auc": {
+          "mean": 0.35,
+          "ci95": [
+            -0.18000000000000008,
+            0.925
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 1,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": -0.2,
+          "ci95": [
+            -1.4,
+            1.0
+          ],
+          "wins": 1,
+          "ties": 2,
+          "losses": 2,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": -2.821064420001494,
+          "ci95": [
+            -16.63288064000226,
+            20.37896689999834
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 4,
+          "seed_clusters": 5
+        }
+      },
+      "full_vs_count": {
+        "bug_auc": {
+          "mean": 0.22999999999999993,
+          "ci95": [
+            -0.76,
+            1.2149999999999999
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": 0.6,
+          "ci95": [
+            -0.8,
+            1.8
+          ],
+          "wins": 3,
+          "ties": 1,
+          "losses": 1,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": -6.8,
+          "ci95": [
+            -9.6,
+            -3.2
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 4,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": -8.479384000000573,
+          "ci95": [
+            -41.360802800000236,
+            23.68451509999868
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 4,
+          "seed_clusters": 5
+        }
+      },
+      "full_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": 0.20499999999999993,
+          "ci95": [
+            -0.76,
+            1.1649999999999998
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": 0.6,
+          "ci95": [
+            -0.8,
+            1.8
+          ],
+          "wins": 3,
+          "ties": 1,
+          "losses": 1,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": -13.700402139999643,
+          "ci95": [
+            -45.3177789399997,
+            20.33957830000072
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 5
+        }
+      },
+      "full_vs_z3": {
+        "bug_auc": {
+          "mean": 0.7,
+          "ci95": [
+            0.2899999999999999,
+            1.46
+          ],
+          "wins": 5,
+          "ties": 0,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": 0.4,
+          "ci95": [
+            -0.8,
+            1.8
+          ],
+          "wins": 2,
+          "ties": 1,
+          "losses": 2,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": -6.8,
+          "ci95": [
+            -11.4,
+            -2.2
+          ],
+          "wins": 0,
+          "ties": 2,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": -13.175954619999539,
+          "ci95": [
+            -30.72790869999735,
+            4.185330759999488
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 4,
+          "seed_clusters": 5
+        }
+      },
+      "z3_vs_bfs": {
+        "bug_auc": {
+          "mean": -0.35,
+          "ci95": [
+            -1.02,
+            0.3450000000000001
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 4,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": -0.6,
+          "ci95": [
+            -2.2,
+            1.0
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": 6.8,
+          "ci95": [
+            2.2,
+            11.4
+          ],
+          "wins": 3,
+          "ties": 2,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": 10.354890199998044,
+          "ci95": [
+            -0.8690051000012318,
+            21.57878549999732
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        }
+      },
+      "z3_vs_count": {
+        "bug_auc": {
+          "mean": -0.4700000000000001,
+          "ci95": [
+            -1.31,
+            0.565624999999991
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": 0.2,
+          "ci95": [
+            -1.0,
+            1.4
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": 0.0,
+          "ci95": [
+            -5.2,
+            4.0
+          ],
+          "wins": 3,
+          "ties": 1,
+          "losses": 1,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": 4.696570619998965,
+          "ci95": [
+            -14.974220420000346,
+            21.99839845899798
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        }
+      },
+      "z3_vs_count_adaptive": {
+        "bug_auc": {
+          "mean": -0.4950000000000001,
+          "ci95": [
+            -1.31,
+            0.515
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "bugs": {
+          "mean": 0.2,
+          "ci95": [
+            -1.0,
+            1.4
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 3,
+          "seed_clusters": 5
+        },
+        "lines": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 5,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "return_steps": {
+          "mean": 6.8,
+          "ci95": [
+            2.2,
+            11.4
+          ],
+          "wins": 3,
+          "ties": 2,
+          "losses": 0,
+          "seed_clusters": 5
+        },
+        "wall_sec": {
+          "mean": -0.5244475200001034,
+          "ci95": [
+            -21.07565456000084,
+            18.462661940000544
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 2,
+          "seed_clusters": 5
+        }
+      }
+    }
+  }
+}

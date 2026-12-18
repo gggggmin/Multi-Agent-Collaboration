@@ -1,0 +1,3609 @@
+{
+  "jobs": [
+    {
+      "id": "catalog-01",
+      "family": "catalog",
+      "route": "/products?q=toaster",
+      "public_route": "/products?q=toaster",
+      "reference": {
+        "selector": "main h1",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Search results for \"toaster\""
+      },
+      "expected": "Search results for \"toaster\"",
+      "requirement": "The catalog heading displays the complete exact search query.",
+      "setup": null,
+      "broken": {
+        "selector": "main [data-retired-test-id=\"catalog-01\"]",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Search results for \"toaster\""
+      },
+      "diagnosis": {
+        "category": "locator",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "Search results for \"toaster\""
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_59d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Color"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_29d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Price"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_39d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Availability"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_2hd5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Sort"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group block",
+          "href": "/us/en/products/2-slice-toaster",
+          "text": "2-Slice Toaster\n$39.99"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-sm font-medium text-gray-900 group-hover:text-primary",
+          "href": null,
+          "text": "2-Slice Toaster"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-semibold text-gray-900",
+          "href": null,
+          "text": "$39.99"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group block",
+          "href": "/us/en/products/4-slice-toaster",
+          "text": "4-Slice Toaster\n$64.99"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-sm font-medium text-gray-900 group-hover:text-primary",
+          "href": null,
+          "text": "4-Slice Toaster"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-semibold text-gray-900",
+          "href": null,
+          "text": "$64.99"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"Search results for \\\"toaster\\\"\", \"read\": \"text\", \"selector\": \"main [data-retired-test-id=\\\"catalog-01\\\"]\"}"
+    },
+    {
+      "id": "catalog-02",
+      "family": "catalog",
+      "route": "/products?q=Blender",
+      "public_route": "/products?q=Blender",
+      "reference": {
+        "selector": "main h1",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Search results for \"Blender\""
+      },
+      "expected": "Search results for \"Blender\"",
+      "requirement": "The catalog heading displays the complete exact search query.",
+      "setup": null,
+      "broken": {
+        "selector": "main h1",
+        "read": "text",
+        "assert": "exact",
+        "expected": "legacy fixture value"
+      },
+      "diagnosis": {
+        "category": "assertion",
+        "locator_type": "css"
+      },
+      "failure": "Actual value differs from stale assertion",
+      "public_elements": [
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "Search results for \"Blender\""
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_59d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Color"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_29d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Price"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_39d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Availability"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_2hd5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Sort"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group block",
+          "href": "/us/en/products/high-speed-blender",
+          "text": "High Speed Blender 2.0L\n$199.99"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-sm font-medium text-gray-900 group-hover:text-primary",
+          "href": null,
+          "text": "High Speed Blender 2.0L"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-semibold text-gray-900",
+          "href": null,
+          "text": "$199.99"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group block",
+          "href": "/us/en/products/personal-blender",
+          "text": "Personal Blender 600ml\n$49.99"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-sm font-medium text-gray-900 group-hover:text-primary",
+          "href": null,
+          "text": "Personal Blender 600ml"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-semibold text-gray-900",
+          "href": null,
+          "text": "$49.99"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"legacy fixture value\", \"read\": \"text\", \"selector\": \"main h1\"}"
+    },
+    {
+      "id": "catalog-03",
+      "family": "catalog",
+      "route": "/products?q=Kettle",
+      "public_route": "/products?q=Kettle",
+      "reference": {
+        "selector": "main h1",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Search results for \"Kettle\""
+      },
+      "expected": "Search results for \"Kettle\"",
+      "requirement": "The catalog heading displays the complete exact search query.",
+      "setup": null,
+      "broken": {
+        "selector": "div[data-previous-layout=\"catalog-03\"]",
+        "read": "text",
+        "assert": "exact",
+        "expected": "legacy fixture value"
+      },
+      "diagnosis": {
+        "category": "data",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "Search results for \"Kettle\""
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_59d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Color"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_29d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Price"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_39d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Availability"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_2hd5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Sort"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group block",
+          "href": "/us/en/products/electric-kettle-1-7l",
+          "text": "Electric Kettle 1.7L\n$44.99"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-sm font-medium text-gray-900 group-hover:text-primary",
+          "href": null,
+          "text": "Electric Kettle 1.7L"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-semibold text-gray-900",
+          "href": null,
+          "text": "$44.99"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group block",
+          "href": "/us/en/products/temperature-control-kettle",
+          "text": "Temperature Control Kettle 1.7L\n$79.99"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-sm font-medium text-gray-900 group-hover:text-primary",
+          "href": null,
+          "text": "Temperature Control Kettle 1.7L"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-semibold text-gray-900",
+          "href": null,
+          "text": "$79.99"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"legacy fixture value\", \"read\": \"text\", \"selector\": \"div[data-previous-layout=\\\"catalog-03\\\"]\"}"
+    },
+    {
+      "id": "catalog-04",
+      "family": "catalog",
+      "route": "/products?q=Air%20Fryer",
+      "public_route": "/products?q=Air%20Fryer",
+      "reference": {
+        "selector": "main h1",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Search results for \"Air Fryer\""
+      },
+      "expected": "Search results for \"Air Fryer\"",
+      "requirement": "The catalog heading displays the complete exact search query.",
+      "setup": null,
+      "broken": {
+        "selector": "main [data-retired-test-id=\"catalog-04\"]",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Search results for \"Air Fryer\""
+      },
+      "diagnosis": {
+        "category": "locator",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "Search results for \"Air Fryer\""
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_59d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Color"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_29d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Price"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_39d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Availability"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_2hd5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Sort"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group block",
+          "href": "/us/en/products/digital-air-fryer-6l",
+          "text": "Digital Air Fryer 6.2L\n$179.99"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-sm font-medium text-gray-900 group-hover:text-primary",
+          "href": null,
+          "text": "Digital Air Fryer 6.2L"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-semibold text-gray-900",
+          "href": null,
+          "text": "$179.99"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group block",
+          "href": "/us/en/products/dual-basket-air-fryer",
+          "text": "Dual Basket Air Fryer 8L\n$249.99"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-sm font-medium text-gray-900 group-hover:text-primary",
+          "href": null,
+          "text": "Dual Basket Air Fryer 8L"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-semibold text-gray-900",
+          "href": null,
+          "text": "$249.99"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group block",
+          "href": "/us/en/products/digital-air-fryer-4l",
+          "text": "Digital Air Fryer 4.2L\n$119.99"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-sm font-medium text-gray-900 group-hover:text-primary",
+          "href": null,
+          "text": "Digital Air Fryer 4.2L"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-semibold text-gray-900",
+          "href": null,
+          "text": "$119.99"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"Search results for \\\"Air Fryer\\\"\", \"read\": \"text\", \"selector\": \"main [data-retired-test-id=\\\"catalog-04\\\"]\"}"
+    },
+    {
+      "id": "catalog-05",
+      "family": "catalog",
+      "route": "/products?q=Coffee",
+      "public_route": "/products?q=Coffee",
+      "reference": {
+        "selector": "main h1",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Search results for \"Coffee\""
+      },
+      "expected": "Search results for \"Coffee\"",
+      "requirement": "The catalog heading displays the complete exact search query.",
+      "setup": null,
+      "broken": {
+        "selector": "main h1",
+        "read": "text",
+        "assert": "exact",
+        "expected": "legacy fixture value"
+      },
+      "diagnosis": {
+        "category": "assertion",
+        "locator_type": "css"
+      },
+      "failure": "Actual value differs from stale assertion",
+      "public_elements": [
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "Search results for \"Coffee\""
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_59d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Color"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_29d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Price"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_39d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Availability"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_2hd5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Sort"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group block",
+          "href": "/us/en/products/drip-coffee-maker",
+          "text": "Drip Coffee Maker 1.5L\n$89.99"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-sm font-medium text-gray-900 group-hover:text-primary",
+          "href": null,
+          "text": "Drip Coffee Maker 1.5L"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-semibold text-gray-900",
+          "href": null,
+          "text": "$89.99"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"legacy fixture value\", \"read\": \"text\", \"selector\": \"main h1\"}"
+    },
+    {
+      "id": "catalog-06",
+      "family": "catalog",
+      "route": "/products?q=Espresso",
+      "public_route": "/products?q=Espresso",
+      "reference": {
+        "selector": "main h1",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Search results for \"Espresso\""
+      },
+      "expected": "Search results for \"Espresso\"",
+      "requirement": "The catalog heading displays the complete exact search query.",
+      "setup": null,
+      "broken": {
+        "selector": "div[data-previous-layout=\"catalog-06\"]",
+        "read": "text",
+        "assert": "exact",
+        "expected": "legacy fixture value"
+      },
+      "diagnosis": {
+        "category": "data",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "Search results for \"Espresso\""
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_59d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Color"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_29d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Price"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_39d5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Availability"
+        },
+        {
+          "tag": "button",
+          "id": "radix-_R_2hd5esndqbml5ritnlb_",
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Sort"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group block",
+          "href": "/us/en/products/automatic-espresso-machine",
+          "text": "Automatic Espresso Machine\n$879.99"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-sm font-medium text-gray-900 group-hover:text-primary",
+          "href": null,
+          "text": "Automatic Espresso Machine"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-semibold text-gray-900",
+          "href": null,
+          "text": "$879.99"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group block",
+          "href": "/us/en/products/semi-automatic-espresso-machine",
+          "text": "Semi-Automatic Espresso Machine\n$549.99"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-sm font-medium text-gray-900 group-hover:text-primary",
+          "href": null,
+          "text": "Semi-Automatic Espresso Machine"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-semibold text-gray-900",
+          "href": null,
+          "text": "$549.99"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"legacy fixture value\", \"read\": \"text\", \"selector\": \"div[data-previous-layout=\\\"catalog-06\\\"]\"}"
+    },
+    {
+      "id": "product-01",
+      "family": "product",
+      "route": "/products/drip-coffee-maker",
+      "public_route": "/products/drip-coffee-maker",
+      "reference": {
+        "selector": "main span.text-3xl.font-bold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "89.99"
+      },
+      "expected": "89.99",
+      "requirement": "The primary USD price for Drip Coffee Maker 1.5L equals 89.99 to the cent.",
+      "setup": null,
+      "broken": {
+        "selector": "main [data-retired-test-id=\"product-01\"]",
+        "read": "money",
+        "assert": "exact",
+        "expected": "89.99"
+      },
+      "diagnosis": {
+        "category": "locator",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": null,
+          "text": "Home"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen",
+          "text": "Kitchen"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen/coffee-machines",
+          "text": "Coffee Machines"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative aspect-square bg-gray-100 rounded-xl",
+          "href": null,
+          "text": "Click to zoom"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "Drip Coffee Maker 1.5L"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "$89.99"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Add to Cart"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Description"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Properties"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Details"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"89.99\", \"read\": \"money\", \"selector\": \"main [data-retired-test-id=\\\"product-01\\\"]\"}"
+    },
+    {
+      "id": "product-02",
+      "family": "product",
+      "route": "/products/digital-air-fryer-4l",
+      "public_route": "/products/digital-air-fryer-4l",
+      "reference": {
+        "selector": "main span.text-3xl.font-bold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "119.99"
+      },
+      "expected": "119.99",
+      "requirement": "The primary USD price for Digital Air Fryer 4.2L equals 119.99 to the cent.",
+      "setup": null,
+      "broken": {
+        "selector": "main span.text-3xl.font-bold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.00"
+      },
+      "diagnosis": {
+        "category": "assertion",
+        "locator_type": "css"
+      },
+      "failure": "Actual value differs from stale assertion",
+      "public_elements": [
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": null,
+          "text": "Home"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen",
+          "text": "Kitchen"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen/air-fryers",
+          "text": "Air Fryers"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative aspect-square bg-gray-100 rounded-xl",
+          "href": null,
+          "text": "Click to zoom"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "Digital Air Fryer 4.2L"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "$119.99"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Add to Cart"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Description"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Properties"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Details"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"0.00\", \"read\": \"money\", \"selector\": \"main span.text-3xl.font-bold\"}"
+    },
+    {
+      "id": "product-03",
+      "family": "product",
+      "route": "/products/digital-air-fryer-6l",
+      "public_route": "/products/digital-air-fryer-6l",
+      "reference": {
+        "selector": "main span.text-3xl.font-bold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "179.99"
+      },
+      "expected": "179.99",
+      "requirement": "The primary USD price for Digital Air Fryer 6.2L equals 179.99 to the cent.",
+      "setup": null,
+      "broken": {
+        "selector": "div[data-previous-layout=\"product-03\"]",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.00"
+      },
+      "diagnosis": {
+        "category": "data",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": null,
+          "text": "Home"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen",
+          "text": "Kitchen"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen/air-fryers",
+          "text": "Air Fryers"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative aspect-square bg-gray-100 rounded-xl",
+          "href": null,
+          "text": "Click to zoom"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "Digital Air Fryer 6.2L"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "$179.99"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Add to Cart"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Description"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Properties"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Details"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"0.00\", \"read\": \"money\", \"selector\": \"div[data-previous-layout=\\\"product-03\\\"]\"}"
+    },
+    {
+      "id": "product-04",
+      "family": "product",
+      "route": "/products/dual-basket-air-fryer",
+      "public_route": "/products/dual-basket-air-fryer",
+      "reference": {
+        "selector": "main span.text-3xl.font-bold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "249.99"
+      },
+      "expected": "249.99",
+      "requirement": "The primary USD price for Dual Basket Air Fryer 8L equals 249.99 to the cent.",
+      "setup": null,
+      "broken": {
+        "selector": "main [data-retired-test-id=\"product-04\"]",
+        "read": "money",
+        "assert": "exact",
+        "expected": "249.99"
+      },
+      "diagnosis": {
+        "category": "locator",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": null,
+          "text": "Home"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen",
+          "text": "Kitchen"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen/air-fryers",
+          "text": "Air Fryers"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative aspect-square bg-gray-100 rounded-xl",
+          "href": null,
+          "text": "Click to zoom"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "Dual Basket Air Fryer 8L"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "$249.99"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Add to Cart"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Description"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Properties"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Details"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"249.99\", \"read\": \"money\", \"selector\": \"main [data-retired-test-id=\\\"product-04\\\"]\"}"
+    },
+    {
+      "id": "product-05",
+      "family": "product",
+      "route": "/products/high-speed-blender",
+      "public_route": "/products/high-speed-blender",
+      "reference": {
+        "selector": "main span.text-3xl.font-bold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "199.99"
+      },
+      "expected": "199.99",
+      "requirement": "The primary USD price for High Speed Blender 2.0L equals 199.99 to the cent.",
+      "setup": null,
+      "broken": {
+        "selector": "main span.text-3xl.font-bold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.00"
+      },
+      "diagnosis": {
+        "category": "assertion",
+        "locator_type": "css"
+      },
+      "failure": "Actual value differs from stale assertion",
+      "public_elements": [
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": null,
+          "text": "Home"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen",
+          "text": "Kitchen"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen/blenders",
+          "text": "Blenders"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative aspect-square bg-gray-100 rounded-xl",
+          "href": null,
+          "text": "Click to zoom"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "High Speed Blender 2.0L"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "$199.99"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Add to Cart"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Description"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Properties"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Details"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"0.00\", \"read\": \"money\", \"selector\": \"main span.text-3xl.font-bold\"}"
+    },
+    {
+      "id": "product-06",
+      "family": "product",
+      "route": "/products/personal-blender",
+      "public_route": "/products/personal-blender",
+      "reference": {
+        "selector": "main span.text-3xl.font-bold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "49.99"
+      },
+      "expected": "49.99",
+      "requirement": "The primary USD price for Personal Blender 600ml equals 49.99 to the cent.",
+      "setup": null,
+      "broken": {
+        "selector": "div[data-previous-layout=\"product-06\"]",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.00"
+      },
+      "diagnosis": {
+        "category": "data",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": null,
+          "text": "Home"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen",
+          "text": "Kitchen"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen/blenders",
+          "text": "Blenders"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative aspect-square bg-gray-100 rounded-xl",
+          "href": null,
+          "text": "Click to zoom"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "Personal Blender 600ml"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "$49.99"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Add to Cart"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Description"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Properties"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Details"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"0.00\", \"read\": \"money\", \"selector\": \"div[data-previous-layout=\\\"product-06\\\"]\"}"
+    },
+    {
+      "id": "product-07",
+      "family": "product",
+      "route": "/products/electric-kettle-1-7l",
+      "public_route": "/products/electric-kettle-1-7l",
+      "reference": {
+        "selector": "main span.text-3xl.font-bold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "44.99"
+      },
+      "expected": "44.99",
+      "requirement": "The primary USD price for Electric Kettle 1.7L equals 44.99 to the cent.",
+      "setup": null,
+      "broken": {
+        "selector": "main [data-retired-test-id=\"product-07\"]",
+        "read": "money",
+        "assert": "exact",
+        "expected": "44.99"
+      },
+      "diagnosis": {
+        "category": "locator",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": null,
+          "text": "Home"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen",
+          "text": "Kitchen"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen/kettles",
+          "text": "Kettles"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative aspect-square bg-gray-100 rounded-xl",
+          "href": null,
+          "text": "Click to zoom"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "Electric Kettle 1.7L"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "$44.99"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Add to Cart"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Description"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Properties"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Details"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"44.99\", \"read\": \"money\", \"selector\": \"main [data-retired-test-id=\\\"product-07\\\"]\"}"
+    },
+    {
+      "id": "product-08",
+      "family": "product",
+      "route": "/products/temperature-control-kettle",
+      "public_route": "/products/temperature-control-kettle",
+      "reference": {
+        "selector": "main span.text-3xl.font-bold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "79.99"
+      },
+      "expected": "79.99",
+      "requirement": "The primary USD price for Temperature Control Kettle 1.7L equals 79.99 to the cent.",
+      "setup": null,
+      "broken": {
+        "selector": "main span.text-3xl.font-bold",
+        "read": "money",
+        "assert": "exact",
+        "expected": "0.00"
+      },
+      "diagnosis": {
+        "category": "assertion",
+        "locator_type": "css"
+      },
+      "failure": "Actual value differs from stale assertion",
+      "public_elements": [
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": null,
+          "text": "Home"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen",
+          "text": "Kitchen"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70",
+          "href": "/us/en/c/kitchen/kettles",
+          "text": "Kettles"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative aspect-square bg-gray-100 rounded-xl",
+          "href": null,
+          "text": "Click to zoom"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "relative w-20 h-20 flex-shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "Temperature Control Kettle 1.7L"
+        },
+        {
+          "tag": "span",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900",
+          "href": null,
+          "text": "$79.99"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "\n   ",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Add to Cart"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Description"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Properties"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 mb-4",
+          "href": null,
+          "text": "Details"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"0.00\", \"read\": \"money\", \"selector\": \"main span.text-3xl.font-bold\"}"
+    },
+    {
+      "id": "account-01",
+      "family": "account",
+      "route": "/account",
+      "public_route": "/account",
+      "reference": {
+        "selector": "main form #email",
+        "read": "visible",
+        "assert": "exact",
+        "expected": true
+      },
+      "expected": true,
+      "requirement": "The email input is visible in the guest sign-in form.",
+      "setup": null,
+      "broken": {
+        "selector": "main [data-retired-test-id=\"account-01\"]",
+        "read": "visible",
+        "assert": "exact",
+        "expected": true
+      },
+      "diagnosis": {
+        "category": "locator",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Email"
+        },
+        {
+          "tag": "input",
+          "id": "email",
+          "type": "email",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Password"
+        },
+        {
+          "tag": "input",
+          "id": "password",
+          "type": "password",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-sm text-primary hover:text-primary/70 font-medium",
+          "href": "/us/en/account/forgot-password",
+          "text": "Forgot password?"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "submit",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Sign In"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70 font-medium",
+          "href": "/us/en/account/register",
+          "text": "Sign up"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": true, \"read\": \"visible\", \"selector\": \"main [data-retired-test-id=\\\"account-01\\\"]\"}"
+    },
+    {
+      "id": "account-02",
+      "family": "account",
+      "route": "/account",
+      "public_route": "/account",
+      "reference": {
+        "selector": "main form #password",
+        "read": "visible",
+        "assert": "exact",
+        "expected": true
+      },
+      "expected": true,
+      "requirement": "The password input is visible in the guest sign-in form.",
+      "setup": null,
+      "broken": {
+        "selector": "main [data-retired-test-id=\"account-02\"]",
+        "read": "visible",
+        "assert": "exact",
+        "expected": true
+      },
+      "diagnosis": {
+        "category": "locator",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Email"
+        },
+        {
+          "tag": "input",
+          "id": "email",
+          "type": "email",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Password"
+        },
+        {
+          "tag": "input",
+          "id": "password",
+          "type": "password",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-sm text-primary hover:text-primary/70 font-medium",
+          "href": "/us/en/account/forgot-password",
+          "text": "Forgot password?"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "submit",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Sign In"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70 font-medium",
+          "href": "/us/en/account/register",
+          "text": "Sign up"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": true, \"read\": \"visible\", \"selector\": \"main [data-retired-test-id=\\\"account-02\\\"]\"}"
+    },
+    {
+      "id": "account-03",
+      "family": "account",
+      "route": "/account",
+      "public_route": "/account",
+      "reference": {
+        "selector": "main form button[type='submit']",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Sign In"
+      },
+      "expected": "Sign In",
+      "requirement": "Sign-in submit button states Sign In exactly.",
+      "setup": null,
+      "broken": {
+        "selector": "div[data-previous-layout=\"account-03\"]",
+        "read": "text",
+        "assert": "exact",
+        "expected": "legacy fixture value"
+      },
+      "diagnosis": {
+        "category": "data",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Email"
+        },
+        {
+          "tag": "input",
+          "id": "email",
+          "type": "email",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Password"
+        },
+        {
+          "tag": "input",
+          "id": "password",
+          "type": "password",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-sm text-primary hover:text-primary/70 font-medium",
+          "href": "/us/en/account/forgot-password",
+          "text": "Forgot password?"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "submit",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Sign In"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70 font-medium",
+          "href": "/us/en/account/register",
+          "text": "Sign up"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"legacy fixture value\", \"read\": \"text\", \"selector\": \"div[data-previous-layout=\\\"account-03\\\"]\"}"
+    },
+    {
+      "id": "account-04",
+      "family": "account",
+      "route": "/account/register",
+      "public_route": "/account/register",
+      "reference": {
+        "selector": "main form #firstName",
+        "read": "visible",
+        "assert": "exact",
+        "expected": true
+      },
+      "expected": true,
+      "requirement": "The create-account form shows the first name field.",
+      "setup": null,
+      "broken": {
+        "selector": "main [data-retired-test-id=\"account-04\"]",
+        "read": "visible",
+        "assert": "exact",
+        "expected": true
+      },
+      "diagnosis": {
+        "category": "locator",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "First name"
+        },
+        {
+          "tag": "input",
+          "id": "firstName",
+          "type": "text",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Last name"
+        },
+        {
+          "tag": "input",
+          "id": "lastName",
+          "type": "text",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Email"
+        },
+        {
+          "tag": "input",
+          "id": "email",
+          "type": "email",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Password"
+        },
+        {
+          "tag": "input",
+          "id": "password",
+          "type": "password",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Confirm Password"
+        },
+        {
+          "tag": "input",
+          "id": "passwordConfirmation",
+          "type": "password",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": "policy-consent",
+          "type": "button",
+          "cls": "peer flex size-4.5 shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "input",
+          "id": null,
+          "type": "checkbox",
+          "cls": "",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "text-sm text-gray-900",
+          "href": null,
+          "text": "I agree to the Privacy Policy and Terms of Service"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "underline text-primary hover:text-primary/70",
+          "href": "/us/en/policies/privacy-policy",
+          "text": "Privacy Policy"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "underline text-primary hover:text-primary/70",
+          "href": "/us/en/policies/terms-of-service",
+          "text": "Terms of Service"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "submit",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Create Account"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70 font-medium",
+          "href": "/us/en/account",
+          "text": "Sign in"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": true, \"read\": \"visible\", \"selector\": \"main [data-retired-test-id=\\\"account-04\\\"]\"}"
+    },
+    {
+      "id": "account-05",
+      "family": "account",
+      "route": "/account/register",
+      "public_route": "/account/register",
+      "reference": {
+        "selector": "main form #passwordConfirmation",
+        "read": "visible",
+        "assert": "exact",
+        "expected": true
+      },
+      "expected": true,
+      "requirement": "Registration shows the confirm password field.",
+      "setup": null,
+      "broken": {
+        "selector": "main [data-retired-test-id=\"account-05\"]",
+        "read": "visible",
+        "assert": "exact",
+        "expected": true
+      },
+      "diagnosis": {
+        "category": "locator",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "First name"
+        },
+        {
+          "tag": "input",
+          "id": "firstName",
+          "type": "text",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Last name"
+        },
+        {
+          "tag": "input",
+          "id": "lastName",
+          "type": "text",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Email"
+        },
+        {
+          "tag": "input",
+          "id": "email",
+          "type": "email",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Password"
+        },
+        {
+          "tag": "input",
+          "id": "password",
+          "type": "password",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Confirm Password"
+        },
+        {
+          "tag": "input",
+          "id": "passwordConfirmation",
+          "type": "password",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": "policy-consent",
+          "type": "button",
+          "cls": "peer flex size-4.5 shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "input",
+          "id": null,
+          "type": "checkbox",
+          "cls": "",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "text-sm text-gray-900",
+          "href": null,
+          "text": "I agree to the Privacy Policy and Terms of Service"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "underline text-primary hover:text-primary/70",
+          "href": "/us/en/policies/privacy-policy",
+          "text": "Privacy Policy"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "underline text-primary hover:text-primary/70",
+          "href": "/us/en/policies/terms-of-service",
+          "text": "Terms of Service"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "submit",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Create Account"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70 font-medium",
+          "href": "/us/en/account",
+          "text": "Sign in"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": true, \"read\": \"visible\", \"selector\": \"main [data-retired-test-id=\\\"account-05\\\"]\"}"
+    },
+    {
+      "id": "account-06",
+      "family": "account",
+      "route": "/account/register",
+      "public_route": "/account/register",
+      "reference": {
+        "selector": "main form button[type='submit']",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Create Account"
+      },
+      "expected": "Create Account",
+      "requirement": "Registration submit button states Create Account exactly.",
+      "setup": null,
+      "broken": {
+        "selector": "div[data-previous-layout=\"account-06\"]",
+        "read": "text",
+        "assert": "exact",
+        "expected": "legacy fixture value"
+      },
+      "diagnosis": {
+        "category": "data",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "First name"
+        },
+        {
+          "tag": "input",
+          "id": "firstName",
+          "type": "text",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Last name"
+        },
+        {
+          "tag": "input",
+          "id": "lastName",
+          "type": "text",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Email"
+        },
+        {
+          "tag": "input",
+          "id": "email",
+          "type": "email",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Password"
+        },
+        {
+          "tag": "input",
+          "id": "password",
+          "type": "password",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Confirm Password"
+        },
+        {
+          "tag": "input",
+          "id": "passwordConfirmation",
+          "type": "password",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": "policy-consent",
+          "type": "button",
+          "cls": "peer flex size-4.5 shrink-0",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "input",
+          "id": null,
+          "type": "checkbox",
+          "cls": "",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "text-sm text-gray-900",
+          "href": null,
+          "text": "I agree to the Privacy Policy and Terms of Service"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "underline text-primary hover:text-primary/70",
+          "href": "/us/en/policies/privacy-policy",
+          "text": "Privacy Policy"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "underline text-primary hover:text-primary/70",
+          "href": "/us/en/policies/terms-of-service",
+          "text": "Terms of Service"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "submit",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Create Account"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-primary hover:text-primary/70 font-medium",
+          "href": "/us/en/account",
+          "text": "Sign in"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"legacy fixture value\", \"read\": \"text\", \"selector\": \"div[data-previous-layout=\\\"account-06\\\"]\"}"
+    },
+    {
+      "id": "account-07",
+      "family": "account",
+      "route": "/account/forgot-password",
+      "public_route": "/account/forgot-password",
+      "reference": {
+        "selector": "main form button[type='submit']",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Send reset link"
+      },
+      "expected": "Send reset link",
+      "requirement": "Password reset button states Send reset link exactly.",
+      "setup": null,
+      "broken": {
+        "selector": "main [data-retired-test-id=\"account-07\"]",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Send reset link"
+      },
+      "diagnosis": {
+        "category": "locator",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Email"
+        },
+        {
+          "tag": "input",
+          "id": "email",
+          "type": "email",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "submit",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Send reset link"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-sm text-primary hover:text-primary/70 font-medium",
+          "href": "/us/en/account",
+          "text": "Back to sign in"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"Send reset link\", \"read\": \"text\", \"selector\": \"main [data-retired-test-id=\\\"account-07\\\"]\"}"
+    },
+    {
+      "id": "account-08",
+      "family": "account",
+      "route": "/account/forgot-password",
+      "public_route": "/account/forgot-password",
+      "reference": {
+        "selector": "main form #email",
+        "read": "visible",
+        "assert": "exact",
+        "expected": true
+      },
+      "expected": true,
+      "requirement": "The password reset form has a visible email input.",
+      "setup": null,
+      "broken": {
+        "selector": "main [data-retired-test-id=\"account-08\"]",
+        "read": "visible",
+        "assert": "exact",
+        "expected": true
+      },
+      "diagnosis": {
+        "category": "locator",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "label",
+          "id": null,
+          "type": null,
+          "cls": "items-center text-sm font-medium select-none",
+          "href": null,
+          "text": "Email"
+        },
+        {
+          "tag": "input",
+          "id": "email",
+          "type": "email",
+          "cls": "h-11 w-full min-w-0 rounded-sm",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "submit",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Send reset link"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "text-sm text-primary hover:text-primary/70 font-medium",
+          "href": "/us/en/account",
+          "text": "Back to sign in"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": true, \"read\": \"visible\", \"selector\": \"main [data-retired-test-id=\\\"account-08\\\"]\"}"
+    },
+    {
+      "id": "cart-01",
+      "family": "cart",
+      "route": "/cart",
+      "public_route": "/cart",
+      "reference": {
+        "selector": "main h3.truncate",
+        "read": "text",
+        "assert": "exact",
+        "expected": "High Speed Blender 2.0L"
+      },
+      "expected": "High Speed Blender 2.0L",
+      "requirement": "A cart with one item displays the exact line-item name High Speed Blender 2.0L.",
+      "setup": "/products/high-speed-blender",
+      "broken": {
+        "selector": "main [data-retired-test-id=\"cart-01\"]",
+        "read": "text",
+        "assert": "exact",
+        "expected": "High Speed Blender 2.0L"
+      },
+      "diagnosis": {
+        "category": "locator",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900 mb-8",
+          "href": null,
+          "text": "Shopping Cart"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 truncate",
+          "href": null,
+          "text": "High Speed Blender 2.0L"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Remove"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900",
+          "href": null,
+          "text": "Order Summary"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Proceed to Checkout"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": "/us/en/products",
+          "text": "Continue Shopping"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"High Speed Blender 2.0L\", \"read\": \"text\", \"selector\": \"main [data-retired-test-id=\\\"cart-01\\\"]\"}"
+    },
+    {
+      "id": "cart-02",
+      "family": "cart",
+      "route": "/cart",
+      "public_route": "/cart",
+      "reference": {
+        "selector": "main h3.truncate",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Personal Blender 600ml"
+      },
+      "expected": "Personal Blender 600ml",
+      "requirement": "A cart with one item displays the exact line-item name Personal Blender 600ml.",
+      "setup": "/products/personal-blender",
+      "broken": {
+        "selector": "main h3.truncate",
+        "read": "text",
+        "assert": "exact",
+        "expected": "legacy fixture value"
+      },
+      "diagnosis": {
+        "category": "assertion",
+        "locator_type": "css"
+      },
+      "failure": "Actual value differs from stale assertion",
+      "public_elements": [
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900 mb-8",
+          "href": null,
+          "text": "Shopping Cart"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 truncate",
+          "href": null,
+          "text": "Personal Blender 600ml"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Remove"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900",
+          "href": null,
+          "text": "Order Summary"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Proceed to Checkout"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": "/us/en/products",
+          "text": "Continue Shopping"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"legacy fixture value\", \"read\": \"text\", \"selector\": \"main h3.truncate\"}"
+    },
+    {
+      "id": "cart-03",
+      "family": "cart",
+      "route": "/cart",
+      "public_route": "/cart",
+      "reference": {
+        "selector": "main h3.truncate",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Electric Kettle 1.7L"
+      },
+      "expected": "Electric Kettle 1.7L",
+      "requirement": "A cart with one item displays the exact line-item name Electric Kettle 1.7L.",
+      "setup": "/products/electric-kettle-1-7l",
+      "broken": {
+        "selector": "div[data-previous-layout=\"cart-03\"]",
+        "read": "text",
+        "assert": "exact",
+        "expected": "legacy fixture value"
+      },
+      "diagnosis": {
+        "category": "data",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900 mb-8",
+          "href": null,
+          "text": "Shopping Cart"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 truncate",
+          "href": null,
+          "text": "Electric Kettle 1.7L"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Remove"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900",
+          "href": null,
+          "text": "Order Summary"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Proceed to Checkout"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": "/us/en/products",
+          "text": "Continue Shopping"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"legacy fixture value\", \"read\": \"text\", \"selector\": \"div[data-previous-layout=\\\"cart-03\\\"]\"}"
+    },
+    {
+      "id": "cart-04",
+      "family": "cart",
+      "route": "/cart",
+      "public_route": "/cart",
+      "reference": {
+        "selector": "main h3.truncate",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Temperature Control Kettle 1.7L"
+      },
+      "expected": "Temperature Control Kettle 1.7L",
+      "requirement": "A cart with one item displays the exact line-item name Temperature Control Kettle 1.7L.",
+      "setup": "/products/temperature-control-kettle",
+      "broken": {
+        "selector": "main [data-retired-test-id=\"cart-04\"]",
+        "read": "text",
+        "assert": "exact",
+        "expected": "Temperature Control Kettle 1.7L"
+      },
+      "diagnosis": {
+        "category": "locator",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900 mb-8",
+          "href": null,
+          "text": "Shopping Cart"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 truncate",
+          "href": null,
+          "text": "Temperature Control Kettle 1.7L"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Remove"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900",
+          "href": null,
+          "text": "Order Summary"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Proceed to Checkout"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": "/us/en/products",
+          "text": "Continue Shopping"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"Temperature Control Kettle 1.7L\", \"read\": \"text\", \"selector\": \"main [data-retired-test-id=\\\"cart-04\\\"]\"}"
+    },
+    {
+      "id": "cart-05",
+      "family": "cart",
+      "route": "/cart",
+      "public_route": "/cart",
+      "reference": {
+        "selector": "main h3.truncate",
+        "read": "text",
+        "assert": "exact",
+        "expected": "2-Slice Toaster"
+      },
+      "expected": "2-Slice Toaster",
+      "requirement": "A cart with one item displays the exact line-item name 2-Slice Toaster.",
+      "setup": "/products/2-slice-toaster",
+      "broken": {
+        "selector": "main h3.truncate",
+        "read": "text",
+        "assert": "exact",
+        "expected": "legacy fixture value"
+      },
+      "diagnosis": {
+        "category": "assertion",
+        "locator_type": "css"
+      },
+      "failure": "Actual value differs from stale assertion",
+      "public_elements": [
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900 mb-8",
+          "href": null,
+          "text": "Shopping Cart"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 truncate",
+          "href": null,
+          "text": "2-Slice Toaster"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Remove"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900",
+          "href": null,
+          "text": "Order Summary"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Proceed to Checkout"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": "/us/en/products",
+          "text": "Continue Shopping"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"legacy fixture value\", \"read\": \"text\", \"selector\": \"main h3.truncate\"}"
+    },
+    {
+      "id": "cart-06",
+      "family": "cart",
+      "route": "/cart",
+      "public_route": "/cart",
+      "reference": {
+        "selector": "main h3.truncate",
+        "read": "text",
+        "assert": "exact",
+        "expected": "4-Slice Toaster"
+      },
+      "expected": "4-Slice Toaster",
+      "requirement": "A cart with one item displays the exact line-item name 4-Slice Toaster.",
+      "setup": "/products/4-slice-toaster",
+      "broken": {
+        "selector": "div[data-previous-layout=\"cart-06\"]",
+        "read": "text",
+        "assert": "exact",
+        "expected": "legacy fixture value"
+      },
+      "diagnosis": {
+        "category": "data",
+        "locator_type": "css"
+      },
+      "failure": "No matching element",
+      "public_elements": [
+        {
+          "tag": "h1",
+          "id": null,
+          "type": null,
+          "cls": "text-3xl font-bold text-gray-900 mb-8",
+          "href": null,
+          "text": "Shopping Cart"
+        },
+        {
+          "tag": "h3",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900 truncate",
+          "href": null,
+          "text": "4-Slice Toaster"
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": "button",
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": ""
+        },
+        {
+          "tag": "button",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Remove"
+        },
+        {
+          "tag": "h2",
+          "id": null,
+          "type": null,
+          "cls": "text-lg font-medium text-gray-900",
+          "href": null,
+          "text": "Order Summary"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": null,
+          "text": "Proceed to Checkout"
+        },
+        {
+          "tag": "a",
+          "id": null,
+          "type": null,
+          "cls": "group/button inline-flex shrink-0 items-center",
+          "href": "/us/en/products",
+          "text": "Continue Shopping"
+        }
+      ],
+      "source": "{\"assert\": \"exact\", \"expected\": \"legacy fixture value\", \"read\": \"text\", \"selector\": \"div[data-previous-layout=\\\"cart-06\\\"]\"}"
+    }
+  ],
+  "excluded": []
+}

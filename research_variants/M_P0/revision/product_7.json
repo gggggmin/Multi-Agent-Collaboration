@@ -1,0 +1,455 @@
+{
+  "job": {
+    "id": "product_7",
+    "seed": 411,
+    "requirements": [
+      {
+        "name": "国家和语言路径访问",
+        "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+        "step": "访问不同国家和语言路径",
+        "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+        "kind": "正向"
+      },
+      {
+        "name": "非法区域路径访问",
+        "pre": "Storefront 正常启动",
+        "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+        "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+        "kind": "逆向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+        "step": "访问不同国家和语言路径",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "国家和语言路径访问"
+        ]
+      },
+      {
+        "pre": "Storefront 正常启动",
+        "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+        "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+        "requirement_refs": [
+          "非法区域路径访问"
+        ]
+      }
+    ]
+  },
+  "initial_request": "bad66820-2f9d-4fe9-8174-fe448ad74ca2",
+  "arms": {
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1161,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "国家和语言路径访问"
+              ]
+            },
+            {
+              "pre": "Storefront 正常启动",
+              "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+              "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+              "requirement_refs": [
+                "非法区域路径访问"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例1的预期结果“操作后跳转至积分兑换页，账户增加100积分”与需求“页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致”完全冲突，属于错误预期。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "用例1未覆盖需求的核心断言：未验证页面是否加载对应区域内容，也未验证货币、语言或本地化路径与所选区域一致。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "2400c52f-61be-4c8b-8ac9-76e42da3f190",
+            "a5145b01-73ae-4241-bd03-2e6492287bd0"
+          ],
+          "tokens": 1161
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径，例如 `/us/en`、`/de/de`、`/uk/en`",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "国家和语言路径访问"
+              ]
+            },
+            {
+              "pre": "Storefront 正常启动",
+              "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+              "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+              "requirement_refs": [
+                "非法区域路径访问"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1161,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "国家和语言路径访问"
+              ]
+            },
+            {
+              "pre": "Storefront 正常启动",
+              "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+              "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+              "requirement_refs": [
+                "非法区域路径访问"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例1的预期结果“操作后跳转至积分兑换页，账户增加100积分”与需求“页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致”完全冲突，属于错误预期。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "用例1未覆盖需求的核心断言：未验证页面是否加载对应区域内容，也未验证货币、语言或本地化路径与所选区域一致。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "2400c52f-61be-4c8b-8ac9-76e42da3f190",
+            "a5145b01-73ae-4241-bd03-2e6492287bd0"
+          ],
+          "tokens": 1161
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径，例如 `/us/en`、`/de/de`、`/uk/en`",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "国家和语言路径访问"
+              ]
+            },
+            {
+              "pre": "Storefront 正常启动",
+              "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+              "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+              "requirement_refs": [
+                "非法区域路径访问"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1161,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "国家和语言路径访问"
+              ]
+            },
+            {
+              "pre": "Storefront 正常启动",
+              "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+              "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+              "requirement_refs": [
+                "非法区域路径访问"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例1的预期结果“操作后跳转至积分兑换页，账户增加100积分”与需求“页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致”完全冲突，属于错误预期。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "用例1未覆盖需求的核心断言：未验证页面是否加载对应区域内容，也未验证货币、语言或本地化路径与所选区域一致。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "2400c52f-61be-4c8b-8ac9-76e42da3f190",
+            "a5145b01-73ae-4241-bd03-2e6492287bd0"
+          ],
+          "tokens": 1161
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径，例如 `/us/en`、`/de/de`、`/uk/en`",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "国家和语言路径访问"
+              ]
+            },
+            {
+              "pre": "Storefront 正常启动",
+              "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+              "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+              "requirement_refs": [
+                "非法区域路径访问"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1161,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "国家和语言路径访问"
+              ]
+            },
+            {
+              "pre": "Storefront 正常启动",
+              "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+              "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+              "requirement_refs": [
+                "非法区域路径访问"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例1的预期结果“操作后跳转至积分兑换页，账户增加100积分”与需求“页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致”完全冲突，属于错误预期。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "用例1未覆盖需求的核心断言：未验证页面是否加载对应区域内容，也未验证货币、语言或本地化路径与所选区域一致。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "2400c52f-61be-4c8b-8ac9-76e42da3f190",
+            "a5145b01-73ae-4241-bd03-2e6492287bd0"
+          ],
+          "tokens": 1161
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+              "step": "访问不同国家和语言路径，例如 `/us/en`、`/de/de`、`/uk/en`",
+              "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+              "requirement_refs": [
+                "国家和语言路径访问"
+              ]
+            },
+            {
+              "pre": "Storefront 正常启动",
+              "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+              "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+              "requirement_refs": [
+                "非法区域路径访问"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    }
+  }
+}

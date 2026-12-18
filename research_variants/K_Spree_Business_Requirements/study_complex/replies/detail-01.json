@@ -1,0 +1,33 @@
+{
+  "id": "detail-01",
+  "fixture_hash": "5f026853ee203c3a2a0713e4dbe3d8e22f3785b151626e114921c65e03bb7be3",
+  "patch": [
+    {
+      "selector": "h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Automatic Espresso Machine"
+    },
+    {
+      "selector": "span.text-3xl.font-bold.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "879.99"
+    }
+  ],
+  "request_id": "0c3199ac-933c-4f1d-aed5-dae440f438ec",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 90,
+    "prompt_tokens": 653,
+    "total_tokens": 743,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 653
+  },
+  "response": "{\"type\": \"json_object\", \"checks\": [{\"selector\": \"h1.text-3xl.font-bold.text-gray-900\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"Automatic Espresso Machine\"}, {\"selector\": \"span.text-3xl.font-bold.text-gray-900\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"879.99\"}]}"
+}

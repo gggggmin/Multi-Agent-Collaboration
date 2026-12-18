@@ -1,0 +1,80 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "请返回有效的 JSON。\n生成 Spree Web 测试的候选原子断言。只返回 {\"checks\":[{\"field\":\"字段\",\"op\":\"eq\",\"value\":1}]}。返回 6 至 10 项有用候选，按其对用户任务的重要程度排序。field 和 ref 必须取自输入白名单。op 支持 eq、gt、ge、lt、le，非整数字段只支持 eq。对于与测试数据绑定的金额、URL、原数量优先用 {\"field\":\"...\",\"op\":\"eq\",\"ref\":\"...\"}，不能同时给 ref 和 value。用业务任务推导预期，不可从页面当前实际结果复制答案。只使用有依据的断言。不要生成脚本。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"买家把订单预备清单里的一个条目撤掉，需要核验哪些可见结果？\", \"allowed_fields\": [\"target_qty\", \"other_qty\", \"target_present\", \"other_present\", \"subtotal\", \"total\"], \"references\": {\"prior_target_qty\": \"目标货品原件数\", \"prior_other_qty\": \"另一货品原件数\", \"unchanged_total\": \"操作前总价\", \"incremented_target_qty\": \"目标原件数加一\", \"increase_total\": \"按目标加购一件后的两款商品单价和应购数量计算的总价\", \"remaining_other_total\": \"另一货品单价乘其原件数\", \"target_unit_cents\": \"目标商品单价\"}, \"field_notes\": \"金额为美分。购物篮有目标和另一款商品，无运费、税费、折扣。搜索相关性按名称与词匹配，target 指预期查找的货品。\"}"
+      }
+    ]
+  },
+  "request_id": "f704e7b8-f376-43ca-a9fc-bbdd8cc50512",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"target_present\",\"op\":\"eq\",\"value\":false},{\"field\":\"target_qty\",\"op\":\"eq\",\"value\":0},{\"field\":\"other_present\",\"op\":\"eq\",\"value\":true},{\"field\":\"other_qty\",\"op\":\"eq\",\"ref\":\"prior_other_qty\"},{\"field\":\"subtotal\",\"op\":\"eq\",\"ref\":\"remaining_other_total\"},{\"field\":\"total\",\"op\":\"eq\",\"ref\":\"remaining_other_total\"},{\"field\":\"total\",\"op\":\"lt\",\"ref\":\"unchanged_total\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "target_present",
+        "op": "eq",
+        "value": false
+      },
+      {
+        "field": "target_qty",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "other_present",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "other_qty",
+        "op": "eq",
+        "ref": "prior_other_qty"
+      },
+      {
+        "field": "subtotal",
+        "op": "eq",
+        "ref": "remaining_other_total"
+      },
+      {
+        "field": "total",
+        "op": "eq",
+        "ref": "remaining_other_total"
+      },
+      {
+        "field": "total",
+        "op": "lt",
+        "ref": "unchanged_total"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 380,
+    "total_tokens": 494,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 380
+  }
+}

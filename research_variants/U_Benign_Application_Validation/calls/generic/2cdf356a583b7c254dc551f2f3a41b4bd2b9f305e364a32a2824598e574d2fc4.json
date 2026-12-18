@@ -1,0 +1,87 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 750,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "复核首批断言，从契约发现遗漏和可变字段上的过强或过弱断言。只返回新候选，格式 JSON {\"checks\":[]}。使用同一字段和参照量。"
+      },
+      {
+        "role": "user",
+        "content": "{\"contract\": \"搜索词存在。标题显示搜索词，至少有一条相关结果，无重复商品。价格可见，第一项链接打开相符详情且价格一致。结果规模和无语义影响的格式可变。\", \"fixture\": {\"keyword\": \"Kettle\"}, \"fields\": {\"heading_mentions_query\": \"搜索标题是否包含输入词\", \"visible_count\": \"实际可见商品条数\", \"irrelevant_titles\": \"不匹配关键词的标题数\", \"first_link_ok\": \"首个结果链接所达详情与商品标题是否一致\", \"first_listed_price\": \"首个商品列表标价（美分）\", \"missing_prices\": \"可见商品中缺失价格的条数\", \"duplicate_links\": \"重复商品链接数\"}, \"references\": {\"visible_count\": \"当前可见商品条数\", \"detail_price\": \"实际打开的商品详情价格（美分），无有效详情时为-1\"}, \"previous\": [[\"heading_mentions_query\", \"eq\", true], [\"visible_count\", \"ge\", 1], [\"irrelevant_titles\", \"eq\", 0], [\"duplicate_links\", \"eq\", 0], [\"missing_prices\", \"eq\", 0], [\"first_link_ok\", \"eq\", true], [\"first_listed_price\", \"eq\", \"@detail_price\"], [\"visible_count\", \"eq\", \"@visible_count\"]]}"
+      }
+    ]
+  },
+  "request_id": "9ca4ce8f-4973-4fcd-927f-163aa3f1116f",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"first_listed_price\",\"op\":\"eq\",\"reference\":\"@detail_price\",\"reason\":\"价格一致性断言依赖详情价格；当无有效详情时 detail_price=-1，应显式覆盖该边界，避免把 -1 当作有效价格比较。\"},{\"field\":\"first_link_ok\",\"op\":\"eq\",\"reference\":true,\"reason\":\"首个链接打开相符详情是契约核心；需与 first_listed_price 的详情价格参照联动，确保链接有效时价格比较才有意义。\"},{\"field\":\"visible_count\",\"op\":\"ge\",\"reference\":1,\"reason\":\"契约要求至少有一条相关结果；仅检查可见条数下限，未覆盖“相关结果”语义，需结合 irrelevant_titles 与可见条数共同约束。\"},{\"field\":\"irrelevant_titles\",\"op\":\"eq\",\"reference\":0,\"reason\":\"契约要求至少有一条相关结果且无无关结果；当前仅断言无关标题数为 0，需确保可见结果非空且相关。\"},{\"field\":\"duplicate_links\",\"op\":\"eq\",\"reference\":0,\"reason\":\"契约要求无重复商品；重复链接数为 0 是必要断言，但需与可见条数共同验证去重后的商品规模。\"},{\"field\":\"missing_prices\",\"op\":\"eq\",\"reference\":0,\"reason\":\"契约要求价格可见；缺失价格为 0 是必要断言，需覆盖所有可见商品而非仅首项。\"},{\"field\":\"heading_mentions_query\",\"op\":\"eq\",\"reference\":true,\"reason\":\"契约要求标题显示搜索词；需以输入关键词为参照，避免仅检查标题存在。\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "first_listed_price",
+        "op": "eq",
+        "reference": "@detail_price",
+        "reason": "价格一致性断言依赖详情价格；当无有效详情时 detail_price=-1，应显式覆盖该边界，避免把 -1 当作有效价格比较。"
+      },
+      {
+        "field": "first_link_ok",
+        "op": "eq",
+        "reference": true,
+        "reason": "首个链接打开相符详情是契约核心；需与 first_listed_price 的详情价格参照联动，确保链接有效时价格比较才有意义。"
+      },
+      {
+        "field": "visible_count",
+        "op": "ge",
+        "reference": 1,
+        "reason": "契约要求至少有一条相关结果；仅检查可见条数下限，未覆盖“相关结果”语义，需结合 irrelevant_titles 与可见条数共同约束。"
+      },
+      {
+        "field": "irrelevant_titles",
+        "op": "eq",
+        "reference": 0,
+        "reason": "契约要求至少有一条相关结果且无无关结果；当前仅断言无关标题数为 0，需确保可见结果非空且相关。"
+      },
+      {
+        "field": "duplicate_links",
+        "op": "eq",
+        "reference": 0,
+        "reason": "契约要求无重复商品；重复链接数为 0 是必要断言，但需与可见条数共同验证去重后的商品规模。"
+      },
+      {
+        "field": "missing_prices",
+        "op": "eq",
+        "reference": 0,
+        "reason": "契约要求价格可见；缺失价格为 0 是必要断言，需覆盖所有可见商品而非仅首项。"
+      },
+      {
+        "field": "heading_mentions_query",
+        "op": "eq",
+        "reference": true,
+        "reason": "契约要求标题显示搜索词；需以输入关键词为参照，避免仅检查标题存在。"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 334,
+    "prompt_tokens": 359,
+    "total_tokens": 693,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 359
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "job": {
+    "id": "handoff_2",
+    "family": "handoff",
+    "split": "holdout",
+    "category": "kitchen/kettles",
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ],
+    "index": 2
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 2,
+          "price": 4499
+        },
+        {
+          "id": "4-Slice Toaster",
+          "qty": 1,
+          "price": 6499
+        }
+      ],
+      "subtotal": 15497,
+      "total": 15497
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 2,
+          "amount": 8998
+        },
+        {
+          "id": "4-Slice Toaster",
+          "qty": 1,
+          "amount": 6499
+        }
+      ],
+      "subtotal": 15497,
+      "total": 15497,
+      "discount": 0
+    },
+    "input": {}
+  },
+  "benign": {
+    "w-valid-checkout-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "price": 4499
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "price": 6499
+          }
+        ],
+        "subtotal": 15497,
+        "total": 15497
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "amount": 8998
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "amount": 6499
+          }
+        ],
+        "subtotal": 15497,
+        "total": 15497,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-valid-checkout-reorder": {
+      "a": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "price": 4499
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "price": 6499
+          }
+        ],
+        "subtotal": 15497,
+        "total": 15497
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "amount": 6499
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "amount": 8998
+          }
+        ],
+        "subtotal": 15497,
+        "total": 15497,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-discount": {
+      "a": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "price": 4499
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "price": 6499
+          }
+        ],
+        "subtotal": 15497,
+        "total": 15497
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "amount": 8998
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "amount": 6499
+          }
+        ],
+        "subtotal": 15497,
+        "total": 14772,
+        "discount": -725
+      },
+      "input": {}
+    }
+  },
+  "faults": {
+    "w-checkout-overcharge": {
+      "a": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "price": 4499
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "price": 6499
+          }
+        ],
+        "subtotal": 15497,
+        "total": 15497
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "amount": 8998
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "amount": 6499
+          }
+        ],
+        "subtotal": 15497,
+        "total": 16222,
+        "discount": -725
+      },
+      "input": {}
+    },
+    "w-checkout-shuffle-amount": {
+      "a": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "price": 4499
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "price": 6499
+          }
+        ],
+        "subtotal": 15497,
+        "total": 15497
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "amount": 6499
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "amount": 8998
+          }
+        ],
+        "subtotal": 15497,
+        "total": 15497,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-quantity-transfer": {
+      "a": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "price": 4499
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "price": 6499
+          }
+        ],
+        "subtotal": 15497,
+        "total": 15497
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "amount": 8998
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 2,
+            "amount": 6499
+          }
+        ],
+        "subtotal": 15497,
+        "total": 15497,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-detached-subtotal": {
+      "a": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "price": 4499
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "price": 6499
+          }
+        ],
+        "subtotal": 15497,
+        "total": 15497
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "amount": 8998
+          },
+          {
+            "id": "4-Slice Toaster",
+            "qty": 1,
+            "amount": 6499
+          }
+        ],
+        "subtotal": 14963,
+        "total": 15497,
+        "discount": 0
+      },
+      "input": {}
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

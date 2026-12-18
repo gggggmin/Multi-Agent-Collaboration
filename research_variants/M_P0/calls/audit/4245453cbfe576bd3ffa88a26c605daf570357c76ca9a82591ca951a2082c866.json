@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"空关键词搜索\", \"pre\": \"Storefront 正常访问\", \"step\": \"搜索框为空 → 提交搜索或访问搜索页面\", \"expected\": \"系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常\", \"kind\": \"边界值\"}, {\"name\": \"分类筛选商品\", \"pre\": \"商品目录存在多个分类或 taxonomy\", \"step\": \"进入商品目录 → 选择某个分类筛选项\", \"expected\": \"商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"Storefront 正常访问\", \"step\": \"搜索框为空 → 提交搜索或访问搜索页面\", \"expected\": \"系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常\", \"requirement_refs\": [\"空关键词搜索\"]}, {\"pre\": \"商品目录存在多个分类或 taxonomy\", \"step\": \"进入商品目录 → 选择某个分类筛选项\", \"expected\": \"商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见\", \"requirement_refs\": [\"分类筛选商品\"]}]}"
+      }
+    ]
+  },
+  "request_id": "05d4d9eb-9ef2-418a-bf79-6068670f8ce9",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[]}",
+  "result": {
+    "issues": []
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 386,
+    "total_tokens": 391,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 258
+  }
+}

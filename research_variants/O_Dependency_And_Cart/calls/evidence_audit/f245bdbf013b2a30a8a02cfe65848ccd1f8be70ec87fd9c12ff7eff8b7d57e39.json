@@ -1,0 +1,45 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 320,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "核对给定商城测试的预期是否准确覆盖规范写出的主要业务结果，并与当前操作相符。规范中的等价或选项可保留，禁止无依据的业务。输出 JSON {\"pass\":true,\"reason\":\"理由\"} 或 {\"pass\":false,\"reason\":\"理由\"}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"关键词搜索商品\", \"pre\": \"Spree sample data 已加载，商品目录中存在可搜索商品\", \"step\": \"在搜索框输入存在的商品关键词 → 提交搜索\", \"expected\": \"搜索结果页展示与关键词相关的商品，结果项包含商品名称、价格和商品链接\", \"kind\": \"正向\"}, \"case\": {\"pre\": \"Spree sample data 已加载，商品目录中存在可搜索商品\", \"step\": \"在搜索框输入存在的商品关键词 → 提交搜索\", \"expected\": \"搜索结果页展示与关键词相关的商品，结果项包含商品名称、价格和商品链接\"}}"
+      }
+    ]
+  },
+  "request_id": "d00e4376-11cb-4c5d-9ba7-fbacfda978d2",
+  "model": "deepseek-flash",
+  "raw": "{\"pass\":true,\"reason\":\"测试用例的前置条件、操作步骤和预期结果与规范完全一致，预期准确覆盖了搜索结果展示相关商品且结果项包含商品名称、价格和商品链接的主要业务结果，与当前操作相符。\"}",
+  "result": {
+    "pass": true,
+    "reason": "测试用例的前置条件、操作步骤和预期结果与规范完全一致，预期准确覆盖了搜索结果展示相关商品且结果项包含商品名称、价格和商品链接的主要业务结果，与当前操作相符。"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 52,
+    "prompt_tokens": 222,
+    "total_tokens": 274,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 222
+  }
+}

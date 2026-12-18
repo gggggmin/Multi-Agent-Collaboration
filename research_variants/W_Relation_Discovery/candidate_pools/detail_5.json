@@ -1,0 +1,352 @@
+{
+  "job": {
+    "id": "detail_5",
+    "family": "detail",
+    "split": "holdout",
+    "category": "air-and-climate/air-purifiers",
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ],
+    "index": 5
+  },
+  "initial": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "ge",
+      "right": 1
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "le",
+      "right": 2
+    }
+  ],
+  "generic": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "ge",
+      "right": 1
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "le",
+      "right": 2
+    },
+    {
+      "left": [
+        "len",
+        [
+          "map",
+          "a",
+          "id"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "map",
+          "b",
+          "id"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "map",
+          "a",
+          "name"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "map",
+          "b",
+          "name"
+        ]
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "map",
+          "a",
+          "price"
+        ]
+      ],
+      "op": "eq",
+      "right": [
+        "len",
+        [
+          "map",
+          "b",
+          "price"
+        ]
+      ]
+    }
+  ],
+  "guided": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "price"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "price"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "ge",
+      "right": 1
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "le",
+      "right": 2
+    }
+  ],
+  "raw_guided": [
+    {
+      "left": [
+        "map",
+        "a",
+        "id"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "id"
+      ]
+    },
+    {
+      "left": [
+        "map",
+        "a",
+        "name"
+      ],
+      "op": "eq",
+      "right": [
+        "map",
+        "b",
+        "name"
+      ]
+    },
+    {
+      "left": [
+        "field",
+        "input",
+        "path"
+      ],
+      "op": "contains",
+      "right": [
+        "field",
+        "b",
+        "paths"
+      ]
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "ge",
+      "right": 1
+    },
+    {
+      "left": [
+        "len",
+        [
+          "field",
+          "b",
+          "paths"
+        ]
+      ],
+      "op": "le",
+      "right": 2
+    }
+  ],
+  "admitted": [],
+  "gaps": 0,
+  "cost": {
+    "initial": {
+      "id": "2cb1d823-9d34-4158-b96c-1fcc8f081dee",
+      "tokens": 1317
+    },
+    "generic": {
+      "id": "35e0e1f9-b753-492f-b170-7484c079d6eb",
+      "tokens": 1492
+    },
+    "guided": {
+      "id": "0cfc946b-deb7-4218-a0ff-13fab15a49fd",
+      "tokens": 1529
+    }
+  }
+}

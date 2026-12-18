@@ -1,0 +1,141 @@
+{
+  "with_auditor": {
+    "coverage": {
+      "total_requirements": 26,
+      "covered": 16,
+      "coverage_pct": 61.54,
+      "missing": [
+        "登出",
+        "登录后保持会话",
+        "按分类筛选-笔记本",
+        "关键词+分类组合搜索",
+        "搜索无货商品",
+        "减少购物车商品数量",
+        "删除购物车商品",
+        "空购物车页面",
+        "查看订单详情",
+        "未登录查看订单"
+      ]
+    },
+    "hallucination": {
+      "total_cases": 14,
+      "hallucinated": 8,
+      "valid": 6,
+      "hallucination_pct": 57.14,
+      "hallucinated_cases": [
+        "错误密码登录",
+        "空用户名登录",
+        "空密码登录",
+        "不存在用户登录",
+        "无结果搜索",
+        "添加商品到购物车",
+        "添加无货商品",
+        "空购物车"
+      ]
+    }
+  },
+  "without_auditor": {
+    "coverage": {
+      "total_requirements": 26,
+      "covered": 16,
+      "coverage_pct": 61.54,
+      "missing": [
+        "登出",
+        "登录后保持会话",
+        "按分类筛选-笔记本",
+        "关键词+分类组合搜索",
+        "搜索无货商品",
+        "减少购物车商品数量",
+        "删除购物车商品",
+        "空购物车页面",
+        "查看订单详情",
+        "未登录查看订单"
+      ]
+    },
+    "hallucination": {
+      "total_cases": 14,
+      "hallucinated": 8,
+      "valid": 6,
+      "hallucination_pct": 57.14,
+      "hallucinated_cases": [
+        "错误密码登录",
+        "空用户名登录",
+        "空密码登录",
+        "不存在用户登录",
+        "无结果搜索",
+        "添加商品到购物车",
+        "添加无货商品",
+        "空购物车"
+      ]
+    }
+  },
+  "rl_ags": {
+    "coverage": {
+      "total_requirements": 26,
+      "covered": 9,
+      "coverage_pct": 34.62,
+      "missing": [
+        "登出",
+        "未登录访问结算页",
+        "登录后保持会话",
+        "按分类筛选-笔记本",
+        "关键词+分类组合搜索",
+        "搜索无货商品",
+        "添加商品到购物车（正向）",
+        "添加无货商品到购物车",
+        "增加购物车商品数量",
+        "减少购物车商品数量",
+        "删除购物车商品",
+        "空购物车页面",
+        "正常下单结算（正向）",
+        "空购物车结算",
+        "结算时不填写收货地址",
+        "查看订单详情",
+        "未登录查看订单"
+      ]
+    },
+    "hallucination": {
+      "total_cases": 8,
+      "hallucinated": 5,
+      "valid": 3,
+      "hallucination_pct": 62.5,
+      "hallucinated_cases": [
+        "错误密码登录",
+        "空用户名登录",
+        "空密码登录",
+        "不存在用户登录",
+        "无结果搜索"
+      ]
+    }
+  },
+  "ablation": {
+    "comparison": "with_auditor vs without_auditor",
+    "with_auditor": {
+      "coverage_pct": 61.54,
+      "hallucination_pct": 0
+    },
+    "without_auditor": {
+      "coverage_pct": 61.54,
+      "hallucination_pct": 0
+    },
+    "improvement": {
+      "coverage_improvement": 0.0,
+      "hallucination_reduction": 0
+    }
+  },
+  "rl_comparison": {
+    "comparison": "固定轮次 vs RL-AGS",
+    "fixed_iterations": 4,
+    "rl_iterations": 2,
+    "iteration_reduction": 2,
+    "fixed_coverage": 61.54,
+    "rl_coverage": 34.62,
+    "fixed_hallucination": 57.14,
+    "rl_hallucination": 62.5,
+    "improvement": {
+      "coverage_change": -26.92,
+      "hallucination_reduction": -5.36,
+      "iteration_efficiency": "减少 2 轮"
+    }
+  }
+}

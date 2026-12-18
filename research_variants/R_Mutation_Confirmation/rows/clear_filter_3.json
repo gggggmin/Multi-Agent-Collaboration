@@ -1,0 +1,492 @@
+{
+  "job": {
+    "id": "clear_filter_3",
+    "family": "clear_filter",
+    "index": 3,
+    "seed": 413,
+    "split": "holdout",
+    "band": [
+      58,
+      138
+    ],
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-3"
+  },
+  "arms": {
+    "model_rank": {
+      "clean": true,
+      "mutants": [
+        "same_count_wrong_products",
+        "restored_products_wrong_price",
+        "silently_retains_filter",
+        "stale_marker_after_results_restore"
+      ],
+      "detected": [
+        "same_count_wrong_products",
+        "silently_retains_filter",
+        "stale_marker_after_results_restore"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "missing_original",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "unexpected_items",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "8acc1ae3-a168-402b-ab85-0a6fdfe445a8",
+          "tokens": 425
+        },
+        {
+          "id": "a2204c41-9bfa-4359-9b7e-481d20c3d48a",
+          "tokens": 549
+        }
+      ],
+      "revision": null
+    },
+    "greedy": {
+      "clean": true,
+      "mutants": [
+        "same_count_wrong_products",
+        "restored_products_wrong_price",
+        "silently_retains_filter",
+        "stale_marker_after_results_restore"
+      ],
+      "detected": [
+        "stale_marker_after_results_restore"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "calls": [
+        {
+          "id": "8acc1ae3-a168-402b-ab85-0a6fdfe445a8",
+          "tokens": 425
+        },
+        {
+          "id": "a2204c41-9bfa-4359-9b7e-481d20c3d48a",
+          "tokens": 549
+        }
+      ],
+      "revision": null
+    },
+    "distinct": {
+      "clean": true,
+      "mutants": [
+        "same_count_wrong_products",
+        "restored_products_wrong_price",
+        "silently_retains_filter",
+        "stale_marker_after_results_restore"
+      ],
+      "detected": [
+        "same_count_wrong_products",
+        "silently_retains_filter",
+        "stale_marker_after_results_restore"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "missing_original",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "unexpected_items",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "8acc1ae3-a168-402b-ab85-0a6fdfe445a8",
+          "tokens": 425
+        },
+        {
+          "id": "a2204c41-9bfa-4359-9b7e-481d20c3d48a",
+          "tokens": 549
+        }
+      ],
+      "revision": null
+    },
+    "generic_distinct": {
+      "clean": true,
+      "mutants": [
+        "same_count_wrong_products",
+        "restored_products_wrong_price",
+        "silently_retains_filter",
+        "stale_marker_after_results_restore"
+      ],
+      "detected": [
+        "same_count_wrong_products",
+        "silently_retains_filter",
+        "stale_marker_after_results_restore"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "missing_original",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "unexpected_items",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "8acc1ae3-a168-402b-ab85-0a6fdfe445a8",
+          "tokens": 425
+        },
+        {
+          "id": "c5ee2f33-36d3-4090-80cc-6071baa8d2c2",
+          "tokens": 539
+        }
+      ],
+      "revision": null
+    },
+    "safe_bc_ppo": {
+      "clean": true,
+      "mutants": [
+        "same_count_wrong_products",
+        "restored_products_wrong_price",
+        "silently_retains_filter",
+        "stale_marker_after_results_restore"
+      ],
+      "detected": [
+        "same_count_wrong_products",
+        "silently_retains_filter",
+        "stale_marker_after_results_restore"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "missing_original",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "unexpected_items",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "027adf71-780b-49db-ab01-d6cea939353a",
+          "tokens": 281
+        },
+        {
+          "id": "a17206d6-4903-4172-a664-696ec1afd07a",
+          "tokens": 362
+        },
+        {
+          "id": "7bfafd32-73d7-4801-a116-317d3f47c159",
+          "tokens": 272
+        },
+        {
+          "id": "c01ff72c-f6f7-4292-a553-185885a7547d",
+          "tokens": 345
+        }
+      ],
+      "revision": {
+        "accepted": true,
+        "history": [
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 1,
+                "num_errors": 1,
+                "num_warnings": 0,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 0.0
+              },
+              "requested_action": "revise_consistency",
+              "action": "revise_consistency",
+              "gate_allows_accept": false,
+              "policy": "revision_ppo"
+            },
+            "case": {
+              "pre": "目录已启用价格区间筛选",
+              "step": "清除价格筛选",
+              "expected": "筛选标记消失。",
+              "requirement_refs": [
+                "清除价格筛选条件"
+              ]
+            },
+            "audit": {
+              "issues": [
+                {
+                  "severity": "error",
+                  "type": "coverage",
+                  "message": "用例预期仅覆盖“筛选标记消失”，遗漏了需求明示的主要业务结果：同一目录首屏应恢复筛选前的商品和价格，且无缺失、额外商品或价格变化。"
+                }
+              ],
+              "passed": false
+            }
+          },
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 2,
+                "num_errors": 0,
+                "num_warnings": 0,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 1.0
+              },
+              "requested_action": "accept",
+              "action": "accept",
+              "gate_allows_accept": true,
+              "policy": "revision_ppo"
+            },
+            "case": {
+              "pre": "目录已启用价格区间筛选，且已记录筛选前同一目录首屏的商品与价格作为基线。",
+              "step": "清除价格筛选。",
+              "expected": "价格筛选标记消失；同一目录首屏恢复为筛选前的商品和价格，与基线一致，无缺失商品、额外商品或价格变化。",
+              "requirement_refs": [
+                "清除价格筛选条件"
+              ]
+            },
+            "audit": {
+              "issues": [],
+              "passed": true
+            }
+          }
+        ]
+      }
+    },
+    "audit_rule": {
+      "clean": true,
+      "mutants": [
+        "same_count_wrong_products",
+        "restored_products_wrong_price",
+        "silently_retains_filter",
+        "stale_marker_after_results_restore"
+      ],
+      "detected": [
+        "same_count_wrong_products",
+        "silently_retains_filter",
+        "stale_marker_after_results_restore"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "missing_original",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "unexpected_items",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "027adf71-780b-49db-ab01-d6cea939353a",
+          "tokens": 281
+        },
+        {
+          "id": "a17206d6-4903-4172-a664-696ec1afd07a",
+          "tokens": 362
+        },
+        {
+          "id": "7bfafd32-73d7-4801-a116-317d3f47c159",
+          "tokens": 272
+        },
+        {
+          "id": "c01ff72c-f6f7-4292-a553-185885a7547d",
+          "tokens": 345
+        }
+      ],
+      "revision": {
+        "accepted": true,
+        "history": [
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 1,
+                "num_errors": 1,
+                "num_warnings": 0,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 0.0
+              },
+              "requested_action": "revise_consistency",
+              "action": "revise_consistency",
+              "gate_allows_accept": false,
+              "policy": "audit_threshold_rule"
+            },
+            "case": {
+              "pre": "目录已启用价格区间筛选",
+              "step": "清除价格筛选",
+              "expected": "筛选标记消失。",
+              "requirement_refs": [
+                "清除价格筛选条件"
+              ]
+            },
+            "audit": {
+              "issues": [
+                {
+                  "severity": "error",
+                  "type": "coverage",
+                  "message": "用例预期仅覆盖“筛选标记消失”，遗漏了需求明示的主要业务结果：同一目录首屏应恢复筛选前的商品和价格，且无缺失、额外商品或价格变化。"
+                }
+              ],
+              "passed": false
+            }
+          },
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 2,
+                "num_errors": 0,
+                "num_warnings": 0,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 1.0
+              },
+              "requested_action": "accept",
+              "action": "accept",
+              "gate_allows_accept": true,
+              "policy": "audit_threshold_rule"
+            },
+            "case": {
+              "pre": "目录已启用价格区间筛选，且已记录筛选前同一目录首屏的商品与价格作为基线。",
+              "step": "清除价格筛选。",
+              "expected": "价格筛选标记消失；同一目录首屏恢复为筛选前的商品和价格，与基线一致，无缺失商品、额外商品或价格变化。",
+              "requirement_refs": [
+                "清除价格筛选条件"
+              ]
+            },
+            "audit": {
+              "issues": [],
+              "passed": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "pool": [
+    {
+      "field": "price_chip",
+      "op": "eq",
+      "value": false
+    },
+    {
+      "field": "missing_original",
+      "op": "eq",
+      "value": 0
+    },
+    {
+      "field": "unexpected_items",
+      "op": "eq",
+      "value": 0
+    },
+    {
+      "field": "prices_changed",
+      "op": "eq",
+      "value": 0
+    },
+    {
+      "field": "result_count",
+      "op": "eq",
+      "ref": "original_count"
+    }
+  ],
+  "dev_coverage": [
+    [
+      [
+        0,
+        "stale_marker"
+      ],
+      [
+        0,
+        "unchanged_after_clear"
+      ],
+      [
+        1,
+        "stale_marker"
+      ],
+      [
+        1,
+        "unchanged_after_clear"
+      ]
+    ],
+    [
+      [
+        0,
+        "unchanged_after_clear"
+      ],
+      [
+        1,
+        "unchanged_after_clear"
+      ]
+    ],
+    [],
+    [],
+    [
+      [
+        0,
+        "unchanged_after_clear"
+      ],
+      [
+        1,
+        "unchanged_after_clear"
+      ]
+    ]
+  ],
+  "dev_survivors": []
+}

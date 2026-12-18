@@ -1,0 +1,395 @@
+{
+  "job": {
+    "id": "account_1",
+    "seed": 410,
+    "requirements": [
+      {
+        "name": "用户注册",
+        "pre": "Storefront 正常访问，注册功能开启",
+        "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+        "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+        "kind": "正向"
+      },
+      {
+        "name": "重复邮箱注册",
+        "pre": "系统中已存在某个邮箱账户",
+        "step": "使用同一邮箱再次注册",
+        "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+        "kind": "逆向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "Storefront 正常访问，注册功能开启",
+        "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+        "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+        "requirement_refs": [
+          "用户注册"
+        ]
+      }
+    ]
+  },
+  "initial_request": "d4f76c5c-b8b2-47c0-990c-37c8c740dfa4",
+  "arms": {
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 900,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少“重复邮箱注册”逆向场景的测试用例：需求要求系统已存在某邮箱账户时再次注册应被阻止并提示邮箱已被使用或账户已存在，但用例集中无任何覆盖该场景的用例。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "90f13dc6-12d0-4a04-abe1-8a2c37a3e421",
+            "b8007988-aacd-4565-8016-e4fb32140153"
+          ],
+          "tokens": 900
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问，注册功能开启，系统中已存在某个邮箱账户",
+              "step": "进入注册页面 → 使用同一邮箱再次注册 → 提交注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 900,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少“重复邮箱注册”逆向场景的测试用例：需求要求系统已存在某邮箱账户时再次注册应被阻止并提示邮箱已被使用或账户已存在，但用例集中无任何覆盖该场景的用例。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "90f13dc6-12d0-4a04-abe1-8a2c37a3e421",
+            "b8007988-aacd-4565-8016-e4fb32140153"
+          ],
+          "tokens": 900
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问，注册功能开启，系统中已存在某个邮箱账户",
+              "step": "进入注册页面 → 使用同一邮箱再次注册 → 提交注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 900,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少“重复邮箱注册”逆向场景的测试用例：需求要求系统已存在某邮箱账户时再次注册应被阻止并提示邮箱已被使用或账户已存在，但用例集中无任何覆盖该场景的用例。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "90f13dc6-12d0-4a04-abe1-8a2c37a3e421",
+            "b8007988-aacd-4565-8016-e4fb32140153"
+          ],
+          "tokens": 900
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问，注册功能开启，系统中已存在某个邮箱账户",
+              "step": "进入注册页面 → 使用同一邮箱再次注册 → 提交注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 900,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少“重复邮箱注册”逆向场景的测试用例：需求要求系统已存在某邮箱账户时再次注册应被阻止并提示邮箱已被使用或账户已存在，但用例集中无任何覆盖该场景的用例。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "90f13dc6-12d0-4a04-abe1-8a2c37a3e421",
+            "b8007988-aacd-4565-8016-e4fb32140153"
+          ],
+          "tokens": 900
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问，注册功能开启，系统中已存在某个邮箱账户",
+              "step": "进入注册页面 → 使用同一邮箱再次注册 → 提交注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.5,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    }
+  }
+}

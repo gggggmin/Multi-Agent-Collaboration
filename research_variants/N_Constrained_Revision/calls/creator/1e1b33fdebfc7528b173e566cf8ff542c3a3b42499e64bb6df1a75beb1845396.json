@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 480,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "为一个商城测试用例生成需要修改的业务字段。根据指定需求和给定缺陷，只返回 JSON。输出类型为 expected 时只返回 {\"expected\":\"可核验的预期\"}。输出类型为 full 时返回 {\"pre\":\"前置\",\"step\":\"操作\",\"expected\":\"可核验的预期\"}。保持原有业务要求，不引入其他功能。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"价格区间筛选\", \"pre\": \"商品目录存在价格筛选功能和不同价格商品\", \"step\": \"进入商品目录 → 设置价格区间 → 应用筛选\", \"expected\": \"商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消\", \"kind\": \"正向\"}, \"current\": {\"pre\": \"商品目录存在价格筛选功能和不同价格商品\", \"step\": \"进入商品目录 → 设置价格区间 → 应用筛选\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\", \"requirement_refs\": [\"价格区间筛选\"]}, \"output\": \"expected\"}"
+      }
+    ]
+  },
+  "request_id": "4581b9b5-42b1-48c7-b0e1-f6a48248720f",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":\"商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消\"}",
+  "result": {
+    "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 23,
+    "prompt_tokens": 243,
+    "total_tokens": 266,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 243
+  }
+}

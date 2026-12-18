@@ -1,0 +1,817 @@
+{
+  "id": "hit_5",
+  "source": "Q",
+  "family": "hit",
+  "index": 5,
+  "task": "用户在商品检索框搜索一款已知存在的货品。",
+  "total_mutants": 4,
+  "gold_requirement": "关键词搜索商品",
+  "lexical_top2": [
+    "关键词搜索商品",
+    "搜索不存在的关键词"
+  ],
+  "lexical_hit": true,
+  "rerank_top2": [
+    "关键词搜索商品",
+    "搜索不存在的关键词"
+  ],
+  "rerank_hit": true,
+  "rank8_hit": true,
+  "arms": {
+    "single": {
+      "pool": [
+        {
+          "field": "target_found",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target_link",
+          "op": "eq",
+          "ref": "target_path"
+        },
+        {
+          "field": "target_price",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "empty_message",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "calls": [
+        {
+          "id": "cb6229c0-8a30-4159-a0a9-ae0c736970bf",
+          "tokens": 409,
+          "stage": "single"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "lexical_rag": {
+      "pool": [
+        {
+          "field": "target_found",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target_link",
+          "op": "eq",
+          "ref": "target_path"
+        },
+        {
+          "field": "target_price",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "empty_message",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "calls": [
+        {
+          "id": "2d5cc429-4c11-41ed-a814-975b367ecf15",
+          "tokens": 555,
+          "stage": "lexical_rag"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "rerank_c": {
+      "pool": [
+        {
+          "field": "target_found",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target_link",
+          "op": "eq",
+          "ref": "target_path"
+        },
+        {
+          "field": "target_price",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "empty_message",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "calls": [
+        {
+          "id": "7d89c37f-c4d0-4451-97ed-d36bcf0f398a",
+          "tokens": 665,
+          "stage": "rerank"
+        },
+        {
+          "id": "1efeb796-ba9a-45fc-be6b-b8e3b602f718",
+          "tokens": 555,
+          "stage": "rerank_c"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "generic_rev": {
+      "pool": [
+        {
+          "field": "target_found",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target_link",
+          "op": "eq",
+          "ref": "target_path"
+        },
+        {
+          "field": "target_price",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "empty_message",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "result_count",
+          "op": "gt",
+          "value": 0
+        },
+        {
+          "field": "unrelated_count",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "cb6229c0-8a30-4159-a0a9-ae0c736970bf",
+          "tokens": 409,
+          "stage": "single"
+        },
+        {
+          "id": "a0b0d5f9-d76b-4a05-a19e-84a58089046a",
+          "tokens": 353,
+          "stage": "generic_rev"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "result_count",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "counterfactual_a": {
+      "pool": [
+        {
+          "field": "target_found",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target_link",
+          "op": "eq",
+          "ref": "target_path"
+        },
+        {
+          "field": "target_price",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "empty_message",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "result_count",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "unrelated_count",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "cb6229c0-8a30-4159-a0a9-ae0c736970bf",
+          "tokens": 409,
+          "stage": "single"
+        },
+        {
+          "id": "2e95b87b-7599-458a-9d44-88b3381db5f3",
+          "tokens": 571,
+          "stage": "counterfactual_a"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "unrelated_row_added",
+            "wrong_link_destination",
+            "target_replaced"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "unrelated_row_added",
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "unrelated_row_added",
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        }
+      }
+    },
+    "cg_cos": {
+      "pool": [
+        {
+          "field": "target_found",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "target_link",
+          "op": "eq",
+          "ref": "target_path"
+        },
+        {
+          "field": "target_price",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "empty_message",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "unrelated_count",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "7d89c37f-c4d0-4451-97ed-d36bcf0f398a",
+          "tokens": 665,
+          "stage": "rerank"
+        },
+        {
+          "id": "1efeb796-ba9a-45fc-be6b-b8e3b602f718",
+          "tokens": 555,
+          "stage": "rerank_c"
+        },
+        {
+          "id": "2cec286d-9e1f-471d-bf02-1b9c7468c7ac",
+          "tokens": 717,
+          "stage": "cg_cos"
+        }
+      ],
+      "by_budget": {
+        "3": {
+          "checks": [
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "unrelated_row_added",
+            "wrong_link_destination",
+            "target_replaced"
+          ],
+          "total": 4
+        },
+        "4": {
+          "checks": [
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "unrelated_row_added",
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        },
+        "5": {
+          "checks": [
+            {
+              "field": "target_link",
+              "op": "eq",
+              "ref": "target_path"
+            },
+            {
+              "field": "unrelated_count",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "target_found",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "target_price",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "empty_message",
+              "op": "eq",
+              "value": false
+            }
+          ],
+          "clean": true,
+          "detected": [
+            "unrelated_row_added",
+            "wrong_link_destination",
+            "target_replaced",
+            "invalid_price_format"
+          ],
+          "total": 4
+        }
+      }
+    }
+  }
+}

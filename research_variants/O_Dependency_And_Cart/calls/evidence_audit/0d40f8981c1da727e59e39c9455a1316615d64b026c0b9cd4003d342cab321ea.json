@@ -1,0 +1,45 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 320,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "核对给定商城测试的预期是否准确覆盖规范写出的主要业务结果，并与当前操作相符。规范中的等价或选项可保留，禁止无依据的业务。输出 JSON {\"pass\":true,\"reason\":\"理由\"} 或 {\"pass\":false,\"reason\":\"理由\"}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"清除筛选条件\", \"pre\": \"当前商品列表已应用一个或多个筛选条件\", \"step\": \"点击清除筛选条件或移除筛选标签\", \"expected\": \"筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态\", \"kind\": \"正向\"}, \"case\": {\"pre\": \"当前商品列表已应用一个或多个筛选条件\", \"step\": \"点击清除筛选条件或移除筛选标签\", \"expected\": \"筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态\"}}"
+      }
+    ]
+  },
+  "request_id": "ba872668-ed03-4e14-bc5a-20ad553d1575",
+  "model": "deepseek-flash",
+  "raw": "{\"pass\":true,\"reason\":\"测试用例的前置条件、操作步骤和预期结果与规范完全一致，预期覆盖了规范中的主要业务结果（筛选条件被移除，列表恢复未筛选或剩余筛选状态），且与当前操作相符，无额外无依据的业务。\"}",
+  "result": {
+    "pass": true,
+    "reason": "测试用例的前置条件、操作步骤和预期结果与规范完全一致，预期覆盖了规范中的主要业务结果（筛选条件被移除，列表恢复未筛选或剩余筛选状态），且与当前操作相符，无额外无依据的业务。"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 59,
+    "prompt_tokens": 198,
+    "total_tokens": 257,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 198
+  }
+}

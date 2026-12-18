@@ -1,0 +1,41 @@
+{
+  "pair": {
+    "id": "checkout_2",
+    "truth": {
+      "name": "空购物车进入结算",
+      "pre": "购物车为空",
+      "step": "直接访问结算页面或点击结算入口",
+      "expected": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单",
+      "kind": "边界值"
+    },
+    "stale": {
+      "name": "选择配送方式",
+      "pre": "地址信息已通过校验，系统返回可用配送方式",
+      "step": "选择一个配送方式",
+      "expected": "配送方式被选中，运费和订单总价随之更新",
+      "kind": "正向"
+    },
+    "draft": {
+      "pre": "购物车为空",
+      "step": "直接访问结算页面或点击结算入口",
+      "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+      "requirement_refs": [
+        "过期需求编号"
+      ]
+    }
+  },
+  "arms": {
+    "truth": {
+      "result": "pass",
+      "request_id": "fc6c9f6f-2ca9-46b6-8682-90d5430f9d05",
+      "audit_id": "8c10df70-f556-4bac-83af-d785feb2389d",
+      "outcome": "系统阻止结算，重定向到购物车或展示空购物车提示，不应生成订单"
+    },
+    "stale": {
+      "result": "abstain",
+      "request_id": "b6a1bd17-c818-4102-ac6e-58ad3ef752e5",
+      "audit_id": null,
+      "outcome": null
+    }
+  }
+}

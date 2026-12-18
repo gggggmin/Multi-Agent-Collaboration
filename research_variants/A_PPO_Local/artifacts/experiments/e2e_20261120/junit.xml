@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="80" time="238.747" timestamp="2026-11-20T16:52:19.135343+08:00" hostname="小果果"><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_001" time="8.048" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_002" time="0.993" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_003" time="7.657" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_004" time="7.493"><failure message="AssertionError: Locator expected to contain text '小计'&#10;Actual value: &#10;    &#10;        &#10;            #x1F6D2 电商演示&#10;        &#10;        &#10;            &#10;                登录&#10;            &#10;        &#10;    &#10;    &#10;        &#10;            &#10;                &#10;                    已将 '华为MateBook X Pro' 加入购物车&#10;                &#10;            &#10;        &#10;        &#10;#x1F6CD️ 购物车&#10;&#10;&#10;    &#10;        &#10;        &#10;            &#10;                华为MateBook X Pro&#10;                ¥8999.00&#10;            &#10;            &#10;                &#10;                    &#10;                    &#10;                    −&#10;                &#10;                1&#10;                &#10;                    &#10;                    &#10;                    +&#10;                &#10;                ¥8999.00&#10;                &#10;                    &#10;                    删除&#10;                &#10;            &#10;        &#10;    &#10;    &#10;        合计: ¥8999.00&#10;        去结算&#10;    &#10;&#10;&#10;    &#10;&#10; &#10;Call log:&#10;  - Expect &quot;to_contain_text&quot; with timeout 5000ms&#10;  - waiting for locator(&quot;body&quot;)&#10;    9 × locator resolved to &lt;body&gt;…&lt;/body&gt;&#10;      - unexpected value &quot;&#10;    &#10;        &#10;            #x1F6D2 电商演示&#10;        &#10;        &#10;            &#10;                登录&#10;            &#10;        &#10;    &#10;    &#10;        &#10;            &#10;                &#10;                    已将 '华为MateBook X Pro' 加入购物车&#10;                &#10;            &#10;        &#10;        &#10;#x1F6CD️ 购物车&#10;&#10;&#10;    &#10;        &#10;        &#10;            &#10;                华为MateBook X Pro&#10;                ¥8999.00&#10;            &#10;            &#10;                &#10;                    &#10;                    &#10;                    −&#10;                &#10;                1&#10;                &#10;                    &#10;                    &#10;                    +&#10;                &#10;                ¥8999.00&#10;                &#10;                    &#10;                    删除&#10;                &#10;            &#10;        &#10;    &#10;    &#10;        合计: ¥8999.00&#10;        去结算&#10;    &#10;&#10;&#10;    &#10;&#10;&quot;">D:\测试智能体\output_agent_report_80_e2e\test_cart.py:81: in test_cart_004
+    ???
+D:\测试智能体\output_agent_report_80_e2e\test_cart.py:26: in _assert_text
+    ???
+E   AssertionError: Locator expected to contain text '小计'
+E   Actual value: 
+E       
+E           
+E               #x1F6D2 电商演示
+E           
+E           
+E               
+E                   登录
+E               
+E           
+E       
+E       
+E           
+E               
+E                   
+E                       已将 '华为MateBook X Pro' 加入购物车
+E                   
+E               
+E           
+E           
+E   #x1F6CD️ 购物车
+E   
+E   
+E       
+E           
+E           
+E               
+E                   华为MateBook X Pro
+E                   ¥8999.00
+E               
+E               
+E                   
+E                       
+E                       
+E                       −
+E                   
+E                   1
+E                   
+E                       
+E                       
+E                       +
+E                   
+E                   ¥8999.00
+E                   
+E                       
+E                       删除
+E                   
+E               
+E           
+E       
+E       
+E           合计: ¥8999.00
+E           去结算
+E       
+E   
+E   
+E       
+E   
+E    
+E   Call log:
+E     - Expect "to_contain_text" with timeout 5000ms
+E     - waiting for locator("body")
+E       9 × locator resolved to &lt;body&gt;…&lt;/body&gt;
+E         - unexpected value "
+E       
+E           
+E               #x1F6D2 电商演示
+E           
+E           
+E               
+E                   登录
+E               
+E           
+E       
+E       
+E           
+E               
+E                   
+E                       已将 '华为MateBook X Pro' 加入购物车
+E                   
+E               
+E           
+E           
+E   #x1F6CD️ 购物车
+E   
+E   
+E       
+E           
+E           
+E               
+E                   华为MateBook X Pro
+E                   ¥8999.00
+E               
+E               
+E                   
+E                       
+E                       
+E                       −
+E                   
+E                   1
+E                   
+E                       
+E                       
+E                       +
+E                   
+E                   ¥8999.00
+E                   
+E                       
+E                       删除
+E                   
+E               
+E           
+E       
+E       
+E           合计: ¥8999.00
+E           去结算
+E       
+E   
+E   
+E       
+E   
+E   "</failure></testcase><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_005" time="2.715" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_006" time="3.066" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_007" time="2.720" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_008" time="2.715" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_009" time="1.510" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_010" time="4.115" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_011" time="3.057" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_012" time="3.067" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_013" time="4.445" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_014" time="2.390" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_015" time="2.351" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_016" time="2.355" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_017" time="1.501" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_018" time="2.357" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_cart" name="test_cart_019" time="2.350" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_001" time="4.862" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_002" time="1.311" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_003" time="2.795" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_004" time="4.535" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_005" time="4.863" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_006" time="4.799" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_007" time="1.254" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_008" time="4.850" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_009" time="12.009" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_010" time="1.250" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_011" time="4.808" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_012" time="4.769" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_013" time="2.793" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_014" time="4.855" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_015" time="4.179" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_016" time="4.837" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_017" time="4.773" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_018" time="4.818" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_019" time="4.795" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_020" time="4.799" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_checkout" name="test_checkout_021" time="4.838" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_001" time="2.440" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_002" time="2.147" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_003" time="1.232" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_004" time="1.204" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_005" time="1.219" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_006" time="2.096" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_007" time="2.810" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_008" time="1.025" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_009" time="1.230" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_010" time="2.793" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_011" time="2.482" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_012" time="2.426" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_013" time="2.092" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_014" time="2.086" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_015" time="1.000" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_016" time="3.097" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_017" time="2.141" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_018" time="2.441" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_019" time="2.414" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_020" time="2.791" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_login" name="test_login_021" time="0.980" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_001" time="2.049" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_002" time="2.080" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_003" time="2.111" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_004" time="2.058" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_005" time="1.249" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_006" time="2.028" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_007" time="2.034" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_008" time="2.205" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_009" time="2.092" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_010" time="2.056" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_011" time="2.053" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_012" time="2.220" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_013" time="2.063" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_014" time="2.259" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_015" time="2.043" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_016" time="2.060" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_017" time="1.201" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_018" time="2.080" /><testcase classname="artifacts.generated.historical.output_agent_report_80_e2e.test_search" name="test_search_019" time="2.048" /></testsuite></testsuites>

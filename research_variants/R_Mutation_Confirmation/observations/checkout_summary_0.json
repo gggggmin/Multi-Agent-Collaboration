@@ -1,0 +1,53 @@
+{
+  "after": {
+    "target_present": true,
+    "other_present": true,
+    "target_qty": 1,
+    "target_line_cents": 11999,
+    "subtotal_cents": 19998,
+    "total_cents": 19998
+  },
+  "oracle": {
+    "target_present": true,
+    "other_present": true,
+    "target_qty": 1,
+    "target_line_cents": 11999,
+    "subtotal_cents": 19998,
+    "total_cents": 19998
+  },
+  "refs": {
+    "target_unit_cents": 11999,
+    "expected_qty": 1,
+    "expected_subtotal": 19998
+  },
+  "source": {
+    "prices": [
+      11999,
+      7999
+    ]
+  },
+  "job": {
+    "id": "checkout_summary_0",
+    "family": "checkout_summary",
+    "index": 0,
+    "seed": 410,
+    "split": "development",
+    "band": [
+      32,
+      78
+    ],
+    "products": [
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ],
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-0"
+  },
+  "chromium": "145.0.7632.6",
+  "mismatches": {}
+}

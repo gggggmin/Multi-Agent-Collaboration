@@ -1,0 +1,21 @@
+{
+  "id": "m04_summary",
+  "hash": "ff9c2b49f7a65ce7214f941583a590a4f7d841090e59df1a1aa4e769e92fc916",
+  "request_id": "1e56ed22-99ac-4a14-aee9-f3d570f55d01",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main dl.mt-6.space-y-4 div.flex.justify-between:has(dt:text-is(\"Subtotal\")) dd",
+      "read": "money",
+      "assert": "exact",
+      "expected": "119.98"
+    },
+    {
+      "selector": "main dl.mt-6.space-y-4 div.border-t.pt-4.flex:has(dt:text-is(\"Total\")) dd",
+      "read": "money",
+      "assert": "exact",
+      "expected": "119.98"
+    }
+  ],
+  "tokens": 1054
+}

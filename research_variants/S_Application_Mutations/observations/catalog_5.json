@@ -1,0 +1,63 @@
+{
+  "job": {
+    "id": "catalog_5",
+    "family": "catalog",
+    "i": 5,
+    "split": "holdout",
+    "floor": 104,
+    "term": "Iron",
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ]
+  },
+  "control": {
+    "nonempty": true,
+    "all_prices": true,
+    "unique_links": true,
+    "filter_visible": true,
+    "under_floor": true,
+    "count_consistent": true
+  },
+  "mutants": {
+    "catalog-bad-count": {
+      "nonempty": true,
+      "all_prices": true,
+      "unique_links": true,
+      "filter_visible": true,
+      "under_floor": true,
+      "count_consistent": false
+    },
+    "catalog-duplicate": {
+      "nonempty": true,
+      "all_prices": true,
+      "unique_links": false,
+      "filter_visible": true,
+      "under_floor": true,
+      "count_consistent": true
+    },
+    "catalog-no-price": {
+      "nonempty": true,
+      "all_prices": false,
+      "unique_links": true,
+      "filter_visible": true,
+      "under_floor": true,
+      "count_consistent": true
+    }
+  },
+  "restoration": {
+    "nonempty": true,
+    "all_prices": true,
+    "unique_links": true,
+    "filter_visible": true,
+    "under_floor": true,
+    "count_consistent": true
+  },
+  "chromium": "145.0.7632.6"
+}

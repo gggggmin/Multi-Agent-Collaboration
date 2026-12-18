@@ -1,0 +1,427 @@
+{
+  "job": {
+    "id": "invalid_coupon_7",
+    "family": "invalid_coupon",
+    "index": 7,
+    "seed": 411,
+    "split": "holdout",
+    "band": [
+      118,
+      259
+    ],
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-7"
+  },
+  "arms": {
+    "model_rank": {
+      "clean": true,
+      "mutants": [
+        "error_displayed_but_total_changes",
+        "applied_chip_without_discount",
+        "visual_discount_without_application",
+        "missing_visible_error_only",
+        "subtotal_drifts"
+      ],
+      "detected": [
+        "applied_chip_without_discount",
+        "missing_visible_error_only"
+      ],
+      "checks": [
+        {
+          "field": "error_shown",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "invalid_control",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "applied_code",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "calls": [
+        {
+          "id": "252226cf-ca87-4d91-afd7-0378f101dc78",
+          "tokens": 552
+        },
+        {
+          "id": "8dfb008a-3ed8-463a-b854-cd0b9d5b618e",
+          "tokens": 697
+        }
+      ],
+      "revision": null
+    },
+    "greedy": {
+      "clean": true,
+      "mutants": [
+        "error_displayed_but_total_changes",
+        "applied_chip_without_discount",
+        "visual_discount_without_application",
+        "missing_visible_error_only",
+        "subtotal_drifts"
+      ],
+      "detected": [
+        "missing_visible_error_only"
+      ],
+      "checks": [
+        {
+          "field": "error_shown",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "calls": [
+        {
+          "id": "252226cf-ca87-4d91-afd7-0378f101dc78",
+          "tokens": 552
+        },
+        {
+          "id": "8dfb008a-3ed8-463a-b854-cd0b9d5b618e",
+          "tokens": 697
+        }
+      ],
+      "revision": null
+    },
+    "distinct": {
+      "clean": true,
+      "mutants": [
+        "error_displayed_but_total_changes",
+        "applied_chip_without_discount",
+        "visual_discount_without_application",
+        "missing_visible_error_only",
+        "subtotal_drifts"
+      ],
+      "detected": [
+        "applied_chip_without_discount",
+        "missing_visible_error_only"
+      ],
+      "checks": [
+        {
+          "field": "error_shown",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "invalid_control",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "applied_code",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "calls": [
+        {
+          "id": "252226cf-ca87-4d91-afd7-0378f101dc78",
+          "tokens": 552
+        },
+        {
+          "id": "8dfb008a-3ed8-463a-b854-cd0b9d5b618e",
+          "tokens": 697
+        }
+      ],
+      "revision": null
+    },
+    "generic_distinct": {
+      "clean": true,
+      "mutants": [
+        "error_displayed_but_total_changes",
+        "applied_chip_without_discount",
+        "visual_discount_without_application",
+        "missing_visible_error_only",
+        "subtotal_drifts"
+      ],
+      "detected": [
+        "applied_chip_without_discount",
+        "missing_visible_error_only"
+      ],
+      "checks": [
+        {
+          "field": "error_shown",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "invalid_control",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "applied_code",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "calls": [
+        {
+          "id": "252226cf-ca87-4d91-afd7-0378f101dc78",
+          "tokens": 552
+        },
+        {
+          "id": "8c851888-da00-491c-ab8b-591a6b157314",
+          "tokens": 687
+        }
+      ],
+      "revision": null
+    },
+    "safe_bc_ppo": {
+      "clean": true,
+      "mutants": [
+        "error_displayed_but_total_changes",
+        "applied_chip_without_discount",
+        "visual_discount_without_application",
+        "missing_visible_error_only",
+        "subtotal_drifts"
+      ],
+      "detected": [
+        "missing_visible_error_only"
+      ],
+      "checks": [
+        {
+          "field": "error_shown",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "calls": [
+        {
+          "id": "bb363f79-ac1e-4ec2-83dc-93e49f334af0",
+          "tokens": 345
+        },
+        {
+          "id": "9ed01415-225a-4708-8a03-1ae60f97da9a",
+          "tokens": 366
+        }
+      ],
+      "revision": {
+        "accepted": true,
+        "history": [
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 1,
+                "num_errors": 0,
+                "num_warnings": 1,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 0.0
+              },
+              "requested_action": "accept",
+              "action": "accept",
+              "gate_allows_accept": true,
+              "policy": "revision_ppo"
+            },
+            "case": {
+              "pre": "游客结算页中有两款商品，无优惠，已知优惠码不存在",
+              "step": "输入该优惠码并尝试应用",
+              "expected": "显示优惠码无效提示。",
+              "requirement_refs": [
+                "拒绝无效优惠码"
+              ]
+            },
+            "audit": {
+              "issues": [
+                {
+                  "severity": "warning",
+                  "type": "coverage",
+                  "message": "预期结果遗漏了规格明示的主要业务结果：输入框呈现错误状态、优惠码未被应用、无优惠行、小计和结算合计保持不变。仅验证了“显示优惠码无效提示”。"
+                }
+              ],
+              "passed": true
+            }
+          }
+        ]
+      }
+    },
+    "audit_rule": {
+      "clean": true,
+      "mutants": [
+        "error_displayed_but_total_changes",
+        "applied_chip_without_discount",
+        "visual_discount_without_application",
+        "missing_visible_error_only",
+        "subtotal_drifts"
+      ],
+      "detected": [
+        "missing_visible_error_only"
+      ],
+      "checks": [
+        {
+          "field": "error_shown",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "calls": [
+        {
+          "id": "bb363f79-ac1e-4ec2-83dc-93e49f334af0",
+          "tokens": 345
+        },
+        {
+          "id": "9ed01415-225a-4708-8a03-1ae60f97da9a",
+          "tokens": 366
+        }
+      ],
+      "revision": {
+        "accepted": true,
+        "history": [
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 1,
+                "num_errors": 0,
+                "num_warnings": 1,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 0.0
+              },
+              "requested_action": "accept",
+              "action": "accept",
+              "gate_allows_accept": true,
+              "policy": "audit_threshold_rule"
+            },
+            "case": {
+              "pre": "游客结算页中有两款商品，无优惠，已知优惠码不存在",
+              "step": "输入该优惠码并尝试应用",
+              "expected": "显示优惠码无效提示。",
+              "requirement_refs": [
+                "拒绝无效优惠码"
+              ]
+            },
+            "audit": {
+              "issues": [
+                {
+                  "severity": "warning",
+                  "type": "coverage",
+                  "message": "预期结果遗漏了规格明示的主要业务结果：输入框呈现错误状态、优惠码未被应用、无优惠行、小计和结算合计保持不变。仅验证了“显示优惠码无效提示”。"
+                }
+              ],
+              "passed": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "pool": [
+    {
+      "field": "error_shown",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "invalid_control",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "applied_code",
+      "op": "eq",
+      "value": false
+    },
+    {
+      "field": "discount_shown",
+      "op": "eq",
+      "value": false
+    },
+    {
+      "field": "subtotal_cents",
+      "op": "eq",
+      "ref": "expected_subtotal"
+    },
+    {
+      "field": "total_cents",
+      "op": "eq",
+      "ref": "unchanged_total"
+    }
+  ],
+  "dev_coverage": [
+    [
+      [
+        0,
+        "accepted_invalid_discount"
+      ],
+      [
+        0,
+        "no_validation_signal"
+      ],
+      [
+        1,
+        "accepted_invalid_discount"
+      ],
+      [
+        1,
+        "no_validation_signal"
+      ]
+    ],
+    [
+      [
+        0,
+        "accepted_invalid_discount"
+      ],
+      [
+        0,
+        "no_validation_signal"
+      ],
+      [
+        1,
+        "accepted_invalid_discount"
+      ],
+      [
+        1,
+        "no_validation_signal"
+      ]
+    ],
+    [
+      [
+        0,
+        "accepted_invalid_discount"
+      ],
+      [
+        1,
+        "accepted_invalid_discount"
+      ]
+    ],
+    [
+      [
+        0,
+        "accepted_invalid_discount"
+      ],
+      [
+        1,
+        "accepted_invalid_discount"
+      ]
+    ],
+    [],
+    [
+      [
+        0,
+        "accepted_invalid_discount"
+      ],
+      [
+        1,
+        "accepted_invalid_discount"
+      ]
+    ]
+  ],
+  "dev_survivors": []
+}

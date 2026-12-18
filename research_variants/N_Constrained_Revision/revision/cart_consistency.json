@@ -1,0 +1,903 @@
+{
+  "job": {
+    "id": "cart_consistency",
+    "recipe": "consistency",
+    "module": "cart",
+    "seed": 410,
+    "requirements": [
+      {
+        "name": "未选择变体时加入购物车",
+        "pre": "商品存在必选变体且尚未选择",
+        "step": "进入商品详情页 → 不选择变体 → 点击加入购物车",
+        "expected": "系统阻止添加，提示选择变体或保持加入购物车按钮不可用",
+        "kind": "逆向"
+      },
+      {
+        "name": "增加购物车商品数量",
+        "pre": "购物车中已有某个商品，且库存允许继续增加",
+        "step": "打开购物车 → 点击增加数量按钮或修改数量为更大值",
+        "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+        "kind": "正向"
+      },
+      {
+        "name": "减少购物车商品数量",
+        "pre": "购物车中某商品数量大于 1",
+        "step": "打开购物车 → 点击减少数量按钮或修改数量为更小值",
+        "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+        "kind": "正向"
+      },
+      {
+        "name": "删除购物车商品",
+        "pre": "购物车中存在商品",
+        "step": "打开购物车 → 点击删除或移除商品按钮",
+        "expected": "该商品从购物车中移除，总价重新计算；若无其他商品，购物车显示空状态",
+        "kind": "正向"
+      },
+      {
+        "name": "查看空购物车",
+        "pre": "购物车为空或购物车 token 不存在",
+        "step": "打开购物车抽屉或购物车页面",
+        "expected": "页面显示空购物车状态，并提供继续购物入口",
+        "kind": "边界值"
+      },
+      {
+        "name": "添加超过库存的商品数量",
+        "pre": "商品库存有限",
+        "step": "反复增加购物车中同一商品数量直到超过库存限制",
+        "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示",
+        "kind": "边界值"
+      },
+      {
+        "name": "购物车状态刷新后保持",
+        "pre": "购物车中已有商品",
+        "step": "刷新页面或跳转到其他页面后再次打开购物车",
+        "expected": "购物车商品和数量仍然保持，除非用户主动清空或 session/token 失效",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "商品存在必选变体且尚未选择",
+        "step": "进入商品详情页 → 不选择变体 → 点击加入购物车",
+        "expected": "系统阻止添加，提示选择变体或保持加入购物车按钮不可用",
+        "requirement_refs": [
+          "过期需求编号"
+        ]
+      },
+      {
+        "pre": "购物车中已有某个商品，且库存允许继续增加",
+        "step": "打开购物车 → 点击增加数量按钮或修改数量为更大值",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "增加购物车商品数量"
+        ]
+      },
+      {
+        "pre": "购物车中某商品数量大于 1",
+        "step": "打开购物车 → 点击减少数量按钮或修改数量为更小值",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "减少购物车商品数量"
+        ]
+      },
+      {
+        "pre": "购物车中存在商品",
+        "step": "打开购物车 → 点击删除或移除商品按钮",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "删除购物车商品"
+        ]
+      },
+      {
+        "pre": "购物车为空或购物车 token 不存在",
+        "step": "打开购物车抽屉或购物车页面",
+        "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+        "requirement_refs": [
+          "查看空购物车"
+        ]
+      },
+      {
+        "pre": "商品库存有限",
+        "step": "反复增加购物车中同一商品数量直到超过库存限制",
+        "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示",
+        "requirement_refs": [
+          "添加超过库存的商品数量"
+        ]
+      },
+      {
+        "pre": "购物车中已有商品",
+        "step": "刷新页面或跳转到其他页面后再次打开购物车",
+        "expected": "购物车商品和数量仍然保持，除非用户主动清空或 session/token 失效",
+        "requirement_refs": [
+          "购物车状态刷新后保持"
+        ]
+      }
+    ]
+  },
+  "arms": {
+    "audit_rule": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 5,
+          "edits": [
+            {
+              "index": 1,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 2,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "d5d4ba23-c026-4723-a804-0f0a7b580f7b",
+            "0c0ae7ae-23b8-4ba6-87c0-158e3d20c170",
+            "73d66e76-5c10-4dce-a897-3aeb5f4ec43f",
+            "261216f5-fb7a-451c-8e3e-7e1d7f5cb40d"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 3,
+          "edits": [
+            {
+              "index": 3,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 4,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "3357d1b3-aaaf-4a5e-b39d-6d65f9ac4c8f",
+            "6743b402-11dd-4ed9-a4b2-708ef73d5b3c",
+            "7edb90a7-5c00-4c48-8073-3d33cccc46c8",
+            "e8b1055c-a233-4eb4-bb77-626a786bd471"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 1,
+          "edits": [
+            {
+              "index": 0,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "商品存在必选变体且尚未选择",
+          "step": "进入商品详情页 → 不选择变体 → 点击加入购物车",
+          "expected": "系统阻止添加，提示选择变体或保持加入购物车按钮不可用",
+          "requirement_refs": [
+            "未选择变体时加入购物车"
+          ]
+        },
+        {
+          "pre": "购物车中已有某个商品，且库存允许继续增加",
+          "step": "打开购物车 → 点击增加数量按钮或修改数量为更大值",
+          "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "增加购物车商品数量"
+          ]
+        },
+        {
+          "pre": "购物车中某商品数量大于 1",
+          "step": "打开购物车 → 点击减少数量按钮或修改数量为更小值",
+          "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "减少购物车商品数量"
+          ]
+        },
+        {
+          "pre": "购物车中存在商品",
+          "step": "打开购物车 → 点击删除或移除商品按钮",
+          "expected": "该商品从购物车中移除，总价重新计算；若无其他商品，购物车显示空状态",
+          "requirement_refs": [
+            "删除购物车商品"
+          ]
+        },
+        {
+          "pre": "购物车为空或购物车 token 不存在",
+          "step": "打开购物车抽屉或购物车页面",
+          "expected": "页面显示空购物车状态，并提供继续购物入口",
+          "requirement_refs": [
+            "查看空购物车"
+          ]
+        },
+        {
+          "pre": "商品库存有限",
+          "step": "反复增加购物车中同一商品数量直到超过库存限制",
+          "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示",
+          "requirement_refs": [
+            "添加超过库存的商品数量"
+          ]
+        },
+        {
+          "pre": "购物车中已有商品",
+          "step": "刷新页面或跳转到其他页面后再次打开购物车",
+          "expected": "购物车商品和数量仍然保持，除非用户主动清空或 session/token 失效",
+          "requirement_refs": [
+            "购物车状态刷新后保持"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 3
+    },
+    "defects_first": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 5,
+          "edits": [
+            {
+              "index": 1,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 2,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "d5d4ba23-c026-4723-a804-0f0a7b580f7b",
+            "0c0ae7ae-23b8-4ba6-87c0-158e3d20c170",
+            "73d66e76-5c10-4dce-a897-3aeb5f4ec43f",
+            "261216f5-fb7a-451c-8e3e-7e1d7f5cb40d"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 3,
+          "edits": [
+            {
+              "index": 3,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 4,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "3357d1b3-aaaf-4a5e-b39d-6d65f9ac4c8f",
+            "6743b402-11dd-4ed9-a4b2-708ef73d5b3c",
+            "7edb90a7-5c00-4c48-8073-3d33cccc46c8",
+            "e8b1055c-a233-4eb4-bb77-626a786bd471"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 1,
+          "edits": [
+            {
+              "index": 0,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "商品存在必选变体且尚未选择",
+          "step": "进入商品详情页 → 不选择变体 → 点击加入购物车",
+          "expected": "系统阻止添加，提示选择变体或保持加入购物车按钮不可用",
+          "requirement_refs": [
+            "未选择变体时加入购物车"
+          ]
+        },
+        {
+          "pre": "购物车中已有某个商品，且库存允许继续增加",
+          "step": "打开购物车 → 点击增加数量按钮或修改数量为更大值",
+          "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "增加购物车商品数量"
+          ]
+        },
+        {
+          "pre": "购物车中某商品数量大于 1",
+          "step": "打开购物车 → 点击减少数量按钮或修改数量为更小值",
+          "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "减少购物车商品数量"
+          ]
+        },
+        {
+          "pre": "购物车中存在商品",
+          "step": "打开购物车 → 点击删除或移除商品按钮",
+          "expected": "该商品从购物车中移除，总价重新计算；若无其他商品，购物车显示空状态",
+          "requirement_refs": [
+            "删除购物车商品"
+          ]
+        },
+        {
+          "pre": "购物车为空或购物车 token 不存在",
+          "step": "打开购物车抽屉或购物车页面",
+          "expected": "页面显示空购物车状态，并提供继续购物入口",
+          "requirement_refs": [
+            "查看空购物车"
+          ]
+        },
+        {
+          "pre": "商品库存有限",
+          "step": "反复增加购物车中同一商品数量直到超过库存限制",
+          "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示",
+          "requirement_refs": [
+            "添加超过库存的商品数量"
+          ]
+        },
+        {
+          "pre": "购物车中已有商品",
+          "step": "刷新页面或跳转到其他页面后再次打开购物车",
+          "expected": "购物车商品和数量仍然保持，除非用户主动清空或 session/token 失效",
+          "requirement_refs": [
+            "购物车状态刷新后保持"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 3
+    },
+    "bc_only": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 5,
+          "edits": [
+            {
+              "index": 1,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 2,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "d5d4ba23-c026-4723-a804-0f0a7b580f7b",
+            "0c0ae7ae-23b8-4ba6-87c0-158e3d20c170",
+            "73d66e76-5c10-4dce-a897-3aeb5f4ec43f",
+            "261216f5-fb7a-451c-8e3e-7e1d7f5cb40d"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 3,
+          "edits": [
+            {
+              "index": 3,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 4,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "3357d1b3-aaaf-4a5e-b39d-6d65f9ac4c8f",
+            "6743b402-11dd-4ed9-a4b2-708ef73d5b3c",
+            "7edb90a7-5c00-4c48-8073-3d33cccc46c8",
+            "e8b1055c-a233-4eb4-bb77-626a786bd471"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 1,
+          "edits": [
+            {
+              "index": 0,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "商品存在必选变体且尚未选择",
+          "step": "进入商品详情页 → 不选择变体 → 点击加入购物车",
+          "expected": "系统阻止添加，提示选择变体或保持加入购物车按钮不可用",
+          "requirement_refs": [
+            "未选择变体时加入购物车"
+          ]
+        },
+        {
+          "pre": "购物车中已有某个商品，且库存允许继续增加",
+          "step": "打开购物车 → 点击增加数量按钮或修改数量为更大值",
+          "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "增加购物车商品数量"
+          ]
+        },
+        {
+          "pre": "购物车中某商品数量大于 1",
+          "step": "打开购物车 → 点击减少数量按钮或修改数量为更小值",
+          "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "减少购物车商品数量"
+          ]
+        },
+        {
+          "pre": "购物车中存在商品",
+          "step": "打开购物车 → 点击删除或移除商品按钮",
+          "expected": "该商品从购物车中移除，总价重新计算；若无其他商品，购物车显示空状态",
+          "requirement_refs": [
+            "删除购物车商品"
+          ]
+        },
+        {
+          "pre": "购物车为空或购物车 token 不存在",
+          "step": "打开购物车抽屉或购物车页面",
+          "expected": "页面显示空购物车状态，并提供继续购物入口",
+          "requirement_refs": [
+            "查看空购物车"
+          ]
+        },
+        {
+          "pre": "商品库存有限",
+          "step": "反复增加购物车中同一商品数量直到超过库存限制",
+          "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示",
+          "requirement_refs": [
+            "添加超过库存的商品数量"
+          ]
+        },
+        {
+          "pre": "购物车中已有商品",
+          "step": "刷新页面或跳转到其他页面后再次打开购物车",
+          "expected": "购物车商品和数量仍然保持，除非用户主动清空或 session/token 失效",
+          "requirement_refs": [
+            "购物车状态刷新后保持"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 3
+    },
+    "safe_bc_ppo": {
+      "history": [
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 5,
+          "edits": [
+            {
+              "index": 1,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 2,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "d5d4ba23-c026-4723-a804-0f0a7b580f7b",
+            "0c0ae7ae-23b8-4ba6-87c0-158e3d20c170",
+            "73d66e76-5c10-4dce-a897-3aeb5f4ec43f",
+            "261216f5-fb7a-451c-8e3e-7e1d7f5cb40d"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 3,
+          "edits": [
+            {
+              "index": 3,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            },
+            {
+              "index": 4,
+              "kind": "revise_consistency",
+              "changed": [
+                "expected"
+              ]
+            }
+          ],
+          "calls": [
+            "3357d1b3-aaaf-4a5e-b39d-6d65f9ac4c8f",
+            "6743b402-11dd-4ed9-a4b2-708ef73d5b3c",
+            "7edb90a7-5c00-4c48-8073-3d33cccc46c8",
+            "e8b1055c-a233-4eb4-bb77-626a786bd471"
+          ]
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "remaining": 1,
+          "edits": [
+            {
+              "index": 0,
+              "kind": "refresh_evidence",
+              "changed": [
+                "requirement_refs"
+              ]
+            }
+          ],
+          "calls": []
+        },
+        {
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.1428571428571429,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          },
+          "remaining": 0,
+          "edits": [],
+          "calls": []
+        }
+      ],
+      "final": [
+        {
+          "pre": "商品存在必选变体且尚未选择",
+          "step": "进入商品详情页 → 不选择变体 → 点击加入购物车",
+          "expected": "系统阻止添加，提示选择变体或保持加入购物车按钮不可用",
+          "requirement_refs": [
+            "未选择变体时加入购物车"
+          ]
+        },
+        {
+          "pre": "购物车中已有某个商品，且库存允许继续增加",
+          "step": "打开购物车 → 点击增加数量按钮或修改数量为更大值",
+          "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "增加购物车商品数量"
+          ]
+        },
+        {
+          "pre": "购物车中某商品数量大于 1",
+          "step": "打开购物车 → 点击减少数量按钮或修改数量为更小值",
+          "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "减少购物车商品数量"
+          ]
+        },
+        {
+          "pre": "购物车中存在商品",
+          "step": "打开购物车 → 点击删除或移除商品按钮",
+          "expected": "该商品从购物车中移除，总价重新计算；若无其他商品，购物车显示空状态",
+          "requirement_refs": [
+            "删除购物车商品"
+          ]
+        },
+        {
+          "pre": "购物车为空或购物车 token 不存在",
+          "step": "打开购物车抽屉或购物车页面",
+          "expected": "页面显示空购物车状态，并提供继续购物入口",
+          "requirement_refs": [
+            "查看空购物车"
+          ]
+        },
+        {
+          "pre": "商品库存有限",
+          "step": "反复增加购物车中同一商品数量直到超过库存限制",
+          "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示",
+          "requirement_refs": [
+            "添加超过库存的商品数量"
+          ]
+        },
+        {
+          "pre": "购物车中已有商品",
+          "step": "刷新页面或跳转到其他页面后再次打开购物车",
+          "expected": "购物车商品和数量仍然保持，除非用户主动清空或 session/token 失效",
+          "requirement_refs": [
+            "购物车状态刷新后保持"
+          ]
+        }
+      ],
+      "passed": true,
+      "rounds": 3
+    }
+  }
+}

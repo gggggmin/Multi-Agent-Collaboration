@@ -72,7 +72,7 @@ def main() -> None:
     output_dir = ROOT / args.output
     run([sys.executable, "-m", "compileall", "-q", "framework", "experiments", "target_app", "main.py", "config.py"])
 
-    pipeline_cmd = [sys.executable, "main.py", "pipeline", "--output", args.output]
+    pipeline_cmd = [sys.executable, "main.py", "pipeline", "--profile", "legacy", "--output", args.output]
     if not args.use_rl:
         pipeline_cmd.append("--no-rl")
     run(pipeline_cmd, timeout=180)

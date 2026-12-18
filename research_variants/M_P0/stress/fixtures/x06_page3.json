@@ -1,0 +1,153 @@
+{
+  "id": "x06_page3",
+  "block": 3,
+  "family": "page3",
+  "level": 4,
+  "product": {
+    "name": "Steam Iron 2400W",
+    "slug": "steam-iron",
+    "price": "$59.99"
+  },
+  "items": [
+    "steam-iron",
+    "air-purifier-pro",
+    "handheld-garment-steamer"
+  ],
+  "route": "/cart",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Steam Iron 2400W\"]) p.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "59.99"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Steam Iron 2400W\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "main div.p-6.flex:has(button[aria-label=\"Remove Steam Iron 2400W\"])",
+  "broken": [
+    {
+      "selector": "main div.flex p",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02",
+      "index": 1
+    },
+    {
+      "selector": "main div.flex span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5",
+      "index": 1
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "data",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Steam Iron 2400W"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$59.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Steam Iron 2400W"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Air Purifier Pro"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$549.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Air Purifier Pro"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Handheld Garment Steamer"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$49.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Handheld Garment Steamer"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

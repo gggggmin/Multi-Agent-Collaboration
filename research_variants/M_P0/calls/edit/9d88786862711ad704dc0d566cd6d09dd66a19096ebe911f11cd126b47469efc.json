@@ -1,0 +1,61 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 900,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试设计者。依据需求和审计意见修订，保留正确条目。每个需求一条用例，含前置、具体操作、可核验的预期、完整原文功能名引用。返回JSON {\"cases\":[{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"原文功能名称\"]}]}，不要凭空添加业务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"关键词搜索商品\", \"pre\": \"Spree sample data 已加载，商品目录中存在可搜索商品\", \"step\": \"在搜索框输入存在的商品关键词 → 提交搜索\", \"expected\": \"搜索结果页展示与关键词相关的商品，结果项包含商品名称、价格和商品链接\", \"kind\": \"正向\"}, {\"name\": \"搜索不存在的关键词\", \"pre\": \"Storefront 正常访问\", \"step\": \"在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索\", \"expected\": \"页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品\", \"kind\": \"逆向\"}], \"cases\": [{\"pre\": \"Spree sample data 已加载，商品目录中存在可搜索商品\", \"step\": \"在搜索框输入存在的商品关键词 → 提交搜索\", \"expected\": \"搜索结果页展示与关键词相关的商品，结果项包含商品名称、价格和商品链接\", \"requirement_refs\": [\"关键词搜索商品\"]}], \"issues\": [{\"severity\": \"error\", \"type\": \"coverage\", \"message\": \"缺少“搜索不存在的关键词”逆向用例：需求要求在搜索框输入随机不存在关键词（如 zzzz-not-exist-product）并提交搜索，预期显示无匹配结果/空状态提示/空商品列表且不展示无关商品，但用例集中无任何对应用例。\"}], \"focus\": \"优先修正不一致、幻觉和审计错误。\"}"
+      }
+    ]
+  },
+  "request_id": "693ae439-945f-4eec-a076-7d6128893471",
+  "model": "deepseek-flash",
+  "raw": "{\"cases\":[{\"pre\":\"Spree sample data 已加载，商品目录中存在可搜索商品\",\"step\":\"在搜索框输入存在的商品关键词 → 提交搜索\",\"expected\":\"搜索结果页展示与关键词相关的商品，结果项包含商品名称、价格和商品链接\",\"requirement_refs\":[\"关键词搜索商品\"]},{\"pre\":\"Storefront 正常访问\",\"step\":\"在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索\",\"expected\":\"页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品\",\"requirement_refs\":[\"搜索不存在的关键词\"]}]}",
+  "result": {
+    "cases": [
+      {
+        "pre": "Spree sample data 已加载，商品目录中存在可搜索商品",
+        "step": "在搜索框输入存在的商品关键词 → 提交搜索",
+        "expected": "搜索结果页展示与关键词相关的商品，结果项包含商品名称、价格和商品链接",
+        "requirement_refs": [
+          "关键词搜索商品"
+        ]
+      },
+      {
+        "pre": "Storefront 正常访问",
+        "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+        "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+        "requirement_refs": [
+          "搜索不存在的关键词"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 133,
+    "prompt_tokens": 426,
+    "total_tokens": 559,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 426
+  }
+}

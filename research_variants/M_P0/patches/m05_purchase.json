@@ -1,0 +1,21 @@
+{
+  "id": "m05_purchase",
+  "hash": "cff1a206e3f54b5143268d1fba38b44d26aadc254b542ef24539d52ee239b2a0",
+  "request_id": "372f86c0-c1db-4603-83d0-65d20749a6dd",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Semi-Automatic Espresso Machine"
+    },
+    {
+      "selector": "main button.inline-flex.shrink-0.items-center:has-text(\"Add to Cart\"):visible",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "tokens": 1243
+}

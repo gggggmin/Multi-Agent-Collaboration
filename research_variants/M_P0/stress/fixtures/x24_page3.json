@@ -1,0 +1,153 @@
+{
+  "id": "x24_page3",
+  "block": 12,
+  "family": "page3",
+  "level": 4,
+  "product": {
+    "name": "Cordless Stick Vacuum 18V",
+    "slug": "cordless-stick-vacuum-18v",
+    "price": "$249.99"
+  },
+  "items": [
+    "cordless-stick-vacuum-18v",
+    "drip-coffee-maker",
+    "electric-kettle-1-7l"
+  ],
+  "route": "/cart",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 18V\"]) p.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "249.99"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 18V\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "main div.p-6.flex:has(button[aria-label=\"Remove Cordless Stick Vacuum 18V\"])",
+  "broken": [
+    {
+      "selector": "main div.flex p",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02",
+      "index": 1
+    },
+    {
+      "selector": "main div.flex span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5",
+      "index": 1
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "data",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Cordless Stick Vacuum 18V"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$249.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Cordless Stick Vacuum 18V"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Drip Coffee Maker 1.5L"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$89.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Drip Coffee Maker 1.5L"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Electric Kettle 1.7L"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$44.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Electric Kettle 1.7L"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

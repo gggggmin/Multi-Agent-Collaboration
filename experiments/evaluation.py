@@ -16,9 +16,14 @@ class Evaluator:
       - compare_ablation: 消融实验对比
     """
 
-    def __init__(self, ground_truth_path: str):
+    def __init__(self, ground_truth_path: str, *, modules=None):
         with open(ground_truth_path, "r", encoding="utf-8") as f:
             self.ground_truth = json.load(f)
+        if modules is not None:
+            selected_modules = set(modules)
+            self.ground_truth = [
+                case for case in self.ground_truth if case.get("module") in selected_modules
+            ]
 
     def requirement_coverage(self, generated_cases: List[Dict]) -> Dict:
         """计算需求覆盖率

@@ -40,6 +40,10 @@ EXPERIMENTS_DIR = ROOT_DIR / "experiments"
 REQUIREMENTS_DIR = EXPERIMENTS_DIR / "requirements"
 RESULTS_DIR = EXPERIMENTS_DIR / "results"
 GROUND_TRUTH_FILE = EXPERIMENTS_DIR / "ground_truth.json"
+SPREE_REQUIREMENTS_DIR = EXPERIMENTS_DIR / "requirements_spree"
+SPREE_GROUND_TRUTH_FILE = EXPERIMENTS_DIR / "ground_truth_spree.json"
+SPREE_STOREFRONT_URL = "http://127.0.0.1:3001/us/en"
+SPREE_BROWSER_MODULES = ("product", "search", "cart")
 AGENT_TRACE_ENABLED = os.getenv("AGENT_TRACE_ENABLED", "1") == "1"
 AGENT_TRACE_DIR = os.getenv("AGENT_TRACE_DIR", str(RESULTS_DIR / "agent_traces"))
 

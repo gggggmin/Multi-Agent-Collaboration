@@ -1,0 +1,42 @@
+{
+  "before": {},
+  "after": {
+    "result_count": 0,
+    "target_found": false,
+    "target_link": "",
+    "target_price": false,
+    "empty_message": true,
+    "unrelated_count": 0
+  },
+  "oracle": {
+    "target_found": false,
+    "empty_message": true,
+    "unrelated_count": 0,
+    "result_count": 0
+  },
+  "inputs": {
+    "keyword": "codex-missing-item-7790",
+    "target": "Drip Coffee Maker 1.5L",
+    "target_path": "/us/en/products/drip-coffee-maker",
+    "known_product_in_catalog": true
+  },
+  "job": {
+    "id": "miss_0",
+    "family": "miss",
+    "target": [
+      "drip-coffee-maker",
+      "Drip Coffee Maker 1.5L",
+      "Coffee"
+    ],
+    "other": [
+      "steam-iron",
+      "Steam Iron 2400W",
+      "Iron"
+    ],
+    "split": "development",
+    "index": 0
+  },
+  "chromium": "145.0.7632.6",
+  "url": "http://127.0.0.1:3001/us/en/products?q=codex-missing-item-7790",
+  "mismatches": {}
+}

@@ -1,0 +1,385 @@
+{
+  "run_id": "20260929_163033",
+  "benchmark_type": "controlled_generation_decision_environment",
+  "limitations": [
+    "State transitions model controlled quality changes and are not real LLM conversations.",
+    "The benchmark tests policy and safety behavior; real Creator-Auditor trajectories are still required for external validity."
+  ],
+  "settings": {
+    "training_seeds": 1,
+    "ppo_timesteps_per_seed": 50000,
+    "evaluation_episodes": 400,
+    "shared_evaluation_scenarios": true,
+    "actions": [
+      "accept",
+      "revise_coverage",
+      "revise_consistency",
+      "revise_boundary",
+      "refresh_evidence"
+    ]
+  },
+  "training_seconds": [
+    29.529
+  ],
+  "aggregate": {
+    "fixed_1": {
+      "num_training_seeds": 1,
+      "accept_rate_pct": {
+        "mean": 13.75,
+        "std": 0.0
+      },
+      "unsafe_accept_rate_pct": {
+        "mean": 86.25,
+        "std": 0.0
+      },
+      "max_iteration_failure_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "avg_iterations": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "avg_cost": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "avg_final_coverage": {
+        "mean": 0.716036,
+        "std": 0.0
+      },
+      "avg_final_evidence": {
+        "mean": 0.658853,
+        "std": 0.0
+      },
+      "avg_reward": {
+        "mean": -25.641013,
+        "std": 0.0
+      }
+    },
+    "fixed_3": {
+      "num_training_seeds": 1,
+      "accept_rate_pct": {
+        "mean": 49.75,
+        "std": 0.0
+      },
+      "unsafe_accept_rate_pct": {
+        "mean": 50.25,
+        "std": 0.0
+      },
+      "max_iteration_failure_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "avg_iterations": {
+        "mean": 3.0,
+        "std": 0.0
+      },
+      "avg_cost": {
+        "mean": 1.517625,
+        "std": 0.0
+      },
+      "avg_final_coverage": {
+        "mean": 0.808345,
+        "std": 0.0
+      },
+      "avg_final_evidence": {
+        "mean": 0.866538,
+        "std": 0.0
+      },
+      "avg_reward": {
+        "mean": 2.986618,
+        "std": 0.0
+      }
+    },
+    "fixed_5": {
+      "num_training_seeds": 1,
+      "accept_rate_pct": {
+        "mean": 83.75,
+        "std": 0.0
+      },
+      "unsafe_accept_rate_pct": {
+        "mean": 16.25,
+        "std": 0.0
+      },
+      "max_iteration_failure_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "avg_iterations": {
+        "mean": 5.0,
+        "std": 0.0
+      },
+      "avg_cost": {
+        "mean": 2.756625,
+        "std": 0.0
+      },
+      "avg_final_coverage": {
+        "mean": 0.923599,
+        "std": 0.0
+      },
+      "avg_final_evidence": {
+        "mean": 0.88466,
+        "std": 0.0
+      },
+      "avg_reward": {
+        "mean": 22.295444,
+        "std": 0.0
+      }
+    },
+    "audit_threshold_rule": {
+      "num_training_seeds": 1,
+      "accept_rate_pct": {
+        "mean": 90.0,
+        "std": 0.0
+      },
+      "unsafe_accept_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "max_iteration_failure_rate_pct": {
+        "mean": 10.0,
+        "std": 0.0
+      },
+      "avg_iterations": {
+        "mean": 3.5425,
+        "std": 0.0
+      },
+      "avg_cost": {
+        "mean": 1.995625,
+        "std": 0.0
+      },
+      "avg_final_coverage": {
+        "mean": 0.934239,
+        "std": 0.0
+      },
+      "avg_final_evidence": {
+        "mean": 0.88496,
+        "std": 0.0
+      },
+      "avg_reward": {
+        "mean": 28.31267,
+        "std": 0.0
+      }
+    },
+    "raw_ppo": {
+      "num_training_seeds": 1,
+      "accept_rate_pct": {
+        "mean": 88.0,
+        "std": 0.0
+      },
+      "unsafe_accept_rate_pct": {
+        "mean": 6.25,
+        "std": 0.0
+      },
+      "max_iteration_failure_rate_pct": {
+        "mean": 5.75,
+        "std": 0.0
+      },
+      "avg_iterations": {
+        "mean": 4.0675,
+        "std": 0.0
+      },
+      "avg_cost": {
+        "mean": 2.36825,
+        "std": 0.0
+      },
+      "avg_final_coverage": {
+        "mean": 0.968805,
+        "std": 0.0
+      },
+      "avg_final_evidence": {
+        "mean": 0.88931,
+        "std": 0.0
+      },
+      "avg_reward": {
+        "mean": 26.04284,
+        "std": 0.0
+      }
+    },
+    "safe_ppo": {
+      "num_training_seeds": 1,
+      "accept_rate_pct": {
+        "mean": 88.5,
+        "std": 0.0
+      },
+      "unsafe_accept_rate_pct": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "max_iteration_failure_rate_pct": {
+        "mean": 11.5,
+        "std": 0.0
+      },
+      "avg_iterations": {
+        "mean": 4.13,
+        "std": 0.0
+      },
+      "avg_cost": {
+        "mean": 2.4135,
+        "std": 0.0
+      },
+      "avg_final_coverage": {
+        "mean": 0.976883,
+        "std": 0.0
+      },
+      "avg_final_evidence": {
+        "mean": 0.88931,
+        "std": 0.0
+      },
+      "avg_reward": {
+        "mean": 27.15284,
+        "std": 0.0
+      }
+    }
+  },
+  "comparisons_vs_safe_ppo": {
+    "fixed_1": {
+      "safe_ppo_minus_baseline_avg_reward": 52.793853,
+      "baseline_minus_safe_ppo_unsafe_accept_pct": 86.25,
+      "safe_ppo_reward_wins": 1
+    },
+    "fixed_3": {
+      "safe_ppo_minus_baseline_avg_reward": 24.166222,
+      "baseline_minus_safe_ppo_unsafe_accept_pct": 50.25,
+      "safe_ppo_reward_wins": 1
+    },
+    "fixed_5": {
+      "safe_ppo_minus_baseline_avg_reward": 4.857396,
+      "baseline_minus_safe_ppo_unsafe_accept_pct": 16.25,
+      "safe_ppo_reward_wins": 1
+    },
+    "audit_threshold_rule": {
+      "safe_ppo_minus_baseline_avg_reward": -1.15983,
+      "baseline_minus_safe_ppo_unsafe_accept_pct": 0.0,
+      "safe_ppo_reward_wins": 0
+    },
+    "raw_ppo": {
+      "safe_ppo_minus_baseline_avg_reward": 1.11,
+      "baseline_minus_safe_ppo_unsafe_accept_pct": 6.25,
+      "safe_ppo_reward_wins": 1
+    }
+  },
+  "per_seed": {
+    "fixed_1": [
+      {
+        "episodes": 400,
+        "accept_rate_pct": 13.75,
+        "unsafe_accept_rate_pct": 86.25,
+        "max_iteration_failure_rate_pct": 0.0,
+        "avg_iterations": 1.0,
+        "avg_cost": 0.0,
+        "avg_final_coverage": 0.716036,
+        "avg_final_evidence": 0.658853,
+        "avg_reward": -25.641013,
+        "action_counts": {
+          "accept": 400,
+          "revise_coverage": 0,
+          "revise_consistency": 0,
+          "revise_boundary": 0,
+          "refresh_evidence": 0
+        }
+      }
+    ],
+    "fixed_3": [
+      {
+        "episodes": 400,
+        "accept_rate_pct": 49.75,
+        "unsafe_accept_rate_pct": 50.25,
+        "max_iteration_failure_rate_pct": 0.0,
+        "avg_iterations": 3.0,
+        "avg_cost": 1.517625,
+        "avg_final_coverage": 0.808345,
+        "avg_final_evidence": 0.866538,
+        "avg_reward": 2.986618,
+        "action_counts": {
+          "accept": 400,
+          "revise_coverage": 142,
+          "revise_consistency": 287,
+          "revise_boundary": 186,
+          "refresh_evidence": 185
+        }
+      }
+    ],
+    "fixed_5": [
+      {
+        "episodes": 400,
+        "accept_rate_pct": 83.75,
+        "unsafe_accept_rate_pct": 16.25,
+        "max_iteration_failure_rate_pct": 0.0,
+        "avg_iterations": 5.0,
+        "avg_cost": 2.756625,
+        "avg_final_coverage": 0.923599,
+        "avg_final_evidence": 0.88466,
+        "avg_reward": 22.295444,
+        "action_counts": {
+          "accept": 400,
+          "revise_coverage": 331,
+          "revise_consistency": 396,
+          "revise_boundary": 688,
+          "refresh_evidence": 185
+        }
+      }
+    ],
+    "audit_threshold_rule": [
+      {
+        "episodes": 400,
+        "accept_rate_pct": 90.0,
+        "unsafe_accept_rate_pct": 0.0,
+        "max_iteration_failure_rate_pct": 10.0,
+        "avg_iterations": 3.5425,
+        "avg_cost": 1.995625,
+        "avg_final_coverage": 0.934239,
+        "avg_final_evidence": 0.88496,
+        "avg_reward": 28.31267,
+        "action_counts": {
+          "accept": 360,
+          "revise_coverage": 431,
+          "revise_consistency": 401,
+          "revise_boundary": 0,
+          "refresh_evidence": 185
+        }
+      }
+    ],
+    "raw_ppo": [
+      {
+        "episodes": 400,
+        "accept_rate_pct": 88.0,
+        "unsafe_accept_rate_pct": 6.25,
+        "max_iteration_failure_rate_pct": 5.75,
+        "avg_iterations": 4.0675,
+        "avg_cost": 2.36825,
+        "avg_final_coverage": 0.968805,
+        "avg_final_evidence": 0.88931,
+        "avg_reward": 26.04284,
+        "action_counts": {
+          "accept": 377,
+          "revise_coverage": 646,
+          "revise_consistency": 379,
+          "revise_boundary": 0,
+          "refresh_evidence": 202
+        }
+      }
+    ],
+    "safe_ppo": [
+      {
+        "episodes": 400,
+        "accept_rate_pct": 88.5,
+        "unsafe_accept_rate_pct": 0.0,
+        "max_iteration_failure_rate_pct": 11.5,
+        "avg_iterations": 4.13,
+        "avg_cost": 2.4135,
+        "avg_final_coverage": 0.976883,
+        "avg_final_evidence": 0.88931,
+        "avg_reward": 27.15284,
+        "action_counts": {
+          "accept": 354,
+          "revise_coverage": 665,
+          "revise_consistency": 385,
+          "revise_boundary": 0,
+          "refresh_evidence": 202
+        }
+      }
+    ]
+  }
+}

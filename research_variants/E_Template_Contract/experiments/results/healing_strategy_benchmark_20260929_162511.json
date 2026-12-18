@@ -1,0 +1,2084 @@
+{
+  "run_id": "20260929_162511",
+  "benchmark_type": "controlled_contextual_fault_simulation",
+  "limitations": [
+    "Potential outcomes are generated from seeded fault-response models, not browser executions.",
+    "The benchmark validates online strategy selection; browser fault injection is required for external validity."
+  ],
+  "settings": {
+    "trials_per_seed": 3000,
+    "num_seeds": 10,
+    "fault_categories": [
+      "locator",
+      "timeout",
+      "assertion",
+      "data",
+      "syntax",
+      "import"
+    ],
+    "strategies": [
+      "rule_locator",
+      "rule_timeout",
+      "rule_assertion",
+      "data_reset",
+      "llm_rewrite",
+      "fallback"
+    ],
+    "paired_potential_outcomes": true
+  },
+  "aggregate": {
+    "random": {
+      "num_seeds": 10,
+      "success_rate_pct": {
+        "mean": 26.0767,
+        "std": 0.802345
+      },
+      "regression_pass_rate_pct": {
+        "mean": 89.5347,
+        "std": 0.559983
+      },
+      "avg_normalized_cost": {
+        "mean": 0.226935,
+        "std": 0.005618
+      },
+      "llm_call_rate_pct": {
+        "mean": 16.4433,
+        "std": 0.678211
+      },
+      "cumulative_reward": {
+        "mean": -1797.3018,
+        "std": 49.097658
+      },
+      "avg_reward": {
+        "mean": -0.599101,
+        "std": 0.016366
+      },
+      "cumulative_expected_regret": {
+        "mean": 3185.99255,
+        "std": 37.516585
+      }
+    },
+    "fixed_rule": {
+      "num_seeds": 10,
+      "success_rate_pct": {
+        "mean": 70.9166,
+        "std": 0.665431
+      },
+      "regression_pass_rate_pct": {
+        "mean": 90.659,
+        "std": 0.648835
+      },
+      "avg_normalized_cost": {
+        "mean": 0.373437,
+        "std": 0.007137
+      },
+      "llm_call_rate_pct": {
+        "mean": 33.3232,
+        "std": 0.898374
+      },
+      "cumulative_reward": {
+        "mean": 1021.6264,
+        "std": 47.075882
+      },
+      "avg_reward": {
+        "mean": 0.340542,
+        "std": 0.015692
+      },
+      "cumulative_expected_regret": {
+        "mean": 350.838629,
+        "std": 9.436069
+      }
+    },
+    "epsilon_greedy": {
+      "num_seeds": 10,
+      "success_rate_pct": {
+        "mean": 66.9067,
+        "std": 4.003798
+      },
+      "regression_pass_rate_pct": {
+        "mean": 87.4323,
+        "std": 2.044366
+      },
+      "avg_normalized_cost": {
+        "mean": 0.528667,
+        "std": 0.112253
+      },
+      "llm_call_rate_pct": {
+        "mean": 53.7934,
+        "std": 13.604297
+      },
+      "cumulative_reward": {
+        "mean": 574.9097,
+        "std": 150.215929
+      },
+      "avg_reward": {
+        "mean": 0.191637,
+        "std": 0.050072
+      },
+      "cumulative_expected_regret": {
+        "mean": 832.926529,
+        "std": 144.409808
+      }
+    },
+    "ucb1": {
+      "num_seeds": 10,
+      "success_rate_pct": {
+        "mean": 70.5699,
+        "std": 1.09959
+      },
+      "regression_pass_rate_pct": {
+        "mean": 88.3601,
+        "std": 1.144155
+      },
+      "avg_normalized_cost": {
+        "mean": 0.502624,
+        "std": 0.045288
+      },
+      "llm_call_rate_pct": {
+        "mean": 49.7834,
+        "std": 5.831257
+      },
+      "cumulative_reward": {
+        "mean": 850.7581,
+        "std": 52.901833
+      },
+      "avg_reward": {
+        "mean": 0.283586,
+        "std": 0.017634
+      },
+      "cumulative_expected_regret": {
+        "mean": 517.863657,
+        "std": 31.15653
+      }
+    },
+    "always_llm": {
+      "num_seeds": 10,
+      "success_rate_pct": {
+        "mean": 71.0467,
+        "std": 1.218483
+      },
+      "regression_pass_rate_pct": {
+        "mean": 82.0787,
+        "std": 0.594254
+      },
+      "avg_normalized_cost": {
+        "mean": 0.9,
+        "std": 0.0
+      },
+      "llm_call_rate_pct": {
+        "mean": 100.0,
+        "std": 0.0
+      },
+      "cumulative_reward": {
+        "mean": 437.35,
+        "std": 77.576272
+      },
+      "avg_reward": {
+        "mean": 0.145783,
+        "std": 0.025859
+      },
+      "cumulative_expected_regret": {
+        "mean": 960.255222,
+        "std": 24.027649
+      }
+    },
+    "cost_sensitive_linucb": {
+      "num_seeds": 10,
+      "success_rate_pct": {
+        "mean": 75.5033,
+        "std": 1.796361
+      },
+      "regression_pass_rate_pct": {
+        "mean": 86.8833,
+        "std": 1.200411
+      },
+      "avg_normalized_cost": {
+        "mean": 0.600907,
+        "std": 0.072826
+      },
+      "llm_call_rate_pct": {
+        "mean": 62.16,
+        "std": 9.22236
+      },
+      "cumulative_reward": {
+        "mean": 1062.2837,
+        "std": 90.817378
+      },
+      "avg_reward": {
+        "mean": 0.354094,
+        "std": 0.030273
+      },
+      "cumulative_expected_regret": {
+        "mean": 323.495467,
+        "std": 91.369488
+      }
+    },
+    "expected_oracle_upper_bound": {
+      "num_seeds": 10,
+      "success_rate_pct": {
+        "mean": 79.49,
+        "std": 0.493124
+      },
+      "regression_pass_rate_pct": {
+        "mean": 87.416,
+        "std": 0.596524
+      },
+      "avg_normalized_cost": {
+        "mean": 0.554933,
+        "std": 0.006395
+      },
+      "llm_call_rate_pct": {
+        "mean": 56.2132,
+        "std": 0.814197
+      },
+      "cumulative_reward": {
+        "mean": 1371.07,
+        "std": 33.848379
+      },
+      "avg_reward": {
+        "mean": 0.457023,
+        "std": 0.011283
+      },
+      "cumulative_expected_regret": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  "per_seed": {
+    "random": [
+      {
+        "trials": 3000,
+        "success_rate_pct": 26.667,
+        "regression_pass_rate_pct": 89.625,
+        "avg_normalized_cost": 0.229623,
+        "llm_call_rate_pct": 16.733,
+        "cumulative_reward": -1760.611,
+        "avg_reward": -0.58687,
+        "cumulative_expected_regret": 3162.741263,
+        "strategy_counts": {
+          "rule_locator": 509,
+          "rule_timeout": 499,
+          "rule_assertion": 501,
+          "data_reset": 516,
+          "llm_rewrite": 502,
+          "fallback": 473
+        },
+        "category_success_rate_pct": {
+          "locator": 31.456,
+          "timeout": 26.2,
+          "assertion": 27.011,
+          "data": 32.172,
+          "syntax": 21.696,
+          "import": 21.154
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 27.333,
+        "regression_pass_rate_pct": 90.122,
+        "avg_normalized_cost": 0.23483,
+        "llm_call_rate_pct": 17.4,
+        "cumulative_reward": -1718.997,
+        "avg_reward": -0.572999,
+        "cumulative_expected_regret": 3147.960838,
+        "strategy_counts": {
+          "rule_locator": 494,
+          "rule_timeout": 498,
+          "rule_assertion": 530,
+          "data_reset": 473,
+          "llm_rewrite": 522,
+          "fallback": 483
+        },
+        "category_success_rate_pct": {
+          "locator": 31.633,
+          "timeout": 26.962,
+          "assertion": 27.203,
+          "data": 29.046,
+          "syntax": 27.221,
+          "import": 21.875
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 26.267,
+        "regression_pass_rate_pct": 89.213,
+        "avg_normalized_cost": 0.22863,
+        "llm_call_rate_pct": 16.7,
+        "cumulative_reward": -1788.017,
+        "avg_reward": -0.596006,
+        "cumulative_expected_regret": 3188.383051,
+        "strategy_counts": {
+          "rule_locator": 493,
+          "rule_timeout": 517,
+          "rule_assertion": 483,
+          "data_reset": 517,
+          "llm_rewrite": 501,
+          "fallback": 489
+        },
+        "category_success_rate_pct": {
+          "locator": 28.298,
+          "timeout": 28.953,
+          "assertion": 27.311,
+          "data": 26.693,
+          "syntax": 22.581,
+          "import": 23.837
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 25.3,
+        "regression_pass_rate_pct": 88.801,
+        "avg_normalized_cost": 0.217023,
+        "llm_call_rate_pct": 15.2,
+        "cumulative_reward": -1842.821,
+        "avg_reward": -0.614274,
+        "cumulative_expected_regret": 3240.599435,
+        "strategy_counts": {
+          "rule_locator": 514,
+          "rule_timeout": 530,
+          "rule_assertion": 499,
+          "data_reset": 522,
+          "llm_rewrite": 456,
+          "fallback": 479
+        },
+        "category_success_rate_pct": {
+          "locator": 28.488,
+          "timeout": 24.652,
+          "assertion": 25.249,
+          "data": 29.532,
+          "syntax": 22.199,
+          "import": 21.595
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 25.867,
+        "regression_pass_rate_pct": 90.206,
+        "avg_normalized_cost": 0.226633,
+        "llm_call_rate_pct": 16.3,
+        "cumulative_reward": -1807.37,
+        "avg_reward": -0.602457,
+        "cumulative_expected_regret": 3168.962405,
+        "strategy_counts": {
+          "rule_locator": 463,
+          "rule_timeout": 551,
+          "rule_assertion": 514,
+          "data_reset": 533,
+          "llm_rewrite": 489,
+          "fallback": 450
+        },
+        "category_success_rate_pct": {
+          "locator": 30.152,
+          "timeout": 29.065,
+          "assertion": 26.426,
+          "data": 28.226,
+          "syntax": 21.374,
+          "import": 20.559
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 25.267,
+        "regression_pass_rate_pct": 90.237,
+        "avg_normalized_cost": 0.225217,
+        "llm_call_rate_pct": 16.233,
+        "cumulative_reward": -1845.295,
+        "avg_reward": -0.615098,
+        "cumulative_expected_regret": 3260.054482,
+        "strategy_counts": {
+          "rule_locator": 529,
+          "rule_timeout": 488,
+          "rule_assertion": 504,
+          "data_reset": 501,
+          "llm_rewrite": 487,
+          "fallback": 491
+        },
+        "category_success_rate_pct": {
+          "locator": 27.637,
+          "timeout": 28.785,
+          "assertion": 25.96,
+          "data": 25.852,
+          "syntax": 22.265,
+          "import": 21.429
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 24.633,
+        "regression_pass_rate_pct": 90.122,
+        "avg_normalized_cost": 0.227447,
+        "llm_call_rate_pct": 16.5,
+        "cumulative_reward": -1889.402,
+        "avg_reward": -0.629801,
+        "cumulative_expected_regret": 3159.360881,
+        "strategy_counts": {
+          "rule_locator": 496,
+          "rule_timeout": 503,
+          "rule_assertion": 519,
+          "data_reset": 497,
+          "llm_rewrite": 495,
+          "fallback": 490
+        },
+        "category_success_rate_pct": {
+          "locator": 26.772,
+          "timeout": 24.754,
+          "assertion": 24.031,
+          "data": 28.392,
+          "syntax": 24.111,
+          "import": 19.71
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 26.467,
+        "regression_pass_rate_pct": 89.043,
+        "avg_normalized_cost": 0.233497,
+        "llm_call_rate_pct": 17.267,
+        "cumulative_reward": -1780.197,
+        "avg_reward": -0.593399,
+        "cumulative_expected_regret": 3149.189341,
+        "strategy_counts": {
+          "rule_locator": 482,
+          "rule_timeout": 478,
+          "rule_assertion": 533,
+          "data_reset": 484,
+          "llm_rewrite": 518,
+          "fallback": 505
+        },
+        "category_success_rate_pct": {
+          "locator": 28.571,
+          "timeout": 25.466,
+          "assertion": 28.287,
+          "data": 28.545,
+          "syntax": 24.558,
+          "import": 23.044
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 27.033,
+        "regression_pass_rate_pct": 88.903,
+        "avg_normalized_cost": 0.22919,
+        "llm_call_rate_pct": 16.733,
+        "cumulative_reward": -1740.021,
+        "avg_reward": -0.580007,
+        "cumulative_expected_regret": 3166.798776,
+        "strategy_counts": {
+          "rule_locator": 442,
+          "rule_timeout": 540,
+          "rule_assertion": 505,
+          "data_reset": 526,
+          "llm_rewrite": 502,
+          "fallback": 485
+        },
+        "category_success_rate_pct": {
+          "locator": 28.024,
+          "timeout": 25.397,
+          "assertion": 26.707,
+          "data": 31.934,
+          "syntax": 24.444,
+          "import": 25.054
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 25.933,
+        "regression_pass_rate_pct": 89.075,
+        "avg_normalized_cost": 0.217263,
+        "llm_call_rate_pct": 15.367,
+        "cumulative_reward": -1800.287,
+        "avg_reward": -0.600096,
+        "cumulative_expected_regret": 3215.875032,
+        "strategy_counts": {
+          "rule_locator": 548,
+          "rule_timeout": 507,
+          "rule_assertion": 499,
+          "data_reset": 468,
+          "llm_rewrite": 461,
+          "fallback": 517
+        },
+        "category_success_rate_pct": {
+          "locator": 27.907,
+          "timeout": 23.926,
+          "assertion": 31.875,
+          "data": 29.167,
+          "syntax": 24.767,
+          "import": 18.569
+        }
+      }
+    ],
+    "fixed_rule": [
+      {
+        "trials": 3000,
+        "success_rate_pct": 70.2,
+        "regression_pass_rate_pct": 90.503,
+        "avg_normalized_cost": 0.36688,
+        "llm_call_rate_pct": 32.5,
+        "cumulative_reward": 978.308,
+        "avg_reward": 0.326103,
+        "cumulative_expected_regret": 362.197801,
+        "strategy_counts": {
+          "rule_locator": 515,
+          "rule_timeout": 500,
+          "rule_assertion": 522,
+          "data_reset": 488,
+          "llm_rewrite": 975,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 57.087,
+          "timeout": 63.0,
+          "assertion": 60.345,
+          "data": 80.943,
+          "syntax": 83.432,
+          "import": 77.778
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 70.433,
+        "regression_pass_rate_pct": 90.961,
+        "avg_normalized_cost": 0.375927,
+        "llm_call_rate_pct": 33.633,
+        "cumulative_reward": 991.766,
+        "avg_reward": 0.330589,
+        "cumulative_expected_regret": 355.501525,
+        "strategy_counts": {
+          "rule_locator": 490,
+          "rule_timeout": 497,
+          "rule_assertion": 522,
+          "data_reset": 482,
+          "llm_rewrite": 1009,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 58.163,
+          "timeout": 63.38,
+          "assertion": 57.28,
+          "data": 79.461,
+          "syntax": 85.822,
+          "import": 78.542
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 71.167,
+        "regression_pass_rate_pct": 90.773,
+        "avg_normalized_cost": 0.376313,
+        "llm_call_rate_pct": 33.733,
+        "cumulative_reward": 1037.018,
+        "avg_reward": 0.345673,
+        "cumulative_expected_regret": 358.912481,
+        "strategy_counts": {
+          "rule_locator": 523,
+          "rule_timeout": 487,
+          "rule_assertion": 476,
+          "data_reset": 502,
+          "llm_rewrite": 1012,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 58.891,
+          "timeout": 62.834,
+          "assertion": 59.244,
+          "data": 80.677,
+          "syntax": 85.887,
+          "import": 79.07
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 71.033,
+        "regression_pass_rate_pct": 90.474,
+        "avg_normalized_cost": 0.369827,
+        "llm_call_rate_pct": 32.9,
+        "cumulative_reward": 1029.956,
+        "avg_reward": 0.343319,
+        "cumulative_expected_regret": 355.001604,
+        "strategy_counts": {
+          "rule_locator": 516,
+          "rule_timeout": 503,
+          "rule_assertion": 503,
+          "data_reset": 491,
+          "llm_rewrite": 987,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 61.822,
+          "timeout": 64.811,
+          "assertion": 60.239,
+          "data": 79.837,
+          "syntax": 83.51,
+          "import": 77.043
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 70.033,
+        "regression_pass_rate_pct": 89.957,
+        "avg_normalized_cost": 0.380373,
+        "llm_call_rate_pct": 34.167,
+        "cumulative_reward": 947.764,
+        "avg_reward": 0.315921,
+        "cumulative_expected_regret": 353.692087,
+        "strategy_counts": {
+          "rule_locator": 461,
+          "rule_timeout": 492,
+          "rule_assertion": 526,
+          "data_reset": 496,
+          "llm_rewrite": 1025,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 54.664,
+          "timeout": 65.244,
+          "assertion": 60.837,
+          "data": 77.823,
+          "syntax": 84.16,
+          "import": 76.048
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 71.9,
+        "regression_pass_rate_pct": 89.383,
+        "avg_normalized_cost": 0.377093,
+        "llm_call_rate_pct": 33.7,
+        "cumulative_reward": 1065.016,
+        "avg_reward": 0.355005,
+        "cumulative_expected_regret": 359.055097,
+        "strategy_counts": {
+          "rule_locator": 474,
+          "rule_timeout": 469,
+          "rule_assertion": 547,
+          "data_reset": 499,
+          "llm_rewrite": 1011,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 57.384,
+          "timeout": 63.539,
+          "assertion": 64.717,
+          "data": 80.962,
+          "syntax": 85.413,
+          "import": 78.367
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 72.2,
+        "regression_pass_rate_pct": 91.921,
+        "avg_normalized_cost": 0.370147,
+        "llm_call_rate_pct": 32.933,
+        "cumulative_reward": 1126.618,
+        "avg_reward": 0.375539,
+        "cumulative_expected_regret": 343.594587,
+        "strategy_counts": {
+          "rule_locator": 508,
+          "rule_timeout": 509,
+          "rule_assertion": 516,
+          "data_reset": 479,
+          "llm_rewrite": 988,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 60.039,
+          "timeout": 70.727,
+          "assertion": 62.209,
+          "data": 82.046,
+          "syntax": 82.411,
+          "import": 76.763
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 70.9,
+        "regression_pass_rate_pct": 91.161,
+        "avg_normalized_cost": 0.368913,
+        "llm_call_rate_pct": 32.733,
+        "cumulative_reward": 1031.528,
+        "avg_reward": 0.343843,
+        "cumulative_expected_regret": 343.291169,
+        "strategy_counts": {
+          "rule_locator": 497,
+          "rule_timeout": 483,
+          "rule_assertion": 502,
+          "data_reset": 536,
+          "llm_rewrite": 982,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 64.386,
+          "timeout": 61.698,
+          "assertion": 62.351,
+          "data": 77.425,
+          "syntax": 81.336,
+          "import": 77.59
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 70.467,
+        "regression_pass_rate_pct": 90.539,
+        "avg_normalized_cost": 0.361333,
+        "llm_call_rate_pct": 31.8,
+        "cumulative_reward": 1001.3,
+        "avg_reward": 0.333767,
+        "cumulative_expected_regret": 329.324153,
+        "strategy_counts": {
+          "rule_locator": 496,
+          "rule_timeout": 504,
+          "rule_assertion": 498,
+          "data_reset": 548,
+          "llm_rewrite": 954,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 54.637,
+          "timeout": 63.294,
+          "assertion": 61.044,
+          "data": 81.022,
+          "syntax": 83.232,
+          "import": 79.303
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 70.833,
+        "regression_pass_rate_pct": 90.918,
+        "avg_normalized_cost": 0.387567,
+        "llm_call_rate_pct": 35.133,
+        "cumulative_reward": 1006.99,
+        "avg_reward": 0.335663,
+        "cumulative_expected_regret": 347.815787,
+        "strategy_counts": {
+          "rule_locator": 473,
+          "rule_timeout": 489,
+          "rule_assertion": 480,
+          "data_reset": 504,
+          "llm_rewrite": 1054,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 60.254,
+          "timeout": 61.554,
+          "assertion": 61.875,
+          "data": 79.563,
+          "syntax": 83.426,
+          "import": 76.015
+        }
+      }
+    ],
+    "epsilon_greedy": [
+      {
+        "trials": 3000,
+        "success_rate_pct": 67.4,
+        "regression_pass_rate_pct": 86.944,
+        "avg_normalized_cost": 0.63058,
+        "llm_call_rate_pct": 66.267,
+        "cumulative_reward": 510.378,
+        "avg_reward": 0.170126,
+        "cumulative_expected_regret": 859.704647,
+        "strategy_counts": {
+          "rule_locator": 61,
+          "rule_timeout": 168,
+          "rule_assertion": 145,
+          "data_reset": 484,
+          "llm_rewrite": 1988,
+          "fallback": 154
+        },
+        "category_success_rate_pct": {
+          "locator": 72.427,
+          "timeout": 63.6,
+          "assertion": 60.153,
+          "data": 74.59,
+          "syntax": 63.905,
+          "import": 70.299
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 70.1,
+        "regression_pass_rate_pct": 86.4,
+        "avg_normalized_cost": 0.58211,
+        "llm_call_rate_pct": 60.333,
+        "cumulative_reward": 721.951,
+        "avg_reward": 0.24065,
+        "cumulative_expected_regret": 708.576437,
+        "strategy_counts": {
+          "rule_locator": 63,
+          "rule_timeout": 499,
+          "rule_assertion": 62,
+          "data_reset": 505,
+          "llm_rewrite": 1810,
+          "fallback": 61
+        },
+        "category_success_rate_pct": {
+          "locator": 70.816,
+          "timeout": 59.356,
+          "assertion": 67.625,
+          "data": 74.274,
+          "syntax": 78.639,
+          "import": 69.583
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 71.067,
+        "regression_pass_rate_pct": 86.82,
+        "avg_normalized_cost": 0.58478,
+        "llm_call_rate_pct": 60.567,
+        "cumulative_reward": 788.048,
+        "avg_reward": 0.262683,
+        "cumulative_expected_regret": 704.925644,
+        "strategy_counts": {
+          "rule_locator": 81,
+          "rule_timeout": 474,
+          "rule_assertion": 99,
+          "data_reset": 481,
+          "llm_rewrite": 1817,
+          "fallback": 48
+        },
+        "category_success_rate_pct": {
+          "locator": 74.57,
+          "timeout": 58.522,
+          "assertion": 65.966,
+          "data": 75.498,
+          "syntax": 77.823,
+          "import": 73.256
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 56.667,
+        "regression_pass_rate_pct": 93.0,
+        "avg_normalized_cost": 0.24329,
+        "llm_call_rate_pct": 19.433,
+        "cumulative_reward": 228.689,
+        "avg_reward": 0.07623,
+        "cumulative_expected_regret": 1225.281706,
+        "strategy_counts": {
+          "rule_locator": 544,
+          "rule_timeout": 454,
+          "rule_assertion": 255,
+          "data_reset": 487,
+          "llm_rewrite": 583,
+          "fallback": 677
+        },
+        "category_success_rate_pct": {
+          "locator": 56.395,
+          "timeout": 60.04,
+          "assertion": 40.159,
+          "data": 75.56,
+          "syntax": 78.436,
+          "import": 31.712
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 64.433,
+        "regression_pass_rate_pct": 88.308,
+        "avg_normalized_cost": 0.41831,
+        "llm_call_rate_pct": 39.667,
+        "cumulative_reward": 525.871,
+        "avg_reward": 0.17529,
+        "cumulative_expected_regret": 841.574759,
+        "strategy_counts": {
+          "rule_locator": 63,
+          "rule_timeout": 471,
+          "rule_assertion": 525,
+          "data_reset": 488,
+          "llm_rewrite": 1190,
+          "fallback": 263
+        },
+        "category_success_rate_pct": {
+          "locator": 74.403,
+          "timeout": 60.772,
+          "assertion": 57.985,
+          "data": 71.976,
+          "syntax": 53.053,
+          "import": 70.06
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 71.167,
+        "regression_pass_rate_pct": 84.965,
+        "avg_normalized_cost": 0.610203,
+        "llm_call_rate_pct": 63.867,
+        "cumulative_reward": 745.917,
+        "avg_reward": 0.248639,
+        "cumulative_expected_regret": 716.346301,
+        "strategy_counts": {
+          "rule_locator": 59,
+          "rule_timeout": 468,
+          "rule_assertion": 58,
+          "data_reset": 442,
+          "llm_rewrite": 1916,
+          "fallback": 57
+        },
+        "category_success_rate_pct": {
+          "locator": 73.629,
+          "timeout": 58.209,
+          "assertion": 68.19,
+          "data": 73.146,
+          "syntax": 80.422,
+          "import": 72.653
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 67.067,
+        "regression_pass_rate_pct": 87.276,
+        "avg_normalized_cost": 0.53771,
+        "llm_call_rate_pct": 55.433,
+        "cumulative_reward": 576.661,
+        "avg_reward": 0.19222,
+        "cumulative_expected_regret": 818.990351,
+        "strategy_counts": {
+          "rule_locator": 53,
+          "rule_timeout": 504,
+          "rule_assertion": 44,
+          "data_reset": 473,
+          "llm_rewrite": 1663,
+          "fallback": 263
+        },
+        "category_success_rate_pct": {
+          "locator": 70.276,
+          "timeout": 64.637,
+          "assertion": 56.395,
+          "data": 73.904,
+          "syntax": 76.877,
+          "import": 60.581
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 68.533,
+        "regression_pass_rate_pct": 85.944,
+        "avg_normalized_cost": 0.6248,
+        "llm_call_rate_pct": 64.8,
+        "cumulative_reward": 575.83,
+        "avg_reward": 0.191943,
+        "cumulative_expected_regret": 749.153826,
+        "strategy_counts": {
+          "rule_locator": 68,
+          "rule_timeout": 51,
+          "rule_assertion": 344,
+          "data_reset": 533,
+          "llm_rewrite": 1944,
+          "fallback": 60
+        },
+        "category_success_rate_pct": {
+          "locator": 74.447,
+          "timeout": 62.319,
+          "assertion": 59.163,
+          "data": 70.709,
+          "syntax": 72.888,
+          "import": 71.459
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 66.5,
+        "regression_pass_rate_pct": 87.368,
+        "avg_normalized_cost": 0.530923,
+        "llm_call_rate_pct": 54.5,
+        "cumulative_reward": 547.119,
+        "avg_reward": 0.182373,
+        "cumulative_expected_regret": 838.173382,
+        "strategy_counts": {
+          "rule_locator": 58,
+          "rule_timeout": 501,
+          "rule_assertion": 54,
+          "data_reset": 503,
+          "llm_rewrite": 1635,
+          "fallback": 249
+        },
+        "category_success_rate_pct": {
+          "locator": 72.581,
+          "timeout": 60.714,
+          "assertion": 63.655,
+          "data": 72.81,
+          "syntax": 76.566,
+          "import": 50.98
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 66.133,
+        "regression_pass_rate_pct": 87.298,
+        "avg_normalized_cost": 0.523963,
+        "llm_call_rate_pct": 53.067,
+        "cumulative_reward": 528.633,
+        "avg_reward": 0.176211,
+        "cumulative_expected_regret": 866.538236,
+        "strategy_counts": {
+          "rule_locator": 481,
+          "rule_timeout": 248,
+          "rule_assertion": 55,
+          "data_reset": 497,
+          "llm_rewrite": 1592,
+          "fallback": 127
+        },
+        "category_success_rate_pct": {
+          "locator": 56.66,
+          "timeout": 57.26,
+          "assertion": 66.042,
+          "data": 73.81,
+          "syntax": 75.605,
+          "import": 65.957
+        }
+      }
+    ],
+    "ucb1": [
+      {
+        "trials": 3000,
+        "success_rate_pct": 70.933,
+        "regression_pass_rate_pct": 87.453,
+        "avg_normalized_cost": 0.58424,
+        "llm_call_rate_pct": 60.567,
+        "cumulative_reward": 788.634,
+        "avg_reward": 0.262878,
+        "cumulative_expected_regret": 588.50579,
+        "strategy_counts": {
+          "rule_locator": 74,
+          "rule_timeout": 458,
+          "rule_assertion": 87,
+          "data_reset": 492,
+          "llm_rewrite": 1817,
+          "fallback": 72
+        },
+        "category_success_rate_pct": {
+          "locator": 73.204,
+          "timeout": 59.6,
+          "assertion": 62.452,
+          "data": 78.689,
+          "syntax": 78.895,
+          "import": 73.291
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 69.2,
+        "regression_pass_rate_pct": 89.547,
+        "avg_normalized_cost": 0.4598,
+        "llm_call_rate_pct": 44.367,
+        "cumulative_reward": 816.13,
+        "avg_reward": 0.272043,
+        "cumulative_expected_regret": 539.615585,
+        "strategy_counts": {
+          "rule_locator": 238,
+          "rule_timeout": 456,
+          "rule_assertion": 436,
+          "data_reset": 489,
+          "llm_rewrite": 1331,
+          "fallback": 50
+        },
+        "category_success_rate_pct": {
+          "locator": 66.939,
+          "timeout": 61.368,
+          "assertion": 54.406,
+          "data": 76.971,
+          "syntax": 82.042,
+          "import": 73.75
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 71.1,
+        "regression_pass_rate_pct": 88.514,
+        "avg_normalized_cost": 0.500333,
+        "llm_call_rate_pct": 49.467,
+        "cumulative_reward": 889.7,
+        "avg_reward": 0.296567,
+        "cumulative_expected_regret": 517.820257,
+        "strategy_counts": {
+          "rule_locator": 144,
+          "rule_timeout": 436,
+          "rule_assertion": 379,
+          "data_reset": 515,
+          "llm_rewrite": 1484,
+          "fallback": 42
+        },
+        "category_success_rate_pct": {
+          "locator": 71.319,
+          "timeout": 60.575,
+          "assertion": 57.563,
+          "data": 78.685,
+          "syntax": 81.855,
+          "import": 75.581
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 72.3,
+        "regression_pass_rate_pct": 86.584,
+        "avg_normalized_cost": 0.572713,
+        "llm_call_rate_pct": 58.667,
+        "cumulative_reward": 875.658,
+        "avg_reward": 0.291886,
+        "cumulative_expected_regret": 532.78266,
+        "strategy_counts": {
+          "rule_locator": 25,
+          "rule_timeout": 392,
+          "rule_assertion": 301,
+          "data_reset": 472,
+          "llm_rewrite": 1760,
+          "fallback": 50
+        },
+        "category_success_rate_pct": {
+          "locator": 75.969,
+          "timeout": 63.817,
+          "assertion": 64.811,
+          "data": 77.189,
+          "syntax": 79.915,
+          "import": 72.568
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 71.233,
+        "regression_pass_rate_pct": 86.944,
+        "avg_normalized_cost": 0.546087,
+        "llm_call_rate_pct": 55.233,
+        "cumulative_reward": 835.422,
+        "avg_reward": 0.278474,
+        "cumulative_expected_regret": 501.434915,
+        "strategy_counts": {
+          "rule_locator": 35,
+          "rule_timeout": 414,
+          "rule_assertion": 369,
+          "data_reset": 477,
+          "llm_rewrite": 1657,
+          "fallback": 48
+        },
+        "category_success_rate_pct": {
+          "locator": 73.753,
+          "timeout": 64.837,
+          "assertion": 62.738,
+          "data": 74.395,
+          "syntax": 80.153,
+          "import": 71.657
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 71.3,
+        "regression_pass_rate_pct": 87.471,
+        "avg_normalized_cost": 0.474317,
+        "llm_call_rate_pct": 46.133,
+        "cumulative_reward": 911.665,
+        "avg_reward": 0.303888,
+        "cumulative_expected_regret": 513.866833,
+        "strategy_counts": {
+          "rule_locator": 190,
+          "rule_timeout": 466,
+          "rule_assertion": 433,
+          "data_reset": 496,
+          "llm_rewrite": 1384,
+          "fallback": 31
+        },
+        "category_success_rate_pct": {
+          "locator": 70.253,
+          "timeout": 60.341,
+          "assertion": 63.071,
+          "data": 77.555,
+          "syntax": 81.958,
+          "import": 74.286
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 70.333,
+        "regression_pass_rate_pct": 89.953,
+        "avg_normalized_cost": 0.456037,
+        "llm_call_rate_pct": 43.967,
+        "cumulative_reward": 899.267,
+        "avg_reward": 0.299756,
+        "cumulative_expected_regret": 494.341528,
+        "strategy_counts": {
+          "rule_locator": 311,
+          "rule_timeout": 450,
+          "rule_assertion": 387,
+          "data_reset": 486,
+          "llm_rewrite": 1319,
+          "fallback": 47
+        },
+        "category_success_rate_pct": {
+          "locator": 62.008,
+          "timeout": 66.994,
+          "assertion": 63.566,
+          "data": 79.123,
+          "syntax": 78.656,
+          "import": 72.407
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 68.933,
+        "regression_pass_rate_pct": 89.797,
+        "avg_normalized_cost": 0.462853,
+        "llm_call_rate_pct": 44.6,
+        "cumulative_reward": 799.282,
+        "avg_reward": 0.266427,
+        "cumulative_expected_regret": 505.296513,
+        "strategy_counts": {
+          "rule_locator": 146,
+          "rule_timeout": 427,
+          "rule_assertion": 498,
+          "data_reset": 535,
+          "llm_rewrite": 1338,
+          "fallback": 56
+        },
+        "category_success_rate_pct": {
+          "locator": 72.435,
+          "timeout": 56.729,
+          "assertion": 58.964,
+          "data": 74.44,
+          "syntax": 77.996,
+          "import": 72.304
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 71.367,
+        "regression_pass_rate_pct": 88.884,
+        "avg_normalized_cost": 0.48871,
+        "llm_call_rate_pct": 47.9,
+        "cumulative_reward": 922.711,
+        "avg_reward": 0.30757,
+        "cumulative_expected_regret": 463.023303,
+        "strategy_counts": {
+          "rule_locator": 94,
+          "rule_timeout": 459,
+          "rule_assertion": 433,
+          "data_reset": 542,
+          "llm_rewrite": 1437,
+          "fallback": 35
+        },
+        "category_success_rate_pct": {
+          "locator": 71.774,
+          "timeout": 61.905,
+          "assertion": 60.643,
+          "data": 78.832,
+          "syntax": 79.192,
+          "import": 75.599
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 69.0,
+        "regression_pass_rate_pct": 88.454,
+        "avg_normalized_cost": 0.481153,
+        "llm_call_rate_pct": 46.933,
+        "cumulative_reward": 769.112,
+        "avg_reward": 0.256371,
+        "cumulative_expected_regret": 521.949185,
+        "strategy_counts": {
+          "rule_locator": 152,
+          "rule_timeout": 417,
+          "rule_assertion": 463,
+          "data_reset": 512,
+          "llm_rewrite": 1408,
+          "fallback": 48
+        },
+        "category_success_rate_pct": {
+          "locator": 68.076,
+          "timeout": 58.691,
+          "assertion": 59.167,
+          "data": 77.183,
+          "syntax": 78.957,
+          "import": 70.406
+        }
+      }
+    ],
+    "always_llm": [
+      {
+        "trials": 3000,
+        "success_rate_pct": 70.267,
+        "regression_pass_rate_pct": 83.254,
+        "avg_normalized_cost": 0.9,
+        "llm_call_rate_pct": 100.0,
+        "cumulative_reward": 403.55,
+        "avg_reward": 0.134517,
+        "cumulative_expected_regret": 938.155343,
+        "strategy_counts": {
+          "rule_locator": 0,
+          "rule_timeout": 0,
+          "rule_assertion": 0,
+          "data_reset": 0,
+          "llm_rewrite": 3000,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 78.641,
+          "timeout": 68.8,
+          "assertion": 68.582,
+          "data": 43.852,
+          "syntax": 83.432,
+          "import": 77.778
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 73.133,
+        "regression_pass_rate_pct": 82.498,
+        "avg_normalized_cost": 0.9,
+        "llm_call_rate_pct": 100.0,
+        "cumulative_reward": 576.9,
+        "avg_reward": 0.1923,
+        "cumulative_expected_regret": 932.647692,
+        "strategy_counts": {
+          "rule_locator": 0,
+          "rule_timeout": 0,
+          "rule_assertion": 0,
+          "data_reset": 0,
+          "llm_rewrite": 3000,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 77.755,
+          "timeout": 68.813,
+          "assertion": 71.839,
+          "data": 54.979,
+          "syntax": 85.822,
+          "import": 78.542
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 72.0,
+        "regression_pass_rate_pct": 82.731,
+        "avg_normalized_cost": 0.9,
+        "llm_call_rate_pct": 100.0,
+        "cumulative_reward": 507.55,
+        "avg_reward": 0.169183,
+        "cumulative_expected_regret": 960.22221,
+        "strategy_counts": {
+          "rule_locator": 0,
+          "rule_timeout": 0,
+          "rule_assertion": 0,
+          "data_reset": 0,
+          "llm_rewrite": 3000,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 79.541,
+          "timeout": 69.199,
+          "assertion": 70.588,
+          "data": 47.211,
+          "syntax": 85.887,
+          "import": 79.07
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 72.233,
+        "regression_pass_rate_pct": 81.357,
+        "avg_normalized_cost": 0.9,
+        "llm_call_rate_pct": 100.0,
+        "cumulative_reward": 503.15,
+        "avg_reward": 0.167717,
+        "cumulative_expected_regret": 941.765707,
+        "strategy_counts": {
+          "rule_locator": 0,
+          "rule_timeout": 0,
+          "rule_assertion": 0,
+          "data_reset": 0,
+          "llm_rewrite": 3000,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 79.264,
+          "timeout": 74.155,
+          "assertion": 71.968,
+          "data": 47.251,
+          "syntax": 83.51,
+          "import": 77.043
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 71.067,
+        "regression_pass_rate_pct": 81.52,
+        "avg_normalized_cost": 0.9,
+        "llm_call_rate_pct": 100.0,
+        "cumulative_reward": 430.9,
+        "avg_reward": 0.143633,
+        "cumulative_expected_regret": 935.278121,
+        "strategy_counts": {
+          "rule_locator": 0,
+          "rule_timeout": 0,
+          "rule_assertion": 0,
+          "data_reset": 0,
+          "llm_rewrite": 3000,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 78.091,
+          "timeout": 68.293,
+          "assertion": 68.441,
+          "data": 51.21,
+          "syntax": 84.16,
+          "import": 76.048
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 71.8,
+        "regression_pass_rate_pct": 81.616,
+        "avg_normalized_cost": 0.9,
+        "llm_call_rate_pct": 100.0,
+        "cumulative_reward": 479.1,
+        "avg_reward": 0.1597,
+        "cumulative_expected_regret": 967.269944,
+        "strategy_counts": {
+          "rule_locator": 0,
+          "rule_timeout": 0,
+          "rule_assertion": 0,
+          "data_reset": 0,
+          "llm_rewrite": 3000,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 79.536,
+          "timeout": 66.525,
+          "assertion": 72.943,
+          "data": 47.495,
+          "syntax": 85.413,
+          "import": 78.367
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 68.833,
+        "regression_pass_rate_pct": 82.373,
+        "avg_normalized_cost": 0.9,
+        "llm_call_rate_pct": 100.0,
+        "cumulative_reward": 299.65,
+        "avg_reward": 0.099883,
+        "cumulative_expected_regret": 960.672171,
+        "strategy_counts": {
+          "rule_locator": 0,
+          "rule_timeout": 0,
+          "rule_assertion": 0,
+          "data_reset": 0,
+          "llm_rewrite": 3000,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 74.606,
+          "timeout": 62.475,
+          "assertion": 68.217,
+          "data": 47.808,
+          "syntax": 82.411,
+          "import": 76.763
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 69.667,
+        "regression_pass_rate_pct": 81.866,
+        "avg_normalized_cost": 0.9,
+        "llm_call_rate_pct": 100.0,
+        "cumulative_reward": 346.15,
+        "avg_reward": 0.115383,
+        "cumulative_expected_regret": 995.245452,
+        "strategy_counts": {
+          "rule_locator": 0,
+          "rule_timeout": 0,
+          "rule_assertion": 0,
+          "data_reset": 0,
+          "llm_rewrite": 3000,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 82.093,
+          "timeout": 67.288,
+          "assertion": 64.741,
+          "data": 46.828,
+          "syntax": 81.336,
+          "import": 77.59
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 70.767,
+        "regression_pass_rate_pct": 82.101,
+        "avg_normalized_cost": 0.9,
+        "llm_call_rate_pct": 100.0,
+        "cumulative_reward": 419.75,
+        "avg_reward": 0.139917,
+        "cumulative_expected_regret": 1007.93813,
+        "strategy_counts": {
+          "rule_locator": 0,
+          "rule_timeout": 0,
+          "rule_assertion": 0,
+          "data_reset": 0,
+          "llm_rewrite": 3000,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 78.831,
+          "timeout": 66.865,
+          "assertion": 67.47,
+          "data": 51.642,
+          "syntax": 83.232,
+          "import": 79.303
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 70.7,
+        "regression_pass_rate_pct": 81.471,
+        "avg_normalized_cost": 0.9,
+        "llm_call_rate_pct": 100.0,
+        "cumulative_reward": 406.8,
+        "avg_reward": 0.1356,
+        "cumulative_expected_regret": 963.357452,
+        "strategy_counts": {
+          "rule_locator": 0,
+          "rule_timeout": 0,
+          "rule_assertion": 0,
+          "data_reset": 0,
+          "llm_rewrite": 3000,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 76.744,
+          "timeout": 65.235,
+          "assertion": 72.5,
+          "data": 49.603,
+          "syntax": 83.426,
+          "import": 76.015
+        }
+      }
+    ],
+    "cost_sensitive_linucb": [
+      {
+        "trials": 3000,
+        "success_rate_pct": 77.267,
+        "regression_pass_rate_pct": 87.662,
+        "avg_normalized_cost": 0.595663,
+        "llm_call_rate_pct": 61.367,
+        "cumulative_reward": 1193.503,
+        "avg_reward": 0.397834,
+        "cumulative_expected_regret": 172.69851,
+        "strategy_counts": {
+          "rule_locator": 218,
+          "rule_timeout": 211,
+          "rule_assertion": 231,
+          "data_reset": 490,
+          "llm_rewrite": 1841,
+          "fallback": 9
+        },
+        "category_success_rate_pct": {
+          "locator": 79.029,
+          "timeout": 71.8,
+          "assertion": 73.755,
+          "data": 80.123,
+          "syntax": 82.249,
+          "import": 76.709
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 75.533,
+        "regression_pass_rate_pct": 86.231,
+        "avg_normalized_cost": 0.643903,
+        "llm_call_rate_pct": 67.133,
+        "cumulative_reward": 1016.187,
+        "avg_reward": 0.338729,
+        "cumulative_expected_regret": 324.345315,
+        "strategy_counts": {
+          "rule_locator": 178,
+          "rule_timeout": 13,
+          "rule_assertion": 293,
+          "data_reset": 491,
+          "llm_rewrite": 2014,
+          "fallback": 11
+        },
+        "category_success_rate_pct": {
+          "locator": 76.939,
+          "timeout": 65.795,
+          "assertion": 69.157,
+          "data": 78.838,
+          "syntax": 84.877,
+          "import": 77.5
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 76.7,
+        "regression_pass_rate_pct": 86.223,
+        "avg_normalized_cost": 0.65527,
+        "llm_call_rate_pct": 69.267,
+        "cumulative_reward": 1081.457,
+        "avg_reward": 0.360486,
+        "cumulative_expected_regret": 346.462551,
+        "strategy_counts": {
+          "rule_locator": 62,
+          "rule_timeout": 335,
+          "rule_assertion": 12,
+          "data_reset": 506,
+          "llm_rewrite": 2078,
+          "fallback": 7
+        },
+        "category_success_rate_pct": {
+          "locator": 75.526,
+          "timeout": 71.663,
+          "assertion": 69.328,
+          "data": 80.279,
+          "syntax": 84.879,
+          "import": 78.101
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 77.533,
+        "regression_pass_rate_pct": 86.973,
+        "avg_normalized_cost": 0.571067,
+        "llm_call_rate_pct": 58.4,
+        "cumulative_reward": 1222.59,
+        "avg_reward": 0.40753,
+        "cumulative_expected_regret": 217.044874,
+        "strategy_counts": {
+          "rule_locator": 269,
+          "rule_timeout": 250,
+          "rule_assertion": 218,
+          "data_reset": 485,
+          "llm_rewrite": 1752,
+          "fallback": 26
+        },
+        "category_success_rate_pct": {
+          "locator": 75.969,
+          "timeout": 76.342,
+          "assertion": 76.143,
+          "data": 78.819,
+          "syntax": 82.664,
+          "import": 75.681
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 72.533,
+        "regression_pass_rate_pct": 88.879,
+        "avg_normalized_cost": 0.44211,
+        "llm_call_rate_pct": 41.9,
+        "cumulative_reward": 1040.801,
+        "avg_reward": 0.346934,
+        "cumulative_expected_regret": 262.889722,
+        "strategy_counts": {
+          "rule_locator": 208,
+          "rule_timeout": 498,
+          "rule_assertion": 529,
+          "data_reset": 501,
+          "llm_rewrite": 1257,
+          "fallback": 7
+        },
+        "category_success_rate_pct": {
+          "locator": 75.054,
+          "timeout": 64.431,
+          "assertion": 60.076,
+          "data": 77.419,
+          "syntax": 83.397,
+          "import": 75.05
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 76.767,
+        "regression_pass_rate_pct": 84.325,
+        "avg_normalized_cost": 0.73922,
+        "llm_call_rate_pct": 79.5,
+        "cumulative_reward": 981.802,
+        "avg_reward": 0.327267,
+        "cumulative_expected_regret": 482.568576,
+        "strategy_counts": {
+          "rule_locator": 102,
+          "rule_timeout": 4,
+          "rule_assertion": 5,
+          "data_reset": 498,
+          "llm_rewrite": 2385,
+          "fallback": 6
+        },
+        "category_success_rate_pct": {
+          "locator": 79.325,
+          "timeout": 65.885,
+          "assertion": 71.846,
+          "data": 80.361,
+          "syntax": 85.221,
+          "import": 77.551
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 74.333,
+        "regression_pass_rate_pct": 87.848,
+        "avg_normalized_cost": 0.569463,
+        "llm_call_rate_pct": 58.8,
+        "cumulative_reward": 1028.833,
+        "avg_reward": 0.342944,
+        "cumulative_expected_regret": 364.483703,
+        "strategy_counts": {
+          "rule_locator": 208,
+          "rule_timeout": 504,
+          "rule_assertion": 6,
+          "data_reset": 481,
+          "llm_rewrite": 1764,
+          "fallback": 37
+        },
+        "category_success_rate_pct": {
+          "locator": 73.425,
+          "timeout": 69.155,
+          "assertion": 66.667,
+          "data": 80.167,
+          "syntax": 81.818,
+          "import": 75.311
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 72.567,
+        "regression_pass_rate_pct": 87.414,
+        "avg_normalized_cost": 0.568323,
+        "llm_call_rate_pct": 57.433,
+        "cumulative_reward": 908.659,
+        "avg_reward": 0.302886,
+        "cumulative_expected_regret": 441.446861,
+        "strategy_counts": {
+          "rule_locator": 231,
+          "rule_timeout": 19,
+          "rule_assertion": 496,
+          "data_reset": 492,
+          "llm_rewrite": 1723,
+          "fallback": 39
+        },
+        "category_success_rate_pct": {
+          "locator": 80.483,
+          "timeout": 66.253,
+          "assertion": 60.558,
+          "data": 71.828,
+          "syntax": 79.764,
+          "import": 76.533
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 77.1,
+        "regression_pass_rate_pct": 85.906,
+        "avg_normalized_cost": 0.630323,
+        "llm_call_rate_pct": 66.1,
+        "cumulative_reward": 1125.059,
+        "avg_reward": 0.37502,
+        "cumulative_expected_regret": 266.636006,
+        "strategy_counts": {
+          "rule_locator": 152,
+          "rule_timeout": 309,
+          "rule_assertion": 4,
+          "data_reset": 547,
+          "llm_rewrite": 1983,
+          "fallback": 5
+        },
+        "category_success_rate_pct": {
+          "locator": 79.234,
+          "timeout": 74.603,
+          "assertion": 66.867,
+          "data": 80.109,
+          "syntax": 82.626,
+          "import": 79.085
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 74.7,
+        "regression_pass_rate_pct": 87.372,
+        "avg_normalized_cost": 0.593727,
+        "llm_call_rate_pct": 61.7,
+        "cumulative_reward": 1023.946,
+        "avg_reward": 0.341315,
+        "cumulative_expected_regret": 356.378549,
+        "strategy_counts": {
+          "rule_locator": 271,
+          "rule_timeout": 287,
+          "rule_assertion": 12,
+          "data_reset": 513,
+          "llm_rewrite": 1851,
+          "fallback": 66
+        },
+        "category_success_rate_pct": {
+          "locator": 75.899,
+          "timeout": 72.802,
+          "assertion": 68.333,
+          "data": 78.77,
+          "syntax": 82.682,
+          "import": 69.052
+        }
+      }
+    ],
+    "expected_oracle_upper_bound": [
+      {
+        "trials": 3000,
+        "success_rate_pct": 79.333,
+        "regression_pass_rate_pct": 87.899,
+        "avg_normalized_cost": 0.554953,
+        "llm_call_rate_pct": 56.233,
+        "cumulative_reward": 1368.342,
+        "avg_reward": 0.456114,
+        "cumulative_expected_regret": 0.0,
+        "strategy_counts": {
+          "rule_locator": 218,
+          "rule_timeout": 313,
+          "rule_assertion": 294,
+          "data_reset": 488,
+          "llm_rewrite": 1687,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 81.942,
+          "timeout": 73.6,
+          "assertion": 78.161,
+          "data": 80.943,
+          "syntax": 83.432,
+          "import": 77.778
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 79.267,
+        "regression_pass_rate_pct": 87.595,
+        "avg_normalized_cost": 0.56298,
+        "llm_call_rate_pct": 57.233,
+        "cumulative_reward": 1352.068,
+        "avg_reward": 0.450689,
+        "cumulative_expected_regret": 0.0,
+        "strategy_counts": {
+          "rule_locator": 219,
+          "rule_timeout": 293,
+          "rule_assertion": 289,
+          "data_reset": 482,
+          "llm_rewrite": 1717,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 82.449,
+          "timeout": 75.855,
+          "assertion": 73.372,
+          "data": 79.461,
+          "syntax": 85.822,
+          "import": 78.542
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 80.367,
+        "regression_pass_rate_pct": 87.35,
+        "avg_normalized_cost": 0.554733,
+        "llm_call_rate_pct": 56.2,
+        "cumulative_reward": 1427.24,
+        "avg_reward": 0.475747,
+        "cumulative_expected_regret": 0.0,
+        "strategy_counts": {
+          "rule_locator": 219,
+          "rule_timeout": 306,
+          "rule_assertion": 287,
+          "data_reset": 502,
+          "llm_rewrite": 1686,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 83.365,
+          "timeout": 74.538,
+          "assertion": 78.361,
+          "data": 80.677,
+          "syntax": 85.887,
+          "import": 79.07
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 79.833,
+        "regression_pass_rate_pct": 87.265,
+        "avg_normalized_cost": 0.555667,
+        "llm_call_rate_pct": 56.333,
+        "cumulative_reward": 1390.4,
+        "avg_reward": 0.463467,
+        "cumulative_expected_regret": 0.0,
+        "strategy_counts": {
+          "rule_locator": 220,
+          "rule_timeout": 313,
+          "rule_assertion": 286,
+          "data_reset": 491,
+          "llm_rewrite": 1690,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 83.14,
+          "timeout": 78.926,
+          "assertion": 76.74,
+          "data": 79.837,
+          "syntax": 83.51,
+          "import": 77.043
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 78.667,
+        "regression_pass_rate_pct": 86.907,
+        "avg_normalized_cost": 0.559607,
+        "llm_call_rate_pct": 56.767,
+        "cumulative_reward": 1305.504,
+        "avg_reward": 0.435168,
+        "cumulative_expected_regret": 0.0,
+        "strategy_counts": {
+          "rule_locator": 202,
+          "rule_timeout": 291,
+          "rule_assertion": 308,
+          "data_reset": 496,
+          "llm_rewrite": 1703,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 81.996,
+          "timeout": 76.22,
+          "assertion": 75.856,
+          "data": 77.823,
+          "syntax": 84.16,
+          "import": 76.048
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 80.0,
+        "regression_pass_rate_pct": 86.042,
+        "avg_normalized_cost": 0.555567,
+        "llm_call_rate_pct": 56.233,
+        "cumulative_reward": 1382.24,
+        "avg_reward": 0.460747,
+        "cumulative_expected_regret": 0.0,
+        "strategy_counts": {
+          "rule_locator": 216,
+          "rule_timeout": 280,
+          "rule_assertion": 318,
+          "data_reset": 499,
+          "llm_rewrite": 1687,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 83.544,
+          "timeout": 74.2,
+          "assertion": 77.331,
+          "data": 80.962,
+          "syntax": 85.413,
+          "import": 78.367
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 79.767,
+        "regression_pass_rate_pct": 88.383,
+        "avg_normalized_cost": 0.553473,
+        "llm_call_rate_pct": 56.1,
+        "cumulative_reward": 1405.424,
+        "avg_reward": 0.468475,
+        "cumulative_expected_regret": 0.0,
+        "strategy_counts": {
+          "rule_locator": 247,
+          "rule_timeout": 320,
+          "rule_assertion": 271,
+          "data_reset": 479,
+          "llm_rewrite": 1683,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 81.496,
+          "timeout": 78.585,
+          "assertion": 77.326,
+          "data": 82.046,
+          "syntax": 82.411,
+          "import": 76.763
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 78.833,
+        "regression_pass_rate_pct": 87.315,
+        "avg_normalized_cost": 0.548987,
+        "llm_call_rate_pct": 55.433,
+        "cumulative_reward": 1332.162,
+        "avg_reward": 0.444054,
+        "cumulative_expected_regret": 0.0,
+        "strategy_counts": {
+          "rule_locator": 223,
+          "rule_timeout": 288,
+          "rule_assertion": 290,
+          "data_reset": 536,
+          "llm_rewrite": 1663,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 85.915,
+          "timeout": 74.534,
+          "assertion": 76.096,
+          "data": 77.425,
+          "syntax": 81.336,
+          "import": 77.59
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 79.5,
+        "regression_pass_rate_pct": 87.631,
+        "avg_normalized_cost": 0.54022,
+        "llm_call_rate_pct": 54.333,
+        "cumulative_reward": 1388.302,
+        "avg_reward": 0.462767,
+        "cumulative_expected_regret": 0.0,
+        "strategy_counts": {
+          "rule_locator": 219,
+          "rule_timeout": 307,
+          "rule_assertion": 296,
+          "data_reset": 548,
+          "llm_rewrite": 1630,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 80.645,
+          "timeout": 75.794,
+          "assertion": 76.908,
+          "data": 81.022,
+          "syntax": 83.232,
+          "import": 79.303
+        }
+      },
+      {
+        "trials": 3000,
+        "success_rate_pct": 79.333,
+        "regression_pass_rate_pct": 87.773,
+        "avg_normalized_cost": 0.563147,
+        "llm_call_rate_pct": 57.267,
+        "cumulative_reward": 1359.018,
+        "avg_reward": 0.453006,
+        "cumulative_expected_regret": 0.0,
+        "strategy_counts": {
+          "rule_locator": 207,
+          "rule_timeout": 298,
+          "rule_assertion": 273,
+          "data_reset": 504,
+          "llm_rewrite": 1718,
+          "fallback": 0
+        },
+        "category_success_rate_pct": {
+          "locator": 83.087,
+          "timeout": 74.438,
+          "assertion": 79.375,
+          "data": 79.563,
+          "syntax": 83.426,
+          "import": 76.015
+        }
+      }
+    ]
+  }
+}

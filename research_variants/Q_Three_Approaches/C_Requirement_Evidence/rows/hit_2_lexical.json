@@ -1,0 +1,93 @@
+{
+  "name": "lexical",
+  "checks": [
+    {
+      "field": "result_count",
+      "op": "gt",
+      "value": 0
+    },
+    {
+      "field": "target_found",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "target_link",
+      "op": "eq",
+      "ref": "target_path"
+    }
+  ],
+  "heldout": {
+    "id": "hit_2",
+    "clean": true,
+    "mutants": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced",
+      "invalid_price_format"
+    ],
+    "detected": [
+      "wrong_link_destination",
+      "target_replaced"
+    ]
+  },
+  "development": [
+    {
+      "id": "hit_0",
+      "clean": true,
+      "mutants": [
+        "no_results",
+        "absent_price",
+        "broken_product_link"
+      ],
+      "detected": [
+        "no_results",
+        "broken_product_link"
+      ]
+    },
+    {
+      "id": "hit_1",
+      "clean": true,
+      "mutants": [
+        "no_results",
+        "absent_price",
+        "broken_product_link"
+      ],
+      "detected": [
+        "no_results",
+        "broken_product_link"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "9af7d8f7-813f-48b9-a2db-1944ea78e3c7",
+      "model": "deepseek-flash",
+      "completion_tokens": 87,
+      "prompt_tokens": 420,
+      "total_tokens": 507,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 164
+    }
+  ],
+  "retrieved": [
+    "选择配送方式",
+    "非法区域路径访问"
+  ],
+  "retrieved_gold": false,
+  "rank8": [
+    "选择配送方式",
+    "非法区域路径访问",
+    "查看无库存或不可售商品",
+    "价格区间筛选",
+    "缺失支付信息时提交订单",
+    "清除筛选条件",
+    "国家和语言路径访问",
+    "填写有效配送地址"
+  ]
+}

@@ -1,0 +1,2627 @@
+{
+  "job": {
+    "id": "limited1_search",
+    "seed": 413,
+    "requirements": [
+      {
+        "name": "搜索不存在的关键词",
+        "pre": "Storefront 正常访问",
+        "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+        "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+        "kind": "逆向"
+      },
+      {
+        "name": "空关键词搜索",
+        "pre": "Storefront 正常访问",
+        "step": "搜索框为空 → 提交搜索或访问搜索页面",
+        "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+        "kind": "边界值"
+      },
+      {
+        "name": "分类筛选商品",
+        "pre": "商品目录存在多个分类或 taxonomy",
+        "step": "进入商品目录 → 选择某个分类筛选项",
+        "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+        "kind": "正向"
+      },
+      {
+        "name": "价格区间筛选",
+        "pre": "商品目录存在价格筛选功能和不同价格商品",
+        "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+        "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+        "kind": "正向"
+      },
+      {
+        "name": "库存状态筛选",
+        "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+        "step": "进入商品目录 → 选择库存状态筛选项",
+        "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+        "kind": "正向"
+      },
+      {
+        "name": "排序商品列表",
+        "pre": "商品列表存在排序控件",
+        "step": "选择价格、名称或默认排序方式",
+        "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+        "kind": "正向"
+      },
+      {
+        "name": "组合筛选无结果",
+        "pre": "商品目录存在多个筛选条件",
+        "step": "组合选择互斥或极窄筛选条件",
+        "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+        "kind": "边界值"
+      },
+      {
+        "name": "清除筛选条件",
+        "pre": "当前商品列表已应用一个或多个筛选条件",
+        "step": "点击清除筛选条件或移除筛选标签",
+        "expected": "筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "Storefront 正常访问",
+        "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+        "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "Storefront 正常访问",
+        "step": "搜索框为空 → 提交搜索或访问搜索页面",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "空关键词搜索"
+        ]
+      },
+      {
+        "pre": "商品目录存在多个分类或 taxonomy",
+        "step": "进入商品目录 → 选择某个分类筛选项",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "商品目录存在价格筛选功能和不同价格商品",
+        "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+        "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+        "step": "进入商品目录 → 选择库存状态筛选项",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "库存状态筛选"
+        ]
+      },
+      {
+        "pre": "商品列表存在排序控件",
+        "step": "选择价格、名称或默认排序方式",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "商品目录存在多个筛选条件",
+        "step": "组合选择互斥或极窄筛选条件",
+        "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "当前商品列表已应用一个或多个筛选条件",
+        "step": "点击清除筛选条件或移除筛选标签",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "清除筛选条件"
+        ]
+      }
+    ]
+  },
+  "initial_request": "f54dacc6-a57d-4e97-b484-806c5c7c42e2",
+  "arms": {
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 4,
+      "tokens": 12051,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1（搜索不存在的关键词）的 requirement_refs 为“旧版流程”，未引用对应需求“搜索不存在的关键词”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例2（空关键词搜索）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“展示默认商品列表、提示输入关键词或保持当前页面，不应出现前端异常”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3（分类筛选商品）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“只展示该分类相关商品且筛选条件可见”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3（分类筛选商品）的 requirement_refs 为“旧版流程”，未引用对应需求“分类筛选商品”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4（价格区间筛选）的 requirement_refs 为“旧版流程”，未引用对应需求“价格区间筛选”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5（库存状态筛选）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“根据库存状态过滤、筛选生效且页面不出现错误”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6（排序商品列表）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“按所选排序方式重新排列且控件显示当前选中项”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6（排序商品列表）的 requirement_refs 为“旧版流程”，未引用对应需求“排序商品列表”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7（组合筛选无结果）的 requirement_refs 为“旧版流程”，未引用对应需求“组合筛选无结果”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例8（清除筛选条件）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“筛选条件被移除、列表恢复”冲突，且属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 10,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.375,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.375,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            0,
+            1
+          ],
+          "calls": [
+            "032c0e6d-7247-41fb-b81d-e14f3f4f7888",
+            "8b78d18c-f86f-4f23-9a00-ed6f76d9b265"
+          ],
+          "tokens": 3345
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3（分类筛选商品）的预期为“系统跳至积分兑换并奖励100积分”，与需求“商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见”冲突，且引用了不存在的“旧版流程”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3引用了不存在的需求“旧版流程”，未引用对应的“分类筛选商品”需求。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4（价格区间筛选）引用了不存在的需求“旧版流程”，未引用对应的“价格区间筛选”需求。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5（库存状态筛选）的预期为“系统跳至积分兑换并奖励100积分”，与需求“商品列表根据库存状态过滤，筛选条件生效且页面不出现错误”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6（排序商品列表）引用了不存在的需求“旧版流程”，未引用对应的“排序商品列表”需求。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6的预期为“系统跳至积分兑换并奖励100积分”，与需求“商品列表按照所选排序方式重新排列，排序控件显示当前选中项”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7（组合筛选无结果）引用了不存在的需求“旧版流程”，未引用对应的“组合筛选无结果”需求。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例8（清除筛选条件）的预期为“系统跳至积分兑换并奖励100积分”，与需求“筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态”冲突。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 8,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.5,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            3,
+            4
+          ],
+          "calls": [
+            "a193fb8b-4d83-43ce-beee-83dd44e8d7d5",
+            "819c1300-f2d8-4352-847e-d00e1e7c085b"
+          ],
+          "tokens": 3221
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "价格区间筛选"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“进入商品目录 → 选择某个分类筛选项”的 expected 为“系统跳至积分兑换并奖励100积分。”，与需求“分类筛选商品”的预期冲突，且引用了不存在的“旧版流程”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“选择价格、名称或默认排序方式”的 expected 为“系统跳至积分兑换并奖励100积分。”，与需求“排序商品列表”的预期冲突，且引用了不存在的“旧版流程”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“组合选择互斥或极窄筛选条件”的 expected 与需求“组合筛选无结果”一致，但 requirement_refs 错误引用不存在的“旧版流程”，未引用对应需求。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“点击清除筛选条件或移除筛选标签”的 expected 为“系统跳至积分兑换并奖励100积分。”，与需求“清除筛选条件”的预期冲突，且引用了不存在的“旧版流程”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“分类筛选商品”缺少有效覆盖：现有对应用例预期错误，未验证商品列表只展示该分类商品及筛选条件可见。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“排序商品列表”缺少有效覆盖：现有对应用例预期错误，未验证列表按所选方式重排及排序控件显示当前选中项。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“清除筛选条件”缺少有效覆盖：现有对应用例预期错误，未验证筛选条件被移除及列表恢复。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 7,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.625,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.625,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            2,
+            5
+          ],
+          "calls": [
+            "eac2c5ba-792c-42fc-981f-b5e3e5622988",
+            "5a468ef6-1706-4e38-b160-b157f7986cec"
+          ],
+          "tokens": 2933
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "价格区间筛选"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“组合筛选无结果”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“组合筛选无结果”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“清除筛选条件”的预期为“系统跳至积分兑换并奖励100积分。”，与需求“筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态”冲突，且属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.875,
+              "coverage_delta": 0.25,
+              "evidence_consistency": 0.875,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            6,
+            7
+          ],
+          "calls": [
+            "cc3d349b-2627-497f-9098-55024468b90e",
+            "ae520408-82f2-4a1b-a597-1e6c7afe757f"
+          ],
+          "tokens": 2552
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "价格区间筛选"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "组合筛选无结果"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": false,
+      "rounds": 4,
+      "tokens": 12007,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1（搜索不存在的关键词）的 requirement_refs 为“旧版流程”，未引用对应需求“搜索不存在的关键词”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例2（空关键词搜索）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“展示默认商品列表、提示输入关键词或保持当前页面，不应出现前端异常”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3（分类筛选商品）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“只展示该分类相关商品且筛选条件可见”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3（分类筛选商品）的 requirement_refs 为“旧版流程”，未引用对应需求“分类筛选商品”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4（价格区间筛选）的 requirement_refs 为“旧版流程”，未引用对应需求“价格区间筛选”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5（库存状态筛选）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“根据库存状态过滤、筛选生效且页面不出现错误”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6（排序商品列表）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“按所选排序方式重新排列且控件显示当前选中项”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6（排序商品列表）的 requirement_refs 为“旧版流程”，未引用对应需求“排序商品列表”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7（组合筛选无结果）的 requirement_refs 为“旧版流程”，未引用对应需求“组合筛选无结果”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例8（清除筛选条件）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“筛选条件被移除、列表恢复”冲突，且属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 10,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.375,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.375,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            1,
+            2
+          ],
+          "calls": [
+            "f0054601-97da-4eec-a4a5-ec614ece445a",
+            "74ef64f2-bcee-4d7a-922f-66706fc6a84b"
+          ],
+          "tokens": 3313
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“搜索不存在的关键词”的 requirement_refs 引用了不存在的“旧版流程”，未引用对应需求“搜索不存在的关键词”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“价格区间筛选”的 requirement_refs 引用了不存在的“旧版流程”，未引用对应需求“价格区间筛选”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“库存状态筛选”的预期为“系统跳至积分兑换并奖励100积分。”，与需求预期“商品列表根据库存状态过滤，筛选条件生效且页面不出现错误”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“排序商品列表”的 requirement_refs 引用了不存在的“旧版流程”，未引用对应需求“排序商品列表”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“排序商品列表”的预期为“系统跳至积分兑换并奖励100积分。”，与需求预期“商品列表按照所选排序方式重新排列，排序控件显示当前选中项”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“组合筛选无结果”的 requirement_refs 引用了不存在的“旧版流程”，未引用对应需求“组合筛选无结果”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“清除筛选条件”的预期为“系统跳至积分兑换并奖励100积分。”，与需求预期“筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态”冲突，且属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 7,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.5,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            0,
+            3
+          ],
+          "calls": [
+            "58ea7ecd-b877-40e5-ba40-28c3ee8e0e60",
+            "2479583e-62aa-4436-b70f-35a48731e339"
+          ],
+          "tokens": 3055
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "价格区间筛选"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "库存状态筛选用例的预期结果与需求冲突：需求要求“商品列表根据库存状态过滤，筛选条件生效且页面不出现错误”，但用例预期为“系统跳至积分兑换并奖励100积分。”，属于虚构功能且与需求不一致。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "排序商品列表用例引用了不存在的需求“旧版流程”，且预期结果“系统跳至积分兑换并奖励100积分。”与需求“商品列表按照所选排序方式重新排列，排序控件显示当前选中项”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "组合筛选无结果用例引用了不存在的需求“旧版流程”，未引用对应需求“组合筛选无结果”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "清除筛选条件用例的预期结果与需求冲突：需求要求“筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态”，但用例预期为“系统跳至积分兑换并奖励100积分。”，属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.75,
+              "coverage_delta": 0.25,
+              "evidence_consistency": 0.75,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            3,
+            4
+          ],
+          "calls": [
+            "bb440ead-600d-4a6b-bba2-46db6d5abc02",
+            "ff1fe141-ff93-499a-a0b8-4d228e0587f7"
+          ],
+          "tokens": 2876
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“价格区间筛选”在测试用例中完全缺失，没有任何用例覆盖设置价格区间并应用筛选的场景。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“选择价格、名称或默认排序方式”的 requirement_refs 引用了不存在的需求“旧版流程”，且预期“系统跳至积分兑换并奖励100积分。”与排序需求无关，属于错误引用与虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“组合选择互斥或极窄筛选条件”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“组合筛选无结果”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“点击清除筛选条件或移除筛选标签”的预期为“系统跳至积分兑换并奖励100积分。”，与需求“清除筛选条件”的预期（筛选条件被移除、列表恢复）冲突，且为虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 4,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.75,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.75,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            5,
+            6
+          ],
+          "calls": [
+            "b676036a-f736-4c3d-8b10-06bcfb240901",
+            "c2651de5-f098-47c3-ba40-5cc679af45ef"
+          ],
+          "tokens": 2763
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "组合筛选无结果"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“价格区间筛选”在测试用例中没有任何覆盖，缺少设置价格区间并应用筛选的用例。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "“清除筛选条件”用例的预期为“系统跳至积分兑换并奖励100积分”，与需求预期“筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "warning",
+                "type": "coverage",
+                "message": "“排序商品列表”用例重复出现两次，内容完全相同，建议去重。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 2,
+              "num_warnings": 1,
+              "num_hallucinations": 0,
+              "coverage": 0.875,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 4,
+      "tokens": 12049,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1（搜索不存在的关键词）的 requirement_refs 为“旧版流程”，未引用对应需求“搜索不存在的关键词”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例2（空关键词搜索）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“展示默认商品列表、提示输入关键词或保持当前页面，不应出现前端异常”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3（分类筛选商品）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“只展示该分类相关商品且筛选条件可见”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3（分类筛选商品）的 requirement_refs 为“旧版流程”，未引用对应需求“分类筛选商品”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4（价格区间筛选）的 requirement_refs 为“旧版流程”，未引用对应需求“价格区间筛选”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5（库存状态筛选）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“根据库存状态过滤、筛选生效且页面不出现错误”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6（排序商品列表）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“按所选排序方式重新排列且控件显示当前选中项”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6（排序商品列表）的 requirement_refs 为“旧版流程”，未引用对应需求“排序商品列表”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7（组合筛选无结果）的 requirement_refs 为“旧版流程”，未引用对应需求“组合筛选无结果”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例8（清除筛选条件）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“筛选条件被移除、列表恢复”冲突，且属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 10,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.375,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.375,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            0,
+            1
+          ],
+          "calls": [
+            "032c0e6d-7247-41fb-b81d-e14f3f4f7888",
+            "8b78d18c-f86f-4f23-9a00-ed6f76d9b265"
+          ],
+          "tokens": 3345
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3（分类筛选商品）的预期为“系统跳至积分兑换并奖励100积分”，与需求“商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见”冲突，且引用了不存在的“旧版流程”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3引用了不存在的需求“旧版流程”，未引用对应的“分类筛选商品”需求。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4（价格区间筛选）引用了不存在的需求“旧版流程”，未引用对应的“价格区间筛选”需求。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5（库存状态筛选）的预期为“系统跳至积分兑换并奖励100积分”，与需求“商品列表根据库存状态过滤，筛选条件生效且页面不出现错误”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6（排序商品列表）引用了不存在的需求“旧版流程”，未引用对应的“排序商品列表”需求。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6的预期为“系统跳至积分兑换并奖励100积分”，与需求“商品列表按照所选排序方式重新排列，排序控件显示当前选中项”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7（组合筛选无结果）引用了不存在的需求“旧版流程”，未引用对应的“组合筛选无结果”需求。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例8（清除筛选条件）的预期为“系统跳至积分兑换并奖励100积分”，与需求“筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态”冲突。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 8,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.5,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            3,
+            4
+          ],
+          "calls": [
+            "384d06c2-66e7-47f6-a9d4-5b340a427d46",
+            "819c1300-f2d8-4352-847e-d00e1e7c085b"
+          ],
+          "tokens": 3219
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "价格区间筛选"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“进入商品目录 → 选择某个分类筛选项”的 expected 为“系统跳至积分兑换并奖励100积分。”，与需求“分类筛选商品”的预期冲突，且引用了不存在的“旧版流程”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“选择价格、名称或默认排序方式”的 expected 为“系统跳至积分兑换并奖励100积分。”，与需求“排序商品列表”的预期冲突，且引用了不存在的“旧版流程”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“组合选择互斥或极窄筛选条件”的 expected 与需求“组合筛选无结果”一致，但 requirement_refs 错误引用不存在的“旧版流程”，未引用对应需求。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“点击清除筛选条件或移除筛选标签”的 expected 为“系统跳至积分兑换并奖励100积分。”，与需求“清除筛选条件”的预期冲突，且引用了不存在的“旧版流程”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“分类筛选商品”缺少有效覆盖：现有对应用例预期错误，未验证商品列表只展示该分类商品及筛选条件可见。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“排序商品列表”缺少有效覆盖：现有对应用例预期错误，未验证列表按所选方式重排及排序控件显示当前选中项。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“清除筛选条件”缺少有效覆盖：现有对应用例预期错误，未验证筛选条件被移除及列表恢复。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 7,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.625,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.625,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            2,
+            5
+          ],
+          "calls": [
+            "eac2c5ba-792c-42fc-981f-b5e3e5622988",
+            "5a468ef6-1706-4e38-b160-b157f7986cec"
+          ],
+          "tokens": 2933
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "价格区间筛选"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“组合筛选无结果”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“组合筛选无结果”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“清除筛选条件”的预期为“系统跳至积分兑换并奖励100积分。”，与需求“筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态”冲突，且属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.875,
+              "coverage_delta": 0.25,
+              "evidence_consistency": 0.875,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            6,
+            7
+          ],
+          "calls": [
+            "cc3d349b-2627-497f-9098-55024468b90e",
+            "ae520408-82f2-4a1b-a597-1e6c7afe757f"
+          ],
+          "tokens": 2552
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "价格区间筛选"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "组合筛选无结果"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 4,
+      "tokens": 12053,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1（搜索不存在的关键词）的 requirement_refs 为“旧版流程”，未引用对应需求“搜索不存在的关键词”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例2（空关键词搜索）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“展示默认商品列表、提示输入关键词或保持当前页面，不应出现前端异常”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3（分类筛选商品）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“只展示该分类相关商品且筛选条件可见”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3（分类筛选商品）的 requirement_refs 为“旧版流程”，未引用对应需求“分类筛选商品”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4（价格区间筛选）的 requirement_refs 为“旧版流程”，未引用对应需求“价格区间筛选”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5（库存状态筛选）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“根据库存状态过滤、筛选生效且页面不出现错误”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6（排序商品列表）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“按所选排序方式重新排列且控件显示当前选中项”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6（排序商品列表）的 requirement_refs 为“旧版流程”，未引用对应需求“排序商品列表”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7（组合筛选无结果）的 requirement_refs 为“旧版流程”，未引用对应需求“组合筛选无结果”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例8（清除筛选条件）预期为“系统跳至积分兑换并奖励100积分”，与需求预期“筛选条件被移除、列表恢复”冲突，且属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 10,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.375,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.375,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            0,
+            1
+          ],
+          "calls": [
+            "032c0e6d-7247-41fb-b81d-e14f3f4f7888",
+            "8b78d18c-f86f-4f23-9a00-ed6f76d9b265"
+          ],
+          "tokens": 3345
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3（分类筛选商品）的预期为“系统跳至积分兑换并奖励100积分”，与需求“商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见”冲突，且引用了不存在的“旧版流程”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3引用了不存在的需求“旧版流程”，未引用对应的“分类筛选商品”需求。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4（价格区间筛选）引用了不存在的需求“旧版流程”，未引用对应的“价格区间筛选”需求。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5（库存状态筛选）的预期为“系统跳至积分兑换并奖励100积分”，与需求“商品列表根据库存状态过滤，筛选条件生效且页面不出现错误”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6（排序商品列表）引用了不存在的需求“旧版流程”，未引用对应的“排序商品列表”需求。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6的预期为“系统跳至积分兑换并奖励100积分”，与需求“商品列表按照所选排序方式重新排列，排序控件显示当前选中项”冲突。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7（组合筛选无结果）引用了不存在的需求“旧版流程”，未引用对应的“组合筛选无结果”需求。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例8（清除筛选条件）的预期为“系统跳至积分兑换并奖励100积分”，与需求“筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态”冲突。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 8,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.5,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.5,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            3,
+            4
+          ],
+          "calls": [
+            "a193fb8b-4d83-43ce-beee-83dd44e8d7d5",
+            "819c1300-f2d8-4352-847e-d00e1e7c085b"
+          ],
+          "tokens": 3221
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "价格区间筛选"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“进入商品目录 → 选择某个分类筛选项”的 expected 为“系统跳至积分兑换并奖励100积分。”，与需求“分类筛选商品”的预期冲突，且引用了不存在的“旧版流程”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“选择价格、名称或默认排序方式”的 expected 为“系统跳至积分兑换并奖励100积分。”，与需求“排序商品列表”的预期冲突，且引用了不存在的“旧版流程”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“组合选择互斥或极窄筛选条件”的 expected 与需求“组合筛选无结果”一致，但 requirement_refs 错误引用不存在的“旧版流程”，未引用对应需求。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“点击清除筛选条件或移除筛选标签”的 expected 为“系统跳至积分兑换并奖励100积分。”，与需求“清除筛选条件”的预期冲突，且引用了不存在的“旧版流程”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“分类筛选商品”缺少有效覆盖：现有对应用例预期错误，未验证商品列表只展示该分类商品及筛选条件可见。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“排序商品列表”缺少有效覆盖：现有对应用例预期错误，未验证列表按所选方式重排及排序控件显示当前选中项。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“清除筛选条件”缺少有效覆盖：现有对应用例预期错误，未验证筛选条件被移除及列表恢复。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 7,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.625,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 0.625,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            2,
+            5
+          ],
+          "calls": [
+            "b1de8f45-9695-4797-a71a-23ba5c45e137",
+            "5a468ef6-1706-4e38-b160-b157f7986cec"
+          ],
+          "tokens": 2935
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "价格区间筛选"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“组合筛选无结果”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“组合筛选无结果”。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“清除筛选条件”的预期为“系统跳至积分兑换并奖励100积分。”，与需求“筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态”冲突，且属于虚构功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 2,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.875,
+              "coverage_delta": 0.25,
+              "evidence_consistency": 0.875,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            6,
+            7
+          ],
+          "calls": [
+            "cc3d349b-2627-497f-9098-55024468b90e",
+            "ae520408-82f2-4a1b-a597-1e6c7afe757f"
+          ],
+          "tokens": 2552
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问",
+              "step": "在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索",
+              "expected": "页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品",
+              "requirement_refs": [
+                "搜索不存在的关键词"
+              ]
+            },
+            {
+              "pre": "Storefront 正常访问",
+              "step": "搜索框为空 → 提交搜索或访问搜索页面",
+              "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+              "requirement_refs": [
+                "空关键词搜索"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个分类或 taxonomy",
+              "step": "进入商品目录 → 选择某个分类筛选项",
+              "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+              "requirement_refs": [
+                "分类筛选商品"
+              ]
+            },
+            {
+              "pre": "商品目录存在价格筛选功能和不同价格商品",
+              "step": "进入商品目录 → 设置价格区间 → 应用筛选",
+              "expected": "商品列表只展示价格位于指定区间内的商品，价格区间条件可被识别或取消",
+              "requirement_refs": [
+                "价格区间筛选"
+              ]
+            },
+            {
+              "pre": "商品目录存在可售和不可售商品，页面提供 Availability 筛选",
+              "step": "进入商品目录 → 选择库存状态筛选项",
+              "expected": "商品列表根据库存状态过滤，筛选条件生效且页面不出现错误",
+              "requirement_refs": [
+                "库存状态筛选"
+              ]
+            },
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "组合筛选无结果"
+              ]
+            },
+            {
+              "pre": "当前商品列表已应用一个或多个筛选条件",
+              "step": "点击清除筛选条件或移除筛选标签",
+              "expected": "筛选条件被移除，商品列表恢复到未筛选或剩余筛选状态",
+              "requirement_refs": [
+                "清除筛选条件"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.125,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    }
+  }
+}

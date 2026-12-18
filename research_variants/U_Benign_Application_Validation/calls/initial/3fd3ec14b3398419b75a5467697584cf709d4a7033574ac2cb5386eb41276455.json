@@ -1,0 +1,85 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 750,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "依据业务契约编写可执行的业务断言，允许最多 10 个候选，按重要性排序。使用输入字段与参考量。\n写跨字段关系时使用 ref，常量使用 value。禁止凭空固定有效页面可能变化的目录条数或商品价格。\n仅返回 JSON {\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"ref\":\"参考量名\"},{\"field\":\"字段名\",\"op\":\"ge\",\"value\":1}]}。\nop 仅支持 eq、ne、lt、le、gt、ge。金额为美分。"
+      },
+      {
+        "role": "user",
+        "content": "{\"contract\": \"结算摘要需保留两个输入商品及件数，各行金额等于对应商品价格乘件数，小计及合计等于输入商品金额之和，币种保持美元。结算行顺序和等价金额格式可变。本任务无运费、优惠或税。\", \"fixture\": {\"products\": [\"Digital Air Fryer 4.2L\", \"4-Slice Toaster\"]}, \"fields\": {\"item_count\": \"结算可见输入商品数\", \"item_quantity\": \"结算中输入商品的件数合计\", \"line_amount_error\": \"各目标商品行金额与输入价格的绝对偏差之和（美分）\", \"subtotal_cents\": \"显示小计（美分）\", \"total_cents\": \"显示合计（美分）\", \"currency\": \"显示货币代码\"}, \"references\": {\"expected_items\": \"结算前加入的不同商品数\", \"expected_quantity\": \"结算前加入的总件数\", \"expected_total\": \"使用输入商品及件数计算的总金额（美分）\", \"sum_of_rendered_lines\": \"结算页面所有已识别商品行金额之和（美分）\", \"expected_currency\": \"USD\"}}"
+      }
+    ]
+  },
+  "request_id": "13eb92f7-d51d-4702-b99c-d629a7ea3dee",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"item_count\",\"op\":\"eq\",\"ref\":\"expected_items\"},{\"field\":\"item_quantity\",\"op\":\"eq\",\"ref\":\"expected_quantity\"},{\"field\":\"line_amount_error\",\"op\":\"eq\",\"value\":0},{\"field\":\"subtotal_cents\",\"op\":\"eq\",\"ref\":\"expected_total\"},{\"field\":\"total_cents\",\"op\":\"eq\",\"ref\":\"expected_total\"},{\"field\":\"subtotal_cents\",\"op\":\"eq\",\"ref\":\"sum_of_rendered_lines\"},{\"field\":\"total_cents\",\"op\":\"eq\",\"ref\":\"sum_of_rendered_lines\"},{\"field\":\"currency\",\"op\":\"eq\",\"ref\":\"expected_currency\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "item_count",
+        "op": "eq",
+        "ref": "expected_items"
+      },
+      {
+        "field": "item_quantity",
+        "op": "eq",
+        "ref": "expected_quantity"
+      },
+      {
+        "field": "line_amount_error",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "subtotal_cents",
+        "op": "eq",
+        "ref": "expected_total"
+      },
+      {
+        "field": "total_cents",
+        "op": "eq",
+        "ref": "expected_total"
+      },
+      {
+        "field": "subtotal_cents",
+        "op": "eq",
+        "ref": "sum_of_rendered_lines"
+      },
+      {
+        "field": "total_cents",
+        "op": "eq",
+        "ref": "sum_of_rendered_lines"
+      },
+      {
+        "field": "currency",
+        "op": "eq",
+        "ref": "expected_currency"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 140,
+    "prompt_tokens": 389,
+    "total_tokens": 529,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 389
+  }
+}

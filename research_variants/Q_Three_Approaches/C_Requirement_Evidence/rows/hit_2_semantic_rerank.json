@@ -1,0 +1,108 @@
+{
+  "name": "semantic_rerank",
+  "checks": [
+    {
+      "field": "target_link",
+      "op": "eq",
+      "ref": "target_path"
+    },
+    {
+      "field": "result_count",
+      "op": "ge",
+      "value": 1
+    },
+    {
+      "field": "unrelated_count",
+      "op": "eq",
+      "value": 0
+    }
+  ],
+  "heldout": {
+    "id": "hit_2",
+    "clean": true,
+    "mutants": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced",
+      "invalid_price_format"
+    ],
+    "detected": [
+      "unrelated_row_added",
+      "wrong_link_destination",
+      "target_replaced"
+    ]
+  },
+  "development": [
+    {
+      "id": "hit_0",
+      "clean": true,
+      "mutants": [
+        "no_results",
+        "absent_price",
+        "broken_product_link"
+      ],
+      "detected": [
+        "no_results",
+        "broken_product_link"
+      ]
+    },
+    {
+      "id": "hit_1",
+      "clean": true,
+      "mutants": [
+        "no_results",
+        "absent_price",
+        "broken_product_link"
+      ],
+      "detected": [
+        "no_results",
+        "broken_product_link"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "4e56f9d7-b7b5-4721-a8c2-9237085a9308",
+      "model": "deepseek-flash",
+      "completion_tokens": 29,
+      "prompt_tokens": 642,
+      "total_tokens": 671,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 642
+    },
+    {
+      "id": "a34700d4-12a7-482c-8686-7d1c7cf6fb03",
+      "model": "deepseek-flash",
+      "completion_tokens": 87,
+      "prompt_tokens": 419,
+      "total_tokens": 506,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 163
+    }
+  ],
+  "retrieved": [
+    "价格区间筛选",
+    "清除筛选条件"
+  ],
+  "retrieved_gold": false,
+  "rank8": [
+    "选择配送方式",
+    "非法区域路径访问",
+    "查看无库存或不可售商品",
+    "价格区间筛选",
+    "缺失支付信息时提交订单",
+    "清除筛选条件",
+    "国家和语言路径访问",
+    "填写有效配送地址"
+  ]
+}

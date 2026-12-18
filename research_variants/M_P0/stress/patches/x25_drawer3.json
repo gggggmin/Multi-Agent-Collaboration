@@ -1,0 +1,21 @@
+{
+  "id": "x25_drawer3",
+  "hash": "869d4dfc01b4a2913fae7b8a74aaeb23da6fb4e40f0e234e8c21c8c40c5b61a0",
+  "request_id": "ea038f0a-71d1-452c-8c40-8b7f00bfddc4",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] a[href=\"/us/en/products/temperature-control-kettle\"] ~ span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "$79.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] button[aria-label=\"Remove Temperature Control Kettle 1.7L\"] ~ button ~ span.px-3.py-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 783
+}

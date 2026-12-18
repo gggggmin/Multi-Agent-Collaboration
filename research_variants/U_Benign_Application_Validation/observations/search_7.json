@@ -1,0 +1,133 @@
+{
+  "job": {
+    "id": "search_7",
+    "family": "search",
+    "i": 7,
+    "split": "holdout",
+    "floor": 123,
+    "term": "Steamer",
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ]
+    ]
+  },
+  "control": {
+    "obs": {
+      "visible_count": 2,
+      "missing_prices": 0,
+      "duplicate_links": 0,
+      "heading_mentions_query": true,
+      "irrelevant_titles": 0,
+      "first_link_ok": true,
+      "first_listed_price": 4999
+    },
+    "refs": {
+      "visible_count": 2,
+      "detail_price": 4999
+    },
+    "changes": {
+      "first_title_raw": "Handheld Garment Steamer"
+    }
+  },
+  "benign": {
+    "benign-search-subset": {
+      "obs": {
+        "visible_count": 1,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": true,
+        "first_listed_price": 4999
+      },
+      "refs": {
+        "visible_count": 1,
+        "detail_price": 4999
+      },
+      "changes": {
+        "first_title_raw": "Handheld Garment Steamer"
+      }
+    },
+    "benign-search-spaces": {
+      "obs": {
+        "visible_count": 2,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": true,
+        "first_listed_price": 4999
+      },
+      "refs": {
+        "visible_count": 2,
+        "detail_price": 4999
+      },
+      "changes": {
+        "first_title_raw": "Handheld  Garment  Steamer"
+      }
+    }
+  },
+  "faults": {
+    "search-wrong-link": {
+      "obs": {
+        "visible_count": 2,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": false,
+        "first_listed_price": 4999
+      },
+      "refs": {
+        "visible_count": 2,
+        "detail_price": -1
+      },
+      "changes": {
+        "first_title_raw": "Handheld Garment Steamer"
+      }
+    },
+    "search-price": {
+      "obs": {
+        "visible_count": 2,
+        "missing_prices": 0,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": true,
+        "first_listed_price": 5566
+      },
+      "refs": {
+        "visible_count": 2,
+        "detail_price": 4999
+      },
+      "changes": {
+        "first_title_raw": "Handheld Garment Steamer"
+      }
+    },
+    "search-joint-card": {
+      "obs": {
+        "visible_count": 2,
+        "missing_prices": 1,
+        "duplicate_links": 0,
+        "heading_mentions_query": true,
+        "irrelevant_titles": 0,
+        "first_link_ok": false,
+        "first_listed_price": 0
+      },
+      "refs": {
+        "visible_count": 2,
+        "detail_price": -1
+      },
+      "changes": {
+        "first_title_raw": "Handheld Garment Steamer"
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

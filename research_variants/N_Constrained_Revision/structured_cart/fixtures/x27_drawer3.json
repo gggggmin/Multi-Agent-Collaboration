@@ -1,0 +1,785 @@
+{
+  "id": "x27_drawer3",
+  "block": 13,
+  "family": "drawer3",
+  "level": 4,
+  "product": {
+    "name": "Pedestal Fan 40cm",
+    "slug": "pedestal-fan",
+    "price": "$59.99"
+  },
+  "items": [
+    "robot-vacuum",
+    "pedestal-fan",
+    "air-purifier-pro"
+  ],
+  "route": "/products/air-purifier-pro",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/pedestal-fan\"]) div.text-sm.font-medium span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "59.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/pedestal-fan\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/pedestal-fan\"])",
+  "broken": [
+    {
+      "selector": "[role=\"dialog\"] li p",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02",
+      "index": 2
+    },
+    {
+      "selector": "[role=\"dialog\"] li span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5",
+      "index": 2
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "data",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "button",
+      "group/button.inline-flex",
+      "Close cart"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/robot-vacuum"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/robot-vacuum"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Robot Vacuum"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$349.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/pedestal-fan"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/pedestal-fan"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Pedestal Fan 40cm"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$59.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/air-purifier-pro"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/air-purifier-pro"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Air Purifier Pro"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$549.99"
+    ],
+    [
+      "span",
+      "",
+      "$959.97"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  },
+  "hierarchy": [
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer",
+      "Close cart",
+      [
+        [
+          "div",
+          "p-4 flex flex-row gap-2 items-center justify-between border-b"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "relative w-24 h-24 bg-gray-100 rounded overflow-hidden flex-shrink-0",
+      "/us/en/products/robot-vacuum",
+      [
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ],
+        [
+          "div",
+          "flex-1 overflow-y-auto"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "font-medium text-gray-900 line-clamp-2",
+      "/us/en/products/robot-vacuum",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Remove Robot Vacuum",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$349.99",
+      [
+        [
+          "div",
+          "text-sm font-medium"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "relative w-24 h-24 bg-gray-100 rounded overflow-hidden flex-shrink-0",
+      "/us/en/products/pedestal-fan",
+      [
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ],
+        [
+          "div",
+          "flex-1 overflow-y-auto"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "font-medium text-gray-900 line-clamp-2",
+      "/us/en/products/pedestal-fan",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Remove Pedestal Fan 40cm",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$59.99",
+      [
+        [
+          "div",
+          "text-sm font-medium"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "relative w-24 h-24 bg-gray-100 rounded overflow-hidden flex-shrink-0",
+      "/us/en/products/air-purifier-pro",
+      [
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ],
+        [
+          "div",
+          "flex-1 overflow-y-auto"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ],
+    [
+      "a",
+      "font-medium text-gray-900 line-clamp-2",
+      "/us/en/products/air-purifier-pro",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Remove Air Purifier Pro",
+      [
+        [
+          "div",
+          "flex justify-between items-start"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ],
+        [
+          "ul",
+          "divide-y divide-gray-200"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Decrease quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "px-3 py-2 text-sm font-medium text-center tabular-nums",
+      "1",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "button",
+      "inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap cursor-pointer transition-all",
+      "Increase quantity",
+      [
+        [
+          "div",
+          "flex items-center border border-gray-300 rounded-lg"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$549.99",
+      [
+        [
+          "div",
+          "text-sm font-medium"
+        ],
+        [
+          "div",
+          "mt-3 flex items-center justify-between"
+        ],
+        [
+          "div",
+          "flex-1 min-w-0"
+        ],
+        [
+          "div",
+          "flex gap-4"
+        ],
+        [
+          "li",
+          "p-4"
+        ]
+      ]
+    ],
+    [
+      "span",
+      "",
+      "$959.97",
+      [
+        [
+          "div",
+          "flex justify-between items-center"
+        ],
+        [
+          "div",
+          "space-y-2"
+        ],
+        [
+          "div",
+          "mt-auto flex flex-col gap-2 border-t border-gray-200 p-4 space-y-4"
+        ],
+        [
+          "div",
+          "fixed z-50 bg-background bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out flex flex-col p-0"
+        ]
+      ]
+    ]
+  ]
+}

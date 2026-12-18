@@ -1,0 +1,151 @@
+{
+  "id": "x18_page3",
+  "block": 9,
+  "family": "page3",
+  "level": 4,
+  "product": {
+    "name": "Ultrasonic Humidifier 2.0L",
+    "slug": "ultrasonic-humidifier-2l",
+    "price": "$69.99"
+  },
+  "items": [
+    "ultrasonic-humidifier-2l",
+    "bagless-upright-vacuum",
+    "ionic-hair-dryer"
+  ],
+  "route": "/cart",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Ultrasonic Humidifier 2.0L\"]) p.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "69.99"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Ultrasonic Humidifier 2.0L\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "main div.p-6.flex:has(button[aria-label=\"Remove Ultrasonic Humidifier 2.0L\"])",
+  "broken": [
+    {
+      "selector": "main .cart-line:nth-child(2) .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02"
+    },
+    {
+      "selector": "main .cart-line:nth-child(2) .count",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5"
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Ultrasonic Humidifier 2.0L"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$69.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Ultrasonic Humidifier 2.0L"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Bagless Upright Vacuum"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$150.00"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Bagless Upright Vacuum"
+    ],
+    [
+      "h3",
+      "text-lg.font-medium",
+      "Ionic Hair Dryer 2000W"
+    ],
+    [
+      "p",
+      "mt-2.text-lg",
+      "$69.99"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Ionic Hair Dryer 2000W"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

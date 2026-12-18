@@ -1,0 +1,160 @@
+{
+  "initial": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ]
+  ],
+  "generic": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ]
+  ],
+  "feedback": [
+    [
+      "heading_mentions_query",
+      "eq",
+      true
+    ],
+    [
+      "visible_count",
+      "ge",
+      1
+    ],
+    [
+      "irrelevant_titles",
+      "eq",
+      0
+    ],
+    [
+      "duplicate_links",
+      "eq",
+      0
+    ],
+    [
+      "missing_prices",
+      "eq",
+      0
+    ],
+    [
+      "first_link_ok",
+      "eq",
+      true
+    ],
+    [
+      "first_listed_price",
+      "eq",
+      "@detail_price"
+    ],
+    [
+      "visible_count",
+      "eq",
+      "@visible_count"
+    ]
+  ],
+  "calls": {
+    "initial": {
+      "id": "7aa13de1-88a8-4bbe-b3e3-01a1eefd2055",
+      "tokens": 461
+    },
+    "generic": {
+      "id": "86f817e6-0c97-413c-8ee3-7d3d877b10c8",
+      "tokens": 392
+    },
+    "feedback": {
+      "id": "bb48f782-5b52-4652-a376-02ee16a1a4dc",
+      "tokens": 675
+    }
+  },
+  "job": {
+    "id": "search_7",
+    "family": "search",
+    "i": 7,
+    "split": "holdout",
+    "floor": 123,
+    "term": "Steamer",
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ]
+    ]
+  }
+}

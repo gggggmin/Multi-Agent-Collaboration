@@ -1,0 +1,217 @@
+{
+  "job": {
+    "id": "checkout_4",
+    "family": "checkout",
+    "i": 4,
+    "split": "holdout",
+    "floor": 86,
+    "term": "Coffee",
+    "products": [
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ],
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ]
+    ]
+  },
+  "control": {
+    "obs": {
+      "item_count": 2,
+      "item_quantity": 2,
+      "line_amount_error": 0,
+      "total_cents": 8998,
+      "subtotal_cents": 8998,
+      "currency": "USD"
+    },
+    "refs": {
+      "expected_items": 2,
+      "expected_quantity": 2,
+      "expected_total": 8998,
+      "sum_of_rendered_lines": 8998,
+      "expected_currency": "USD"
+    },
+    "changes": {
+      "raw_total": "$89.98",
+      "row_order": [
+        "2-Slice Toaster",
+        "Personal Blender 600ml"
+      ]
+    }
+  },
+  "benign": {
+    "benign-summary-reorder": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 8998,
+        "subtotal_cents": 8998,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 8998,
+        "sum_of_rendered_lines": 8998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$89.98",
+        "row_order": [
+          "Personal Blender 600ml",
+          "2-Slice Toaster"
+        ]
+      }
+    },
+    "benign-summary-format": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 8998,
+        "subtotal_cents": 8998,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 8998,
+        "sum_of_rendered_lines": 8998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "USD 89.98",
+        "row_order": [
+          "2-Slice Toaster",
+          "Personal Blender 600ml"
+        ]
+      }
+    }
+  },
+  "faults": {
+    "summary-double-total": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 10121,
+        "subtotal_cents": 8998,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 8998,
+        "sum_of_rendered_lines": 8998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$101.21",
+        "row_order": [
+          "2-Slice Toaster",
+          "Personal Blender 600ml"
+        ]
+      }
+    },
+    "summary-crossed-amounts": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 2000,
+        "total_cents": 8998,
+        "subtotal_cents": 8998,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 8998,
+        "sum_of_rendered_lines": 8998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$89.98",
+        "row_order": [
+          "2-Slice Toaster",
+          "Personal Blender 600ml"
+        ]
+      }
+    },
+    "summary-subtotal-only": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 8998,
+        "subtotal_cents": 9319,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 8998,
+        "sum_of_rendered_lines": 8998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$89.98",
+        "row_order": [
+          "2-Slice Toaster",
+          "Personal Blender 600ml"
+        ]
+      }
+    },
+    "summary-wrong-currency": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 8998,
+        "subtotal_cents": 8998,
+        "currency": "EUR"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 8998,
+        "sum_of_rendered_lines": 8998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$89.98",
+        "row_order": [
+          "2-Slice Toaster",
+          "Personal Blender 600ml"
+        ]
+      }
+    },
+    "summary-joint-totals": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 10121,
+        "subtotal_cents": 10121,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 8998,
+        "sum_of_rendered_lines": 8998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$101.21",
+        "row_order": [
+          "2-Slice Toaster",
+          "Personal Blender 600ml"
+        ]
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

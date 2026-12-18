@@ -1,0 +1,21 @@
+{
+  "id": "m04_purchase",
+  "hash": "25d1a16b237414f9dc954144d60b04c1784557a124a863b3c6f096a984104e86",
+  "request_id": "9b30afc9-a5d6-4949-9f85-2baf26250395",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Personal Blender 600ml"
+    },
+    {
+      "selector": "main button.inline-flex.shrink-0.items-center:has-text(\"Add to Cart\")",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "tokens": 1333
+}

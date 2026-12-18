@@ -1,0 +1,313 @@
+{
+  "job": {
+    "id": "handoff_4",
+    "family": "handoff",
+    "split": "holdout",
+    "category": "air-and-climate/fans",
+    "products": [
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ],
+    "index": 4
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "2-Slice Toaster",
+          "qty": 2,
+          "price": 3999
+        },
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 1,
+          "price": 19999
+        }
+      ],
+      "subtotal": 27997,
+      "total": 27997
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "2-Slice Toaster",
+          "qty": 2,
+          "amount": 7998
+        },
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 1,
+          "amount": 19999
+        }
+      ],
+      "subtotal": 27997,
+      "total": 27997,
+      "discount": 0
+    },
+    "input": {}
+  },
+  "benign": {
+    "w-valid-checkout-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "price": 3999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "price": 19999
+          }
+        ],
+        "subtotal": 27997,
+        "total": 27997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "amount": 7998
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "amount": 19999
+          }
+        ],
+        "subtotal": 27997,
+        "total": 27997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-valid-checkout-reorder": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "price": 3999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "price": 19999
+          }
+        ],
+        "subtotal": 27997,
+        "total": 27997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "amount": 19999
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "amount": 7998
+          }
+        ],
+        "subtotal": 27997,
+        "total": 27997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-discount": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "price": 3999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "price": 19999
+          }
+        ],
+        "subtotal": 27997,
+        "total": 27997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "amount": 7998
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "amount": 19999
+          }
+        ],
+        "subtotal": 27997,
+        "total": 27272,
+        "discount": -725
+      },
+      "input": {}
+    }
+  },
+  "faults": {
+    "w-checkout-overcharge": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "price": 3999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "price": 19999
+          }
+        ],
+        "subtotal": 27997,
+        "total": 27997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "amount": 7998
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "amount": 19999
+          }
+        ],
+        "subtotal": 27997,
+        "total": 28722,
+        "discount": -725
+      },
+      "input": {}
+    },
+    "w-checkout-shuffle-amount": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "price": 3999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "price": 19999
+          }
+        ],
+        "subtotal": 27997,
+        "total": 27997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "amount": 19999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "amount": 7998
+          }
+        ],
+        "subtotal": 27997,
+        "total": 27997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-quantity-transfer": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "price": 3999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "price": 19999
+          }
+        ],
+        "subtotal": 27997,
+        "total": 27997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 1,
+            "amount": 7998
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "amount": 19999
+          }
+        ],
+        "subtotal": 27997,
+        "total": 27997,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-detached-subtotal": {
+      "a": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "price": 3999
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "price": 19999
+          }
+        ],
+        "subtotal": 27997,
+        "total": 27997
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "amount": 7998
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "amount": 19999
+          }
+        ],
+        "subtotal": 27463,
+        "total": 27997,
+        "discount": 0
+      },
+      "input": {}
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

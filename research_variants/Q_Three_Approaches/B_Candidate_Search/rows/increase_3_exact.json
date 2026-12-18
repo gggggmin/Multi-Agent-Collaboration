@@ -1,0 +1,97 @@
+{
+  "name": "exact",
+  "checks": [
+    {
+      "field": "target_qty",
+      "op": "eq",
+      "ref": "incremented_target_qty"
+    },
+    {
+      "field": "other_qty",
+      "op": "eq",
+      "ref": "prior_other_qty"
+    },
+    {
+      "field": "total",
+      "op": "eq",
+      "ref": "increase_total"
+    }
+  ],
+  "heldout": {
+    "id": "increase_3",
+    "clean": true,
+    "mutants": [
+      "wrong_item_increment",
+      "subtotal_uses_unit_price",
+      "total_uses_wrong_multiplier",
+      "lost_untouched_item"
+    ],
+    "detected": [
+      "wrong_item_increment",
+      "total_uses_wrong_multiplier",
+      "lost_untouched_item"
+    ]
+  },
+  "development": [
+    {
+      "id": "increase_0",
+      "clean": true,
+      "mutants": [
+        "stale_quantity",
+        "stale_subtotal",
+        "stale_total",
+        "other_row_changed"
+      ],
+      "detected": [
+        "stale_quantity",
+        "stale_total",
+        "other_row_changed"
+      ]
+    },
+    {
+      "id": "increase_1",
+      "clean": true,
+      "mutants": [
+        "stale_quantity",
+        "stale_subtotal",
+        "stale_total",
+        "other_row_changed"
+      ],
+      "detected": [
+        "stale_quantity",
+        "stale_total",
+        "other_row_changed"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "651532a3-7912-4340-a4f0-1a59f82b7308",
+      "model": "deepseek-flash",
+      "completion_tokens": 134,
+      "prompt_tokens": 383,
+      "total_tokens": 517,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 383
+    },
+    {
+      "id": "674a7862-d8d1-4637-a8ac-ac8d555333fa",
+      "model": "deepseek-flash",
+      "completion_tokens": 134,
+      "prompt_tokens": 603,
+      "total_tokens": 737,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 603
+    }
+  ]
+}

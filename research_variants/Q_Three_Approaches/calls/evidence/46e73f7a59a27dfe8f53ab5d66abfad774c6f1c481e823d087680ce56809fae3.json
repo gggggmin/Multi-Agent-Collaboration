@@ -1,0 +1,75 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 650,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "请返回有效的 JSON。\n生成 Spree Web 测试的候选原子断言。只返回 {\"checks\":[{\"field\":\"字段\",\"op\":\"eq\",\"value\":1}]}。返回 6 至 10 项有用候选，按其对用户任务的重要程度排序。field 和 ref 必须取自输入白名单。op 支持 eq、gt、ge、lt、le，非整数字段只支持 eq。对于与测试数据绑定的金额、URL、原数量优先用 {\"field\":\"...\",\"op\":\"eq\",\"ref\":\"...\"}，不能同时给 ref 和 value。用业务任务推导预期，不可从页面当前实际结果复制答案。只使用有依据的断言。不要生成脚本。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"目录中已经录入一款货品。顾客通过检索框找它。\", \"allowed_fields\": [\"result_count\", \"target_found\", \"target_link\", \"target_price\", \"empty_message\", \"unrelated_count\"], \"references\": {\"target_path\": \"若匹配，目录中目标货品的已知链接\"}, \"field_notes\": \"金额为美分。购物篮有目标和另一款商品，无运费、税费、折扣。搜索相关性按名称与词匹配，target 指预期查找的货品。\", \"requirements\": [{\"id\": \"R39\", \"name\": \"关键词搜索商品\", \"body\": \"关键词搜索商品\\nSpree sample data 已加载，商品目录中存在可搜索商品\\n在搜索框输入存在的商品关键词 → 提交搜索\\n搜索结果页展示与关键词相关的商品，结果项包含商品名称、价格和商品链接\"}, {\"id\": \"R36\", \"name\": \"查看无库存或不可售商品\", \"body\": \"查看无库存或不可售商品\\n商品目录中存在无库存、不可售或暂不可购买商品\\n进入该商品详情页\\n页面显示不可购买状态，加入购物车按钮禁用或显示对应不可售提示\"}]}"
+      }
+    ]
+  },
+  "request_id": "cc62c434-b16f-434c-8b6e-8fcf5f17a993",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"result_count\",\"op\":\"gt\",\"value\":0},{\"field\":\"target_found\",\"op\":\"eq\",\"value\":true},{\"field\":\"target_link\",\"op\":\"eq\",\"ref\":\"target_path\"},{\"field\":\"target_price\",\"op\":\"gt\",\"value\":0},{\"field\":\"unrelated_count\",\"op\":\"eq\",\"value\":0},{\"field\":\"empty_message\",\"op\":\"eq\",\"value\":\"\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "result_count",
+        "op": "gt",
+        "value": 0
+      },
+      {
+        "field": "target_found",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "target_link",
+        "op": "eq",
+        "ref": "target_path"
+      },
+      {
+        "field": "target_price",
+        "op": "gt",
+        "value": 0
+      },
+      {
+        "field": "unrelated_count",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "empty_message",
+        "op": "eq",
+        "value": ""
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 87,
+    "prompt_tokens": 434,
+    "total_tokens": 521,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 178
+  }
+}

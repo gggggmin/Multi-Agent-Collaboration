@@ -1,0 +1,5364 @@
+{
+  "benchmark": "live_creator_auditor_generation",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "max_tokens_per_call": 8192,
+  "temperature": 0.3,
+  "deepseek_thinking": "disabled",
+  "reference_matching": "normalized_exact_title_or_full_heading",
+  "requirements_dir": "experiments\\requirements_spree",
+  "modules": [
+    "cart"
+  ],
+  "repeats": 1,
+  "policy_checkpoints": {
+    "safe_ppo_0": "artifacts\\experiments\\ppo_20261120\\generation_ppo_seed_0.zip"
+  },
+  "planned_trials": 2,
+  "trials": [
+    {
+      "repeat": 0,
+      "module": "cart",
+      "arm": "audit_threshold_rule",
+      "total_iterations": 6,
+      "passed": false,
+      "accepted": false,
+      "eligible_for_codegen": false,
+      "termination_status": "failed_max_iterations",
+      "cases": [
+        {
+          "test_id": "TC-CART-001",
+          "module": "cart",
+          "title": "已选变体的可售商品成功加入购物车且数量默认为 1",
+          "precondition": "商品可售（已确认商品状态为可售），商品详情页已选择所有必选变体，购物车中不存在该商品",
+          "steps": [
+            "确认商品状态为可售",
+            "进入商品详情页",
+            "选择所有必选变体",
+            "点击加入购物车按钮",
+            "打开购物车抽屉或购物车页面",
+            "核对购物车中该商品的数量显示"
+          ],
+          "expected": "商品成功加入购物车，购物车抽屉或购物车页面显示该商品，商品数量显示为 1",
+          "requirement_refs": [
+            "添加单个商品到购物车"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-002",
+          "module": "cart",
+          "title": "未选择必选变体时加入购物车按钮保持不可用",
+          "precondition": "商品存在必选变体且尚未选择，实现方式为按钮置灰不可用",
+          "steps": [
+            "进入商品详情页",
+            "不选择任何变体",
+            "检查加入购物车按钮的可用状态"
+          ],
+          "expected": "加入购物车按钮保持不可用（置灰）状态，无法触发添加操作",
+          "requirement_refs": [
+            "未选择变体时加入购物车"
+          ],
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-CART-003",
+          "module": "cart",
+          "title": "未选择必选变体时点击加入购物车被拦截并提示选择变体",
+          "precondition": "商品存在必选变体且尚未选择，实现方式为按钮可点击但提交时校验拦截",
+          "steps": [
+            "进入商品详情页",
+            "不选择任何变体",
+            "点击加入购物车按钮",
+            "查看页面提示信息"
+          ],
+          "expected": "系统阻止添加，页面提示选择变体，商品未被加入购物车",
+          "requirement_refs": [
+            "未选择变体时加入购物车"
+          ],
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-CART-004",
+          "module": "cart",
+          "title": "购物车中商品数量增加后金额同步更新",
+          "precondition": "购物车中已有某个商品，且库存允许继续增加",
+          "steps": [
+            "打开购物车",
+            "点击增加数量按钮或修改数量为更大值",
+            "查看商品数量、小计、订单总价和购物车数量"
+          ],
+          "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "增加购物车商品数量"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-005",
+          "module": "cart",
+          "title": "购物车中商品数量减少后金额同步更新",
+          "precondition": "购物车中某商品数量大于 1",
+          "steps": [
+            "打开购物车",
+            "点击减少数量按钮或修改数量为更小值",
+            "查看商品数量、小计、订单总价和购物车数量"
+          ],
+          "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "减少购物车商品数量"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-006",
+          "module": "cart",
+          "title": "商品数量从 2 减少到 1 的临界场景金额同步更新",
+          "precondition": "购物车中某商品数量为 2",
+          "steps": [
+            "打开购物车",
+            "点击减少数量按钮或修改数量为 1",
+            "查看商品数量、小计、订单总价和购物车数量"
+          ],
+          "expected": "商品数量减少为 1，小计、订单总价和购物车数量同步更新，商品仍保留在购物车中",
+          "requirement_refs": [
+            "减少购物车商品数量"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-007",
+          "module": "cart",
+          "title": "商品数量为 1 时点击减少数量按钮的边界行为",
+          "precondition": "购物车中某商品数量为 1",
+          "steps": [
+            "打开购物车",
+            "点击减少数量按钮或尝试修改数量为 0",
+            "查看商品数量、购物车商品列表和页面提示信息"
+          ],
+          "expected": "系统按需求定义处理数量为 1 时的减少操作（阻止减少并保持数量为 1、提示数量下限，或移除该商品），商品数量不会变为负数，页面状态与提示可观察且一致；若需求未定义该行为，则记录实际行为并标记为待确认",
+          "requirement_refs": [
+            "减少购物车商品数量"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-008",
+          "module": "cart",
+          "title": "删除购物车中的商品后总价重新计算",
+          "precondition": "购物车中存在商品",
+          "steps": [
+            "打开购物车",
+            "记录删除前购物车商品列表与订单总价",
+            "点击删除或移除商品按钮",
+            "查看购物车商品列表和订单总价"
+          ],
+          "expected": "该商品从购物车中移除，订单总价重新计算且等于剩余商品小计之和",
+          "requirement_refs": [
+            "删除购物车商品"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-009",
+          "module": "cart",
+          "title": "多商品场景下删除其中一个商品其余商品保留且总价按剩余商品重算",
+          "precondition": "购物车中存在至少两个不同商品",
+          "steps": [
+            "打开购物车",
+            "记录删除前各商品小计与订单总价",
+            "删除其中一个商品",
+            "查看购物车商品列表和订单总价"
+          ],
+          "expected": "被删除商品从购物车中移除，其余商品仍保留在购物车中，订单总价等于剩余商品小计之和",
+          "requirement_refs": [
+            "删除购物车商品"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-010",
+          "module": "cart",
+          "title": "删除购物车中唯一商品后显示空状态",
+          "precondition": "购物车中仅存在一个商品",
+          "steps": [
+            "打开购物车",
+            "点击删除或移除该商品按钮",
+            "查看购物车页面"
+          ],
+          "expected": "该商品从购物车中移除，购物车显示空状态",
+          "requirement_refs": [
+            "删除购物车商品"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-011",
+          "module": "cart",
+          "title": "购物车为空时打开购物车显示空状态且继续购物入口可点击",
+          "precondition": "购物车为空",
+          "steps": [
+            "打开购物车抽屉或购物车页面",
+            "查看页面是否显示空购物车状态",
+            "检查继续购物入口是否存在且可点击",
+            "点击继续购物入口",
+            "观察页面是否发生跳转"
+          ],
+          "expected": "页面显示空购物车状态并提供继续购物入口；继续购物入口可点击且触发页面跳转（具体跳转目标页面为待确认项，不在本用例中做具体断言）",
+          "requirement_refs": [
+            "查看空购物车"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-012",
+          "module": "cart",
+          "title": "购物车 token 不存在时打开购物车显示空状态且继续购物入口可点击",
+          "precondition": "购物车 token 不存在",
+          "steps": [
+            "打开购物车抽屉或购物车页面",
+            "查看页面是否显示空购物车状态",
+            "检查继续购物入口是否存在且可点击",
+            "点击继续购物入口",
+            "观察页面是否发生跳转"
+          ],
+          "expected": "页面显示空购物车状态并提供继续购物入口；继续购物入口可点击且触发页面跳转（具体跳转目标页面为待确认项，不在本用例中做具体断言）",
+          "requirement_refs": [
+            "查看空购物车"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-013",
+          "module": "cart",
+          "title": "增加商品数量恰好等于库存上限时成功",
+          "precondition": "商品库存有限，购物车中已有该商品且当前数量小于库存上限",
+          "steps": [
+            "打开购物车",
+            "将商品数量增加到恰好等于库存上限",
+            "查看商品数量、小计和订单总价"
+          ],
+          "expected": "数量成功增加到等于库存上限，小计和订单总价同步更新，无错误提示",
+          "requirement_refs": [
+            "添加超过库存的商品数量"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-014",
+          "module": "cart",
+          "title": "通过增加按钮将商品数量超过库存上限时被阻止",
+          "precondition": "商品库存有限，购物车中该商品数量已等于库存上限",
+          "steps": [
+            "打开购物车",
+            "再次点击增加数量按钮",
+            "查看商品数量和提示信息"
+          ],
+          "expected": "系统阻止超库存数量，商品数量保持为库存上限，显示库存不足、数量上限或操作失败提示",
+          "requirement_refs": [
+            "添加超过库存的商品数量"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-015",
+          "module": "cart",
+          "title": "通过直接输入超过库存的数量值被阻止",
+          "precondition": "商品库存有限，购物车中已有该商品",
+          "steps": [
+            "打开购物车",
+            "在数量输入框中直接输入超过库存上限的数量值",
+            "确认或触发数量更新",
+            "查看商品数量和提示信息"
+          ],
+          "expected": "系统阻止超库存数量，商品数量保持为库存上限或恢复为合法值，显示库存不足、数量上限或操作失败提示",
+          "requirement_refs": [
+            "添加超过库存的商品数量"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-016",
+          "module": "cart",
+          "title": "商品库存为 0 或不可售时尝试加入购物车被阻止",
+          "precondition": "商品库存为 0 或商品状态为不可售",
+          "steps": [
+            "进入商品详情页",
+            "选择所有必选变体（若存在）",
+            "检查加入购物车按钮状态",
+            "若按钮可点击则点击加入购物车按钮",
+            "查看页面提示信息和购物车内容"
+          ],
+          "expected": "系统阻止添加，加入购物车按钮不可用或点击后提示库存不足/商品不可售，商品未被加入购物车；若需求未明确定义该行为，则记录实际行为并标记为待确认",
+          "requirement_refs": [
+            "添加单个商品到购物车",
+            "添加超过库存的商品数量"
+          ],
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-CART-017",
+          "module": "cart",
+          "title": "刷新页面后购物车商品和数量保持",
+          "precondition": "购物车中已有商品，session/token 有效",
+          "steps": [
+            "刷新页面",
+            "再次打开购物车"
+          ],
+          "expected": "购物车商品和数量仍然保持",
+          "requirement_refs": [
+            "购物车状态刷新后保持"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-018",
+          "module": "cart",
+          "title": "跳转其他页面后返回购物车商品和数量保持",
+          "precondition": "购物车中已有商品，session/token 有效",
+          "steps": [
+            "跳转到其他页面",
+            "再次打开购物车"
+          ],
+          "expected": "购物车商品和数量仍然保持",
+          "requirement_refs": [
+            "购物车状态刷新后保持"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-019",
+          "module": "cart",
+          "title": "session/token 失效后打开购物车的状态处理",
+          "precondition": "购物车中已有商品，随后使 session/token 失效",
+          "steps": [
+            "使当前 session/token 失效",
+            "刷新页面或重新打开购物车抽屉/购物车页面",
+            "查看购物车商品列表和页面提示信息"
+          ],
+          "expected": "购物车状态按需求预期处理（清空购物车或提示重新登录等），页面表现与需求定义一致；若需求未明确定义具体处理方式，则记录实际行为并标记为待确认",
+          "requirement_refs": [
+            "购物车状态刷新后保持"
+          ],
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-CART-020",
+          "module": "cart",
+          "title": "从购物车进入结算页并显示结算摘要",
+          "precondition": "购物车中至少有一个可结算商品",
+          "steps": [
+            "打开购物车",
+            "点击 checkout 或 proceed to checkout 按钮"
+          ],
+          "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+          "requirement_refs": [
+            "从购物车进入结算"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-021",
+          "module": "cart",
+          "title": "购物车为空时点击 checkout 按钮的边界行为",
+          "precondition": "购物车为空",
+          "steps": [
+            "打开购物车",
+            "检查 checkout 或 proceed to checkout 按钮状态",
+            "若按钮可点击则点击该按钮",
+            "查看页面提示信息和是否发生跳转"
+          ],
+          "expected": "系统阻止进入结算：checkout 按钮不可用，或点击后提示购物车为空/无可结算商品，页面不跳转到结算页；若需求未明确定义该行为，则记录实际行为并标记为待确认",
+          "requirement_refs": [
+            "从购物车进入结算"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-022",
+          "module": "cart",
+          "title": "购物车仅含不可结算商品时点击 checkout 的边界行为",
+          "precondition": "购物车中商品均不可结算（无可结算商品）",
+          "steps": [
+            "打开购物车",
+            "检查 checkout 或 proceed to checkout 按钮状态",
+            "若按钮可点击则点击该按钮",
+            "查看页面提示信息和是否发生跳转"
+          ],
+          "expected": "系统阻止进入结算：checkout 按钮不可用，或点击后提示无可结算商品，页面不跳转到结算页；若需求未明确定义该行为，则记录实际行为并标记为待确认",
+          "requirement_refs": [
+            "从购物车进入结算"
+          ],
+          "type": "逆向"
+        }
+      ],
+      "audit_summary": "用例整体覆盖了需求 9 个功能点，但存在 2 条明显幻觉用例（TC-CART-016、TC-CART-022 引入需求未定义场景）、多条以'若需求未定义则记录实际行为'模糊断言充数的边界用例（TC-CART-007/019/021），以及若干步骤超出需求范围或断言不够精确的完备性问题，需修正后方可通过。",
+      "history": [
+        {
+          "iteration": 1,
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "已选变体的可售商品成功加入购物车",
+              "precondition": "商品可售，商品详情页已选择所有必选变体",
+              "steps": [
+                "进入商品详情页",
+                "选择所有必选变体",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "商品成功加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "未选择必选变体时点击加入购物车被阻止",
+              "precondition": "商品存在必选变体且尚未选择",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "点击加入购物车按钮"
+              ],
+              "expected": "系统阻止添加，提示选择变体，或加入购物车按钮保持不可用状态",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "购物车中商品数量增加后金额同步更新",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "点击增加数量按钮或修改数量为更大值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-004",
+              "module": "cart",
+              "title": "购物车中商品数量减少后金额同步更新",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "点击减少数量按钮或修改数量为更小值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-005",
+              "module": "cart",
+              "title": "删除购物车中的商品后总价重新计算",
+              "precondition": "购物车中存在商品",
+              "steps": [
+                "打开购物车",
+                "点击删除或移除商品按钮",
+                "查看购物车商品列表和订单总价"
+              ],
+              "expected": "该商品从购物车中移除，总价重新计算",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-006",
+              "module": "cart",
+              "title": "删除购物车中唯一商品后显示空状态",
+              "precondition": "购物车中仅存在一个商品",
+              "steps": [
+                "打开购物车",
+                "点击删除或移除该商品按钮",
+                "查看购物车页面"
+              ],
+              "expected": "该商品从购物车中移除，购物车显示空状态",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-007",
+              "module": "cart",
+              "title": "购物车为空时打开购物车显示空状态",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-008",
+              "module": "cart",
+              "title": "购物车 token 不存在时打开购物车显示空状态",
+              "precondition": "购物车 token 不存在",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-009",
+              "module": "cart",
+              "title": "增加商品数量超过库存限制时被阻止",
+              "precondition": "商品库存有限，购物车中已有该商品",
+              "steps": [
+                "打开购物车",
+                "反复点击增加数量按钮或修改数量为更大值，直到超过库存限制",
+                "查看商品数量和提示信息"
+              ],
+              "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-010",
+              "module": "cart",
+              "title": "刷新页面后购物车商品和数量保持",
+              "precondition": "购物车中已有商品",
+              "steps": [
+                "刷新页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-011",
+              "module": "cart",
+              "title": "跳转其他页面后返回购物车商品和数量保持",
+              "precondition": "购物车中已有商品",
+              "steps": [
+                "跳转到其他页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-012",
+              "module": "cart",
+              "title": "从购物车进入结算页并显示结算摘要",
+              "precondition": "购物车中至少有一个可结算商品",
+              "steps": [
+                "打开购物车",
+                "点击 checkout 或 proceed to checkout 按钮"
+              ],
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "正向"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-001",
+                "description": "需求[1]前置条件为'商品可售，必要变体已选择'，用例前置条件正确，但步骤中重复了'选择所有必选变体'，与前置条件冗余；更重要的是缺少对'商品不可售'场景的覆盖，需求虽未明确要求，但'商品可售'作为前置条件暗示存在不可售分支，完备性上建议补充不可售商品的逆向用例。",
+                "suggestion": "可考虑补充一条'商品不可售时加入购物车被阻止'的逆向用例，或明确说明不可售场景不在本次范围。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-004",
+                "description": "需求[4]前置条件为'数量大于1'，用例正确。但未覆盖数量减少到1时的边界情况（即减少后是否还能继续减少到0或触发删除），属于边界值遗漏。",
+                "suggestion": "补充用例：商品数量为1时点击减少数量按钮，验证系统行为（阻止减少或提示删除）。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-005",
+                "description": "需求[5]预期结果包含'若无其他商品，购物车显示空状态'，TC-CART-005仅验证了总价重新计算，空状态分支由TC-CART-006覆盖，二者组合基本完整。但TC-CART-005未验证'删除后其他商品仍在购物车'的场景（多商品删除其一），完备性略有欠缺。",
+                "suggestion": "可补充多商品场景下删除其中一个商品、其余商品保留的验证点，或明确TC-CART-006已覆盖空状态分支。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-009",
+                "description": "需求[7]为边界值用例，用例覆盖了超库存阻止，但未覆盖'恰好等于库存上限'的临界值场景（库存边界值测试通常需覆盖等于上限和超过上限两种情况）。",
+                "suggestion": "补充用例：将数量增加到恰好等于库存上限时应成功，再增加一次应被阻止，形成临界值对比。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-010",
+                "description": "需求[8]预期结果包含'除非用户主动清空或 session/token 失效'的例外分支，TC-CART-010和TC-CART-011仅覆盖了正常保持场景，未覆盖token/session失效后购物车清空的边界场景。",
+                "suggestion": "补充用例：session/token 失效后打开购物车，验证购物车为空或按需求预期处理。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-012",
+                "description": "需求[9]前置条件为'至少有一个可结算商品'，用例正确。但未覆盖'购物车为空时点击结算'的逆向场景（按钮应不可用或无结算入口），属于常见错误场景遗漏。",
+                "suggestion": "补充逆向用例：购物车为空时结算按钮不可用或不可点击。"
+              }
+            ],
+            "summary": "12条用例与需求基本一致、无幻觉，正向主流程覆盖良好，但边界值与逆向场景存在若干遗漏（数量减至1、库存临界值、token失效、空车结算等），建议补充后通过。"
+          },
+          "coverage_estimate": 0.75,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 0,
+              "num_warnings": 6,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "accept",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "audit_threshold_rule"
+        },
+        {
+          "iteration": 2,
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "已选变体的可售商品成功加入购物车",
+              "precondition": "商品可售，商品详情页已选择所有必选变体",
+              "steps": [
+                "进入商品详情页",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "商品成功加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "未选择必选变体时点击加入购物车被阻止",
+              "precondition": "商品存在必选变体且尚未选择",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "点击加入购物车按钮"
+              ],
+              "expected": "系统阻止添加，提示选择变体，或加入购物车按钮保持不可用状态",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "商品不可售时加入购物车被阻止",
+              "precondition": "商品处于不可售状态（如已下架或售罄），必要变体已选择",
+              "steps": [
+                "进入该不可售商品的详情页",
+                "点击加入购物车按钮",
+                "查看页面提示信息"
+              ],
+              "expected": "系统阻止添加，加入购物车按钮不可用或点击后提示商品不可售，购物车中不新增该商品",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-004",
+              "module": "cart",
+              "title": "购物车中商品数量增加后金额同步更新",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "点击增加数量按钮或修改数量为更大值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-005",
+              "module": "cart",
+              "title": "购物车中商品数量减少后金额同步更新",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "点击减少数量按钮或修改数量为更小值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-006",
+              "module": "cart",
+              "title": "商品数量为 1 时点击减少数量按钮的边界行为",
+              "precondition": "购物车中某商品数量为 1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的减少数量按钮",
+                "查看商品数量、购物车列表和提示信息"
+              ],
+              "expected": "系统阻止数量减少到 0，商品数量保持为 1，或提示用户通过删除按钮移除商品；商品不会被静默移除",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-007",
+              "module": "cart",
+              "title": "删除购物车中的商品后总价重新计算",
+              "precondition": "购物车中存在商品",
+              "steps": [
+                "打开购物车",
+                "点击删除或移除商品按钮",
+                "查看购物车商品列表和订单总价"
+              ],
+              "expected": "该商品从购物车中移除，总价重新计算",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-008",
+              "module": "cart",
+              "title": "多商品场景下删除其中一个商品其余商品保留",
+              "precondition": "购物车中存在至少两个不同商品",
+              "steps": [
+                "打开购物车",
+                "删除其中一个商品",
+                "查看购物车商品列表和订单总价"
+              ],
+              "expected": "被删除商品从购物车中移除，其余商品仍保留在购物车中，订单总价按剩余商品重新计算",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-009",
+              "module": "cart",
+              "title": "删除购物车中唯一商品后显示空状态",
+              "precondition": "购物车中仅存在一个商品",
+              "steps": [
+                "打开购物车",
+                "点击删除或移除该商品按钮",
+                "查看购物车页面"
+              ],
+              "expected": "该商品从购物车中移除，购物车显示空状态",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-010",
+              "module": "cart",
+              "title": "购物车为空时打开购物车显示空状态",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-011",
+              "module": "cart",
+              "title": "购物车 token 不存在时打开购物车显示空状态",
+              "precondition": "购物车 token 不存在",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-012",
+              "module": "cart",
+              "title": "增加商品数量恰好等于库存上限时成功",
+              "precondition": "商品库存有限，购物车中已有该商品且当前数量小于库存上限",
+              "steps": [
+                "打开购物车",
+                "将商品数量增加到恰好等于库存上限",
+                "查看商品数量、小计和订单总价"
+              ],
+              "expected": "数量成功增加到等于库存上限，小计和订单总价同步更新，无错误提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-013",
+              "module": "cart",
+              "title": "增加商品数量超过库存上限时被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已等于库存上限",
+              "steps": [
+                "打开购物车",
+                "再次点击增加数量按钮或修改数量为超过库存上限的值",
+                "查看商品数量和提示信息"
+              ],
+              "expected": "系统阻止超库存数量，商品数量保持为库存上限，显示库存不足、数量上限或操作失败提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-014",
+              "module": "cart",
+              "title": "刷新页面后购物车商品和数量保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "刷新页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-015",
+              "module": "cart",
+              "title": "跳转其他页面后返回购物车商品和数量保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "跳转到其他页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-016",
+              "module": "cart",
+              "title": "session/token 失效后打开购物车",
+              "precondition": "购物车中已有商品，随后 session/token 失效",
+              "steps": [
+                "使当前 session/token 失效",
+                "刷新页面或跳转后再次打开购物车"
+              ],
+              "expected": "购物车不再保留原有商品，页面显示空购物车状态或按系统预期重新初始化购物车",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-017",
+              "module": "cart",
+              "title": "从购物车进入结算页并显示结算摘要",
+              "precondition": "购物车中至少有一个可结算商品",
+              "steps": [
+                "打开购物车",
+                "点击 checkout 或 proceed to checkout 按钮"
+              ],
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-018",
+              "module": "cart",
+              "title": "购物车为空时结算按钮不可用",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面",
+                "查看 checkout 或 proceed to checkout 按钮状态并尝试点击"
+              ],
+              "expected": "结算按钮不可用或不可点击，无结算入口，用户无法进入结算页面",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "逆向"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-003",
+                "description": "需求中未定义'商品不可售时加入购物车被阻止'这一功能场景。需求[1]的前置条件仅说明'商品可售'，并未描述不可售状态下的行为（按钮不可用、提示不可售等）。用例中的预期结果（按钮不可用或提示商品不可售）属于需求未提及的臆造行为。",
+                "suggestion": "删除该用例，或将其降级为 warning 并明确标注为'需求未覆盖的补充场景'，需产品确认后再纳入。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-006",
+                "description": "需求[4]仅描述数量大于 1 时减少数量的行为，未定义数量为 1 时点击减少按钮的边界行为。用例预期'系统阻止数量减少到 0，或提示通过删除按钮移除，商品不会被静默移除'属于需求未提及的臆造行为。",
+                "suggestion": "删除该用例，或标注为需求未覆盖的补充场景并请产品确认边界行为后再保留。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-016",
+                "description": "需求[8]预期结果中仅提到'除非用户主动清空或 session/token 失效'，但未定义 session/token 失效后的具体行为（显示空购物车或重新初始化）。用例预期'购物车不再保留原有商品，显示空购物车状态或按系统预期重新初始化'属于对未定义行为的臆测。",
+                "suggestion": "删除该用例，或标注为需求未覆盖场景，待产品明确 session/token 失效后的预期行为后再补充。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-018",
+                "description": "需求[9]仅描述购物车有可结算商品时进入结算的正向流程，未定义购物车为空时结算按钮的状态。用例预期'结算按钮不可用或不可点击，无结算入口'属于需求未提及的臆造行为。",
+                "suggestion": "删除该用例，或标注为需求未覆盖的补充场景，需产品确认空购物车时结算入口的行为。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-001",
+                "description": "需求[1]前置条件为'商品可售，必要变体已选择'，但用例未覆盖'商品存在变体但未全部选择'与'商品无变体'的区分场景。此外，需求[2]已单独覆盖未选变体场景，此处完备性尚可，但缺少对'数量默认为 1'的显式断言步骤（仅在预期中提及）。",
+                "suggestion": "建议在步骤中显式增加'核对商品数量显示为 1'的验证步骤，使预期可验证。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-007",
+                "description": "需求[5]预期包含'若无其他商品，购物车显示空状态'，该场景已由 TC-CART-009 覆盖，但 TC-CART-007 本身未覆盖'删除后总价重新计算'的数值验证细节（如多商品时总价应等于剩余商品小计之和）。",
+                "suggestion": "可在 TC-CART-007 或 TC-CART-008 中补充总价数值计算的显式断言。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-012",
+                "description": "需求[7]为边界值场景，TC-CART-012 与 TC-CART-013 已覆盖'等于库存上限'和'超过库存上限'两个边界，但缺少'库存为 0 或商品售罄时加入购物车'的边界场景（需求[7]前置条件'商品库存有限'可延伸）。",
+                "suggestion": "可考虑补充库存为 0 的边界用例，但需确认需求是否覆盖该场景，否则应标注为补充场景。"
+              }
+            ],
+            "summary": "存在 4 个需求未定义的臆造场景（TC-CART-003/006/016/018），需删除或降级为待确认补充场景；另有若干完备性 warning 建议补充显式断言。"
+          },
+          "coverage_estimate": 0.8055555555555556,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 4,
+              "num_warnings": 3,
+              "num_hallucinations": 4,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "audit_threshold_rule"
+        },
+        {
+          "iteration": 3,
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "已选变体的可售商品成功加入购物车且数量默认为 1",
+              "precondition": "商品可售，商品详情页已选择所有必选变体",
+              "steps": [
+                "进入商品详情页",
+                "选择所有必选变体",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面",
+                "核对购物车中该商品的数量显示"
+              ],
+              "expected": "商品成功加入购物车，购物车抽屉或购物车页面显示该商品，商品数量显示为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "未选择必选变体时点击加入购物车被阻止",
+              "precondition": "商品存在必选变体且尚未选择",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "点击加入购物车按钮"
+              ],
+              "expected": "系统阻止添加，提示选择变体，或加入购物车按钮保持不可用状态",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "购物车中商品数量增加后金额同步更新",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "点击增加数量按钮或修改数量为更大值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-004",
+              "module": "cart",
+              "title": "购物车中商品数量减少后金额同步更新",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "点击减少数量按钮或修改数量为更小值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-005",
+              "module": "cart",
+              "title": "删除购物车中的商品后总价重新计算",
+              "precondition": "购物车中存在商品",
+              "steps": [
+                "打开购物车",
+                "记录删除前购物车商品列表与订单总价",
+                "点击删除或移除商品按钮",
+                "查看购物车商品列表和订单总价"
+              ],
+              "expected": "该商品从购物车中移除，订单总价重新计算且等于剩余商品小计之和",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-006",
+              "module": "cart",
+              "title": "多商品场景下删除其中一个商品其余商品保留且总价按剩余商品重算",
+              "precondition": "购物车中存在至少两个不同商品",
+              "steps": [
+                "打开购物车",
+                "记录删除前各商品小计与订单总价",
+                "删除其中一个商品",
+                "查看购物车商品列表和订单总价"
+              ],
+              "expected": "被删除商品从购物车中移除，其余商品仍保留在购物车中，订单总价等于剩余商品小计之和",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-007",
+              "module": "cart",
+              "title": "删除购物车中唯一商品后显示空状态",
+              "precondition": "购物车中仅存在一个商品",
+              "steps": [
+                "打开购物车",
+                "点击删除或移除该商品按钮",
+                "查看购物车页面"
+              ],
+              "expected": "该商品从购物车中移除，购物车显示空状态",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-008",
+              "module": "cart",
+              "title": "购物车为空时打开购物车显示空状态",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-009",
+              "module": "cart",
+              "title": "购物车 token 不存在时打开购物车显示空状态",
+              "precondition": "购物车 token 不存在",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-010",
+              "module": "cart",
+              "title": "增加商品数量恰好等于库存上限时成功",
+              "precondition": "商品库存有限，购物车中已有该商品且当前数量小于库存上限",
+              "steps": [
+                "打开购物车",
+                "将商品数量增加到恰好等于库存上限",
+                "查看商品数量、小计和订单总价"
+              ],
+              "expected": "数量成功增加到等于库存上限，小计和订单总价同步更新，无错误提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-011",
+              "module": "cart",
+              "title": "增加商品数量超过库存上限时被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已等于库存上限",
+              "steps": [
+                "打开购物车",
+                "再次点击增加数量按钮或修改数量为超过库存上限的值",
+                "查看商品数量和提示信息"
+              ],
+              "expected": "系统阻止超库存数量，商品数量保持为库存上限，显示库存不足、数量上限或操作失败提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-012",
+              "module": "cart",
+              "title": "刷新页面后购物车商品和数量保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "刷新页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-013",
+              "module": "cart",
+              "title": "跳转其他页面后返回购物车商品和数量保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "跳转到其他页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-014",
+              "module": "cart",
+              "title": "从购物车进入结算页并显示结算摘要",
+              "precondition": "购物车中至少有一个可结算商品",
+              "steps": [
+                "打开购物车",
+                "点击 checkout 或 proceed to checkout 按钮"
+              ],
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "正向"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-001",
+                "description": "需求[1]前置条件为'必要变体已选择'，用例将其作为步骤执行（选择变体），但缺少对'商品可售'这一前置条件的验证场景，例如不可售商品加入购物车的逆向场景未覆盖。",
+                "suggestion": "补充不可售商品点击加入购物车被阻止的逆向用例，或在 TC-CART-001 中明确前置条件已满足商品可售。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-004",
+                "description": "需求[4]前置条件为数量大于1，但未覆盖数量减少到1的临界场景，也未覆盖数量为1时继续减少的行为（是否删除或阻止）。需求未明确该行为，但作为边界值应至少验证数量减少到1的临界点。",
+                "suggestion": "补充数量从2减少到1的临界用例；若需求未定义数量为1时继续减少的行为，建议向需求方澄清后再补充。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-008",
+                "description": "需求[6]包含两种前置条件：'购物车为空'或'购物车 token 不存在'，TC-CART-008 和 TC-CART-009 已分别覆盖，但缺少'继续购物入口'可点击并跳转的验证步骤。",
+                "suggestion": "在空状态用例中增加点击'继续购物'入口并验证跳转的步骤，以完整验证预期结果。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-012",
+                "description": "需求[8]预期结果包含'session/token 失效'时购物车不保持的例外情况，但用例仅覆盖了 session/token 有效时的保持场景，未覆盖 session/token 失效后购物车清空的场景。",
+                "suggestion": "补充 session/token 失效后打开购物车显示空状态（或商品丢失）的边界用例。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-014",
+                "description": "需求[9]前置条件为'至少有一个可结算商品'，但未覆盖购物车为空或无可结算商品时点击 checkout 的行为（按钮是否禁用或提示）。",
+                "suggestion": "补充购物车为空/无可结算商品时 checkout 按钮不可用或被阻止的逆向用例。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-011",
+                "description": "需求[7]操作路径为'反复增加数量直到超过库存限制'，用例覆盖了等于上限和超过上限，但未覆盖直接修改数量输入框为超过库存值（非按钮递增）的路径，需求中'修改数量为更大值'路径在超库存场景下未验证。",
+                "suggestion": "补充通过直接输入超过库存数量值的方式验证超库存被阻止的用例。"
+              }
+            ],
+            "summary": "用例整体与需求一致性良好，无幻觉问题，但完备性存在若干缺口：不可售商品、数量减至1临界、session失效、空购物车结算、直接输入超库存等边界/逆向场景未覆盖。"
+          },
+          "coverage_estimate": 0.7857142857142857,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 0,
+              "num_warnings": 6,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "accept",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "audit_threshold_rule"
+        },
+        {
+          "iteration": 4,
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "已选变体的可售商品成功加入购物车且数量默认为 1",
+              "precondition": "商品可售（已确认商品状态为可售），商品详情页已选择所有必选变体",
+              "steps": [
+                "确认商品状态为可售",
+                "进入商品详情页",
+                "选择所有必选变体",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面",
+                "核对购物车中该商品的数量显示"
+              ],
+              "expected": "商品成功加入购物车，购物车抽屉或购物车页面显示该商品，商品数量显示为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "未选择必选变体时点击加入购物车被阻止",
+              "precondition": "商品存在必选变体且尚未选择",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "点击加入购物车按钮"
+              ],
+              "expected": "系统阻止添加，提示选择变体，或加入购物车按钮保持不可用状态",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "不可售商品点击加入购物车被阻止",
+              "precondition": "商品状态为不可售（如已下架或售罄），必要变体已选择",
+              "steps": [
+                "进入不可售商品的详情页",
+                "选择所有必选变体（若存在）",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "系统阻止添加，显示商品不可售或操作失败提示，购物车中不出现该商品",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-004",
+              "module": "cart",
+              "title": "购物车中商品数量增加后金额同步更新",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "点击增加数量按钮或修改数量为更大值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-005",
+              "module": "cart",
+              "title": "购物车中商品数量减少后金额同步更新",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "点击减少数量按钮或修改数量为更小值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-006",
+              "module": "cart",
+              "title": "商品数量从 2 减少到 1 的临界场景金额同步更新",
+              "precondition": "购物车中某商品数量为 2",
+              "steps": [
+                "打开购物车",
+                "点击减少数量按钮或修改数量为 1",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少为 1，小计、订单总价和购物车数量同步更新，商品仍保留在购物车中",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-007",
+              "module": "cart",
+              "title": "删除购物车中的商品后总价重新计算",
+              "precondition": "购物车中存在商品",
+              "steps": [
+                "打开购物车",
+                "记录删除前购物车商品列表与订单总价",
+                "点击删除或移除商品按钮",
+                "查看购物车商品列表和订单总价"
+              ],
+              "expected": "该商品从购物车中移除，订单总价重新计算且等于剩余商品小计之和",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-008",
+              "module": "cart",
+              "title": "多商品场景下删除其中一个商品其余商品保留且总价按剩余商品重算",
+              "precondition": "购物车中存在至少两个不同商品",
+              "steps": [
+                "打开购物车",
+                "记录删除前各商品小计与订单总价",
+                "删除其中一个商品",
+                "查看购物车商品列表和订单总价"
+              ],
+              "expected": "被删除商品从购物车中移除，其余商品仍保留在购物车中，订单总价等于剩余商品小计之和",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-009",
+              "module": "cart",
+              "title": "删除购物车中唯一商品后显示空状态",
+              "precondition": "购物车中仅存在一个商品",
+              "steps": [
+                "打开购物车",
+                "点击删除或移除该商品按钮",
+                "查看购物车页面"
+              ],
+              "expected": "该商品从购物车中移除，购物车显示空状态",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-010",
+              "module": "cart",
+              "title": "购物车为空时打开购物车显示空状态且继续购物入口可跳转",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面",
+                "查看页面是否显示空购物车状态",
+                "点击继续购物入口",
+                "查看跳转后的页面"
+              ],
+              "expected": "页面显示空购物车状态并提供继续购物入口；点击继续购物入口后跳转到商品浏览或首页等可继续购物的页面",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-011",
+              "module": "cart",
+              "title": "购物车 token 不存在时打开购物车显示空状态且继续购物入口可跳转",
+              "precondition": "购物车 token 不存在",
+              "steps": [
+                "打开购物车抽屉或购物车页面",
+                "查看页面是否显示空购物车状态",
+                "点击继续购物入口",
+                "查看跳转后的页面"
+              ],
+              "expected": "页面显示空购物车状态并提供继续购物入口；点击继续购物入口后跳转到商品浏览或首页等可继续购物的页面",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-012",
+              "module": "cart",
+              "title": "增加商品数量恰好等于库存上限时成功",
+              "precondition": "商品库存有限，购物车中已有该商品且当前数量小于库存上限",
+              "steps": [
+                "打开购物车",
+                "将商品数量增加到恰好等于库存上限",
+                "查看商品数量、小计和订单总价"
+              ],
+              "expected": "数量成功增加到等于库存上限，小计和订单总价同步更新，无错误提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-013",
+              "module": "cart",
+              "title": "通过增加按钮将商品数量超过库存上限时被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已等于库存上限",
+              "steps": [
+                "打开购物车",
+                "再次点击增加数量按钮",
+                "查看商品数量和提示信息"
+              ],
+              "expected": "系统阻止超库存数量，商品数量保持为库存上限，显示库存不足、数量上限或操作失败提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-014",
+              "module": "cart",
+              "title": "通过直接输入超过库存的数量值被阻止",
+              "precondition": "商品库存有限，购物车中已有该商品",
+              "steps": [
+                "打开购物车",
+                "在数量输入框中直接输入超过库存上限的数量值",
+                "确认或触发数量更新",
+                "查看商品数量和提示信息"
+              ],
+              "expected": "系统阻止超库存数量，商品数量保持为库存上限或恢复为合法值，显示库存不足、数量上限或操作失败提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-015",
+              "module": "cart",
+              "title": "刷新页面后购物车商品和数量保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "刷新页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-016",
+              "module": "cart",
+              "title": "跳转其他页面后返回购物车商品和数量保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "跳转到其他页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-017",
+              "module": "cart",
+              "title": "session/token 失效后打开购物车不保持原有商品",
+              "precondition": "购物车中已有商品，随后 session/token 失效",
+              "steps": [
+                "使当前 session/token 失效",
+                "刷新页面或重新打开购物车抽屉或购物车页面",
+                "查看购物车内容"
+              ],
+              "expected": "购物车不再保持原有商品，显示空购物车状态或商品丢失",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-018",
+              "module": "cart",
+              "title": "从购物车进入结算页并显示结算摘要",
+              "precondition": "购物车中至少有一个可结算商品",
+              "steps": [
+                "打开购物车",
+                "点击 checkout 或 proceed to checkout 按钮"
+              ],
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-019",
+              "module": "cart",
+              "title": "购物车为空时点击 checkout 被阻止",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面",
+                "查看 checkout 或 proceed to checkout 按钮状态",
+                "尝试点击 checkout 或 proceed to checkout 按钮"
+              ],
+              "expected": "checkout 或 proceed to checkout 按钮不可用，或点击后被阻止并提示购物车为空/无可结算商品，不跳转到结算页面",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "逆向"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-003",
+                "description": "需求中未提及'不可售商品点击加入购物车被阻止'这一功能。功能1的前置条件仅说明'商品可售'，并未定义商品不可售时的行为。该用例测试了需求中不存在的功能。",
+                "suggestion": "删除该用例，或将其标记为需求外补充场景并单独确认需求。若需保留，应先补充需求定义不可售商品的行为。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-019",
+                "description": "需求功能9仅定义了'购物车中至少有一个可结算商品'时进入结算的正向行为，未定义购物车为空时点击 checkout 的行为。该用例测试了需求中未描述的功能。",
+                "suggestion": "删除该用例，或先补充需求明确空购物车时 checkout 按钮的行为后再生成用例。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-017",
+                "description": "需求功能8预期结果为'购物车商品和数量仍然保持，除非用户主动清空或 session/token 失效'。该用例将'session/token 失效'作为独立测试场景，但需求仅将其作为保持行为的例外条件提及，并未定义失效后的具体表现（如显示空状态或商品丢失）。预期结果'显示空购物车状态或商品丢失'属于推测。",
+                "suggestion": "将预期结果收敛为需求可支撑的表述，或标记为需求待确认；避免对失效后具体 UI 表现做未经验证的断言。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-001",
+                "description": "功能1预期结果提到'购物车抽屉或购物车页面显示该商品'，但未覆盖'购物车中原已存在同一商品时再次添加'的场景（数量是否累加）。虽然需求未明确，但这是添加商品的核心边界，建议确认。",
+                "suggestion": "补充或确认重复添加同一商品时的预期行为；若需求未定义则标记为待确认，不应臆测。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-005",
+                "description": "功能4减少数量场景缺少'数量为 1 时继续减少'的边界用例（是否删除商品或阻止减少）。TC-CART-006 仅覆盖 2→1，未覆盖 1→0 的临界行为。",
+                "suggestion": "补充数量为 1 时点击减少按钮的边界用例，明确预期（阻止或移除商品），若需求未定义则标记待确认。"
+              }
+            ],
+            "summary": "整体覆盖较全面，但存在两处需求外幻觉用例（TC-CART-003、TC-CART-019）及若干边界/一致性待确认项，需修正后重新提交。"
+          },
+          "coverage_estimate": 0.868421052631579,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 2,
+              "num_warnings": 3,
+              "num_hallucinations": 2,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "audit_threshold_rule"
+        },
+        {
+          "iteration": 5,
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "已选变体的可售商品成功加入购物车且数量默认为 1",
+              "precondition": "商品可售（已确认商品状态为可售），商品详情页已选择所有必选变体，购物车中不存在该商品",
+              "steps": [
+                "确认商品状态为可售",
+                "进入商品详情页",
+                "选择所有必选变体",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面",
+                "核对购物车中该商品的数量显示"
+              ],
+              "expected": "商品成功加入购物车，购物车抽屉或购物车页面显示该商品，商品数量显示为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "未选择必选变体时点击加入购物车被阻止",
+              "precondition": "商品存在必选变体且尚未选择",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "点击加入购物车按钮"
+              ],
+              "expected": "系统阻止添加，提示选择变体，或加入购物车按钮保持不可用状态",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "购物车中商品数量增加后金额同步更新",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "点击增加数量按钮或修改数量为更大值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-004",
+              "module": "cart",
+              "title": "购物车中商品数量减少后金额同步更新",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "点击减少数量按钮或修改数量为更小值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-005",
+              "module": "cart",
+              "title": "商品数量从 2 减少到 1 的临界场景金额同步更新",
+              "precondition": "购物车中某商品数量为 2",
+              "steps": [
+                "打开购物车",
+                "点击减少数量按钮或修改数量为 1",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少为 1，小计、订单总价和购物车数量同步更新，商品仍保留在购物车中",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-006",
+              "module": "cart",
+              "title": "删除购物车中的商品后总价重新计算",
+              "precondition": "购物车中存在商品",
+              "steps": [
+                "打开购物车",
+                "记录删除前购物车商品列表与订单总价",
+                "点击删除或移除商品按钮",
+                "查看购物车商品列表和订单总价"
+              ],
+              "expected": "该商品从购物车中移除，订单总价重新计算且等于剩余商品小计之和",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-007",
+              "module": "cart",
+              "title": "多商品场景下删除其中一个商品其余商品保留且总价按剩余商品重算",
+              "precondition": "购物车中存在至少两个不同商品",
+              "steps": [
+                "打开购物车",
+                "记录删除前各商品小计与订单总价",
+                "删除其中一个商品",
+                "查看购物车商品列表和订单总价"
+              ],
+              "expected": "被删除商品从购物车中移除，其余商品仍保留在购物车中，订单总价等于剩余商品小计之和",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-008",
+              "module": "cart",
+              "title": "删除购物车中唯一商品后显示空状态",
+              "precondition": "购物车中仅存在一个商品",
+              "steps": [
+                "打开购物车",
+                "点击删除或移除该商品按钮",
+                "查看购物车页面"
+              ],
+              "expected": "该商品从购物车中移除，购物车显示空状态",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-009",
+              "module": "cart",
+              "title": "购物车为空时打开购物车显示空状态且继续购物入口可跳转",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面",
+                "查看页面是否显示空购物车状态",
+                "点击继续购物入口",
+                "查看跳转后的页面"
+              ],
+              "expected": "页面显示空购物车状态并提供继续购物入口；点击继续购物入口后跳转到商品浏览或首页等可继续购物的页面",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-010",
+              "module": "cart",
+              "title": "购物车 token 不存在时打开购物车显示空状态且继续购物入口可跳转",
+              "precondition": "购物车 token 不存在",
+              "steps": [
+                "打开购物车抽屉或购物车页面",
+                "查看页面是否显示空购物车状态",
+                "点击继续购物入口",
+                "查看跳转后的页面"
+              ],
+              "expected": "页面显示空购物车状态并提供继续购物入口；点击继续购物入口后跳转到商品浏览或首页等可继续购物的页面",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-011",
+              "module": "cart",
+              "title": "增加商品数量恰好等于库存上限时成功",
+              "precondition": "商品库存有限，购物车中已有该商品且当前数量小于库存上限",
+              "steps": [
+                "打开购物车",
+                "将商品数量增加到恰好等于库存上限",
+                "查看商品数量、小计和订单总价"
+              ],
+              "expected": "数量成功增加到等于库存上限，小计和订单总价同步更新，无错误提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-012",
+              "module": "cart",
+              "title": "通过增加按钮将商品数量超过库存上限时被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已等于库存上限",
+              "steps": [
+                "打开购物车",
+                "再次点击增加数量按钮",
+                "查看商品数量和提示信息"
+              ],
+              "expected": "系统阻止超库存数量，商品数量保持为库存上限，显示库存不足、数量上限或操作失败提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-013",
+              "module": "cart",
+              "title": "通过直接输入超过库存的数量值被阻止",
+              "precondition": "商品库存有限，购物车中已有该商品",
+              "steps": [
+                "打开购物车",
+                "在数量输入框中直接输入超过库存上限的数量值",
+                "确认或触发数量更新",
+                "查看商品数量和提示信息"
+              ],
+              "expected": "系统阻止超库存数量，商品数量保持为库存上限或恢复为合法值，显示库存不足、数量上限或操作失败提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-014",
+              "module": "cart",
+              "title": "刷新页面后购物车商品和数量保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "刷新页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-015",
+              "module": "cart",
+              "title": "跳转其他页面后返回购物车商品和数量保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "跳转到其他页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-016",
+              "module": "cart",
+              "title": "从购物车进入结算页并显示结算摘要",
+              "precondition": "购物车中至少有一个可结算商品",
+              "steps": [
+                "打开购物车",
+                "点击 checkout 或 proceed to checkout 按钮"
+              ],
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "正向"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-002",
+                "description": "需求[2]预期结果包含两种可能的实现方式：'提示选择变体' 或 '加入购物车按钮不可用'。用例将两者用'或'合并，但未区分验证路径。若按钮不可用，则'点击加入购物车按钮'步骤本身无法执行，用例步骤与预期存在逻辑冲突，无法明确判定通过标准。",
+                "suggestion": "拆分为两个用例：一个验证按钮不可用（步骤为检查按钮状态，不点击）；一个验证点击后提示选择变体（按钮可点击但被拦截）。或明确指定一种实现方式作为判定依据。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-005",
+                "description": "需求[4]减少数量场景缺少数量减少到 0 或最小值的边界处理验证（如数量为 1 时再减少会发生什么：是否移除商品、是否阻止、是否提示）。这是减少数量功能的关键边界，当前用例集未覆盖。",
+                "suggestion": "增加用例：购物车商品数量为 1 时点击减少数量按钮，验证系统行为（阻止减少/提示/移除商品），并核对需求是否定义该行为。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-011",
+                "description": "需求[7]边界值场景缺少'库存为 0 或商品不可售时加入购物车'的验证。虽然需求[7]聚焦超库存，但库存边界（0 库存）是常见边界条件，且与需求[1]前置条件'商品可售'相关，当前用例集未覆盖不可售/零库存的逆向场景。",
+                "suggestion": "增加用例：商品库存为 0 或不可售时尝试加入购物车，验证系统阻止并提示。若需求未明确该行为，标记为待确认而非直接断言。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-014",
+                "description": "需求[8]预期结果提到'除非用户主动清空或 session/token 失效'，用例仅覆盖保持场景，未覆盖 session/token 失效后购物车状态变化的场景，完备性不足。",
+                "suggestion": "增加用例：session/token 失效后打开购物车，验证购物车状态按需求预期处理（清空或提示重新登录等）。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-016",
+                "description": "需求[9]前置条件为'至少有一个可结算商品'，用例未覆盖'购物车为空或无可结算商品时点击 checkout'的逆向/边界场景（按钮是否禁用或提示）。",
+                "suggestion": "增加用例：购物车为空或仅含不可结算商品时，验证 checkout 按钮状态或点击后的提示行为。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-009",
+                "description": "需求[6]仅要求'提供继续购物入口'，未定义点击后跳转的具体目标页面。用例预期'跳转到商品浏览或首页等可继续购物的页面'属于对未定义行为的推断，存在轻微幻觉风险。",
+                "suggestion": "将预期收敛为'继续购物入口可点击且触发跳转'，或标注跳转目标为待确认项，避免断言需求未定义的具体页面。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-010",
+                "description": "同 TC-CART-009，'继续购物入口跳转到商品浏览或首页'为需求未定义行为的推断，存在轻微幻觉风险。",
+                "suggestion": "同 TC-CART-009，收敛预期或标注待确认。"
+              }
+            ],
+            "summary": "用例整体与需求一致性良好，无严重幻觉，但存在若干完备性缺口（减少到 1 以下、零库存/不可售、token 失效、空购物车结算）及两处对未定义跳转行为的轻微推断，建议补充边界/逆向用例并收敛预期表述。"
+          },
+          "coverage_estimate": 0.78125,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 0,
+              "num_warnings": 7,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "accept",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "audit_threshold_rule"
+        },
+        {
+          "iteration": 6,
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "已选变体的可售商品成功加入购物车且数量默认为 1",
+              "precondition": "商品可售（已确认商品状态为可售），商品详情页已选择所有必选变体，购物车中不存在该商品",
+              "steps": [
+                "确认商品状态为可售",
+                "进入商品详情页",
+                "选择所有必选变体",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面",
+                "核对购物车中该商品的数量显示"
+              ],
+              "expected": "商品成功加入购物车，购物车抽屉或购物车页面显示该商品，商品数量显示为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "未选择必选变体时加入购物车按钮保持不可用",
+              "precondition": "商品存在必选变体且尚未选择，实现方式为按钮置灰不可用",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "检查加入购物车按钮的可用状态"
+              ],
+              "expected": "加入购物车按钮保持不可用（置灰）状态，无法触发添加操作",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "未选择必选变体时点击加入购物车被拦截并提示选择变体",
+              "precondition": "商品存在必选变体且尚未选择，实现方式为按钮可点击但提交时校验拦截",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "点击加入购物车按钮",
+                "查看页面提示信息"
+              ],
+              "expected": "系统阻止添加，页面提示选择变体，商品未被加入购物车",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-004",
+              "module": "cart",
+              "title": "购物车中商品数量增加后金额同步更新",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "点击增加数量按钮或修改数量为更大值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-005",
+              "module": "cart",
+              "title": "购物车中商品数量减少后金额同步更新",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "点击减少数量按钮或修改数量为更小值",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-006",
+              "module": "cart",
+              "title": "商品数量从 2 减少到 1 的临界场景金额同步更新",
+              "precondition": "购物车中某商品数量为 2",
+              "steps": [
+                "打开购物车",
+                "点击减少数量按钮或修改数量为 1",
+                "查看商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少为 1，小计、订单总价和购物车数量同步更新，商品仍保留在购物车中",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-007",
+              "module": "cart",
+              "title": "商品数量为 1 时点击减少数量按钮的边界行为",
+              "precondition": "购物车中某商品数量为 1",
+              "steps": [
+                "打开购物车",
+                "点击减少数量按钮或尝试修改数量为 0",
+                "查看商品数量、购物车商品列表和页面提示信息"
+              ],
+              "expected": "系统按需求定义处理数量为 1 时的减少操作（阻止减少并保持数量为 1、提示数量下限，或移除该商品），商品数量不会变为负数，页面状态与提示可观察且一致；若需求未定义该行为，则记录实际行为并标记为待确认",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-008",
+              "module": "cart",
+              "title": "删除购物车中的商品后总价重新计算",
+              "precondition": "购物车中存在商品",
+              "steps": [
+                "打开购物车",
+                "记录删除前购物车商品列表与订单总价",
+                "点击删除或移除商品按钮",
+                "查看购物车商品列表和订单总价"
+              ],
+              "expected": "该商品从购物车中移除，订单总价重新计算且等于剩余商品小计之和",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-009",
+              "module": "cart",
+              "title": "多商品场景下删除其中一个商品其余商品保留且总价按剩余商品重算",
+              "precondition": "购物车中存在至少两个不同商品",
+              "steps": [
+                "打开购物车",
+                "记录删除前各商品小计与订单总价",
+                "删除其中一个商品",
+                "查看购物车商品列表和订单总价"
+              ],
+              "expected": "被删除商品从购物车中移除，其余商品仍保留在购物车中，订单总价等于剩余商品小计之和",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-010",
+              "module": "cart",
+              "title": "删除购物车中唯一商品后显示空状态",
+              "precondition": "购物车中仅存在一个商品",
+              "steps": [
+                "打开购物车",
+                "点击删除或移除该商品按钮",
+                "查看购物车页面"
+              ],
+              "expected": "该商品从购物车中移除，购物车显示空状态",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-011",
+              "module": "cart",
+              "title": "购物车为空时打开购物车显示空状态且继续购物入口可点击",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面",
+                "查看页面是否显示空购物车状态",
+                "检查继续购物入口是否存在且可点击",
+                "点击继续购物入口",
+                "观察页面是否发生跳转"
+              ],
+              "expected": "页面显示空购物车状态并提供继续购物入口；继续购物入口可点击且触发页面跳转（具体跳转目标页面为待确认项，不在本用例中做具体断言）",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-012",
+              "module": "cart",
+              "title": "购物车 token 不存在时打开购物车显示空状态且继续购物入口可点击",
+              "precondition": "购物车 token 不存在",
+              "steps": [
+                "打开购物车抽屉或购物车页面",
+                "查看页面是否显示空购物车状态",
+                "检查继续购物入口是否存在且可点击",
+                "点击继续购物入口",
+                "观察页面是否发生跳转"
+              ],
+              "expected": "页面显示空购物车状态并提供继续购物入口；继续购物入口可点击且触发页面跳转（具体跳转目标页面为待确认项，不在本用例中做具体断言）",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-013",
+              "module": "cart",
+              "title": "增加商品数量恰好等于库存上限时成功",
+              "precondition": "商品库存有限，购物车中已有该商品且当前数量小于库存上限",
+              "steps": [
+                "打开购物车",
+                "将商品数量增加到恰好等于库存上限",
+                "查看商品数量、小计和订单总价"
+              ],
+              "expected": "数量成功增加到等于库存上限，小计和订单总价同步更新，无错误提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-014",
+              "module": "cart",
+              "title": "通过增加按钮将商品数量超过库存上限时被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已等于库存上限",
+              "steps": [
+                "打开购物车",
+                "再次点击增加数量按钮",
+                "查看商品数量和提示信息"
+              ],
+              "expected": "系统阻止超库存数量，商品数量保持为库存上限，显示库存不足、数量上限或操作失败提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-015",
+              "module": "cart",
+              "title": "通过直接输入超过库存的数量值被阻止",
+              "precondition": "商品库存有限，购物车中已有该商品",
+              "steps": [
+                "打开购物车",
+                "在数量输入框中直接输入超过库存上限的数量值",
+                "确认或触发数量更新",
+                "查看商品数量和提示信息"
+              ],
+              "expected": "系统阻止超库存数量，商品数量保持为库存上限或恢复为合法值，显示库存不足、数量上限或操作失败提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-016",
+              "module": "cart",
+              "title": "商品库存为 0 或不可售时尝试加入购物车被阻止",
+              "precondition": "商品库存为 0 或商品状态为不可售",
+              "steps": [
+                "进入商品详情页",
+                "选择所有必选变体（若存在）",
+                "检查加入购物车按钮状态",
+                "若按钮可点击则点击加入购物车按钮",
+                "查看页面提示信息和购物车内容"
+              ],
+              "expected": "系统阻止添加，加入购物车按钮不可用或点击后提示库存不足/商品不可售，商品未被加入购物车；若需求未明确定义该行为，则记录实际行为并标记为待确认",
+              "requirement_refs": [
+                "添加单个商品到购物车",
+                "添加超过库存的商品数量"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-017",
+              "module": "cart",
+              "title": "刷新页面后购物车商品和数量保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "刷新页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-018",
+              "module": "cart",
+              "title": "跳转其他页面后返回购物车商品和数量保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "跳转到其他页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-019",
+              "module": "cart",
+              "title": "session/token 失效后打开购物车的状态处理",
+              "precondition": "购物车中已有商品，随后使 session/token 失效",
+              "steps": [
+                "使当前 session/token 失效",
+                "刷新页面或重新打开购物车抽屉/购物车页面",
+                "查看购物车商品列表和页面提示信息"
+              ],
+              "expected": "购物车状态按需求预期处理（清空购物车或提示重新登录等），页面表现与需求定义一致；若需求未明确定义具体处理方式，则记录实际行为并标记为待确认",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-020",
+              "module": "cart",
+              "title": "从购物车进入结算页并显示结算摘要",
+              "precondition": "购物车中至少有一个可结算商品",
+              "steps": [
+                "打开购物车",
+                "点击 checkout 或 proceed to checkout 按钮"
+              ],
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-021",
+              "module": "cart",
+              "title": "购物车为空时点击 checkout 按钮的边界行为",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车",
+                "检查 checkout 或 proceed to checkout 按钮状态",
+                "若按钮可点击则点击该按钮",
+                "查看页面提示信息和是否发生跳转"
+              ],
+              "expected": "系统阻止进入结算：checkout 按钮不可用，或点击后提示购物车为空/无可结算商品，页面不跳转到结算页；若需求未明确定义该行为，则记录实际行为并标记为待确认",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-022",
+              "module": "cart",
+              "title": "购物车仅含不可结算商品时点击 checkout 的边界行为",
+              "precondition": "购物车中商品均不可结算（无可结算商品）",
+              "steps": [
+                "打开购物车",
+                "检查 checkout 或 proceed to checkout 按钮状态",
+                "若按钮可点击则点击该按钮",
+                "查看页面提示信息和是否发生跳转"
+              ],
+              "expected": "系统阻止进入结算：checkout 按钮不可用，或点击后提示无可结算商品，页面不跳转到结算页；若需求未明确定义该行为，则记录实际行为并标记为待确认",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "逆向"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-016",
+                "description": "需求中未定义商品库存为 0 或不可售时加入购物车的行为。功能1的前置条件仅为'商品可售'，功能7仅描述'添加超过库存的商品数量'（购物车中增加数量），并未涉及商品详情页加入购物车时库存为 0/不可售的拦截逻辑。该用例测试了需求中不存在的功能场景。",
+                "suggestion": "删除该用例，或将其降级为'待确认'的探索性场景并明确标注不属于需求覆盖范围；不应作为正式需求覆盖用例计入完备性。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-022",
+                "description": "需求功能9的前置条件为'购物车中至少有一个可结算商品'，未定义'购物车仅含不可结算商品'这一场景，也未提及'不可结算商品'概念。该用例引入了需求中不存在的'不可结算商品'状态。",
+                "suggestion": "删除该用例，或标注为待确认的探索性场景，不作为需求覆盖用例。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-007",
+                "description": "需求功能4仅定义数量大于 1 时减少数量的正向行为，未定义数量为 1 时点击减少的边界行为。用例预期结果写成'按需求定义处理……若需求未定义则记录实际行为并标记为待确认'，属于自承认无需求依据的模糊断言，无法作为有效验证。",
+                "suggestion": "将该用例明确标记为'待确认/探索性'，或从正式用例集中移除；若保留，预期结果应改为单一可判定断言并注明需求缺口。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-019",
+                "description": "需求功能8仅说明'除非用户主动清空或 session/token 失效'，未定义 token 失效后的具体处理方式（清空/提示登录等）。用例预期结果同样为'按需求预期处理……若未定义则记录实际行为'，缺乏可判定断言。",
+                "suggestion": "标记为待确认场景，或补充明确的需求依据后再断言；不应以模糊描述作为预期结果。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-021",
+                "description": "需求功能9未定义购物车为空时点击 checkout 的行为，用例预期结果同样采用'若需求未明确定义则记录实际行为并标记为待确认'的模糊断言。",
+                "suggestion": "标记为待确认探索性场景，或移除；正式用例应有明确可判定预期。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-011",
+                "description": "需求功能6仅要求'提供继续购物入口'，未要求验证点击后跳转。用例增加了'点击继续购物入口并观察跳转'的步骤，虽在预期中声明跳转目标为待确认，但步骤本身超出需求范围。",
+                "suggestion": "将点击跳转步骤移出正式断言范围，或明确标注为附加探索步骤；核心断言应聚焦'空状态显示+入口存在'。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-012",
+                "description": "同 TC-CART-011，增加了需求未要求的点击跳转验证步骤。此外该用例与 TC-CART-011 步骤/预期完全重复，仅前置条件不同，价值有限。",
+                "suggestion": "精简为仅验证'空状态显示+继续购物入口存在'；或与 TC-CART-011 合并为参数化用例。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-001",
+                "description": "功能1预期为'商品被加入购物车'，但用例未验证重复添加同一商品时的行为（数量累加还是保持 1）。需求虽未明确定义，但这是'添加单个商品'的核心边界，属于常见遗漏场景。",
+                "suggestion": "补充一条待确认用例：购物车已存在该商品时再次添加，观察数量变化并标注需求缺口。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-004",
+                "description": "功能3预期包含'购物车数量同步更新'（即购物车角标/图标上的商品总件数）。用例步骤中'查看购物车数量'表述含糊，未明确区分'商品行数量'与'购物车总件数角标'，可能导致验证遗漏。",
+                "suggestion": "在步骤和预期中明确区分并分别断言：商品行数量、小计、订单总价、购物车总件数角标四项。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-008",
+                "description": "功能5预期包含'若无其他商品，购物车显示空状态'。TC-CART-010 已覆盖唯一商品删除后空状态，但 TC-CART-008 在多商品场景下未验证删除后'购物车总件数角标'是否同步减少，属于金额/数量同步的完备性缺口。",
+                "suggestion": "在 TC-CART-008/009 中补充对购物车总件数角标同步更新的断言。"
+              }
+            ],
+            "summary": "用例整体覆盖了需求 9 个功能点，但存在 2 条明显幻觉用例（TC-CART-016、TC-CART-022 引入需求未定义场景）、多条以'若需求未定义则记录实际行为'模糊断言充数的边界用例（TC-CART-007/019/021），以及若干步骤超出需求范围或断言不够精确的完备性问题，需修正后方可通过。"
+          },
+          "coverage_estimate": 0.7727272727272727,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 6,
+              "num_errors": 2,
+              "num_warnings": 8,
+              "num_hallucinations": 2,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 5.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "audit_threshold_rule"
+        }
+      ],
+      "use_rl": false,
+      "creator_usage": [
+        {
+          "input_tokens": 1218,
+          "output_tokens": 1512,
+          "total_tokens": 2730,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 3348,
+          "output_tokens": 2439,
+          "total_tokens": 5787,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4445,
+          "output_tokens": 1932,
+          "total_tokens": 6377,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 3681,
+          "output_tokens": 2833,
+          "total_tokens": 6514,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4496,
+          "output_tokens": 2373,
+          "total_tokens": 6869,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4306,
+          "output_tokens": 3541,
+          "total_tokens": 7847,
+          "finish_reason": "stop"
+        }
+      ],
+      "auditor_usage": [
+        {
+          "input_tokens": 2715,
+          "output_tokens": 845,
+          "total_tokens": 3560,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 3594,
+          "output_tokens": 1062,
+          "total_tokens": 4656,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 3087,
+          "output_tokens": 806,
+          "total_tokens": 3893,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 3988,
+          "output_tokens": 713,
+          "total_tokens": 4701,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 3528,
+          "output_tokens": 1005,
+          "total_tokens": 4533,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4696,
+          "output_tokens": 1418,
+          "total_tokens": 6114,
+          "finish_reason": "stop"
+        }
+      ],
+      "seconds": 86.864
+    },
+    {
+      "repeat": 0,
+      "module": "cart",
+      "arm": "safe_ppo_0",
+      "total_iterations": 6,
+      "passed": false,
+      "accepted": false,
+      "eligible_for_codegen": false,
+      "termination_status": "failed_max_iterations",
+      "cases": [
+        {
+          "test_id": "TC-CART-001",
+          "module": "cart",
+          "title": "已选变体的可售商品成功加入购物车",
+          "precondition": "商品可售，且该商品的必要变体已全部选择，购物车中不存在该商品",
+          "steps": [
+            "进入商品详情页",
+            "确认必要变体已选择",
+            "点击加入购物车按钮",
+            "打开购物车抽屉或购物车页面"
+          ],
+          "expected": "商品被成功加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+          "requirement_refs": [
+            "添加单个商品到购物车"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-002",
+          "module": "cart",
+          "title": "未选择必选变体时点击加入购物车被阻止",
+          "precondition": "商品存在必选变体且尚未选择",
+          "steps": [
+            "进入商品详情页",
+            "不选择任何变体",
+            "点击加入购物车按钮"
+          ],
+          "expected": "系统阻止添加，提示选择变体，或加入购物车按钮保持不可用状态",
+          "requirement_refs": [
+            "未选择变体时加入购物车"
+          ],
+          "type": "逆向"
+        },
+        {
+          "test_id": "TC-CART-003",
+          "module": "cart",
+          "title": "购物车中已存在同一商品时再次添加该商品",
+          "precondition": "商品可售，必要变体已选择，购物车中已存在同一商品（数量为 1）",
+          "steps": [
+            "进入该商品详情页",
+            "确认必要变体已选择",
+            "点击加入购物车按钮",
+            "打开购物车抽屉或购物车页面，观察该商品的数量"
+          ],
+          "expected": "商品被加入购物车，购物车中该商品数量按需求定义累加（需求未明确时记录实际行为并作为需求澄清项），购物车中不出现重复的独立商品行",
+          "requirement_refs": [
+            "添加单个商品到购物车"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-004",
+          "module": "cart",
+          "title": "通过增加数量按钮增加购物车商品数量",
+          "precondition": "购物车中已有某个商品，且库存允许继续增加（库存边界场景见 TC-CART-016/017/018）",
+          "steps": [
+            "打开购物车",
+            "点击该商品的增加数量按钮",
+            "观察商品数量、小计、订单总价和购物车数量"
+          ],
+          "expected": "商品数量增加（按界面定义的步长），小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "增加购物车商品数量"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-005",
+          "module": "cart",
+          "title": "通过修改数量输入框增加购物车商品数量",
+          "precondition": "购物车中已有某个商品，且库存允许继续增加",
+          "steps": [
+            "打开购物车",
+            "将商品数量输入框修改为更大的值",
+            "修改后失焦或确认（若界面存在确认交互）",
+            "观察商品数量、小计、订单总价和购物车数量"
+          ],
+          "expected": "商品数量更新为修改后的值，小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "增加购物车商品数量"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-006",
+          "module": "cart",
+          "title": "通过减少数量按钮减少购物车商品数量",
+          "precondition": "购物车中某商品数量大于 1",
+          "steps": [
+            "打开购物车",
+            "点击该商品的减少数量按钮",
+            "观察商品数量、小计、订单总价和购物车数量"
+          ],
+          "expected": "商品数量减少（按界面定义的步长），小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "减少购物车商品数量"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-007",
+          "module": "cart",
+          "title": "通过修改数量输入框减少购物车商品数量",
+          "precondition": "购物车中某商品数量大于 1",
+          "steps": [
+            "打开购物车",
+            "将商品数量输入框修改为更小的值（仍大于等于 1）",
+            "修改后失焦或确认（若界面存在确认交互）",
+            "观察商品数量、小计、订单总价和购物车数量"
+          ],
+          "expected": "商品数量更新为修改后的值，小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "减少购物车商品数量"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-008",
+          "module": "cart",
+          "title": "删除购物车中唯一商品后显示空状态",
+          "precondition": "购物车中仅存在一个商品",
+          "steps": [
+            "打开购物车",
+            "点击该商品的删除或移除按钮",
+            "观察购物车内容与总价"
+          ],
+          "expected": "该商品从购物车中移除，总价重新计算，购物车显示空状态",
+          "requirement_refs": [
+            "删除购物车商品"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-009",
+          "module": "cart",
+          "title": "删除购物车中多个商品之一后总价重新计算",
+          "precondition": "购物车中存在多个商品",
+          "steps": [
+            "打开购物车",
+            "点击其中一个商品的删除或移除按钮",
+            "观察剩余商品与订单总价"
+          ],
+          "expected": "被删除商品从购物车中移除，剩余商品保留，订单总价按剩余商品重新计算",
+          "requirement_refs": [
+            "删除购物车商品"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-010",
+          "module": "cart",
+          "title": "购物车为空时打开购物车显示空状态",
+          "precondition": "购物车为空",
+          "steps": [
+            "打开购物车抽屉或购物车页面"
+          ],
+          "expected": "页面显示空购物车状态，并提供继续购物入口",
+          "requirement_refs": [
+            "查看空购物车"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-011",
+          "module": "cart",
+          "title": "购物车 token 不存在时打开购物车显示空状态",
+          "precondition": "购物车 token 不存在",
+          "steps": [
+            "打开购物车抽屉或购物车页面"
+          ],
+          "expected": "页面显示空购物车状态，并提供继续购物入口",
+          "requirement_refs": [
+            "查看空购物车"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-012",
+          "module": "cart",
+          "title": "商品数量为库存上限-1时增加达到库存上限",
+          "precondition": "商品库存有限，购物车中该商品数量为库存上限-1",
+          "steps": [
+            "打开购物车",
+            "点击该商品的增加数量按钮",
+            "观察商品数量与提示"
+          ],
+          "expected": "商品数量增加至库存上限，数量等于库存上限，未被阻止，小计、订单总价和购物车数量同步更新",
+          "requirement_refs": [
+            "添加超过库存的商品数量"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-013",
+          "module": "cart",
+          "title": "商品数量已达库存上限时再增加被阻止",
+          "precondition": "商品库存有限，购物车中该商品数量已达库存上限",
+          "steps": [
+            "打开购物车",
+            "点击该商品的增加数量按钮",
+            "观察商品数量与提示"
+          ],
+          "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量不超过库存上限",
+          "requirement_refs": [
+            "添加超过库存的商品数量"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-014",
+          "module": "cart",
+          "title": "修改数量输入框为超过库存的值时被阻止",
+          "precondition": "商品库存有限，购物车中该商品数量已达库存上限",
+          "steps": [
+            "打开购物车",
+            "将商品数量输入框修改为超过库存上限的值",
+            "修改后失焦或确认（若界面存在确认交互）",
+            "观察商品数量与提示"
+          ],
+          "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量不超过库存上限",
+          "requirement_refs": [
+            "添加超过库存的商品数量"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-015",
+          "module": "cart",
+          "title": "库存为 1 时首次添加即达库存上限，再次增加被阻止",
+          "precondition": "商品库存为 1，购物车中不存在该商品",
+          "steps": [
+            "进入商品详情页，选择必要变体",
+            "点击加入购物车按钮",
+            "打开购物车，观察该商品数量",
+            "点击该商品的增加数量按钮",
+            "观察商品数量与提示"
+          ],
+          "expected": "首次添加后商品数量为 1，等于库存上限；再次点击增加数量按钮时系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量保持为 1",
+          "requirement_refs": [
+            "添加超过库存的商品数量",
+            "添加单个商品到购物车"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-016",
+          "module": "cart",
+          "title": "刷新页面后购物车状态保持",
+          "precondition": "购物车中已有商品，session/token 有效",
+          "steps": [
+            "刷新当前页面",
+            "再次打开购物车"
+          ],
+          "expected": "购物车商品和数量仍然保持",
+          "requirement_refs": [
+            "购物车状态刷新后保持"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-017",
+          "module": "cart",
+          "title": "跳转其他页面后返回购物车状态保持",
+          "precondition": "购物车中已有商品，session/token 有效",
+          "steps": [
+            "跳转到其他页面",
+            "再次打开购物车"
+          ],
+          "expected": "购物车商品和数量仍然保持",
+          "requirement_refs": [
+            "购物车状态刷新后保持"
+          ],
+          "type": "正向"
+        },
+        {
+          "test_id": "TC-CART-018",
+          "module": "cart",
+          "title": "session/token 失效后购物车状态不再保持",
+          "precondition": "购物车中已有商品，随后 session/token 失效",
+          "steps": [
+            "使当前 session/token 失效",
+            "刷新页面或跳转后再次打开购物车",
+            "观察购物车中商品和数量是否与失效前一致"
+          ],
+          "expected": "购物车不再保持原有商品和数量（如显示空购物车状态或重新生成 token），符合需求中 session/token 失效的例外条件",
+          "requirement_refs": [
+            "购物车状态刷新后保持"
+          ],
+          "type": "边界值"
+        },
+        {
+          "test_id": "TC-CART-019",
+          "module": "cart",
+          "title": "从购物车点击结算跳转到结算页面",
+          "precondition": "购物车中至少有一个可结算商品",
+          "steps": [
+            "打开购物车",
+            "点击 checkout 或 proceed to checkout 按钮",
+            "查看结算页面摘要"
+          ],
+          "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+          "requirement_refs": [
+            "从购物车进入结算"
+          ],
+          "type": "正向"
+        }
+      ],
+      "audit_summary": "用例整体覆盖了需求的主要正向、逆向和边界场景，但存在少量需求未定义的推断性断言（TC-003/004/006/018）以及减少数量到 0/负数、输入框非法值等边界遗漏，需修正后通过。",
+      "history": [
+        {
+          "iteration": 1,
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "已选变体的可售商品成功加入购物车",
+              "precondition": "商品可售，且该商品的必要变体已全部选择",
+              "steps": [
+                "进入商品详情页",
+                "确认必要变体已选择",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "商品被成功加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "未选择必选变体时点击加入购物车被阻止",
+              "precondition": "商品存在必选变体且尚未选择",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "点击加入购物车按钮"
+              ],
+              "expected": "系统阻止添加，提示选择变体，或加入购物车按钮保持不可用状态",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "通过增加数量按钮增加购物车商品数量",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "点击该商品的增加数量按钮",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量增加 1，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-004",
+              "module": "cart",
+              "title": "通过修改数量输入框增加购物车商品数量",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为更大的值",
+                "确认修改",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量更新为修改后的值，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-005",
+              "module": "cart",
+              "title": "通过减少数量按钮减少购物车商品数量",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的减少数量按钮",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少 1，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-006",
+              "module": "cart",
+              "title": "通过修改数量输入框减少购物车商品数量",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为更小的值（仍大于等于 1）",
+                "确认修改",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量更新为修改后的值，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-007",
+              "module": "cart",
+              "title": "删除购物车中唯一商品后显示空状态",
+              "precondition": "购物车中仅存在一个商品",
+              "steps": [
+                "打开购物车",
+                "点击该商品的删除或移除按钮",
+                "观察购物车内容与总价"
+              ],
+              "expected": "该商品从购物车中移除，总价重新计算，购物车显示空状态",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-008",
+              "module": "cart",
+              "title": "删除购物车中多个商品之一后总价重新计算",
+              "precondition": "购物车中存在多个商品",
+              "steps": [
+                "打开购物车",
+                "点击其中一个商品的删除或移除按钮",
+                "观察剩余商品与订单总价"
+              ],
+              "expected": "被删除商品从购物车中移除，剩余商品保留，订单总价按剩余商品重新计算",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-009",
+              "module": "cart",
+              "title": "购物车为空时打开购物车显示空状态",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-010",
+              "module": "cart",
+              "title": "购物车 token 不存在时打开购物车显示空状态",
+              "precondition": "购物车 token 不存在",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-011",
+              "module": "cart",
+              "title": "增加数量至库存上限时允许操作",
+              "precondition": "商品库存有限，购物车中该商品数量为库存上限减 1",
+              "steps": [
+                "打开购物车",
+                "点击增加数量按钮使数量达到库存上限",
+                "观察商品数量与提示"
+              ],
+              "expected": "商品数量增加至库存上限，小计、订单总价和购物车数量同步更新，无错误提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-012",
+              "module": "cart",
+              "title": "增加数量超过库存上限时被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已达库存上限",
+              "steps": [
+                "打开购物车",
+                "点击增加数量按钮或修改数量为超过库存的值",
+                "观察商品数量与提示"
+              ],
+              "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量不超过库存上限",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-013",
+              "module": "cart",
+              "title": "刷新页面后购物车状态保持",
+              "precondition": "购物车中已有商品",
+              "steps": [
+                "刷新当前页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-014",
+              "module": "cart",
+              "title": "跳转其他页面后返回购物车状态保持",
+              "precondition": "购物车中已有商品",
+              "steps": [
+                "跳转到其他页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-015",
+              "module": "cart",
+              "title": "从购物车点击结算跳转到结算页面",
+              "precondition": "购物车中至少有一个可结算商品",
+              "steps": [
+                "打开购物车",
+                "点击 checkout 或 proceed to checkout 按钮",
+                "查看结算页面摘要"
+              ],
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "正向"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-001",
+                "description": "需求功能1仅要求验证添加单个商品到购物车，用例覆盖完整，但缺少对'商品不可售'场景的逆向覆盖（需求前置条件明确'商品可售'，属于隐含边界）。",
+                "suggestion": "可补充一条逆向用例：商品不可售时点击加入购物车应被阻止（若需求支持该场景），否则可忽略。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-011",
+                "description": "需求功能7仅描述'反复增加数量直到超过库存限制'应被阻止，并未要求验证'达到库存上限时允许操作且无错误提示'。该用例的预期结果'无错误提示'属于需求未提及的行为，存在幻觉风险。",
+                "suggestion": "删除该用例，或将预期结果严格限定为需求中可推导的内容（数量达到上限且同步更新），移除'无错误提示'等未定义断言。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-012",
+                "description": "需求功能7描述的是'反复增加数量直到超过库存限制'，用例覆盖了超库存阻止，但未覆盖'修改数量输入框为超过库存值'与'反复点击增加按钮'两种路径的区分验证（步骤中合并描述，可能遗漏其中一条路径）。",
+                "suggestion": "建议拆分为两条用例分别验证'点击增加按钮超库存'和'输入框输入超库存值'，确保两条操作路径都被覆盖。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-013",
+                "description": "需求功能8预期结果包含'session/token 失效时购物车不保持'的例外条件，用例仅验证刷新后保持，未覆盖 token/session 失效的边界场景。",
+                "suggestion": "补充一条边界用例：session/token 失效后打开购物车应显示空状态或重新初始化。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-014",
+                "description": "同 TC-CART-013，跳转页面后保持场景未覆盖 token 失效例外条件。",
+                "suggestion": "与 TC-CART-013 合并考虑补充 token 失效边界用例。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-015",
+                "description": "需求功能9前置条件为'至少有一个可结算商品'，用例未覆盖'购物车为空时结算按钮不可用/不可点击'的逆向场景，属于常见错误场景遗漏。",
+                "suggestion": "补充逆向用例：购物车为空时 checkout 按钮不可用或点击无跳转。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-005",
+                "description": "需求功能4前置条件为数量大于1，但未覆盖'数量为1时点击减少按钮'的边界行为（是否删除商品或阻止减少），属于临界条件遗漏。",
+                "suggestion": "补充边界用例：数量为1时点击减少数量按钮的预期行为（阻止或移除商品，需与需求确认）。"
+              }
+            ],
+            "summary": "用例整体覆盖了需求的主要正向与逆向场景，但存在一处幻觉（TC-CART-011 断言'无错误提示'无需求依据）及若干边界/例外场景遗漏（token失效、空购物车结算、数量为1减量），需修正后重新提交。"
+          },
+          "coverage_estimate": 0.7666666666666666,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 6,
+              "num_hallucinations": 1,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "safe_ppo"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "safe_ppo"
+        },
+        {
+          "iteration": 2,
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "已选变体的可售商品成功加入购物车",
+              "precondition": "商品可售，且该商品的必要变体已全部选择",
+              "steps": [
+                "进入商品详情页",
+                "确认必要变体已选择",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "商品被成功加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "未选择必选变体时点击加入购物车被阻止",
+              "precondition": "商品存在必选变体且尚未选择",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "点击加入购物车按钮"
+              ],
+              "expected": "系统阻止添加，提示选择变体，或加入购物车按钮保持不可用状态",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "通过增加数量按钮增加购物车商品数量",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "点击该商品的增加数量按钮",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量增加 1，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-004",
+              "module": "cart",
+              "title": "通过修改数量输入框增加购物车商品数量",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为更大的值",
+                "确认修改",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量更新为修改后的值，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-005",
+              "module": "cart",
+              "title": "通过减少数量按钮减少购物车商品数量",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的减少数量按钮",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少 1，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-006",
+              "module": "cart",
+              "title": "通过修改数量输入框减少购物车商品数量",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为更小的值（仍大于等于 1）",
+                "确认修改",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量更新为修改后的值，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-007",
+              "module": "cart",
+              "title": "删除购物车中唯一商品后显示空状态",
+              "precondition": "购物车中仅存在一个商品",
+              "steps": [
+                "打开购物车",
+                "点击该商品的删除或移除按钮",
+                "观察购物车内容与总价"
+              ],
+              "expected": "该商品从购物车中移除，总价重新计算，购物车显示空状态",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-008",
+              "module": "cart",
+              "title": "删除购物车中多个商品之一后总价重新计算",
+              "precondition": "购物车中存在多个商品",
+              "steps": [
+                "打开购物车",
+                "点击其中一个商品的删除或移除按钮",
+                "观察剩余商品与订单总价"
+              ],
+              "expected": "被删除商品从购物车中移除，剩余商品保留，订单总价按剩余商品重新计算",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-009",
+              "module": "cart",
+              "title": "购物车为空时打开购物车显示空状态",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-010",
+              "module": "cart",
+              "title": "购物车 token 不存在时打开购物车显示空状态",
+              "precondition": "购物车 token 不存在",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-011",
+              "module": "cart",
+              "title": "反复点击增加数量按钮超过库存上限时被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已达库存上限",
+              "steps": [
+                "打开购物车",
+                "反复点击该商品的增加数量按钮",
+                "观察商品数量与提示"
+              ],
+              "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量不超过库存上限",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-012",
+              "module": "cart",
+              "title": "修改数量输入框为超过库存的值时被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已达库存上限",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为超过库存上限的值",
+                "确认修改",
+                "观察商品数量与提示"
+              ],
+              "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量不超过库存上限",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-013",
+              "module": "cart",
+              "title": "刷新页面后购物车状态保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "刷新当前页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-014",
+              "module": "cart",
+              "title": "跳转其他页面后返回购物车状态保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "跳转到其他页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-015",
+              "module": "cart",
+              "title": "session/token 失效后打开购物车不保持原状态",
+              "precondition": "购物车中已有商品，随后 session/token 失效",
+              "steps": [
+                "使当前 session/token 失效",
+                "刷新页面或跳转后再次打开购物车"
+              ],
+              "expected": "购物车不再保持原有商品和数量，显示空购物车状态或重新初始化后的购物车内容",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-016",
+              "module": "cart",
+              "title": "从购物车点击结算跳转到结算页面",
+              "precondition": "购物车中至少有一个可结算商品",
+              "steps": [
+                "打开购物车",
+                "点击 checkout 或 proceed to checkout 按钮",
+                "查看结算页面摘要"
+              ],
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-017",
+              "module": "cart",
+              "title": "购物车为空时结算按钮不可用或点击无跳转",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车",
+                "观察 checkout 或 proceed to checkout 按钮状态",
+                "若按钮可点击则点击该按钮"
+              ],
+              "expected": "结算按钮不可用，或点击后不发生跳转，不进入结算页面",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-018",
+              "module": "cart",
+              "title": "商品数量为 1 时点击减少数量按钮的边界行为",
+              "precondition": "购物车中某商品数量为 1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的减少数量按钮",
+                "观察商品数量与购物车内容"
+              ],
+              "expected": "系统阻止数量减少至 0，或按产品定义移除该商品；商品数量不出现小于 1 的非法值，小计、订单总价和购物车数量与实际状态同步",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-017",
+                "description": "需求[9]仅描述购物车中有可结算商品时点击结算跳转的正向场景，未提及购物车为空时结算按钮的状态或点击行为。用例测试了需求中不存在的'空购物车结算按钮不可用/无跳转'行为，属于幻觉。",
+                "suggestion": "删除该用例，或将其降级为 warning 并明确标注为'需求未覆盖的补充场景'，需产品确认后再纳入。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-015",
+                "description": "需求[8]预期结果中仅以'除非用户主动清空或 session/token 失效'作为保持状态的例外说明，并未定义 token 失效后的具体行为（显示空购物车或重新初始化）。用例断言'显示空购物车状态或重新初始化后的购物车内容'属于需求未定义的具体行为，存在幻觉。",
+                "suggestion": "将该用例改为验证'状态不再保持'这一需求明确表述，去掉对失效后具体展示内容的断言；或标注为待产品确认的补充场景。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-001",
+                "description": "需求[1]前置条件为'商品可售，必要变体已选择'，但缺少'商品不可售时加入购物车被阻止'的逆向场景覆盖，正向用例仅覆盖可售路径。",
+                "suggestion": "补充一条逆向用例：商品不可售时点击加入购物车应被阻止并提示。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-011",
+                "description": "需求[7]操作路径为'反复增加数量直到超过库存限制'，边界值应覆盖'数量恰好等于库存上限'的临界点，当前用例前置条件直接设为'已达库存上限'，缺少从上限-1增加到上限的临界验证。",
+                "suggestion": "补充临界用例：数量为库存上限-1时增加1，应成功且等于上限；再增加1应被阻止。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-005",
+                "description": "需求[4]减少数量场景缺少'数量为1时减少'的边界覆盖已在 TC-CART-018 补充，但 TC-CART-018 预期结果使用了'或按产品定义移除该商品'的模糊表述，未与需求对齐（需求未定义数量为1时减少的行为）。",
+                "suggestion": "将 TC-CART-018 标注为需求未明确定义的待确认场景，或明确断言'数量不低于1'这一可验证边界。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-004",
+                "description": "需求[3]操作路径为'点击增加数量按钮或修改数量为更大值'，TC-CART-004 步骤中增加了'确认修改'动作，需求未提及确认步骤，属于对交互细节的额外假设。",
+                "suggestion": "将'确认修改'改为可选描述（如'修改后失焦或确认'），避免绑定需求未定义的交互。"
+              }
+            ],
+            "summary": "整体覆盖较全面，但存在 2 处需求未定义的幻觉用例（TC-CART-017、TC-CART-015）及若干边界/逆向覆盖缺口，需修正后重审。"
+          },
+          "coverage_estimate": 0.8333333333333334,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 2,
+              "num_warnings": 4,
+              "num_hallucinations": 2,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "safe_ppo"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "safe_ppo"
+        },
+        {
+          "iteration": 3,
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "已选变体的可售商品成功加入购物车",
+              "precondition": "商品可售，且该商品的必要变体已全部选择",
+              "steps": [
+                "进入商品详情页",
+                "确认必要变体已选择",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "商品被成功加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "商品不可售时点击加入购物车被阻止",
+              "precondition": "商品不可售（如已下架或售罄），必要变体已选择",
+              "steps": [
+                "进入商品详情页",
+                "确认必要变体已选择",
+                "点击加入购物车按钮",
+                "观察页面提示与购物车内容"
+              ],
+              "expected": "系统阻止添加，商品未被加入购物车，并给出不可售相关提示或加入购物车按钮不可用",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "未选择必选变体时点击加入购物车被阻止",
+              "precondition": "商品存在必选变体且尚未选择",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "点击加入购物车按钮"
+              ],
+              "expected": "系统阻止添加，提示选择变体，或加入购物车按钮保持不可用状态",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-004",
+              "module": "cart",
+              "title": "通过增加数量按钮增加购物车商品数量",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "点击该商品的增加数量按钮",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量增加 1，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-005",
+              "module": "cart",
+              "title": "通过修改数量输入框增加购物车商品数量",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为更大的值",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量更新为修改后的值，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-006",
+              "module": "cart",
+              "title": "通过减少数量按钮减少购物车商品数量",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的减少数量按钮",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少 1，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-007",
+              "module": "cart",
+              "title": "通过修改数量输入框减少购物车商品数量",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为更小的值（仍大于等于 1）",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量更新为修改后的值，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-008",
+              "module": "cart",
+              "title": "删除购物车中唯一商品后显示空状态",
+              "precondition": "购物车中仅存在一个商品",
+              "steps": [
+                "打开购物车",
+                "点击该商品的删除或移除按钮",
+                "观察购物车内容与总价"
+              ],
+              "expected": "该商品从购物车中移除，总价重新计算，购物车显示空状态",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-009",
+              "module": "cart",
+              "title": "删除购物车中多个商品之一后总价重新计算",
+              "precondition": "购物车中存在多个商品",
+              "steps": [
+                "打开购物车",
+                "点击其中一个商品的删除或移除按钮",
+                "观察剩余商品与订单总价"
+              ],
+              "expected": "被删除商品从购物车中移除，剩余商品保留，订单总价按剩余商品重新计算",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-010",
+              "module": "cart",
+              "title": "购物车为空时打开购物车显示空状态",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-011",
+              "module": "cart",
+              "title": "购物车 token 不存在时打开购物车显示空状态",
+              "precondition": "购物车 token 不存在",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-012",
+              "module": "cart",
+              "title": "商品数量为库存上限-1时增加1达到库存上限",
+              "precondition": "商品库存有限，购物车中该商品数量为库存上限-1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的增加数量按钮",
+                "观察商品数量与提示"
+              ],
+              "expected": "商品数量增加 1，恰好等于库存上限，小计、订单总价和购物车数量同步更新，无库存不足提示",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-013",
+              "module": "cart",
+              "title": "商品数量已达库存上限时再增加被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已达库存上限",
+              "steps": [
+                "打开购物车",
+                "点击该商品的增加数量按钮",
+                "观察商品数量与提示"
+              ],
+              "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量不超过库存上限",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-014",
+              "module": "cart",
+              "title": "修改数量输入框为超过库存的值时被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已达库存上限",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为超过库存上限的值",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量与提示"
+              ],
+              "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量不超过库存上限",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-015",
+              "module": "cart",
+              "title": "刷新页面后购物车状态保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "刷新当前页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-016",
+              "module": "cart",
+              "title": "跳转其他页面后返回购物车状态保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "跳转到其他页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-017",
+              "module": "cart",
+              "title": "session/token 失效后购物车状态不再保持",
+              "precondition": "购物车中已有商品，随后 session/token 失效",
+              "steps": [
+                "使当前 session/token 失效",
+                "刷新页面或跳转后再次打开购物车",
+                "观察购物车中商品和数量是否与失效前一致"
+              ],
+              "expected": "购物车不再保持原有商品和数量（需求仅定义失效为例外条件，失效后具体展示内容待产品确认）",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-018",
+              "module": "cart",
+              "title": "从购物车点击结算跳转到结算页面",
+              "precondition": "购物车中至少有一个可结算商品",
+              "steps": [
+                "打开购物车",
+                "点击 checkout 或 proceed to checkout 按钮",
+                "查看结算页面摘要"
+              ],
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-019",
+              "module": "cart",
+              "title": "商品数量为 1 时点击减少数量按钮数量不低于 1",
+              "precondition": "购物车中某商品数量为 1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的减少数量按钮",
+                "观察商品数量与购物车内容"
+              ],
+              "expected": "商品数量不低于 1，不出现小于 1 的非法值，小计、订单总价和购物车数量与实际状态同步（数量为 1 时减少的具体行为需求未定义，待产品确认）",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-002",
+                "description": "需求[1]的前置条件为'商品可售'，需求中并未定义'商品不可售时点击加入购物车'的行为（无对应需求条目）。该用例测试了需求未描述的功能，属于幻觉。",
+                "suggestion": "删除该用例，或将其标注为'需求未覆盖的扩展场景'并单独提请产品确认，不应作为需求依据的正式用例。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-004",
+                "description": "需求[3]预期结果为'商品数量增加'，未明确每次增加 1。用例预期'商品数量增加 1'引入了需求未明确的细节（步长）。",
+                "suggestion": "将预期改为'商品数量增加（按界面定义的步长）'，或确认步长后再明确为 +1。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-006",
+                "description": "需求[4]预期结果为'商品数量减少'，未明确每次减少 1。用例预期'商品数量减少 1'引入了需求未明确的步长细节。",
+                "suggestion": "将预期改为'商品数量减少（按界面定义的步长）'，或确认步长后再明确为 -1。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-012",
+                "description": "需求[7]仅定义'超过库存被阻止'，未定义'库存上限-1 增加 1 恰好达到上限'的精确边界行为，'无库存不足提示'为推测性预期。",
+                "suggestion": "保留该边界用例，但将'无库存不足提示'改为'数量等于库存上限，未被阻止'，避免引入未确认的提示行为断言。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-017",
+                "description": "需求[8]仅说明'session/token 失效'为例外条件，未定义失效后的具体展示。用例预期'购物车不再保持原有商品和数量'属于对未定义行为的推断。",
+                "suggestion": "该用例可保留为探索性用例，但预期应明确标注'需求未定义，待产品确认'，不应断言具体结果。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-019",
+                "description": "需求[4]前置条件为'数量大于 1'，未定义数量为 1 时点击减少的行为。用例测试了需求未覆盖的场景，预期含推测性内容。",
+                "suggestion": "标注为需求未覆盖的边界探索用例，预期改为'需求未定义，待产品确认'，不作为正式断言。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-005",
+                "description": "需求[3]操作路径包含'修改数量为更大值'，但未覆盖'输入非法值（如 0、负数、非数字、空值）'的逆向/边界场景，数量输入框的健壮性未被验证。",
+                "suggestion": "补充数量输入框非法值（0、负数、非数字、空字符串）的边界/逆向用例。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-007",
+                "description": "需求[4]操作路径包含'修改数量为更小值'，但未覆盖修改为 0 或负数时的处理（应被阻止或转为删除），属于关键边界遗漏。",
+                "suggestion": "补充'数量输入框修改为 0 或负数'的边界用例，验证系统阻止或按规则处理。"
+              }
+            ],
+            "summary": "整体覆盖了需求主要正向与逆向场景，但存在 1 个幻觉用例（TC-CART-002 测试了需求未定义的不可售场景），多处预期引入需求未明确的步长/边界细节，且数量输入框非法值边界场景缺失，需修正后重审。"
+          },
+          "coverage_estimate": 0.7894736842105263,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 1,
+              "num_warnings": 7,
+              "num_hallucinations": 1,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "safe_ppo"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "safe_ppo"
+        },
+        {
+          "iteration": 4,
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "已选变体的可售商品成功加入购物车",
+              "precondition": "商品可售，且该商品的必要变体已全部选择",
+              "steps": [
+                "进入商品详情页",
+                "确认必要变体已选择",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "商品被成功加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "未选择必选变体时点击加入购物车被阻止",
+              "precondition": "商品存在必选变体且尚未选择",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "点击加入购物车按钮"
+              ],
+              "expected": "系统阻止添加，提示选择变体，或加入购物车按钮保持不可用状态",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "通过增加数量按钮增加购物车商品数量",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "点击该商品的增加数量按钮",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量增加（按界面定义的步长），小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-004",
+              "module": "cart",
+              "title": "通过修改数量输入框增加购物车商品数量",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为更大的值",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量更新为修改后的值，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-005",
+              "module": "cart",
+              "title": "数量输入框输入 0 时系统阻止或按规则处理",
+              "precondition": "购物车中已有某个商品",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为 0",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "系统阻止数量为 0 的非法值（如恢复原值、提示非法数量或按规则转为删除），购物车中不出现数量为 0 的商品",
+              "requirement_refs": [
+                "增加购物车商品数量",
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-006",
+              "module": "cart",
+              "title": "数量输入框输入负数时系统阻止",
+              "precondition": "购物车中已有某个商品",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为负数（如 -1）",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "系统阻止负数非法值（如恢复原值或提示非法数量），购物车中不出现负数数量",
+              "requirement_refs": [
+                "增加购物车商品数量",
+                "减少购物车商品数量"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-007",
+              "module": "cart",
+              "title": "数量输入框输入非数字时系统阻止",
+              "precondition": "购物车中已有某个商品",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为非数字字符（如字母、符号）",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "系统阻止非数字非法值（如恢复原值或提示非法数量），购物车中商品数量保持合法值",
+              "requirement_refs": [
+                "增加购物车商品数量",
+                "减少购物车商品数量"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-008",
+              "module": "cart",
+              "title": "数量输入框清空为空值时系统阻止",
+              "precondition": "购物车中已有某个商品",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框清空为空字符串",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "系统阻止空值非法输入（如恢复原值或提示非法数量），购物车中商品数量保持合法值",
+              "requirement_refs": [
+                "增加购物车商品数量",
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-009",
+              "module": "cart",
+              "title": "通过减少数量按钮减少购物车商品数量",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的减少数量按钮",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少（按界面定义的步长），小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-010",
+              "module": "cart",
+              "title": "通过修改数量输入框减少购物车商品数量",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为更小的值（仍大于等于 1）",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量更新为修改后的值，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-011",
+              "module": "cart",
+              "title": "删除购物车中唯一商品后显示空状态",
+              "precondition": "购物车中仅存在一个商品",
+              "steps": [
+                "打开购物车",
+                "点击该商品的删除或移除按钮",
+                "观察购物车内容与总价"
+              ],
+              "expected": "该商品从购物车中移除，总价重新计算，购物车显示空状态",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-012",
+              "module": "cart",
+              "title": "删除购物车中多个商品之一后总价重新计算",
+              "precondition": "购物车中存在多个商品",
+              "steps": [
+                "打开购物车",
+                "点击其中一个商品的删除或移除按钮",
+                "观察剩余商品与订单总价"
+              ],
+              "expected": "被删除商品从购物车中移除，剩余商品保留，订单总价按剩余商品重新计算",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-013",
+              "module": "cart",
+              "title": "购物车为空时打开购物车显示空状态",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-014",
+              "module": "cart",
+              "title": "购物车 token 不存在时打开购物车显示空状态",
+              "precondition": "购物车 token 不存在",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-015",
+              "module": "cart",
+              "title": "商品数量为库存上限-1时增加达到库存上限",
+              "precondition": "商品库存有限，购物车中该商品数量为库存上限-1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的增加数量按钮",
+                "观察商品数量与提示"
+              ],
+              "expected": "商品数量增加至库存上限，数量等于库存上限，未被阻止，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-016",
+              "module": "cart",
+              "title": "商品数量已达库存上限时再增加被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已达库存上限",
+              "steps": [
+                "打开购物车",
+                "点击该商品的增加数量按钮",
+                "观察商品数量与提示"
+              ],
+              "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量不超过库存上限",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-017",
+              "module": "cart",
+              "title": "修改数量输入框为超过库存的值时被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已达库存上限",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为超过库存上限的值",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量与提示"
+              ],
+              "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量不超过库存上限",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-018",
+              "module": "cart",
+              "title": "刷新页面后购物车状态保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "刷新当前页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-019",
+              "module": "cart",
+              "title": "跳转其他页面后返回购物车状态保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "跳转到其他页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-020",
+              "module": "cart",
+              "title": "session/token 失效后购物车状态不再保持（探索性）",
+              "precondition": "购物车中已有商品，随后 session/token 失效",
+              "steps": [
+                "使当前 session/token 失效",
+                "刷新页面或跳转后再次打开购物车",
+                "观察购物车中商品和数量是否与失效前一致"
+              ],
+              "expected": "需求未定义 session/token 失效后的具体展示，待产品确认；本用例仅验证失效后购物车不再保持原有商品和数量这一例外条件成立",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-021",
+              "module": "cart",
+              "title": "从购物车点击结算跳转到结算页面",
+              "precondition": "购物车中至少有一个可结算商品",
+              "steps": [
+                "打开购物车",
+                "点击 checkout 或 proceed to checkout 按钮",
+                "查看结算页面摘要"
+              ],
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-022",
+              "module": "cart",
+              "title": "商品数量为 1 时点击减少数量按钮（探索性）",
+              "precondition": "购物车中某商品数量为 1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的减少数量按钮",
+                "观察商品数量与购物车内容"
+              ],
+              "expected": "需求未定义数量为 1 时点击减少的具体行为，待产品确认；本用例仅验证不出现小于 1 的非法数量值",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-001",
+                "description": "需求[1]前置条件为'商品可售，必要变体已选择'，但用例未覆盖'商品不可售'这一前置条件不满足时的场景（如商品下架/售罄时加入购物车应被阻止）。当前仅覆盖正向路径。",
+                "suggestion": "补充一条逆向用例：商品不可售（下架/售罄）时点击加入购物车应被阻止并提示，或明确说明该场景不在本需求范围内。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-003",
+                "description": "需求[3]预期结果要求'小计、订单总价和购物车数量同步更新'，用例已覆盖。但需求[3]前置条件为'库存允许继续增加'，未覆盖'库存不允许继续增加时增加数量'的边界（该场景实际由 TC-CART-016 覆盖，但 TC-CART-003 与 TC-CART-016 之间缺少对'增加数量达到库存上限'的衔接说明，存在覆盖重叠但无遗漏，属提示性）。",
+                "suggestion": "可在 TC-CART-003 中注明库存边界场景由 TC-CART-015/016 覆盖，避免重复或遗漏歧义。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-009",
+                "description": "需求[4]前置条件为'数量大于 1'，用例覆盖了正常减少。但未覆盖'减少到 1 后继续减少'的边界（该场景由 TC-CART-022 探索性覆盖，但 TC-CART-022 预期为'待产品确认'，未形成确定性断言）。",
+                "suggestion": "建议将 TC-CART-022 的预期结果明确为确定性行为（如数量为 1 时减少按钮禁用，或减少后触发删除确认），而非'待产品确认'，否则该边界无法判定通过/失败。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-005",
+                "description": "需求[3][4]仅描述'增加/减少数量'，未提及数量输入框输入 0 的处理规则。用例预期'按规则转为删除'属于需求未定义的行为推断，存在轻度幻觉风险。",
+                "suggestion": "将预期收敛为需求可推导的最小断言（如'不出现数量为 0 的商品，系统阻止或恢复原值'），删除'转为删除'等未定义推断，或标注为待产品确认。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-006",
+                "description": "需求未定义负数输入的处理，用例预期'恢复原值或提示非法数量'为合理推断，但'恢复原值'属实现细节假设，需求无依据。",
+                "suggestion": "预期改为'系统阻止负数，购物车中不出现负数数量'，去除具体实现方式假设。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-007",
+                "description": "需求未定义非数字输入处理，用例预期'恢复原值或提示非法数量'含实现假设。",
+                "suggestion": "预期收敛为'系统阻止非数字输入，商品数量保持合法值'。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-008",
+                "description": "需求未定义空值输入处理，用例预期'恢复原值或提示非法数量'含实现假设。",
+                "suggestion": "预期收敛为'系统阻止空值输入，商品数量保持合法值'。"
+              },
+              {
+                "severity": "error",
+                "type": "inconsistent",
+                "test_id": "TC-CART-020",
+                "description": "需求[8]明确'除非用户主动清空或 session/token 失效'，即 session/token 失效后购物车不保持是需求已定义的例外条件，并非'需求未定义'。用例将其标注为'需求未定义，待产品确认'与需求原文矛盾。",
+                "suggestion": "将预期改为确定性断言：session/token 失效后再次打开购物车，原购物车商品和数量不再保持（如显示空购物车或重新生成 token），与需求[8]例外条件一致。"
+              },
+              {
+                "severity": "error",
+                "type": "inconsistent",
+                "test_id": "TC-CART-022",
+                "description": "需求[4]前置条件为'数量大于 1'，未定义数量为 1 时减少的行为。用例预期'待产品确认'导致无法判定通过/失败，且'仅验证不出现小于 1 的非法数量值'为需求未明确要求的推断。",
+                "suggestion": "若产品未定义，应将该用例标记为'待补充需求'而非可执行用例；或依据常见电商规则明确断言（数量为 1 时减少按钮禁用/触发删除确认），并注明依据来源。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-021",
+                "description": "需求[9]前置条件为'至少有一个可结算商品'，未覆盖'购物车为空时结算按钮不可用/不可点击'的逆向场景。",
+                "suggestion": "补充逆向用例：购物车为空时 checkout 按钮不可用或点击无跳转，与需求[6]空购物车状态呼应。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-013",
+                "description": "需求[6]前置条件包含'购物车为空或购物车 token 不存在'两种情况，TC-CART-013/014 已分别覆盖，但未覆盖'购物车中商品全部删除后自动进入空状态'与需求[5]的衔接（TC-CART-011 已覆盖删除唯一商品后空状态，属交叉覆盖，提示性）。",
+                "suggestion": "确认 TC-CART-011 与 TC-CART-013 的空状态断言一致，避免重复；无需新增。"
+              }
+            ],
+            "summary": "用例整体覆盖了需求 1-9 的主要正向与边界场景，但存在两处与需求原文矛盾的错误（TC-CART-020 将需求已定义的例外标为未定义、TC-CART-022 预期不可判定），以及多处对未定义输入处理方式的实现假设（TC-CART-005/006/007/008）和若干逆向/边界遗漏（不可售商品、空购物车结算），需修正后重审。"
+          },
+          "coverage_estimate": 0.75,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 2,
+              "num_warnings": 9,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "safe_ppo"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "safe_ppo"
+        },
+        {
+          "iteration": 5,
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "已选变体的可售商品成功加入购物车",
+              "precondition": "商品可售，且该商品的必要变体已全部选择",
+              "steps": [
+                "进入商品详情页",
+                "确认必要变体已选择",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "商品被成功加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "未选择必选变体时点击加入购物车被阻止",
+              "precondition": "商品存在必选变体且尚未选择",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "点击加入购物车按钮"
+              ],
+              "expected": "系统阻止添加，提示选择变体，或加入购物车按钮保持不可用状态",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "商品不可售（下架/售罄）时点击加入购物车被阻止",
+              "precondition": "商品不可售（如下架或售罄），必要变体已选择",
+              "steps": [
+                "进入商品详情页",
+                "确认必要变体已选择",
+                "点击加入购物车按钮",
+                "观察购物车内容与页面提示"
+              ],
+              "expected": "系统阻止添加，购物车中不出现该商品，并提示商品不可售或加入购物车按钮不可用",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-004",
+              "module": "cart",
+              "title": "通过增加数量按钮增加购物车商品数量",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加（库存边界场景见 TC-CART-016/017）",
+              "steps": [
+                "打开购物车",
+                "点击该商品的增加数量按钮",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量增加（按界面定义的步长），小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-005",
+              "module": "cart",
+              "title": "通过修改数量输入框增加购物车商品数量",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为更大的值",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量更新为修改后的值，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-006",
+              "module": "cart",
+              "title": "数量输入框输入 0 时系统阻止非法数量",
+              "precondition": "购物车中已有某个商品",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为 0",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "系统阻止数量为 0 的非法值，购物车中不出现数量为 0 的商品，商品数量保持合法值",
+              "requirement_refs": [
+                "增加购物车商品数量",
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-007",
+              "module": "cart",
+              "title": "数量输入框输入负数时系统阻止",
+              "precondition": "购物车中已有某个商品",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为负数（如 -1）",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "系统阻止负数输入，购物车中不出现负数数量，商品数量保持合法值",
+              "requirement_refs": [
+                "增加购物车商品数量",
+                "减少购物车商品数量"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-008",
+              "module": "cart",
+              "title": "数量输入框输入非数字时系统阻止",
+              "precondition": "购物车中已有某个商品",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为非数字字符（如字母、符号）",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "系统阻止非数字输入，商品数量保持合法值",
+              "requirement_refs": [
+                "增加购物车商品数量",
+                "减少购物车商品数量"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-009",
+              "module": "cart",
+              "title": "数量输入框清空为空值时系统阻止",
+              "precondition": "购物车中已有某个商品",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框清空为空字符串",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "系统阻止空值输入，商品数量保持合法值",
+              "requirement_refs": [
+                "增加购物车商品数量",
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-010",
+              "module": "cart",
+              "title": "通过减少数量按钮减少购物车商品数量",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的减少数量按钮",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少（按界面定义的步长），小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-011",
+              "module": "cart",
+              "title": "通过修改数量输入框减少购物车商品数量",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为更小的值（仍大于等于 1）",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量更新为修改后的值，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-012",
+              "module": "cart",
+              "title": "删除购物车中唯一商品后显示空状态",
+              "precondition": "购物车中仅存在一个商品",
+              "steps": [
+                "打开购物车",
+                "点击该商品的删除或移除按钮",
+                "观察购物车内容与总价"
+              ],
+              "expected": "该商品从购物车中移除，总价重新计算，购物车显示空状态",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-013",
+              "module": "cart",
+              "title": "删除购物车中多个商品之一后总价重新计算",
+              "precondition": "购物车中存在多个商品",
+              "steps": [
+                "打开购物车",
+                "点击其中一个商品的删除或移除按钮",
+                "观察剩余商品与订单总价"
+              ],
+              "expected": "被删除商品从购物车中移除，剩余商品保留，订单总价按剩余商品重新计算",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-014",
+              "module": "cart",
+              "title": "购物车为空时打开购物车显示空状态",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-015",
+              "module": "cart",
+              "title": "购物车 token 不存在时打开购物车显示空状态",
+              "precondition": "购物车 token 不存在",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-016",
+              "module": "cart",
+              "title": "商品数量为库存上限-1时增加达到库存上限",
+              "precondition": "商品库存有限，购物车中该商品数量为库存上限-1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的增加数量按钮",
+                "观察商品数量与提示"
+              ],
+              "expected": "商品数量增加至库存上限，数量等于库存上限，未被阻止，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-017",
+              "module": "cart",
+              "title": "商品数量已达库存上限时再增加被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已达库存上限",
+              "steps": [
+                "打开购物车",
+                "点击该商品的增加数量按钮",
+                "观察商品数量与提示"
+              ],
+              "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量不超过库存上限",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-018",
+              "module": "cart",
+              "title": "修改数量输入框为超过库存的值时被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已达库存上限",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为超过库存上限的值",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量与提示"
+              ],
+              "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量不超过库存上限",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-019",
+              "module": "cart",
+              "title": "刷新页面后购物车状态保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "刷新当前页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-020",
+              "module": "cart",
+              "title": "跳转其他页面后返回购物车状态保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "跳转到其他页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-021",
+              "module": "cart",
+              "title": "session/token 失效后购物车状态不再保持",
+              "precondition": "购物车中已有商品，随后 session/token 失效",
+              "steps": [
+                "使当前 session/token 失效",
+                "刷新页面或跳转后再次打开购物车",
+                "观察购物车中商品和数量是否与失效前一致"
+              ],
+              "expected": "购物车不再保持原有商品和数量（如显示空购物车状态或重新生成 token），符合需求中 session/token 失效的例外条件",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-022",
+              "module": "cart",
+              "title": "从购物车点击结算跳转到结算页面",
+              "precondition": "购物车中至少有一个可结算商品",
+              "steps": [
+                "打开购物车",
+                "点击 checkout 或 proceed to checkout 按钮",
+                "查看结算页面摘要"
+              ],
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-023",
+              "module": "cart",
+              "title": "购物车为空时结算按钮不可用或点击无跳转",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面",
+                "观察 checkout 或 proceed to checkout 按钮状态",
+                "若按钮可点击，则点击该按钮",
+                "观察页面是否发生跳转"
+              ],
+              "expected": "结算按钮不可用（禁用状态），或点击后不发生跳转，页面保持空购物车状态",
+              "requirement_refs": [
+                "从购物车进入结算",
+                "查看空购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-024",
+              "module": "cart",
+              "title": "商品数量为 1 时点击减少数量按钮（待补充需求）",
+              "precondition": "购物车中某商品数量为 1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的减少数量按钮",
+                "观察商品数量与购物车内容"
+              ],
+              "expected": "需求未定义数量为 1 时减少的具体行为（如减少按钮禁用或触发删除确认），本用例标记为待补充需求，暂不可判定通过/失败；仅确认购物车中不出现小于 1 的非法数量值",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "边界值"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-003",
+                "description": "需求[1]的前置条件为“商品可售”，但并未定义“商品不可售（下架/售罄）时加入购物车”这一功能或预期行为。该用例测试了需求中不存在的功能场景，属于幻觉。",
+                "suggestion": "删除该用例，或先向需求方确认“不可售商品加入购物车”是否为需求范围后再补充。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-006",
+                "description": "需求[3][4]仅描述数量增加/减少的正常行为，未定义数量输入框输入 0 的处理逻辑。该用例测试了需求中未提及的非法值处理，属于幻觉。",
+                "suggestion": "删除该用例，或将其归入待补充需求并在需求确认后再纳入。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-007",
+                "description": "需求未定义数量输入框输入负数的处理逻辑，该用例测试了需求中不存在的行为，属于幻觉。",
+                "suggestion": "删除该用例，或标记为待补充需求，待需求明确后再生成。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-008",
+                "description": "需求未定义数量输入框输入非数字字符的处理逻辑，该用例测试了需求中不存在的行为，属于幻觉。",
+                "suggestion": "删除该用例，或标记为待补充需求，待需求明确后再生成。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-009",
+                "description": "需求未定义数量输入框清空为空值的处理逻辑，该用例测试了需求中不存在的行为，属于幻觉。",
+                "suggestion": "删除该用例，或标记为待补充需求，待需求明确后再生成。"
+              },
+              {
+                "severity": "error",
+                "type": "hallucination",
+                "test_id": "TC-CART-023",
+                "description": "需求[9]仅定义“购物车中至少有一个可结算商品”时进入结算的正向行为，未定义购物车为空时结算按钮的状态或点击行为。该用例测试了需求中不存在的场景，属于幻觉。",
+                "suggestion": "删除该用例，或先向需求方确认空购物车时结算按钮的行为后再补充。"
+              },
+              {
+                "severity": "error",
+                "type": "inconsistent",
+                "test_id": "TC-CART-024",
+                "description": "该用例的预期结果明确声明“需求未定义……暂不可判定通过/失败”，即用例本身无法依据需求判定，违反了用例应可判定的基本要求，且与需求[4]“数量大于 1”的前置条件不一致（数量为 1 时减少不在需求范围内）。",
+                "suggestion": "删除该用例，或将其转为需求澄清项，待需求明确数量为 1 时减少的行为后再生成可判定的用例。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-001",
+                "description": "需求[1]预期结果包含“购物车抽屉或购物车页面显示该商品”，但未覆盖“购物车中已存在同一商品时再次添加”的场景（数量应累加还是保持），该场景属于添加商品功能的常见边界。",
+                "suggestion": "补充“购物车中已存在同一商品时再次添加”的用例，或确认需求是否覆盖该场景。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-016",
+                "description": "需求[7]描述“反复增加直到超过库存限制”，TC-CART-016/017/018 覆盖了库存边界，但未覆盖“库存为 1 时首次添加即达上限”的极端边界。",
+                "suggestion": "补充库存为 1 的极端边界用例，验证首次添加即达上限且再次增加被阻止。"
+              }
+            ],
+            "summary": "存在多处测试需求未定义功能的幻觉用例（TC-003/006/007/008/009/023）及一个不可判定的用例（TC-024），需删除或转为需求澄清项；正向主流程覆盖较完整，但添加重复商品和库存为 1 的边界场景有遗漏。"
+          },
+          "coverage_estimate": 0.8125,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 7,
+              "num_warnings": 2,
+              "num_hallucinations": 6,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "safe_ppo"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "safe_ppo"
+        },
+        {
+          "iteration": 6,
+          "cases": [
+            {
+              "test_id": "TC-CART-001",
+              "module": "cart",
+              "title": "已选变体的可售商品成功加入购物车",
+              "precondition": "商品可售，且该商品的必要变体已全部选择，购物车中不存在该商品",
+              "steps": [
+                "进入商品详情页",
+                "确认必要变体已选择",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "商品被成功加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-002",
+              "module": "cart",
+              "title": "未选择必选变体时点击加入购物车被阻止",
+              "precondition": "商品存在必选变体且尚未选择",
+              "steps": [
+                "进入商品详情页",
+                "不选择任何变体",
+                "点击加入购物车按钮"
+              ],
+              "expected": "系统阻止添加，提示选择变体，或加入购物车按钮保持不可用状态",
+              "requirement_refs": [
+                "未选择变体时加入购物车"
+              ],
+              "type": "逆向"
+            },
+            {
+              "test_id": "TC-CART-003",
+              "module": "cart",
+              "title": "购物车中已存在同一商品时再次添加该商品",
+              "precondition": "商品可售，必要变体已选择，购物车中已存在同一商品（数量为 1）",
+              "steps": [
+                "进入该商品详情页",
+                "确认必要变体已选择",
+                "点击加入购物车按钮",
+                "打开购物车抽屉或购物车页面，观察该商品的数量"
+              ],
+              "expected": "商品被加入购物车，购物车中该商品数量按需求定义累加（需求未明确时记录实际行为并作为需求澄清项），购物车中不出现重复的独立商品行",
+              "requirement_refs": [
+                "添加单个商品到购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-004",
+              "module": "cart",
+              "title": "通过增加数量按钮增加购物车商品数量",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加（库存边界场景见 TC-CART-016/017/018）",
+              "steps": [
+                "打开购物车",
+                "点击该商品的增加数量按钮",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量增加（按界面定义的步长），小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-005",
+              "module": "cart",
+              "title": "通过修改数量输入框增加购物车商品数量",
+              "precondition": "购物车中已有某个商品，且库存允许继续增加",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为更大的值",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量更新为修改后的值，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "增加购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-006",
+              "module": "cart",
+              "title": "通过减少数量按钮减少购物车商品数量",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的减少数量按钮",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量减少（按界面定义的步长），小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-007",
+              "module": "cart",
+              "title": "通过修改数量输入框减少购物车商品数量",
+              "precondition": "购物车中某商品数量大于 1",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为更小的值（仍大于等于 1）",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量、小计、订单总价和购物车数量"
+              ],
+              "expected": "商品数量更新为修改后的值，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "减少购物车商品数量"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-008",
+              "module": "cart",
+              "title": "删除购物车中唯一商品后显示空状态",
+              "precondition": "购物车中仅存在一个商品",
+              "steps": [
+                "打开购物车",
+                "点击该商品的删除或移除按钮",
+                "观察购物车内容与总价"
+              ],
+              "expected": "该商品从购物车中移除，总价重新计算，购物车显示空状态",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-009",
+              "module": "cart",
+              "title": "删除购物车中多个商品之一后总价重新计算",
+              "precondition": "购物车中存在多个商品",
+              "steps": [
+                "打开购物车",
+                "点击其中一个商品的删除或移除按钮",
+                "观察剩余商品与订单总价"
+              ],
+              "expected": "被删除商品从购物车中移除，剩余商品保留，订单总价按剩余商品重新计算",
+              "requirement_refs": [
+                "删除购物车商品"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-010",
+              "module": "cart",
+              "title": "购物车为空时打开购物车显示空状态",
+              "precondition": "购物车为空",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-011",
+              "module": "cart",
+              "title": "购物车 token 不存在时打开购物车显示空状态",
+              "precondition": "购物车 token 不存在",
+              "steps": [
+                "打开购物车抽屉或购物车页面"
+              ],
+              "expected": "页面显示空购物车状态，并提供继续购物入口",
+              "requirement_refs": [
+                "查看空购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-012",
+              "module": "cart",
+              "title": "商品数量为库存上限-1时增加达到库存上限",
+              "precondition": "商品库存有限，购物车中该商品数量为库存上限-1",
+              "steps": [
+                "打开购物车",
+                "点击该商品的增加数量按钮",
+                "观察商品数量与提示"
+              ],
+              "expected": "商品数量增加至库存上限，数量等于库存上限，未被阻止，小计、订单总价和购物车数量同步更新",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-013",
+              "module": "cart",
+              "title": "商品数量已达库存上限时再增加被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已达库存上限",
+              "steps": [
+                "打开购物车",
+                "点击该商品的增加数量按钮",
+                "观察商品数量与提示"
+              ],
+              "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量不超过库存上限",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-014",
+              "module": "cart",
+              "title": "修改数量输入框为超过库存的值时被阻止",
+              "precondition": "商品库存有限，购物车中该商品数量已达库存上限",
+              "steps": [
+                "打开购物车",
+                "将商品数量输入框修改为超过库存上限的值",
+                "修改后失焦或确认（若界面存在确认交互）",
+                "观察商品数量与提示"
+              ],
+              "expected": "系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量不超过库存上限",
+              "requirement_refs": [
+                "添加超过库存的商品数量"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-015",
+              "module": "cart",
+              "title": "库存为 1 时首次添加即达库存上限，再次增加被阻止",
+              "precondition": "商品库存为 1，购物车中不存在该商品",
+              "steps": [
+                "进入商品详情页，选择必要变体",
+                "点击加入购物车按钮",
+                "打开购物车，观察该商品数量",
+                "点击该商品的增加数量按钮",
+                "观察商品数量与提示"
+              ],
+              "expected": "首次添加后商品数量为 1，等于库存上限；再次点击增加数量按钮时系统阻止超库存数量，显示库存不足、数量上限或操作失败提示，商品数量保持为 1",
+              "requirement_refs": [
+                "添加超过库存的商品数量",
+                "添加单个商品到购物车"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-016",
+              "module": "cart",
+              "title": "刷新页面后购物车状态保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "刷新当前页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-017",
+              "module": "cart",
+              "title": "跳转其他页面后返回购物车状态保持",
+              "precondition": "购物车中已有商品，session/token 有效",
+              "steps": [
+                "跳转到其他页面",
+                "再次打开购物车"
+              ],
+              "expected": "购物车商品和数量仍然保持",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "正向"
+            },
+            {
+              "test_id": "TC-CART-018",
+              "module": "cart",
+              "title": "session/token 失效后购物车状态不再保持",
+              "precondition": "购物车中已有商品，随后 session/token 失效",
+              "steps": [
+                "使当前 session/token 失效",
+                "刷新页面或跳转后再次打开购物车",
+                "观察购物车中商品和数量是否与失效前一致"
+              ],
+              "expected": "购物车不再保持原有商品和数量（如显示空购物车状态或重新生成 token），符合需求中 session/token 失效的例外条件",
+              "requirement_refs": [
+                "购物车状态刷新后保持"
+              ],
+              "type": "边界值"
+            },
+            {
+              "test_id": "TC-CART-019",
+              "module": "cart",
+              "title": "从购物车点击结算跳转到结算页面",
+              "precondition": "购物车中至少有一个可结算商品",
+              "steps": [
+                "打开购物车",
+                "点击 checkout 或 proceed to checkout 按钮",
+                "查看结算页面摘要"
+              ],
+              "expected": "跳转到结算页面，结算摘要中显示购物车商品和订单金额",
+              "requirement_refs": [
+                "从购物车进入结算"
+              ],
+              "type": "正向"
+            }
+          ],
+          "audit_result": {
+            "passed": false,
+            "issues": [
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-003",
+                "description": "需求[1]仅描述'添加单个商品到购物车'，未定义购物车中已存在同一商品时再次添加的累加行为。用例预期结果中'数量按需求定义累加（需求未明确时记录实际行为并作为需求澄清项）'属于需求未覆盖的推断，且'不出现重复的独立商品行'为需求中无依据的断言。",
+                "suggestion": "将该用例标记为需求澄清项或移除；若保留，预期结果应仅描述需求可推导的行为，避免断言需求未定义的去重/累加规则。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-004",
+                "description": "预期结果中'按界面定义的步长'为需求未提及的细节，需求[3]仅要求数量增加及小计/总价/购物车数量同步更新。虽属合理推断，但'步长'概念在需求中无依据。",
+                "suggestion": "改为'商品数量增加'，去掉'按界面定义的步长'的表述，或标注为待确认项。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-006",
+                "description": "同 TC-CART-004，'按界面定义的步长'为需求未提及的细节。",
+                "suggestion": "改为'商品数量减少'，去掉步长表述。"
+              },
+              {
+                "severity": "warning",
+                "type": "inconsistent",
+                "test_id": "TC-CART-018",
+                "description": "需求[8]预期结果中'session/token 失效'作为例外条件被提及，但未定义失效后的具体表现（空购物车或重新生成 token）。用例预期结果'如显示空购物车状态或重新生成 token'为需求未明确的推断行为。",
+                "suggestion": "预期结果应仅断言'购物车不再保持原有商品和数量'，去掉对具体表现（空状态/重新生成 token）的推断，或标注为待确认。"
+              },
+              {
+                "severity": "error",
+                "type": "incomplete",
+                "test_id": "TC-CART-007",
+                "description": "需求[4]减少数量场景中，数量减少到 1 后继续减少（减到 0 或负数）的边界行为未覆盖。这是减少数量功能的关键边界条件。",
+                "suggestion": "补充用例：商品数量为 1 时点击减少数量按钮，验证系统行为（阻止减少、移除商品或提示），并标注需求未明确处为澄清项。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-005",
+                "description": "修改数量输入框场景未覆盖非法输入（如 0、负数、非数字、空值）的边界情况，属于数量输入的关键边界。",
+                "suggestion": "补充用例覆盖输入框输入 0、负数、非数字、空值时的系统处理。"
+              },
+              {
+                "severity": "warning",
+                "type": "incomplete",
+                "test_id": "TC-CART-002",
+                "description": "需求[2]预期结果包含'提示选择变体'或'按钮不可用'两种可能行为，用例已合并覆盖，但未区分'按钮不可用'（点击前即禁用）与'点击后提示'两种交互路径的验证。",
+                "suggestion": "可拆分为两个用例分别验证按钮禁用状态和点击后提示行为，或在步骤中明确观察按钮初始可用性。"
+              }
+            ],
+            "summary": "用例整体覆盖了需求的主要正向、逆向和边界场景，但存在少量需求未定义的推断性断言（TC-003/004/006/018）以及减少数量到 0/负数、输入框非法值等边界遗漏，需修正后通过。"
+          },
+          "coverage_estimate": 0.8157894736842105,
+          "generation_decision": {
+            "state": {
+              "current_iteration": 6,
+              "num_errors": 1,
+              "num_warnings": 6,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 5.0
+            },
+            "requested_action": "revise_coverage",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "safe_ppo"
+          },
+          "decision": "revise_consistency",
+          "decision_source": "safe_ppo"
+        }
+      ],
+      "use_rl": true,
+      "creator_usage": [
+        {
+          "input_tokens": 1218,
+          "output_tokens": 1983,
+          "total_tokens": 3201,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 3847,
+          "output_tokens": 2505,
+          "total_tokens": 6352,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4303,
+          "output_tokens": 2739,
+          "total_tokens": 7042,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4675,
+          "output_tokens": 3296,
+          "total_tokens": 7971,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 5771,
+          "output_tokens": 3613,
+          "total_tokens": 9384,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 5611,
+          "output_tokens": 2837,
+          "total_tokens": 8448,
+          "finish_reason": "stop"
+        }
+      ],
+      "auditor_usage": [
+        {
+          "input_tokens": 3198,
+          "output_tokens": 873,
+          "total_tokens": 4071,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 3660,
+          "output_tokens": 850,
+          "total_tokens": 4510,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 3894,
+          "output_tokens": 1007,
+          "total_tokens": 4901,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4451,
+          "output_tokens": 1581,
+          "total_tokens": 6032,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 4768,
+          "output_tokens": 1073,
+          "total_tokens": 5841,
+          "finish_reason": "stop"
+        },
+        {
+          "input_tokens": 3992,
+          "output_tokens": 931,
+          "total_tokens": 4923,
+          "finish_reason": "stop"
+        }
+      ],
+      "seconds": 93.336
+    }
+  ]
+}

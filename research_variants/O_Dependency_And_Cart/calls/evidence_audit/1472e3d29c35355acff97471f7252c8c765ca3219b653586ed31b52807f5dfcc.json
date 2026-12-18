@@ -1,0 +1,45 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 320,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "核对给定商城测试的预期是否准确覆盖规范写出的主要业务结果，并与当前操作相符。规范中的等价或选项可保留，禁止无依据的业务。输出 JSON {\"pass\":true,\"reason\":\"理由\"} 或 {\"pass\":false,\"reason\":\"理由\"}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"访问默认商城首页\", \"pre\": \"Spree API 与 Storefront 均已启动，Storefront 地址可访问\", \"step\": \"访问 Storefront 首页 `/us/en`\", \"expected\": \"页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页\", \"kind\": \"正向\"}, \"case\": {\"pre\": \"Spree API 与 Storefront 均已启动，Storefront 地址可访问\", \"step\": \"访问 Storefront 首页 `/us/en`\", \"expected\": \"页面正常加载，显示导航栏、商品推荐或商品列表入口，不出现服务错误或空白页\"}}"
+      }
+    ]
+  },
+  "request_id": "fa119498-e44f-459c-bfbb-54d5852328ad",
+  "model": "deepseek-flash",
+  "raw": "{\"pass\":true,\"reason\":\"测试用例的前置条件、操作步骤与预期结果均与规范完全一致，准确覆盖了访问默认商城首页的主要业务结果（页面正常加载、显示导航栏及商品推荐/列表入口、无服务错误或空白页），且未引入无依据的业务。\"}",
+  "result": {
+    "pass": true,
+    "reason": "测试用例的前置条件、操作步骤与预期结果均与规范完全一致，准确覆盖了访问默认商城首页的主要业务结果（页面正常加载、显示导航栏及商品推荐/列表入口、无服务错误或空白页），且未引入无依据的业务。"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 64,
+    "prompt_tokens": 233,
+    "total_tokens": 297,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 233
+  }
+}

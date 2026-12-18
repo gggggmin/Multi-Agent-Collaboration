@@ -1,0 +1,33 @@
+{
+  "id": "detail-11",
+  "fixture_hash": "08ba5a2634c19c46fe64af24d17d8f0a52fb087e389728513871f157cf816bd5",
+  "patch": [
+    {
+      "selector": "h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Handheld Garment Steamer"
+    },
+    {
+      "selector": "span.text-3xl.font-bold.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "49.99"
+    }
+  ],
+  "request_id": "b8ac7bb9-9776-40e3-8af8-3b62d42ee3ab",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 69,
+    "prompt_tokens": 634,
+    "total_tokens": 703,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 634
+  },
+  "response": "{\"checks\":[{\"selector\":\"h1.text-3xl.font-bold.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Handheld Garment Steamer\"},{\"selector\":\"span.text-3xl.font-bold.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"49.99\"}]}"
+}

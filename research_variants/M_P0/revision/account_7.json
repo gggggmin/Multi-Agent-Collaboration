@@ -1,0 +1,435 @@
+{
+  "job": {
+    "id": "account_7",
+    "seed": 413,
+    "requirements": [
+      {
+        "name": "未登录访问账户页面",
+        "pre": "用户未登录",
+        "step": "直接访问账户中心、订单历史或地址簿页面",
+        "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+        "kind": "逆向"
+      },
+      {
+        "name": "新增地址簿地址",
+        "pre": "用户已登录",
+        "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+        "expected": "地址保存成功并显示在地址列表中",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "用户未登录",
+        "step": "直接访问账户中心、订单历史或地址簿页面",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "未登录访问账户页面"
+        ]
+      },
+      {
+        "pre": "用户已登录",
+        "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+        "expected": "地址保存成功并显示在地址列表中",
+        "requirement_refs": [
+          "新增地址簿地址"
+        ]
+      }
+    ]
+  },
+  "initial_request": "f911a04d-15ad-4016-9996-827d6d131983",
+  "arms": {
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 915,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“未登录访问账户页面”的预期结果与需求冲突：需求要求重定向到登录页或提示需要登录且不泄露账户数据，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且未覆盖核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "4a89f354-ec22-4302-b54d-d47e73bd9969",
+            "5c3c13b7-af9e-427c-81f4-e0c26f33f623"
+          ],
+          "tokens": 915
+        },
+        {
+          "cases": [
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 915,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“未登录访问账户页面”的预期结果与需求冲突：需求要求重定向到登录页或提示需要登录且不泄露账户数据，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且未覆盖核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "4a89f354-ec22-4302-b54d-d47e73bd9969",
+            "5c3c13b7-af9e-427c-81f4-e0c26f33f623"
+          ],
+          "tokens": 915
+        },
+        {
+          "cases": [
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 915,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“未登录访问账户页面”的预期结果与需求冲突：需求要求重定向到登录页或提示需要登录且不泄露账户数据，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且未覆盖核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "4a89f354-ec22-4302-b54d-d47e73bd9969",
+            "5c3c13b7-af9e-427c-81f4-e0c26f33f623"
+          ],
+          "tokens": 915
+        },
+        {
+          "cases": [
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 915,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“未登录访问账户页面”的预期结果与需求冲突：需求要求重定向到登录页或提示需要登录且不泄露账户数据，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且未覆盖核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "4a89f354-ec22-4302-b54d-d47e73bd9969",
+            "5c3c13b7-af9e-427c-81f4-e0c26f33f623"
+          ],
+          "tokens": 915
+        },
+        {
+          "cases": [
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "未登录访问账户页面"
+              ]
+            },
+            {
+              "pre": "用户已登录",
+              "step": "进入地址簿页面 → 点击新增地址 → 填写有效地址信息 → 保存",
+              "expected": "地址保存成功并显示在地址列表中",
+              "requirement_refs": [
+                "新增地址簿地址"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1261 @@
+{
+  "n_workflows": 40,
+  "total_mutants": 162,
+  "retrieval": {
+    "rank8_hit": 40,
+    "lexical_top2_hit": 31,
+    "rerank_top2_hit": 40
+  },
+  "by_budget": {
+    "3": {
+      "arms": {
+        "single": {
+          "clean": 40,
+          "killed": 104,
+          "total": 162,
+          "detection_rate_pct": 64.2,
+          "avg_checks": 3,
+          "logical_calls": 40,
+          "logical_tokens": 17116,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 12,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 12,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 8,
+              "total": 16
+            }
+          }
+        },
+        "lexical_rag": {
+          "clean": 40,
+          "killed": 103,
+          "total": 162,
+          "detection_rate_pct": 63.58,
+          "avg_checks": 3,
+          "logical_calls": 40,
+          "logical_tokens": 22648,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 12,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 17,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 11,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 13,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 8,
+              "total": 16
+            }
+          }
+        },
+        "rerank_c": {
+          "clean": 40,
+          "killed": 103,
+          "total": 162,
+          "detection_rate_pct": 63.58,
+          "avg_checks": 3,
+          "logical_calls": 80,
+          "logical_tokens": 49226,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 12,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 10,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 13,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 8,
+              "total": 16
+            }
+          }
+        },
+        "generic_rev": {
+          "clean": 40,
+          "killed": 104,
+          "total": 162,
+          "detection_rate_pct": 64.2,
+          "avg_checks": 3,
+          "logical_calls": 80,
+          "logical_tokens": 32252,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 12,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 12,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 8,
+              "total": 16
+            }
+          }
+        },
+        "counterfactual_a": {
+          "clean": 40,
+          "killed": 116,
+          "total": 162,
+          "detection_rate_pct": 71.6,
+          "avg_checks": 3,
+          "logical_calls": 80,
+          "logical_tokens": 40774,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 13,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 9,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 16,
+              "total": 16
+            }
+          }
+        },
+        "cg_cos": {
+          "clean": 40,
+          "killed": 119,
+          "total": 162,
+          "detection_rate_pct": 73.46,
+          "avg_checks": 3,
+          "logical_calls": 120,
+          "logical_tokens": 78330,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 14,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 11,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 16,
+              "total": 16
+            }
+          }
+        }
+      },
+      "paired_comparisons": {
+        "cg_cos_vs_single": {
+          "mean_pp": 7.67,
+          "ci95_low_pp": 1.71,
+          "ci95_high_pp": 14.0,
+          "wins": 16,
+          "ties": 19,
+          "losses": 5
+        },
+        "cg_cos_vs_lexical_rag": {
+          "mean_pp": 8.42,
+          "ci95_low_pp": 2.46,
+          "ci95_high_pp": 14.62,
+          "wins": 16,
+          "ties": 20,
+          "losses": 4
+        },
+        "cg_cos_vs_rerank_c": {
+          "mean_pp": 8.42,
+          "ci95_low_pp": 2.37,
+          "ci95_high_pp": 14.88,
+          "wins": 17,
+          "ties": 18,
+          "losses": 5
+        },
+        "cg_cos_vs_generic_rev": {
+          "mean_pp": 7.67,
+          "ci95_low_pp": 1.71,
+          "ci95_high_pp": 14.0,
+          "wins": 16,
+          "ties": 19,
+          "losses": 5
+        },
+        "cg_cos_vs_counterfactual_a": {
+          "mean_pp": 2.29,
+          "ci95_low_pp": 0.0,
+          "ci95_high_pp": 5.0,
+          "wins": 3,
+          "ties": 37,
+          "losses": 0
+        },
+        "counterfactual_a_vs_single": {
+          "mean_pp": 5.37,
+          "ci95_low_pp": -1.46,
+          "ci95_high_pp": 12.37,
+          "wins": 16,
+          "ties": 16,
+          "losses": 8
+        },
+        "counterfactual_a_vs_generic_rev": {
+          "mean_pp": 5.37,
+          "ci95_low_pp": -1.46,
+          "ci95_high_pp": 12.37,
+          "wins": 16,
+          "ties": 16,
+          "losses": 8
+        }
+      }
+    },
+    "4": {
+      "arms": {
+        "single": {
+          "clean": 40,
+          "killed": 123,
+          "total": 162,
+          "detection_rate_pct": 75.93,
+          "avg_checks": 3.98,
+          "logical_calls": 40,
+          "logical_tokens": 17116,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 19,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 14,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            }
+          }
+        },
+        "lexical_rag": {
+          "clean": 40,
+          "killed": 126,
+          "total": 162,
+          "detection_rate_pct": 77.78,
+          "avg_checks": 3.98,
+          "logical_calls": 40,
+          "logical_tokens": 22648,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 22,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 13,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 19,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            }
+          }
+        },
+        "rerank_c": {
+          "clean": 40,
+          "killed": 125,
+          "total": 162,
+          "detection_rate_pct": 77.16,
+          "avg_checks": 4,
+          "logical_calls": 80,
+          "logical_tokens": 49226,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 20,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 15,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 19,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 11,
+              "total": 16
+            }
+          }
+        },
+        "generic_rev": {
+          "clean": 40,
+          "killed": 123,
+          "total": 162,
+          "detection_rate_pct": 75.93,
+          "avg_checks": 4,
+          "logical_calls": 80,
+          "logical_tokens": 32252,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 19,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 14,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            }
+          }
+        },
+        "counterfactual_a": {
+          "clean": 40,
+          "killed": 138,
+          "total": 162,
+          "detection_rate_pct": 85.19,
+          "avg_checks": 4,
+          "logical_calls": 80,
+          "logical_tokens": 40774,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 24,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 16,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 16,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 16,
+              "total": 16
+            }
+          }
+        },
+        "cg_cos": {
+          "clean": 40,
+          "killed": 139,
+          "total": 162,
+          "detection_rate_pct": 85.8,
+          "avg_checks": 4,
+          "logical_calls": 120,
+          "logical_tokens": 78330,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 24,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 16,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 16,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 19,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 16,
+              "total": 16
+            }
+          }
+        }
+      },
+      "paired_comparisons": {
+        "cg_cos_vs_single": {
+          "mean_pp": 9.13,
+          "ci95_low_pp": 5.25,
+          "ci95_high_pp": 13.0,
+          "wins": 17,
+          "ties": 22,
+          "losses": 1
+        },
+        "cg_cos_vs_lexical_rag": {
+          "mean_pp": 7.38,
+          "ci95_low_pp": 2.25,
+          "ci95_high_pp": 12.25,
+          "wins": 18,
+          "ties": 17,
+          "losses": 5
+        },
+        "cg_cos_vs_rerank_c": {
+          "mean_pp": 8.0,
+          "ci95_low_pp": 3.63,
+          "ci95_high_pp": 12.5,
+          "wins": 15,
+          "ties": 23,
+          "losses": 2
+        },
+        "cg_cos_vs_generic_rev": {
+          "mean_pp": 9.13,
+          "ci95_low_pp": 5.25,
+          "ci95_high_pp": 13.0,
+          "wins": 17,
+          "ties": 22,
+          "losses": 1
+        },
+        "cg_cos_vs_counterfactual_a": {
+          "mean_pp": 0.5,
+          "ci95_low_pp": 0.0,
+          "ci95_high_pp": 1.5,
+          "wins": 1,
+          "ties": 39,
+          "losses": 0
+        },
+        "counterfactual_a_vs_single": {
+          "mean_pp": 8.62,
+          "ci95_low_pp": 4.75,
+          "ci95_high_pp": 12.5,
+          "wins": 16,
+          "ties": 23,
+          "losses": 1
+        },
+        "counterfactual_a_vs_generic_rev": {
+          "mean_pp": 8.62,
+          "ci95_low_pp": 4.75,
+          "ci95_high_pp": 12.5,
+          "wins": 16,
+          "ties": 23,
+          "losses": 1
+        }
+      }
+    },
+    "5": {
+      "arms": {
+        "single": {
+          "clean": 40,
+          "killed": 123,
+          "total": 162,
+          "detection_rate_pct": 75.93,
+          "avg_checks": 3.98,
+          "logical_calls": 40,
+          "logical_tokens": 17116,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 19,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 14,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            }
+          }
+        },
+        "lexical_rag": {
+          "clean": 40,
+          "killed": 128,
+          "total": 162,
+          "detection_rate_pct": 79.01,
+          "avg_checks": 4.03,
+          "logical_calls": 40,
+          "logical_tokens": 22648,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 22,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 13,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 21,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            }
+          }
+        },
+        "rerank_c": {
+          "clean": 40,
+          "killed": 126,
+          "total": 162,
+          "detection_rate_pct": 77.78,
+          "avg_checks": 4.03,
+          "logical_calls": 80,
+          "logical_tokens": 49226,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 20,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 15,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 19,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            }
+          }
+        },
+        "generic_rev": {
+          "clean": 40,
+          "killed": 139,
+          "total": 162,
+          "detection_rate_pct": 85.8,
+          "avg_checks": 4.8,
+          "logical_calls": 80,
+          "logical_tokens": 32252,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 22,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 24,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 14,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 24,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 13,
+              "total": 16
+            }
+          }
+        },
+        "counterfactual_a": {
+          "clean": 40,
+          "killed": 150,
+          "total": 162,
+          "detection_rate_pct": 92.59,
+          "avg_checks": 4.92,
+          "logical_calls": 80,
+          "logical_tokens": 40774,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 24,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 24,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 16,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 16,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 24,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 16,
+              "total": 16
+            }
+          }
+        },
+        "cg_cos": {
+          "clean": 40,
+          "killed": 151,
+          "total": 162,
+          "detection_rate_pct": 93.21,
+          "avg_checks": 4.95,
+          "logical_calls": 120,
+          "logical_tokens": 78330,
+          "by_family": {
+            "checkout_summary": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 24,
+              "total": 30
+            },
+            "clear_filter": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 24,
+              "total": 24
+            },
+            "hit": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 16,
+              "total": 16
+            },
+            "increase": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 16,
+              "total": 16
+            },
+            "invalid_coupon": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 25,
+              "total": 30
+            },
+            "miss": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 12,
+              "total": 12
+            },
+            "price_floor": {
+              "workflows": 6,
+              "clean": 6,
+              "killed": 18,
+              "total": 18
+            },
+            "remove": {
+              "workflows": 4,
+              "clean": 4,
+              "killed": 16,
+              "total": 16
+            }
+          }
+        }
+      },
+      "paired_comparisons": {
+        "cg_cos_vs_single": {
+          "mean_pp": 15.88,
+          "ci95_low_pp": 12.38,
+          "ci95_high_pp": 19.25,
+          "wins": 27,
+          "ties": 13,
+          "losses": 0
+        },
+        "cg_cos_vs_lexical_rag": {
+          "mean_pp": 13.12,
+          "ci95_low_pp": 9.38,
+          "ci95_high_pp": 17.12,
+          "wins": 22,
+          "ties": 18,
+          "losses": 0
+        },
+        "cg_cos_vs_rerank_c": {
+          "mean_pp": 14.13,
+          "ci95_low_pp": 10.75,
+          "ci95_high_pp": 17.5,
+          "wins": 25,
+          "ties": 15,
+          "losses": 0
+        },
+        "cg_cos_vs_generic_rev": {
+          "mean_pp": 7.13,
+          "ci95_low_pp": 3.88,
+          "ci95_high_pp": 10.62,
+          "wins": 12,
+          "ties": 28,
+          "losses": 0
+        },
+        "cg_cos_vs_counterfactual_a": {
+          "mean_pp": 0.5,
+          "ci95_low_pp": 0.0,
+          "ci95_high_pp": 1.5,
+          "wins": 1,
+          "ties": 39,
+          "losses": 0
+        },
+        "counterfactual_a_vs_single": {
+          "mean_pp": 15.38,
+          "ci95_low_pp": 12.0,
+          "ci95_high_pp": 18.63,
+          "wins": 27,
+          "ties": 13,
+          "losses": 0
+        },
+        "counterfactual_a_vs_generic_rev": {
+          "mean_pp": 6.62,
+          "ci95_low_pp": 3.5,
+          "ci95_high_pp": 10.12,
+          "wins": 11,
+          "ties": 29,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "archived_unique_calls": 280,
+  "archived_actual_tokens": 156888
+}

@@ -1,0 +1,61 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 900,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试设计者。依据需求和审计意见修订，保留正确条目。每个需求一条用例，含前置、具体操作、可核验的预期、完整原文功能名引用。返回JSON {\"cases\":[{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"原文功能名称\"]}]}，不要凭空添加业务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"编辑地址簿地址\", \"pre\": \"用户已登录且地址簿中已有地址\", \"step\": \"进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存\", \"expected\": \"地址信息更新成功，列表显示修改后的内容\", \"kind\": \"正向\"}, {\"name\": \"删除地址簿地址\", \"pre\": \"用户已登录且地址簿中已有地址\", \"step\": \"进入地址簿页面 → 点击删除地址 → 确认删除\", \"expected\": \"地址从列表中移除，系统不再展示该地址\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"用户已登录且地址簿中已有地址\", \"step\": \"进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存\", \"expected\": \"地址信息更新成功，列表显示修改后的内容\", \"requirement_refs\": [\"编辑地址簿地址\"]}], \"issues\": [{\"severity\": \"error\", \"type\": \"coverage\", \"message\": \"缺少“删除地址簿地址”需求的测试用例，未覆盖进入地址簿页面→点击删除地址→确认删除及地址从列表移除的预期。\"}], \"focus\": \"优先修正不一致、幻觉和审计错误。\"}"
+      }
+    ]
+  },
+  "request_id": "8978ef52-febd-4119-93cc-60d363336a71",
+  "model": "deepseek-flash",
+  "raw": "{\"cases\":[{\"pre\":\"用户已登录且地址簿中已有地址\",\"step\":\"进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存\",\"expected\":\"地址信息更新成功，列表显示修改后的内容\",\"requirement_refs\":[\"编辑地址簿地址\"]},{\"pre\":\"用户已登录且地址簿中已有地址\",\"step\":\"进入地址簿页面 → 点击删除地址 → 确认删除\",\"expected\":\"地址从列表中移除，系统不再展示该地址\",\"requirement_refs\":[\"删除地址簿地址\"]}]}",
+  "result": {
+    "cases": [
+      {
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击编辑 → 修改地址字段 → 保存",
+        "expected": "地址信息更新成功，列表显示修改后的内容",
+        "requirement_refs": [
+          "编辑地址簿地址"
+        ]
+      },
+      {
+        "pre": "用户已登录且地址簿中已有地址",
+        "step": "进入地址簿页面 → 点击删除地址 → 确认删除",
+        "expected": "地址从列表中移除，系统不再展示该地址",
+        "requirement_refs": [
+          "删除地址簿地址"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 372,
+    "total_tokens": 486,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 372
+  }
+}

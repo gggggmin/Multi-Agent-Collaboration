@@ -1,0 +1,33 @@
+{
+  "id": "drawer-11",
+  "fixture_hash": "3bf8985c5b1fcadd3576aa3de28e487da4358982f1437b1eca7e53421208eb16",
+  "patch": [
+    {
+      "selector": "a[href=\"/us/en/products/handheld-garment-steamer\"]",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Handheld Garment Steamer"
+    },
+    {
+      "selector": "li:has(a[href=\"/us/en/products/handheld-garment-steamer\"]) span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "49.99"
+    }
+  ],
+  "request_id": "250ae97e-a8d5-472f-a68d-744208b7cb9a",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 90,
+    "prompt_tokens": 644,
+    "total_tokens": 734,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 644
+  },
+  "response": "{\"checks\":[{\"selector\":\"a[href=\\\"/us/en/products/handheld-garment-steamer\\\"]\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Handheld Garment Steamer\"},{\"selector\":\"li:has(a[href=\\\"/us/en/products/handheld-garment-steamer\\\"]) span.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"49.99\"}]}"
+}

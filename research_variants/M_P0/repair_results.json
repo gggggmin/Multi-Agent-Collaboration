@@ -1,0 +1,1021 @@
+{
+  "all": {
+    "n": 60,
+    "clean": 56,
+    "labels": {
+      "supported": 56,
+      "failure": 4
+    },
+    "valid": 56,
+    "missed": 0,
+    "rejected_valid": 0,
+    "uncertain_accepted": 0,
+    "tokens": 62877
+  },
+  "family": {
+    "purchase": {
+      "n": 15,
+      "clean": 15,
+      "labels": {
+        "supported": 15
+      },
+      "valid": 15,
+      "missed": 0,
+      "rejected_valid": 0,
+      "uncertain_accepted": 0,
+      "tokens": 19524
+    },
+    "quantity": {
+      "n": 15,
+      "clean": 11,
+      "labels": {
+        "supported": 11,
+        "failure": 4
+      },
+      "valid": 11,
+      "missed": 0,
+      "rejected_valid": 0,
+      "uncertain_accepted": 0,
+      "tokens": 15952
+    },
+    "search": {
+      "n": 15,
+      "clean": 15,
+      "labels": {
+        "supported": 15
+      },
+      "valid": 15,
+      "missed": 0,
+      "rejected_valid": 0,
+      "uncertain_accepted": 0,
+      "tokens": 11368
+    },
+    "summary": {
+      "n": 15,
+      "clean": 15,
+      "labels": {
+        "supported": 15
+      },
+      "valid": 15,
+      "missed": 0,
+      "rejected_valid": 0,
+      "uncertain_accepted": 0,
+      "tokens": 16033
+    }
+  },
+  "level": {
+    "1": {
+      "n": 20,
+      "clean": 16,
+      "labels": {
+        "supported": 16,
+        "failure": 4
+      },
+      "valid": 16,
+      "missed": 0,
+      "rejected_valid": 0,
+      "uncertain_accepted": 0,
+      "tokens": 20977
+    },
+    "2": {
+      "n": 20,
+      "clean": 20,
+      "labels": {
+        "supported": 20
+      },
+      "valid": 20,
+      "missed": 0,
+      "rejected_valid": 0,
+      "uncertain_accepted": 0,
+      "tokens": 20836
+    },
+    "3": {
+      "n": 20,
+      "clean": 20,
+      "labels": {
+        "supported": 20
+      },
+      "valid": 20,
+      "missed": 0,
+      "rejected_valid": 0,
+      "uncertain_accepted": 0,
+      "tokens": 21064
+    }
+  },
+  "budgets": {
+    "8": {
+      "means": {
+        "off": {
+          "valid": 7.58,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 8403.22
+        },
+        "fixed": {
+          "valid": 7.84,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 8407.06
+        },
+        "adaptive": {
+          "valid": 7.84,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 8407.06
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.26,
+          "wins": 13,
+          "ties": 35,
+          "losses": 2,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 50
+        },
+        "fixed-off": {
+          "mean": 0.26,
+          "wins": 13,
+          "ties": 35,
+          "losses": 2,
+          "same_set": 0
+        }
+      }
+    },
+    "16": {
+      "means": {
+        "off": {
+          "valid": 14.76,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 16797.56
+        },
+        "fixed": {
+          "valid": 15.6,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 16712.88
+        },
+        "adaptive": {
+          "valid": 15.6,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 16714.72
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.84,
+          "wins": 28,
+          "ties": 21,
+          "losses": 1,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 47
+        },
+        "fixed-off": {
+          "mean": 0.84,
+          "wins": 28,
+          "ties": 21,
+          "losses": 1,
+          "same_set": 0
+        }
+      }
+    },
+    "24": {
+      "means": {
+        "off": {
+          "valid": 22.38,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 25123.1
+        },
+        "fixed": {
+          "valid": 23.18,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24782.54
+        },
+        "adaptive": {
+          "valid": 23.18,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24785.18
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.8,
+          "wins": 19,
+          "ties": 30,
+          "losses": 1,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 47
+        },
+        "fixed-off": {
+          "mean": 0.8,
+          "wins": 19,
+          "ties": 30,
+          "losses": 1,
+          "same_set": 0
+        }
+      }
+    },
+    "32": {
+      "means": {
+        "off": {
+          "valid": 29.3,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 33560.36
+        },
+        "fixed": {
+          "valid": 31.18,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 33219.52
+        },
+        "adaptive": {
+          "valid": 31.18,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 33219.52
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 1.88,
+          "wins": 46,
+          "ties": 4,
+          "losses": 0,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 50
+        },
+        "fixed-off": {
+          "mean": 1.88,
+          "wins": 46,
+          "ties": 4,
+          "losses": 0,
+          "same_set": 0
+        }
+      }
+    }
+  },
+  "leave_one_out": {
+    "0": {
+      "means": {
+        "off": {
+          "valid": 22.32,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 25078.88
+        },
+        "fixed": {
+          "valid": 23.24,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24497.2
+        },
+        "adaptive": {
+          "valid": 23.24,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24495.04
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.92,
+          "wins": 24,
+          "ties": 25,
+          "losses": 1,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 46
+        },
+        "fixed-off": {
+          "mean": 0.92,
+          "wins": 24,
+          "ties": 25,
+          "losses": 1,
+          "same_set": 0
+        }
+      }
+    },
+    "1": {
+      "means": {
+        "off": {
+          "valid": 22.64,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 25217.38
+        },
+        "fixed": {
+          "valid": 23.22,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24678.36
+        },
+        "adaptive": {
+          "valid": 23.22,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24682.62
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.58,
+          "wins": 20,
+          "ties": 28,
+          "losses": 2,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 46
+        },
+        "fixed-off": {
+          "mean": 0.58,
+          "wins": 20,
+          "ties": 28,
+          "losses": 2,
+          "same_set": 0
+        }
+      }
+    },
+    "2": {
+      "means": {
+        "off": {
+          "valid": 22.3,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24991.18
+        },
+        "fixed": {
+          "valid": 23.16,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24457.72
+        },
+        "adaptive": {
+          "valid": 23.16,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24448.38
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.86,
+          "wins": 22,
+          "ties": 27,
+          "losses": 1,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 45
+        },
+        "fixed-off": {
+          "mean": 0.86,
+          "wins": 22,
+          "ties": 27,
+          "losses": 1,
+          "same_set": 0
+        }
+      }
+    },
+    "3": {
+      "means": {
+        "off": {
+          "valid": 22.16,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 25175.96
+        },
+        "fixed": {
+          "valid": 23.18,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24507.04
+        },
+        "adaptive": {
+          "valid": 23.18,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24515.94
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 1.02,
+          "wins": 25,
+          "ties": 24,
+          "losses": 1,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 46
+        },
+        "fixed-off": {
+          "mean": 1.02,
+          "wins": 25,
+          "ties": 24,
+          "losses": 1,
+          "same_set": 0
+        }
+      }
+    },
+    "4": {
+      "means": {
+        "off": {
+          "valid": 22.66,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 25319.5
+        },
+        "fixed": {
+          "valid": 23.18,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24663.2
+        },
+        "adaptive": {
+          "valid": 23.18,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24655.84
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.52,
+          "wins": 19,
+          "ties": 27,
+          "losses": 4,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 47
+        },
+        "fixed-off": {
+          "mean": 0.52,
+          "wins": 19,
+          "ties": 27,
+          "losses": 4,
+          "same_set": 0
+        }
+      }
+    },
+    "5": {
+      "means": {
+        "off": {
+          "valid": 22.28,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 25035.4
+        },
+        "fixed": {
+          "valid": 23.18,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24497.08
+        },
+        "adaptive": {
+          "valid": 23.18,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24490.96
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.9,
+          "wins": 23,
+          "ties": 26,
+          "losses": 1,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 47
+        },
+        "fixed-off": {
+          "mean": 0.9,
+          "wins": 23,
+          "ties": 26,
+          "losses": 1,
+          "same_set": 0
+        }
+      }
+    },
+    "6": {
+      "means": {
+        "off": {
+          "valid": 22.36,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 25139.42
+        },
+        "fixed": {
+          "valid": 23.24,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24625.42
+        },
+        "adaptive": {
+          "valid": 23.24,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24628.06
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.88,
+          "wins": 24,
+          "ties": 25,
+          "losses": 1,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 47
+        },
+        "fixed-off": {
+          "mean": 0.88,
+          "wins": 24,
+          "ties": 25,
+          "losses": 1,
+          "same_set": 0
+        }
+      }
+    },
+    "7": {
+      "means": {
+        "off": {
+          "valid": 22.78,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 25047.86
+        },
+        "fixed": {
+          "valid": 23.14,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24438.76
+        },
+        "adaptive": {
+          "valid": 23.14,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24431.78
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.36,
+          "wins": 15,
+          "ties": 32,
+          "losses": 3,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 46
+        },
+        "fixed-off": {
+          "mean": 0.36,
+          "wins": 15,
+          "ties": 32,
+          "losses": 3,
+          "same_set": 0
+        }
+      }
+    },
+    "8": {
+      "means": {
+        "off": {
+          "valid": 22.4,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 25101.24
+        },
+        "fixed": {
+          "valid": 23.18,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24688.54
+        },
+        "adaptive": {
+          "valid": 23.18,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24675.52
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.78,
+          "wins": 21,
+          "ties": 28,
+          "losses": 1,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 46
+        },
+        "fixed-off": {
+          "mean": 0.78,
+          "wins": 21,
+          "ties": 28,
+          "losses": 1,
+          "same_set": 0
+        }
+      }
+    },
+    "9": {
+      "means": {
+        "off": {
+          "valid": 22.34,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 25103.5
+        },
+        "fixed": {
+          "valid": 23.22,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24601.14
+        },
+        "adaptive": {
+          "valid": 23.22,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24597.46
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.88,
+          "wins": 25,
+          "ties": 24,
+          "losses": 1,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 46
+        },
+        "fixed-off": {
+          "mean": 0.88,
+          "wins": 25,
+          "ties": 24,
+          "losses": 1,
+          "same_set": 0
+        }
+      }
+    },
+    "10": {
+      "means": {
+        "off": {
+          "valid": 22.34,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 25203.54
+        },
+        "fixed": {
+          "valid": 23.2,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24605.94
+        },
+        "adaptive": {
+          "valid": 23.2,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24586.8
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.86,
+          "wins": 22,
+          "ties": 28,
+          "losses": 0,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 43
+        },
+        "fixed-off": {
+          "mean": 0.86,
+          "wins": 22,
+          "ties": 28,
+          "losses": 0,
+          "same_set": 0
+        }
+      }
+    },
+    "11": {
+      "means": {
+        "off": {
+          "valid": 22.32,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24917.42
+        },
+        "fixed": {
+          "valid": 23.2,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24407.88
+        },
+        "adaptive": {
+          "valid": 23.2,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24416.76
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.88,
+          "wins": 23,
+          "ties": 26,
+          "losses": 1,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 46
+        },
+        "fixed-off": {
+          "mean": 0.88,
+          "wins": 23,
+          "ties": 26,
+          "losses": 1,
+          "same_set": 0
+        }
+      }
+    },
+    "12": {
+      "means": {
+        "off": {
+          "valid": 22.2,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 25051.88
+        },
+        "fixed": {
+          "valid": 23.14,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24513.56
+        },
+        "adaptive": {
+          "valid": 23.14,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24516.58
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.94,
+          "wins": 23,
+          "ties": 27,
+          "losses": 0,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 47
+        },
+        "fixed-off": {
+          "mean": 0.94,
+          "wins": 23,
+          "ties": 27,
+          "losses": 0,
+          "same_set": 0
+        }
+      }
+    },
+    "13": {
+      "means": {
+        "off": {
+          "valid": 22.74,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 25208.02
+        },
+        "fixed": {
+          "valid": 23.2,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24642.1
+        },
+        "adaptive": {
+          "valid": 23.2,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24628.66
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.46,
+          "wins": 17,
+          "ties": 31,
+          "losses": 2,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 46
+        },
+        "fixed-off": {
+          "mean": 0.46,
+          "wins": 17,
+          "ties": 31,
+          "losses": 2,
+          "same_set": 0
+        }
+      }
+    },
+    "14": {
+      "means": {
+        "off": {
+          "valid": 22.42,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 25137.44
+        },
+        "fixed": {
+          "valid": 23.22,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24634.72
+        },
+        "adaptive": {
+          "valid": 23.22,
+          "missed": 0,
+          "rejected_valid": 0,
+          "uncertain_accepted": 0,
+          "tokens": 24623.08
+        }
+      },
+      "delta": {
+        "adaptive-off": {
+          "mean": 0.8,
+          "wins": 21,
+          "ties": 28,
+          "losses": 1,
+          "same_set": 0
+        },
+        "adaptive-fixed": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0,
+          "same_set": 46
+        },
+        "fixed-off": {
+          "mean": 0.8,
+          "wins": 21,
+          "ties": 28,
+          "losses": 1,
+          "same_set": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,488 @@
+{
+  "job": {
+    "id": "price_floor_5",
+    "family": "price_floor",
+    "index": 5,
+    "seed": 415,
+    "split": "holdout",
+    "band": [
+      100,
+      225
+    ],
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-5"
+  },
+  "arms": {
+    "model_rank": {
+      "clean": true,
+      "mutants": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "detected": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "min_price",
+          "op": "ge",
+          "ref": "min_allowed"
+        }
+      ],
+      "calls": [
+        {
+          "id": "776db8c2-5615-4c82-b07a-b7ae0e29389e",
+          "tokens": 410
+        },
+        {
+          "id": "b7ab2912-5d3e-4fda-9b41-c72a9029b29a",
+          "tokens": 512
+        }
+      ],
+      "revision": null
+    },
+    "greedy": {
+      "clean": true,
+      "mutants": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "detected": [
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "776db8c2-5615-4c82-b07a-b7ae0e29389e",
+          "tokens": 410
+        },
+        {
+          "id": "b7ab2912-5d3e-4fda-9b41-c72a9029b29a",
+          "tokens": 512
+        }
+      ],
+      "revision": null
+    },
+    "distinct": {
+      "clean": true,
+      "mutants": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "detected": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "min_price",
+          "op": "ge",
+          "ref": "min_allowed"
+        }
+      ],
+      "calls": [
+        {
+          "id": "776db8c2-5615-4c82-b07a-b7ae0e29389e",
+          "tokens": 410
+        },
+        {
+          "id": "b7ab2912-5d3e-4fda-9b41-c72a9029b29a",
+          "tokens": 512
+        }
+      ],
+      "revision": null
+    },
+    "generic_distinct": {
+      "clean": true,
+      "mutants": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "detected": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "min_price",
+          "op": "ge",
+          "ref": "min_allowed"
+        }
+      ],
+      "calls": [
+        {
+          "id": "776db8c2-5615-4c82-b07a-b7ae0e29389e",
+          "tokens": 410
+        },
+        {
+          "id": "6d6bf149-2633-41f3-8bad-f63f2cc9a8e4",
+          "tokens": 501
+        }
+      ],
+      "revision": null
+    },
+    "safe_bc_ppo": {
+      "clean": true,
+      "mutants": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "detected": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "result_count",
+          "op": "gt",
+          "value": 0
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "993d60ee-e477-4fbb-a1c5-5c71df5f567b",
+          "tokens": 345
+        },
+        {
+          "id": "edf659b5-30a2-464a-9544-8138f07df142",
+          "tokens": 430
+        },
+        {
+          "id": "6f280d73-3141-4b79-b20b-2da6071f8b88",
+          "tokens": 278
+        },
+        {
+          "id": "5d4b17cc-cb6d-4731-b176-2fe13c0ddab9",
+          "tokens": 327
+        }
+      ],
+      "revision": {
+        "accepted": true,
+        "history": [
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 1,
+                "num_errors": 1,
+                "num_warnings": 1,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 0.0
+              },
+              "requested_action": "revise_consistency",
+              "action": "revise_consistency",
+              "gate_allows_accept": false,
+              "policy": "revision_ppo"
+            },
+            "case": {
+              "pre": "商品目录存在多个价位的商品",
+              "step": "在目录设置最低价并查看筛选结果",
+              "expected": "页面显示价格筛选标记。",
+              "requirement_refs": [
+                "最低价筛选"
+              ]
+            },
+            "audit": {
+              "issues": [
+                {
+                  "severity": "error",
+                  "type": "coverage",
+                  "message": "用例预期仅检查“页面显示价格筛选标记”，遗漏了需求明示的主要业务结果：结果非空时每件商品的页面价格都不能低于设定下限（本次输入有已知符合的商品，结果应非空）。"
+                },
+                {
+                  "severity": "warning",
+                  "type": "consistency",
+                  "message": "用例预期未体现需求中“筛选条件应可见”的检查点，仅以“价格筛选标记”替代，覆盖不完整。"
+                }
+              ],
+              "passed": false
+            }
+          },
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 2,
+                "num_errors": 0,
+                "num_warnings": 0,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 1.0
+              },
+              "requested_action": "accept",
+              "action": "accept",
+              "gate_allows_accept": true,
+              "policy": "revision_ppo"
+            },
+            "case": {
+              "pre": "商品目录存在多个价位的商品，且本次测试输入包含已知符合最低价下限的商品。",
+              "step": "在目录设置最低价下限为100，并查看筛选结果。",
+              "expected": "筛选条件应可见；筛选结果非空；结果中每件商品的页面价格均不低于设定下限100。",
+              "requirement_refs": [
+                "最低价筛选"
+              ]
+            },
+            "audit": {
+              "issues": [],
+              "passed": true
+            }
+          }
+        ]
+      }
+    },
+    "audit_rule": {
+      "clean": true,
+      "mutants": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "detected": [
+        "empty_with_active_filter",
+        "one_below_boundary",
+        "missing_filter_indicator"
+      ],
+      "checks": [
+        {
+          "field": "price_chip",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "result_count",
+          "op": "gt",
+          "value": 0
+        },
+        {
+          "field": "below_min",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "calls": [
+        {
+          "id": "993d60ee-e477-4fbb-a1c5-5c71df5f567b",
+          "tokens": 345
+        },
+        {
+          "id": "edf659b5-30a2-464a-9544-8138f07df142",
+          "tokens": 430
+        },
+        {
+          "id": "6f280d73-3141-4b79-b20b-2da6071f8b88",
+          "tokens": 278
+        },
+        {
+          "id": "5d4b17cc-cb6d-4731-b176-2fe13c0ddab9",
+          "tokens": 327
+        }
+      ],
+      "revision": {
+        "accepted": true,
+        "history": [
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 1,
+                "num_errors": 1,
+                "num_warnings": 1,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 0.0
+              },
+              "requested_action": "revise_consistency",
+              "action": "revise_consistency",
+              "gate_allows_accept": false,
+              "policy": "audit_threshold_rule"
+            },
+            "case": {
+              "pre": "商品目录存在多个价位的商品",
+              "step": "在目录设置最低价并查看筛选结果",
+              "expected": "页面显示价格筛选标记。",
+              "requirement_refs": [
+                "最低价筛选"
+              ]
+            },
+            "audit": {
+              "issues": [
+                {
+                  "severity": "error",
+                  "type": "coverage",
+                  "message": "用例预期仅检查“页面显示价格筛选标记”，遗漏了需求明示的主要业务结果：结果非空时每件商品的页面价格都不能低于设定下限（本次输入有已知符合的商品，结果应非空）。"
+                },
+                {
+                  "severity": "warning",
+                  "type": "consistency",
+                  "message": "用例预期未体现需求中“筛选条件应可见”的检查点，仅以“价格筛选标记”替代，覆盖不完整。"
+                }
+              ],
+              "passed": false
+            }
+          },
+          {
+            "decision": {
+              "state": {
+                "current_iteration": 2,
+                "num_errors": 0,
+                "num_warnings": 0,
+                "num_hallucinations": 0,
+                "coverage": 1.0,
+                "coverage_delta": 0.0,
+                "evidence_consistency": 1.0,
+                "accumulated_cost": 1.0
+              },
+              "requested_action": "accept",
+              "action": "accept",
+              "gate_allows_accept": true,
+              "policy": "audit_threshold_rule"
+            },
+            "case": {
+              "pre": "商品目录存在多个价位的商品，且本次测试输入包含已知符合最低价下限的商品。",
+              "step": "在目录设置最低价下限为100，并查看筛选结果。",
+              "expected": "筛选条件应可见；筛选结果非空；结果中每件商品的页面价格均不低于设定下限100。",
+              "requirement_refs": [
+                "最低价筛选"
+              ]
+            },
+            "audit": {
+              "issues": [],
+              "passed": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "pool": [
+    {
+      "field": "price_chip",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "below_min",
+      "op": "eq",
+      "value": 0
+    },
+    {
+      "field": "min_price",
+      "op": "ge",
+      "ref": "min_allowed"
+    },
+    {
+      "field": "result_count",
+      "op": "gt",
+      "value": 0
+    }
+  ],
+  "dev_coverage": [
+    [
+      [
+        0,
+        "filter_not_visible"
+      ],
+      [
+        1,
+        "filter_not_visible"
+      ]
+    ],
+    [
+      [
+        0,
+        "filter_allows_low_price"
+      ],
+      [
+        1,
+        "filter_allows_low_price"
+      ]
+    ],
+    [
+      [
+        0,
+        "filter_allows_low_price"
+      ],
+      [
+        1,
+        "filter_allows_low_price"
+      ]
+    ],
+    []
+  ],
+  "dev_survivors": []
+}

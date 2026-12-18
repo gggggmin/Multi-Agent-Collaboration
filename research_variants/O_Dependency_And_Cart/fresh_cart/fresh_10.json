@@ -1,0 +1,94 @@
+{
+  "job": {
+    "id": "fresh_10",
+    "family": "page3",
+    "products": [
+      {
+        "name": "Cordless Stick Vacuum 25V",
+        "slug": "cordless-stick-vacuum-25v",
+        "price": "$449.99"
+      },
+      {
+        "name": "Robot Vacuum",
+        "slug": "robot-vacuum",
+        "price": "$349.99"
+      },
+      {
+        "name": "High Speed Blender 2.0L",
+        "slug": "high-speed-blender",
+        "price": "$199.99"
+      }
+    ],
+    "target": {
+      "name": "High Speed Blender 2.0L",
+      "slug": "high-speed-blender",
+      "price": "$199.99"
+    },
+    "twin": {
+      "name": "Cordless Stick Vacuum 25V",
+      "slug": "cordless-stick-vacuum-25v",
+      "price": "$449.99"
+    },
+    "quantity": "3",
+    "expected_price": "199.99"
+  },
+  "patch": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove High Speed Blender 2.0L\"]) p.font-semibold",
+      "read": "money",
+      "expected": "199.99",
+      "assert": "exact"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove High Speed Blender 2.0L\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "expected": "3",
+      "assert": "exact"
+    }
+  ],
+  "probes": [
+    {
+      "mode": "clean",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "bad",
+      "field": 0,
+      "expected": false,
+      "strong": false,
+      "crossed_row": false
+    },
+    {
+      "mode": "bad",
+      "field": 1,
+      "expected": false,
+      "strong": false,
+      "crossed_row": true
+    },
+    {
+      "mode": "move",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "end",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    },
+    {
+      "mode": "format",
+      "field": null,
+      "expected": true,
+      "strong": true,
+      "crossed_row": true
+    }
+  ],
+  "browser": "145.0.7632.6"
+}

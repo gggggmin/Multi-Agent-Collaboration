@@ -1,0 +1,33 @@
+{
+  "id": "category-16",
+  "fixture_hash": "d4d4827c4ff3132343a659f65af9f555d0bcf0105f78dc7a72cf4b6fd44e4248",
+  "patch": [
+    {
+      "selector": "a[href='/us/en/products/travel-hair-dryer'] h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Compact Travel Hair Dryer"
+    },
+    {
+      "selector": "a[href='/us/en/products/travel-hair-dryer'] span.text-lg.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "34.99"
+    }
+  ],
+  "request_id": "622efc0d-f91a-493b-95eb-6c5cb05bc9b4",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 84,
+    "prompt_tokens": 551,
+    "total_tokens": 635,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 551
+  },
+  "response": "{\"checks\":[{\"selector\":\"a[href='/us/en/products/travel-hair-dryer'] h3\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Compact Travel Hair Dryer\"},{\"selector\":\"a[href='/us/en/products/travel-hair-dryer'] span.text-lg.font-semibold\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"34.99\"}]}"
+}

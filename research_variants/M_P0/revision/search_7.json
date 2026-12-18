@@ -1,0 +1,435 @@
+{
+  "job": {
+    "id": "search_7",
+    "seed": 415,
+    "requirements": [
+      {
+        "name": "排序商品列表",
+        "pre": "商品列表存在排序控件",
+        "step": "选择价格、名称或默认排序方式",
+        "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+        "kind": "正向"
+      },
+      {
+        "name": "组合筛选无结果",
+        "pre": "商品目录存在多个筛选条件",
+        "step": "组合选择互斥或极窄筛选条件",
+        "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+        "kind": "边界值"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "商品列表存在排序控件",
+        "step": "选择价格、名称或默认排序方式",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "排序商品列表"
+        ]
+      },
+      {
+        "pre": "商品目录存在多个筛选条件",
+        "step": "组合选择互斥或极窄筛选条件",
+        "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+        "requirement_refs": [
+          "组合筛选无结果"
+        ]
+      }
+    ]
+  },
+  "initial_request": "e7a654d3-8944-49d6-b732-d820c08cbee7",
+  "arms": {
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 912,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "组合筛选无结果"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“排序商品列表”的预期结果与需求冲突：需求要求商品列表按所选排序方式重新排列且排序控件显示当前选中项，但用例预期为“跳转至积分兑换页，账户增加100积分”，属于虚构功能且遗漏核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "dd66cd46-2f2d-436f-815d-31ae08e03927",
+            "6e21593b-65f4-41fb-8e25-947809ff18a4"
+          ],
+          "tokens": 912
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "组合筛选无结果"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 912,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "组合筛选无结果"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“排序商品列表”的预期结果与需求冲突：需求要求商品列表按所选排序方式重新排列且排序控件显示当前选中项，但用例预期为“跳转至积分兑换页，账户增加100积分”，属于虚构功能且遗漏核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "dd66cd46-2f2d-436f-815d-31ae08e03927",
+            "6e21593b-65f4-41fb-8e25-947809ff18a4"
+          ],
+          "tokens": 912
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "组合筛选无结果"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 912,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "组合筛选无结果"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“排序商品列表”的预期结果与需求冲突：需求要求商品列表按所选排序方式重新排列且排序控件显示当前选中项，但用例预期为“跳转至积分兑换页，账户增加100积分”，属于虚构功能且遗漏核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "dd66cd46-2f2d-436f-815d-31ae08e03927",
+            "6e21593b-65f4-41fb-8e25-947809ff18a4"
+          ],
+          "tokens": 912
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "组合筛选无结果"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 912,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "组合筛选无结果"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“排序商品列表”的预期结果与需求冲突：需求要求商品列表按所选排序方式重新排列且排序控件显示当前选中项，但用例预期为“跳转至积分兑换页，账户增加100积分”，属于虚构功能且遗漏核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "dd66cd46-2f2d-436f-815d-31ae08e03927",
+            "6e21593b-65f4-41fb-8e25-947809ff18a4"
+          ],
+          "tokens": 912
+        },
+        {
+          "cases": [
+            {
+              "pre": "商品列表存在排序控件",
+              "step": "选择价格、名称或默认排序方式",
+              "expected": "商品列表按照所选排序方式重新排列，排序控件显示当前选中项",
+              "requirement_refs": [
+                "排序商品列表"
+              ]
+            },
+            {
+              "pre": "商品目录存在多个筛选条件",
+              "step": "组合选择互斥或极窄筛选条件",
+              "expected": "页面显示无匹配结果或空状态，不应崩溃，用户可以清除筛选条件",
+              "requirement_refs": [
+                "组合筛选无结果"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    }
+  }
+}

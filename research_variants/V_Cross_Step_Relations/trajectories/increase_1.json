@@ -1,0 +1,461 @@
+{
+  "job": {
+    "id": "increase_1",
+    "family": "increase",
+    "i": 1,
+    "split": "development",
+    "products": [
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ]
+    ]
+  },
+  "target": "Personal Blender 600ml",
+  "actions": [
+    1
+  ],
+  "clean": {
+    "before": {
+      "rows": [
+        {
+          "id": "Personal Blender 600ml",
+          "qty": 2,
+          "unit": 4999
+        },
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 2,
+          "unit": 4499
+        },
+        {
+          "id": "2-Slice Toaster",
+          "qty": 2,
+          "unit": 3999
+        }
+      ],
+      "subtotal": 26994,
+      "total": 26994
+    },
+    "mid": {
+      "rows": [
+        {
+          "id": "Personal Blender 600ml",
+          "qty": 3,
+          "unit": 4999
+        },
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 2,
+          "unit": 4499
+        },
+        {
+          "id": "2-Slice Toaster",
+          "qty": 2,
+          "unit": 3999
+        }
+      ],
+      "subtotal": 31993,
+      "total": 31993
+    },
+    "after": {
+      "rows": [
+        {
+          "id": "Personal Blender 600ml",
+          "qty": 3,
+          "unit": 4999
+        },
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 2,
+          "unit": 4499
+        },
+        {
+          "id": "2-Slice Toaster",
+          "qty": 2,
+          "unit": 3999
+        }
+      ],
+      "subtotal": 31993,
+      "total": 31993
+    },
+    "reload": {
+      "rows": [
+        {
+          "id": "Personal Blender 600ml",
+          "qty": 3,
+          "unit": 4999
+        },
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 2,
+          "unit": 4499
+        },
+        {
+          "id": "2-Slice Toaster",
+          "qty": 2,
+          "unit": 3999
+        }
+      ],
+      "subtotal": 31993,
+      "total": 31993
+    }
+  },
+  "benign": {
+    "benign-permutation": {
+      "before": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 26994,
+        "total": 26994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 3,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 31993,
+        "total": 31993
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 3,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 31993,
+        "total": 31993
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 3,
+            "unit": 4999
+          }
+        ],
+        "subtotal": 31993,
+        "total": 31993
+      }
+    },
+    "benign-currency-format": {
+      "before": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 26994,
+        "total": 26994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 3,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 31993,
+        "total": 31993
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 3,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 31993,
+        "total": 31993
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 3,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 31993,
+        "total": 31993
+      }
+    }
+  },
+  "faults": {
+    "dev-total-drift": {
+      "before": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 26994,
+        "total": 26994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 3,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 31993,
+        "total": 32360
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 3,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 31993,
+        "total": 32360
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 3,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 31993,
+        "total": 32360
+      }
+    },
+    "dev-companion-count": {
+      "before": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 2,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 26994,
+        "total": 26994
+      },
+      "mid": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 3,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 3,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 31993,
+        "total": 31993
+      },
+      "after": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 3,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 3,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 31993,
+        "total": 31993
+      },
+      "reload": {
+        "rows": [
+          {
+            "id": "Personal Blender 600ml",
+            "qty": 3,
+            "unit": 4999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 3,
+            "unit": 4499
+          },
+          {
+            "id": "2-Slice Toaster",
+            "qty": 2,
+            "unit": 3999
+          }
+        ],
+        "subtotal": 31993,
+        "total": 31993
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

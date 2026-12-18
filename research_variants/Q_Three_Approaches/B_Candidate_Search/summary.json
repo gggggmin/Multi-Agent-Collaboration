@@ -1,0 +1,124 @@
+{
+  "greedy": {
+    "clean": 16,
+    "killed": 37,
+    "mutants": 60,
+    "tokens": 16498,
+    "calls": 32,
+    "by_family": {
+      "increase": {
+        "control_pass": 4,
+        "killed": 12,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "remove": {
+        "control_pass": 4,
+        "killed": 12,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "hit": {
+        "control_pass": 4,
+        "killed": 8,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "miss": {
+        "control_pass": 4,
+        "killed": 5,
+        "mutants": 12,
+        "workflows": 4
+      }
+    },
+    "development_kills": 78
+  },
+  "mcts": {
+    "clean": 16,
+    "killed": 37,
+    "mutants": 60,
+    "tokens": 16498,
+    "calls": 32,
+    "by_family": {
+      "increase": {
+        "control_pass": 4,
+        "killed": 12,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "remove": {
+        "control_pass": 4,
+        "killed": 12,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "hit": {
+        "control_pass": 4,
+        "killed": 8,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "miss": {
+        "control_pass": 4,
+        "killed": 5,
+        "mutants": 12,
+        "workflows": 4
+      }
+    },
+    "development_kills": 78,
+    "paired_workflow_delta_mean_ci": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "win_tie_loss": [
+      0,
+      16,
+      0
+    ]
+  },
+  "exact": {
+    "clean": 16,
+    "killed": 37,
+    "mutants": 60,
+    "tokens": 16498,
+    "calls": 32,
+    "by_family": {
+      "increase": {
+        "control_pass": 4,
+        "killed": 12,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "remove": {
+        "control_pass": 4,
+        "killed": 12,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "hit": {
+        "control_pass": 4,
+        "killed": 8,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "miss": {
+        "control_pass": 4,
+        "killed": 5,
+        "mutants": 12,
+        "workflows": 4
+      }
+    },
+    "development_kills": 78,
+    "paired_workflow_delta_mean_ci": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "win_tie_loss": [
+      0,
+      16,
+      0
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 310,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "独立审核测试用例。输入为业务需求与候选用例。判断该用例是否完整体现前置条件、操作、关键预期，是否引入需求没有的功能。允许忠实改述，原文给出多种可选表现时可以选择一种。输出 JSON {\"pass\":true,\"reason\":\"理由\"} 或 {\"pass\":false,\"reason\":\"理由\"}。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirement\": {\"name\": \"缺失必填地址字段\", \"pre\": \"结算页已打开\", \"step\": \"留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算\", \"expected\": \"系统提示字段校验错误，阻止进入后续支付或提交订单步骤\", \"kind\": \"逆向\"}, \"case\": {\"pre\": \"结算页已打开\", \"step\": \"留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算\", \"expected\": \"系统提示字段校验错误，阻止进入后续支付或提交订单步骤\"}}"
+      }
+    ]
+  },
+  "request_id": "c51a617c-91a2-4192-90ae-9c4c16f30100",
+  "model": "deepseek-flash",
+  "raw": "{\"pass\":true,\"reason\":\"用例完整复述了需求的前置条件、操作步骤和关键预期，未引入需求之外的功能，属于忠实改述。\"}",
+  "result": {
+    "pass": true,
+    "reason": "用例完整复述了需求的前置条件、操作步骤和关键预期，未引入需求之外的功能，属于忠实改述。"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 35,
+    "prompt_tokens": 225,
+    "total_tokens": 260,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 225
+  }
+}

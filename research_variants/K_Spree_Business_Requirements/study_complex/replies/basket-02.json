@@ -1,0 +1,33 @@
+{
+  "id": "basket-02",
+  "fixture_hash": "74b5d07568d79433d1773931bac249fa12f67bc713879d814b9de690ddd7059b",
+  "patch": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Digital Air Fryer 6.2L\"]) h3",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Digital Air Fryer 6.2L"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Digital Air Fryer 6.2L\"]) p.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "179.99"
+    }
+  ],
+  "request_id": "c269e0b6-b0e0-4d71-beb0-9ce6d64b69bc",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 823,
+    "total_tokens": 933,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 823
+  },
+  "response": "{\"checks\":[{\"selector\":\"main div.p-6.flex:has(button[aria-label=\\\"Remove Digital Air Fryer 6.2L\\\"]) h3\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Digital Air Fryer 6.2L\"},{\"selector\":\"main div.p-6.flex:has(button[aria-label=\\\"Remove Digital Air Fryer 6.2L\\\"]) p.font-semibold\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"179.99\"}]}"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "key": "cart_total",
+    "kind": "money_exact",
+    "selector": ".container > div > p",
+    "description": "购物车合计等于所有商品单价乘数量之和，精确至分，千位分组和全角货币符号等价。",
+    "source": "experiments/requirements/cart_requirements.md 与 target_app/templates/cart.html"
+  },
+  {
+    "key": "cart_quantity",
+    "kind": "integer_exact",
+    "selector": ".card form[action='/cart/update']:has(input[value='decrease']) + span",
+    "description": "购物车中目标商品数量与会话订单数量一致，文本展示空白不改变数量。",
+    "source": "experiments/requirements/cart_requirements.md 与 target_app/templates/cart.html"
+  },
+  {
+    "key": "checkout_total",
+    "kind": "money_exact",
+    "selector": ".container > .card:first-of-type > div:last-child > span:last-child",
+    "description": "结算清单合计等于订单各项金额之和，精确至分，千位分组和全角货币符号等价。",
+    "source": "experiments/requirements/checkout_requirements.md 与 target_app/templates/checkout.html"
+  },
+  {
+    "key": "catalog_stock",
+    "kind": "boolean_exact",
+    "selector": ".card form[action='/cart/add'] button",
+    "description": "有货商品购买按钮可操作，无货商品购买按钮不可操作，按钮文案变化不改变可操作性。",
+    "source": "experiments/requirements/cart_requirements.md 功能2 与 target_app/templates/index.html"
+  }
+]

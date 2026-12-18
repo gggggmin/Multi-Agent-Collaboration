@@ -1,0 +1,142 @@
+{
+  "confirmed": {
+    "1": {
+      "rule": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 30
+      },
+      "single": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 30
+      },
+      "single_probe": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 30
+      },
+      "generic": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 30
+      },
+      "hybrid": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 30
+      }
+    },
+    "2": {
+      "rule": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 42
+      },
+      "single": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 30
+      },
+      "single_probe": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 42
+      },
+      "generic": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 42
+      },
+      "hybrid": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 42
+      }
+    },
+    "3": {
+      "rule": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 48
+      },
+      "single": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 42
+      },
+      "single_probe": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 48
+      },
+      "generic": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 48
+      },
+      "hybrid": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 48
+      }
+    },
+    "5": {
+      "rule": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 54
+      },
+      "single": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 54
+      },
+      "single_probe": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 54
+      },
+      "generic": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 48
+      },
+      "hybrid": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 54
+      }
+    },
+    "all": {
+      "rule": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 72
+      },
+      "single": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 72
+      },
+      "single_probe": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 72
+      },
+      "generic": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 72
+      },
+      "hybrid": {
+        "clean": 18,
+        "benign": 54,
+        "killed": 72
+      }
+    }
+  },
+  "unique_calls": 38,
+  "actual_tokens": 106921,
+  "protocol_fix": "Bool radio property removed from generic raw-row probes before LLM generation; old seal retained."
+}

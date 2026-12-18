@@ -9,7 +9,7 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 from stable_baselines3 import PPO
 
@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from config import RESULTS_DIR
 from framework.rl import GenerationAction, SafeGenerationEnv
+from framework.rl.safe_generation_env import RewardWeights
 
 
 def build_scenarios(seed: int, episodes: int) -> List[Dict]:
@@ -42,8 +43,28 @@ def build_scenarios(seed: int, episodes: int) -> List[Dict]:
     return scenarios
 
 
-def train_ppo(seed: int, timesteps: int, cost_weight: float = 1.5):
-    env = SafeGenerationEnv({"cost_weight": cost_weight})
+def load_reward_weights(path: Optional[Path]) -> Optional[Dict[str, float]]:
+    """Load tuned weights (``best_reward_weights.json`` or a plain mapping)."""
+    if path is None:
+        return None
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    weights = payload.get("reward_weights", payload)
+    return RewardWeights.from_mapping(weights).to_dict()
+
+
+def train_ppo(
+    seed: int,
+    timesteps: int,
+    cost_weight: float = 1.5,
+    reward_weights: Optional[Dict[str, float]] = None,
+    *,
+    env: Optional[SafeGenerationEnv] = None,
+):
+    """Train PPO using the default environment or a caller-configured environment."""
+    if env is None:
+        weights = (RewardWeights(cost_weight=cost_weight) if reward_weights is None
+                   else RewardWeights.from_mapping(reward_weights))
+        env = SafeGenerationEnv({"reward_weights": weights})
     model = PPO(
         "MlpPolicy",
         env,
@@ -85,9 +106,18 @@ def _choose_action(
             else env.recommended_revision_action()
         )
 
+    if policy_name == "defects_first_rule":
+        if env.safe_to_accept:
+            return int(GenerationAction.ACCEPT)
+        if env.num_errors or env.num_hallucinations:
+            return int(GenerationAction.REVISE_CONSISTENCY)
+        return env.recommended_revision_action()
+
+    if policy_name == "revision_ppo" and env.safe_to_accept:
+        return int(GenerationAction.ACCEPT)
     proposed, _ = model.predict(observation, deterministic=True)
     proposed = int(proposed)
-    if policy_name == "safe_ppo":
+    if policy_name in ("safe_ppo", "revision_ppo"):
         return env.project_safe_action(proposed)
     return proposed
 
@@ -97,6 +127,7 @@ def evaluate_policy(
     model: PPO,
     scenarios: List[Dict],
     cost_weight: float = 1.5,
+    max_iterations: int = 6,
 ) -> Dict:
     totals = {
         "reward": 0.0,
@@ -117,7 +148,7 @@ def evaluate_policy(
     )}
 
     for scenario in scenarios:
-        env = SafeGenerationEnv({"cost_weight": cost_weight})
+        env = SafeGenerationEnv({"cost_weight": cost_weight, "max_iterations": max_iterations})
         obs, info = env.reset(
             seed=scenario["transition_seed"],
             options={"state": scenario["state"]},
@@ -199,13 +230,13 @@ def _paired_comparisons(per_policy: Dict[str, List[Dict]], target: str) -> Dict:
             for target_row, baseline_row in zip(target_rows, rows)
         ]
         comparisons[baseline] = {
-            "safe_ppo_minus_baseline_avg_reward": round(
+            f"{target}_minus_baseline_avg_reward": round(
                 statistics.mean(reward_diff), 6
             ),
-            "baseline_minus_safe_ppo_unsafe_accept_pct": round(
+            f"baseline_minus_{target}_unsafe_accept_pct": round(
                 statistics.mean(unsafe_diff), 6
             ),
-            "safe_ppo_reward_wins": sum(value > 0 for value in reward_diff),
+            f"{target}_reward_wins": sum(value > 0 for value in reward_diff),
         }
     return comparisons
 
@@ -214,6 +245,9 @@ def run(
     training_seeds: int = 3,
     timesteps: int = 15_000,
     evaluation_episodes: int = 500,
+    output_dir: Path = RESULTS_DIR,
+    save_models: bool = False,
+    reward_weights: Optional[Dict[str, float]] = None,
 ) -> Dict:
     policies = (
         "fixed_1",
@@ -222,13 +256,22 @@ def run(
         "audit_threshold_rule",
         "raw_ppo",
         "safe_ppo",
+        "revision_ppo",
     )
     scenarios = build_scenarios(seed=20260929, episodes=evaluation_episodes)
     per_policy: Dict[str, List[Dict]] = {name: [] for name in policies}
     training_seconds = []
+    model_paths = []
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     for seed in range(training_seeds):
-        model, elapsed = train_ppo(seed=seed, timesteps=timesteps)
+        model, elapsed = train_ppo(
+            seed=seed, timesteps=timesteps, reward_weights=reward_weights
+        )
+        if save_models:
+            path = output_dir / f"generation_ppo_seed_{seed}.zip"
+            model.save(path)
+            model_paths.append(str(path))
         training_seconds.append(elapsed)
         for policy in policies:
             per_policy[policy].append(evaluate_policy(policy, model, scenarios))
@@ -245,6 +288,12 @@ def run(
             "ppo_timesteps_per_seed": timesteps,
             "evaluation_episodes": evaluation_episodes,
             "shared_evaluation_scenarios": True,
+            # Training reward weights; avg_reward is always reported under the
+            # default weights so that runs remain directly comparable.
+            "training_reward_weights": (
+                reward_weights or RewardWeights().to_dict()
+            ),
+            "training_reward_weights_source": "tuned" if reward_weights else "manual_default",
             "actions": [
                 "accept",
                 "revise_coverage",
@@ -254,16 +303,17 @@ def run(
             ],
         },
         "training_seconds": [round(value, 3) for value in training_seconds],
+        "model_paths": model_paths,
         "aggregate": {
             policy: _aggregate(rows) for policy, rows in per_policy.items()
         },
         "comparisons_vs_safe_ppo": _paired_comparisons(per_policy, "safe_ppo"),
+        "comparisons_vs_revision_ppo": _paired_comparisons(per_policy, "revision_ppo"),
         "per_seed": per_policy,
     }
 
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    timestamped = RESULTS_DIR / f"generation_policy_benchmark_{report['run_id']}.json"
-    latest = RESULTS_DIR / "generation_policy_benchmark_latest.json"
+    timestamped = output_dir / f"generation_policy_benchmark_{report['run_id']}.json"
+    latest = output_dir / "generation_policy_benchmark_latest.json"
     payload = json.dumps(report, ensure_ascii=False, indent=2)
     timestamped.write_text(payload, encoding="utf-8")
     latest.write_text(payload, encoding="utf-8")
@@ -287,11 +337,22 @@ def main() -> None:
     parser.add_argument("--training-seeds", type=int, default=3)
     parser.add_argument("--timesteps", type=int, default=15_000)
     parser.add_argument("--evaluation-episodes", type=int, default=500)
+    parser.add_argument("--output-dir", type=Path, default=RESULTS_DIR)
+    parser.add_argument("--save-models", action="store_true")
+    parser.add_argument(
+        "--reward-weights",
+        type=Path,
+        default=None,
+        help="JSON produced by tune_reward_weights.py; train PPO with these weights",
+    )
     args = parser.parse_args()
     run(
         training_seeds=args.training_seeds,
         timesteps=args.timesteps,
         evaluation_episodes=args.evaluation_episodes,
+        output_dir=args.output_dir,
+        save_models=args.save_models,
+        reward_weights=load_reward_weights(args.reward_weights),
     )
 
 

@@ -1,0 +1,33 @@
+{
+  "id": "drawer-07",
+  "fixture_hash": "48e0c241a3044b5e40bf0beeadca24fd4a0e064e07c9564adea801000f255244",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] a[href=\"/us/en/products/air-purifier-compact\"]",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Air Purifier Compact"
+    },
+    {
+      "selector": "[role=\"dialog\"] a[href=\"/us/en/products/air-purifier-compact\"] span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "149.99"
+    }
+  ],
+  "request_id": "4c9e5410-4225-4ec6-9bd8-257d45e61907",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 93,
+    "prompt_tokens": 668,
+    "total_tokens": 761,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 668
+  },
+  "response": "{\"checks\":[{\"selector\":\"[role=\\\"dialog\\\"] a[href=\\\"/us/en/products/air-purifier-compact\\\"]\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Air Purifier Compact\"},{\"selector\":\"[role=\\\"dialog\\\"] a[href=\\\"/us/en/products/air-purifier-compact\\\"] span.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"149.99\"}]}"
+}

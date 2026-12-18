@@ -1,0 +1,21 @@
+{
+  "id": "m03_quantity",
+  "hash": "881ef52d039488373e11d6a47935251768f5bc5cbc362b974f3861ee61135fb1",
+  "request_id": "e7350589-1ceb-4280-b24a-720286e67632",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/air-purifier-pro\"]) a.font-medium.text-gray-900.line-clamp-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Air Purifier Pro"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/air-purifier-pro\"]) div.flex.items-center.border span.px-3.py-2.text-sm",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 1036
+}

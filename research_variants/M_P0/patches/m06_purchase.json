@@ -1,0 +1,21 @@
+{
+  "id": "m06_purchase",
+  "hash": "b5c5534391f0d87300b1f3e4707cc27d4c737b43ce2b228aeaf2d0893bc2cd94",
+  "request_id": "cbe297cb-80d7-4b5d-b0d6-14b89650e432",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Drip Coffee Maker 1.5L"
+    },
+    {
+      "selector": "main button.inline-flex.shrink-0.items-center:has-text(\"Add to Cart\")",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "tokens": 1352
+}

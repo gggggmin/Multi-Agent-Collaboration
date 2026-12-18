@@ -1,0 +1,88 @@
+{
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/pedestal-fan\"]) div.text-sm.font-medium span:is(.text-red-600,.text-gray-900)",
+      "read": "money",
+      "expected": "59.99",
+      "assert": "exact"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/pedestal-fan\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "expected": "1",
+      "assert": "exact"
+    }
+  ],
+  "fixture_hash": "0a42adeefbdbeea0a2131b1810e5c1f0b992433a9bb734904d488a99a242f6f7",
+  "result": {
+    "id": "x27_drawer3",
+    "request_id": "field-binding-x27_drawer3",
+    "clean": true,
+    "bound": true,
+    "gate": true,
+    "independent": "supported",
+    "probes": {
+      "gate": [
+        {
+          "mode": "bad",
+          "field": 0,
+          "value": "$60.00",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "bad",
+          "field": 1,
+          "value": "2",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "gate",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "heldout": [
+        {
+          "mode": "bad",
+          "field": 0,
+          "value": "$59.96",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "bad",
+          "field": 1,
+          "value": "3",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "end",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "mode": "move",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "mode": "format",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    "browser": "145.0.7632.6"
+  }
+}

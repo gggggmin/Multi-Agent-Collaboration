@@ -1,0 +1,34 @@
+{
+  "system": "Spree Storefront",
+  "mode": "functional_browser_smoke",
+  "passed": 2,
+  "total": 4,
+  "cases": [
+    {
+      "case": "catalog",
+      "pass": false,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3001/us/en/products\nCall log:\n  - navigating to \"http://127.0.0.1:3001/us/en/products\", waiting until \"domcontentloaded\"\n",
+      "url": "about:blank",
+      "seconds": 2.037
+    },
+    {
+      "case": "product_detail",
+      "pass": false,
+      "error": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3001/us/en/products\nCall log:\n  - navigating to \"http://127.0.0.1:3001/us/en/products\", waiting until \"domcontentloaded\"\n",
+      "url": "about:blank",
+      "seconds": 2.043
+    },
+    {
+      "case": "add_to_cart",
+      "pass": true,
+      "route": "/us/en/products/automatic-espresso-machine",
+      "seconds": 27.028
+    },
+    {
+      "case": "empty_cart",
+      "pass": true,
+      "route": "/us/en/cart",
+      "seconds": 1.561
+    }
+  ]
+}

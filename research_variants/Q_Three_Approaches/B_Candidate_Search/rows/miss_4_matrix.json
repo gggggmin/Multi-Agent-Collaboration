@@ -1,0 +1,52 @@
+[
+  {
+    "assertion": {
+      "field": "result_count",
+      "op": "eq",
+      "value": 0
+    },
+    "coverage": [
+      [
+        "miss_0",
+        "catalog_fallback"
+      ],
+      [
+        "miss_1",
+        "catalog_fallback"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "unrelated_count",
+      "op": "eq",
+      "value": 0
+    },
+    "coverage": [
+      [
+        "miss_0",
+        "catalog_fallback"
+      ],
+      [
+        "miss_1",
+        "catalog_fallback"
+      ]
+    ]
+  },
+  {
+    "assertion": {
+      "field": "target_link",
+      "op": "eq",
+      "value": ""
+    },
+    "coverage": []
+  },
+  {
+    "assertion": {
+      "field": "target_found",
+      "op": "eq",
+      "value": false
+    },
+    "coverage": []
+  }
+]

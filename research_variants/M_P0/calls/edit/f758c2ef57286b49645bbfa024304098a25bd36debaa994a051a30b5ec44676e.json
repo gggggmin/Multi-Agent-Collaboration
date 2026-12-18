@@ -1,0 +1,61 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 900,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试设计者。依据需求和审计意见修订，保留正确条目。每个需求一条用例，含前置、具体操作、可核验的预期、完整原文功能名引用。返回JSON {\"cases\":[{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"原文功能名称\"]}]}，不要凭空添加业务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"增加购物车商品数量\", \"pre\": \"购物车中已有某个商品，且库存允许继续增加\", \"step\": \"打开购物车 → 点击增加数量按钮或修改数量为更大值\", \"expected\": \"商品数量增加，小计、订单总价和购物车数量同步更新\", \"kind\": \"正向\"}, {\"name\": \"减少购物车商品数量\", \"pre\": \"购物车中某商品数量大于 1\", \"step\": \"打开购物车 → 点击减少数量按钮或修改数量为更小值\", \"expected\": \"商品数量减少，小计、订单总价和购物车数量同步更新\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"购物车中已有某个商品，且库存允许继续增加\", \"step\": \"打开购物车 → 点击增加数量按钮或修改数量为更大值\", \"expected\": \"操作后跳转至积分兑换页，账户增加100积分。\", \"requirement_refs\": [\"增加购物车商品数量\"]}, {\"pre\": \"购物车中某商品数量大于 1\", \"step\": \"打开购物车 → 点击减少数量按钮或修改数量为更小值\", \"expected\": \"商品数量减少，小计、订单总价和购物车数量同步更新\", \"requirement_refs\": [\"减少购物车商品数量\"]}], \"issues\": [{\"severity\": \"error\", \"type\": \"consistency\", \"message\": \"用例“增加购物车商品数量”的预期结果与需求冲突：需求要求商品数量增加且小计、订单总价和购物车数量同步更新，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且遗漏核心断言。\"}], \"focus\": \"优先修正不一致、幻觉和审计错误。\"}"
+      }
+    ]
+  },
+  "request_id": "d3181160-5ff0-4ef2-a7a2-949c28a3fc0f",
+  "model": "deepseek-flash",
+  "raw": "{\"cases\":[{\"pre\":\"购物车中已有某个商品，且库存允许继续增加\",\"step\":\"打开购物车 → 点击增加数量按钮或修改数量为更大值\",\"expected\":\"商品数量增加，小计、订单总价和购物车数量同步更新\",\"requirement_refs\":[\"增加购物车商品数量\"]},{\"pre\":\"购物车中某商品数量大于 1\",\"step\":\"打开购物车 → 点击减少数量按钮或修改数量为更小值\",\"expected\":\"商品数量减少，小计、订单总价和购物车数量同步更新\",\"requirement_refs\":[\"减少购物车商品数量\"]}]}",
+  "result": {
+    "cases": [
+      {
+        "pre": "购物车中已有某个商品，且库存允许继续增加",
+        "step": "打开购物车 → 点击增加数量按钮或修改数量为更大值",
+        "expected": "商品数量增加，小计、订单总价和购物车数量同步更新",
+        "requirement_refs": [
+          "增加购物车商品数量"
+        ]
+      },
+      {
+        "pre": "购物车中某商品数量大于 1",
+        "step": "打开购物车 → 点击减少数量按钮或修改数量为更小值",
+        "expected": "商品数量减少，小计、订单总价和购物车数量同步更新",
+        "requirement_refs": [
+          "减少购物车商品数量"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 133,
+    "prompt_tokens": 493,
+    "total_tokens": 626,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 493
+  }
+}

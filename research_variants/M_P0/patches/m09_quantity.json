@@ -1,0 +1,21 @@
+{
+  "id": "m09_quantity",
+  "hash": "80f499dcd68a9615e1177fda66bf4bd388557c5bce2f7bd05da016d7c969b69f",
+  "request_id": "0e086d21-d7d0-4cb4-be6a-407e62f8e2ac",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/ionic-hair-dryer\"]) a.font-medium.text-gray-900.line-clamp-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Ionic Hair Dryer 2000W"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/ionic-hair-dryer\"]) div.mt-3.flex.items-center span.px-3.py-2.text-sm",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 1057
+}

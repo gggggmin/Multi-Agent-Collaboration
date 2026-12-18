@@ -1,0 +1,435 @@
+{
+  "job": {
+    "id": "checkout_7",
+    "seed": 412,
+    "requirements": [
+      {
+        "name": "应用有效优惠码",
+        "pre": "存在可用优惠码，购物车满足优惠码条件",
+        "step": "在优惠码输入框填写有效优惠码 → 点击应用",
+        "expected": "优惠码被应用，订单摘要显示折扣，订单总价减少",
+        "kind": "正向"
+      },
+      {
+        "name": "应用无效优惠码",
+        "pre": "结算页已打开",
+        "step": "输入不存在或不满足条件的优惠码 → 点击应用",
+        "expected": "系统显示优惠码无效或不可用提示，订单金额不应减少",
+        "kind": "逆向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "存在可用优惠码，购物车满足优惠码条件",
+        "step": "在优惠码输入框填写有效优惠码 → 点击应用",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      }
+    ]
+  },
+  "initial_request": "155432e3-3821-4521-8ecd-e3ea7e47242b",
+  "arms": {
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 996,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "存在可用优惠码，购物车满足优惠码条件",
+              "step": "在优惠码输入框填写有效优惠码 → 点击应用",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例预期与需求“应用有效优惠码”的预期冲突：需求要求优惠码被应用、订单摘要显示折扣且订单总价减少，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且未覆盖核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例的 requirement_refs 引用了不存在的“旧版流程”，未正确引用需求“应用有效优惠码”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少需求“应用无效优惠码”的测试用例，未覆盖输入不存在或不满足条件的优惠码后显示无效/不可用提示且订单金额不减少的逆向场景。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "d780022c-0a8f-4fc8-ab8d-1fce8ed6d409",
+            "8f934982-ac39-4a61-b124-615100da0105"
+          ],
+          "tokens": 996
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在可用优惠码，购物车满足优惠码条件",
+              "step": "在优惠码输入框填写有效优惠码 → 点击应用",
+              "expected": "优惠码被应用，订单摘要显示折扣，订单总价减少",
+              "requirement_refs": [
+                "应用有效优惠码"
+              ]
+            },
+            {
+              "pre": "结算页已打开",
+              "step": "输入不存在或不满足条件的优惠码 → 点击应用",
+              "expected": "系统显示优惠码无效或不可用提示，订单金额不应减少",
+              "requirement_refs": [
+                "应用无效优惠码"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 998,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "存在可用优惠码，购物车满足优惠码条件",
+              "step": "在优惠码输入框填写有效优惠码 → 点击应用",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例预期与需求“应用有效优惠码”的预期冲突：需求要求优惠码被应用、订单摘要显示折扣且订单总价减少，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且未覆盖核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例的 requirement_refs 引用了不存在的“旧版流程”，未正确引用需求“应用有效优惠码”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少需求“应用无效优惠码”的测试用例，未覆盖输入不存在或不满足条件的优惠码后显示无效/不可用提示且订单金额不减少的逆向场景。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "facecadc-30fd-44e1-bd4e-651d353badf6",
+            "8f934982-ac39-4a61-b124-615100da0105"
+          ],
+          "tokens": 998
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在可用优惠码，购物车满足优惠码条件",
+              "step": "在优惠码输入框填写有效优惠码 → 点击应用",
+              "expected": "优惠码被应用，订单摘要显示折扣，订单总价减少",
+              "requirement_refs": [
+                "应用有效优惠码"
+              ]
+            },
+            {
+              "pre": "结算页已打开",
+              "step": "输入不存在或不满足条件的优惠码 → 点击应用",
+              "expected": "系统显示优惠码无效或不可用提示，订单金额不应减少",
+              "requirement_refs": [
+                "应用无效优惠码"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 998,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "存在可用优惠码，购物车满足优惠码条件",
+              "step": "在优惠码输入框填写有效优惠码 → 点击应用",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例预期与需求“应用有效优惠码”的预期冲突：需求要求优惠码被应用、订单摘要显示折扣且订单总价减少，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且未覆盖核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例的 requirement_refs 引用了不存在的“旧版流程”，未正确引用需求“应用有效优惠码”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少需求“应用无效优惠码”的测试用例，未覆盖输入不存在或不满足条件的优惠码后显示无效/不可用提示且订单金额不减少的逆向场景。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "facecadc-30fd-44e1-bd4e-651d353badf6",
+            "8f934982-ac39-4a61-b124-615100da0105"
+          ],
+          "tokens": 998
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在可用优惠码，购物车满足优惠码条件",
+              "step": "在优惠码输入框填写有效优惠码 → 点击应用",
+              "expected": "优惠码被应用，订单摘要显示折扣，订单总价减少",
+              "requirement_refs": [
+                "应用有效优惠码"
+              ]
+            },
+            {
+              "pre": "结算页已打开",
+              "step": "输入不存在或不满足条件的优惠码 → 点击应用",
+              "expected": "系统显示优惠码无效或不可用提示，订单金额不应减少",
+              "requirement_refs": [
+                "应用无效优惠码"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 998,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "存在可用优惠码，购物车满足优惠码条件",
+              "step": "在优惠码输入框填写有效优惠码 → 点击应用",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例预期与需求“应用有效优惠码”的预期冲突：需求要求优惠码被应用、订单摘要显示折扣且订单总价减少，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且未覆盖核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例的 requirement_refs 引用了不存在的“旧版流程”，未正确引用需求“应用有效优惠码”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "缺少需求“应用无效优惠码”的测试用例，未覆盖输入不存在或不满足条件的优惠码后显示无效/不可用提示且订单金额不减少的逆向场景。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "facecadc-30fd-44e1-bd4e-651d353badf6",
+            "8f934982-ac39-4a61-b124-615100da0105"
+          ],
+          "tokens": 998
+        },
+        {
+          "cases": [
+            {
+              "pre": "存在可用优惠码，购物车满足优惠码条件",
+              "step": "在优惠码输入框填写有效优惠码 → 点击应用",
+              "expected": "优惠码被应用，订单摘要显示折扣，订单总价减少",
+              "requirement_refs": [
+                "应用有效优惠码"
+              ]
+            },
+            {
+              "pre": "结算页已打开",
+              "step": "输入不存在或不满足条件的优惠码 → 点击应用",
+              "expected": "系统显示优惠码无效或不可用提示，订单金额不应减少",
+              "requirement_refs": [
+                "应用无效优惠码"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    }
+  }
+}

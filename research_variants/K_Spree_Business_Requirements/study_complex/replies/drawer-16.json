@@ -1,0 +1,35 @@
+{
+  "id": "drawer-16",
+  "fixture_hash": "d812857678f61593be886ed4415eb05195960ab9b90110520c41c6ed707cb393",
+  "patch": [
+    {
+      "selector": "a.font-medium.text-gray-900.line-clamp-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Compact Travel Hair Dryer",
+      "index": 1
+    },
+    {
+      "selector": "span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "34.99",
+      "index": 1
+    }
+  ],
+  "request_id": "b6a4f9d5-9d8e-4f9b-a0de-ae3cf300aa6b",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 68,
+    "prompt_tokens": 597,
+    "total_tokens": 665,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 597
+  },
+  "response": "{\"checks\":[{\"selector\":\"a.font-medium.text-gray-900.line-clamp-2\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Compact Travel Hair Dryer\",\"index\":1},{\"selector\":\"span.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"34.99\",\"index\":1}]}"
+}

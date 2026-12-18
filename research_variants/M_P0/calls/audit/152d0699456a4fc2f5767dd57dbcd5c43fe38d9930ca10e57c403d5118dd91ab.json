@@ -1,0 +1,50 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"用户注册\", \"pre\": \"Storefront 正常访问，注册功能开启\", \"step\": \"进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册\", \"expected\": \"账户创建成功，用户进入登录状态或看到注册成功提示\", \"kind\": \"正向\"}, {\"name\": \"重复邮箱注册\", \"pre\": \"系统中已存在某个邮箱账户\", \"step\": \"使用同一邮箱再次注册\", \"expected\": \"系统阻止注册，提示邮箱已被使用或账户已存在\", \"kind\": \"逆向\"}], \"cases\": [{\"pre\": \"Storefront 正常访问，注册功能开启\", \"step\": \"进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册\", \"expected\": \"账户创建成功，用户进入登录状态或看到注册成功提示\", \"requirement_refs\": [\"用户注册\"]}]}"
+      }
+    ]
+  },
+  "request_id": "d4f76c5c-b8b2-47c0-990c-37c8c740dfa4",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[{\"severity\":\"error\",\"type\":\"coverage\",\"message\":\"缺少“重复邮箱注册”逆向场景的测试用例：需求要求系统已存在某邮箱账户时再次注册应被阻止并提示邮箱已被使用或账户已存在，但用例集中无任何覆盖该场景的用例。\"}]}",
+  "result": {
+    "issues": [
+      {
+        "severity": "error",
+        "type": "coverage",
+        "message": "缺少“重复邮箱注册”逆向场景的测试用例：需求要求系统已存在某邮箱账户时再次注册应被阻止并提示邮箱已被使用或账户已存在，但用例集中无任何覆盖该场景的用例。"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 65,
+    "prompt_tokens": 317,
+    "total_tokens": 382,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 317
+  }
+}

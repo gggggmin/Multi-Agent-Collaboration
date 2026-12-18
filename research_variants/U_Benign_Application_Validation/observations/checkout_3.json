@@ -1,0 +1,217 @@
+{
+  "job": {
+    "id": "checkout_3",
+    "family": "checkout",
+    "i": 3,
+    "split": "holdout",
+    "floor": 59,
+    "term": "Air Fryer",
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle 1.7L"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ]
+  },
+  "control": {
+    "obs": {
+      "item_count": 2,
+      "item_quantity": 2,
+      "line_amount_error": 0,
+      "total_cents": 19998,
+      "subtotal_cents": 19998,
+      "currency": "USD"
+    },
+    "refs": {
+      "expected_items": 2,
+      "expected_quantity": 2,
+      "expected_total": 19998,
+      "sum_of_rendered_lines": 19998,
+      "expected_currency": "USD"
+    },
+    "changes": {
+      "raw_total": "$199.98",
+      "row_order": [
+        "Temperature Control Kettle 1.7L",
+        "Digital Air Fryer 4.2L"
+      ]
+    }
+  },
+  "benign": {
+    "benign-summary-reorder": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 19998,
+        "subtotal_cents": 19998,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 19998,
+        "sum_of_rendered_lines": 19998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$199.98",
+        "row_order": [
+          "Digital Air Fryer 4.2L",
+          "Temperature Control Kettle 1.7L"
+        ]
+      }
+    },
+    "benign-summary-format": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 19998,
+        "subtotal_cents": 19998,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 19998,
+        "sum_of_rendered_lines": 19998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "USD 199.98",
+        "row_order": [
+          "Temperature Control Kettle 1.7L",
+          "Digital Air Fryer 4.2L"
+        ]
+      }
+    }
+  },
+  "faults": {
+    "summary-double-total": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 21121,
+        "subtotal_cents": 19998,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 19998,
+        "sum_of_rendered_lines": 19998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$211.21",
+        "row_order": [
+          "Temperature Control Kettle 1.7L",
+          "Digital Air Fryer 4.2L"
+        ]
+      }
+    },
+    "summary-crossed-amounts": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 8000,
+        "total_cents": 19998,
+        "subtotal_cents": 19998,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 19998,
+        "sum_of_rendered_lines": 19998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$199.98",
+        "row_order": [
+          "Temperature Control Kettle 1.7L",
+          "Digital Air Fryer 4.2L"
+        ]
+      }
+    },
+    "summary-subtotal-only": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 19998,
+        "subtotal_cents": 20319,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 19998,
+        "sum_of_rendered_lines": 19998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$199.98",
+        "row_order": [
+          "Temperature Control Kettle 1.7L",
+          "Digital Air Fryer 4.2L"
+        ]
+      }
+    },
+    "summary-wrong-currency": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 19998,
+        "subtotal_cents": 19998,
+        "currency": "EUR"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 19998,
+        "sum_of_rendered_lines": 19998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$199.98",
+        "row_order": [
+          "Temperature Control Kettle 1.7L",
+          "Digital Air Fryer 4.2L"
+        ]
+      }
+    },
+    "summary-joint-totals": {
+      "obs": {
+        "item_count": 2,
+        "item_quantity": 2,
+        "line_amount_error": 0,
+        "total_cents": 21121,
+        "subtotal_cents": 21121,
+        "currency": "USD"
+      },
+      "refs": {
+        "expected_items": 2,
+        "expected_quantity": 2,
+        "expected_total": 19998,
+        "sum_of_rendered_lines": 19998,
+        "expected_currency": "USD"
+      },
+      "changes": {
+        "raw_total": "$211.21",
+        "row_order": [
+          "Temperature Control Kettle 1.7L",
+          "Digital Air Fryer 4.2L"
+        ]
+      }
+    }
+  },
+  "chromium": "145.0.7632.6"
+}

@@ -1,0 +1,38 @@
+{
+  "archive": {
+    "files": 3515,
+    "changed": []
+  },
+  "evidence": {
+    "calls": 31,
+    "tokens": 7357,
+    "outcomes": {
+      "stale": {
+        "abstain": 9,
+        "wrong": 1
+      },
+      "truth": {
+        "pass": 10
+      }
+    }
+  },
+  "browser": {
+    "carts": 12,
+    "probes": 72,
+    "wrong_row_undetected_by_faulty_candidate": 12
+  },
+  "dependency": {
+    "audit_rule_original": 20,
+    "audit_rule_ready": 20,
+    "audit_rule_unlock_first": 25,
+    "defects_first_original": 20,
+    "defects_first_ready": 20,
+    "defects_first_unlock_first": 25,
+    "bc_only_original": 20,
+    "bc_only_ready": 20,
+    "bc_only_unlock_first": 25,
+    "safe_bc_ppo_original": 20,
+    "safe_bc_ppo_ready": 20,
+    "safe_bc_ppo_unlock_first": 25
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "x06_page3",
+  "hash": "e50bd11808ea74e06a30791314f6549c088faa92baa16606e4de1db9674846a8",
+  "request_id": "0d0cb469-0cf1-46d0-89e5-9738469785fa",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main div.flex p",
+      "read": "money",
+      "assert": "exact",
+      "expected": "59.99",
+      "index": 0
+    },
+    {
+      "selector": "main div.flex span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1",
+      "index": 0
+    }
+  ],
+  "tokens": 628
+}

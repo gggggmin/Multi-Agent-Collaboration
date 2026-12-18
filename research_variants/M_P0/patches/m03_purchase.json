@@ -1,0 +1,21 @@
+{
+  "id": "m03_purchase",
+  "hash": "f0b459faadc9d488015b1d24b77e1cd85827899545628d63ff5b7313c823dcca",
+  "request_id": "80c4e8d2-d3cf-403f-a154-84612491398c",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main h1",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Air Purifier Pro"
+    },
+    {
+      "selector": "main button:has-text(\"Add to Cart\")",
+      "read": "enabled",
+      "assert": "exact",
+      "expected": true
+    }
+  ],
+  "tokens": 1240
+}

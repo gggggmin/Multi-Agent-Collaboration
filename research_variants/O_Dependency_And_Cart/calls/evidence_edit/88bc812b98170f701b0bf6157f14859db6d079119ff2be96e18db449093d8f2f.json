@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 360,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "恢复商城测试用例的预期字段。参照提供的需求证据，结合前置和操作，输出 JSON {\"expected\":\"可观察、可验证的结果\"}。如果证据与操作无关、无法可靠推断业务预期，输出 {\"expected\":null}。不要假设隐藏需求。"
+      },
+      {
+        "role": "user",
+        "content": "{\"case\": {\"pre\": \"当前商品列表已应用一个或多个筛选条件\", \"step\": \"点击清除筛选条件或移除筛选标签\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\"}, \"evidence\": {\"name\": \"空关键词搜索\", \"pre\": \"Storefront 正常访问\", \"step\": \"搜索框为空 → 提交搜索或访问搜索页面\", \"expected\": \"系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常\", \"kind\": \"边界值\"}}"
+      }
+    ]
+  },
+  "request_id": "fd6b736d-5d22-440a-be27-77d71f849f85",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":null}",
+  "result": {
+    "expected": null
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 200,
+    "total_tokens": 205,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 200
+  }
+}

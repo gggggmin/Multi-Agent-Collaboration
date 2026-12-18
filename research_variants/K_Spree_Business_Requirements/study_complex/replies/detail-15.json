@@ -1,0 +1,33 @@
+{
+  "id": "detail-15",
+  "fixture_hash": "a60cd7fa97b15b6b98f864f747ab0258986dd51ae7b4179d95203803a328c6c2",
+  "patch": [
+    {
+      "selector": "h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Robot Vacuum"
+    },
+    {
+      "selector": "span.text-3xl.font-bold.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "349.99"
+    }
+  ],
+  "request_id": "145ab568-087a-46cd-a7ab-26c0627c50aa",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 66,
+    "prompt_tokens": 607,
+    "total_tokens": 673,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 607
+  },
+  "response": "{\"checks\":[{\"selector\":\"h1.text-3xl.font-bold.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Robot Vacuum\"},{\"selector\":\"span.text-3xl.font-bold.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"349.99\"}]}"
+}

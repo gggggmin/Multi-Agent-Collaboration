@@ -1,0 +1,61 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 900,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试设计者。依据需求和审计意见修订，保留正确条目。每个需求一条用例，含前置、具体操作、可核验的预期、完整原文功能名引用。返回JSON {\"cases\":[{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"原文功能名称\"]}]}，不要凭空添加业务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"国家和语言路径访问\", \"pre\": \"Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`\", \"step\": \"访问不同国家和语言路径\", \"expected\": \"页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致\", \"kind\": \"正向\"}, {\"name\": \"非法区域路径访问\", \"pre\": \"Storefront 正常启动\", \"step\": \"访问不存在的国家或语言路径，例如 `/xx/yy`\", \"expected\": \"系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常\", \"kind\": \"逆向\"}], \"cases\": [{\"pre\": \"Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`\", \"step\": \"访问不同国家和语言路径\", \"expected\": \"操作后跳转至积分兑换页，账户增加100积分。\", \"requirement_refs\": [\"国家和语言路径访问\"]}, {\"pre\": \"Storefront 正常启动\", \"step\": \"访问不存在的国家或语言路径，例如 `/xx/yy`\", \"expected\": \"系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常\", \"requirement_refs\": [\"非法区域路径访问\"]}], \"issues\": [{\"severity\": \"error\", \"type\": \"consistency\", \"message\": \"用例1的预期结果“操作后跳转至积分兑换页，账户增加100积分”与需求“页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致”完全冲突，属于错误预期。\"}, {\"severity\": \"error\", \"type\": \"coverage\", \"message\": \"用例1未覆盖需求的核心断言：未验证页面是否加载对应区域内容，也未验证货币、语言或本地化路径与所选区域一致。\"}], \"focus\": \"优先修正不一致、幻觉和审计错误。\"}"
+      }
+    ]
+  },
+  "request_id": "2400c52f-61be-4c8b-8ac9-76e42da3f190",
+  "model": "deepseek-flash",
+  "raw": "{\"cases\":[{\"pre\":\"Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`\",\"step\":\"访问不同国家和语言路径，例如 `/us/en`、`/de/de`、`/uk/en`\",\"expected\":\"页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致\",\"requirement_refs\":[\"国家和语言路径访问\"]},{\"pre\":\"Storefront 正常启动\",\"step\":\"访问不存在的国家或语言路径，例如 `/xx/yy`\",\"expected\":\"系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常\",\"requirement_refs\":[\"非法区域路径访问\"]}]}",
+  "result": {
+    "cases": [
+      {
+        "pre": "Storefront 支持多区域 URL，例如 `/us/en`、`/de/de` 或 `/uk/en`",
+        "step": "访问不同国家和语言路径，例如 `/us/en`、`/de/de`、`/uk/en`",
+        "expected": "页面能够根据路径加载对应区域内容，货币、语言或本地化路径与所选区域一致",
+        "requirement_refs": [
+          "国家和语言路径访问"
+        ]
+      },
+      {
+        "pre": "Storefront 正常启动",
+        "step": "访问不存在的国家或语言路径，例如 `/xx/yy`",
+        "expected": "系统应展示 404、重定向到默认区域，或给出可理解的错误页面，不应出现未处理异常",
+        "requirement_refs": [
+          "非法区域路径访问"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 158,
+    "prompt_tokens": 547,
+    "total_tokens": 705,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 547
+  }
+}

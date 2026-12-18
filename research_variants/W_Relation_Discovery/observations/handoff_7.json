@@ -1,0 +1,313 @@
+{
+  "job": {
+    "id": "handoff_7",
+    "family": "handoff",
+    "split": "holdout",
+    "category": "personal-care/hair-dryers",
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ],
+    "index": 7
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 2,
+          "price": 19999
+        },
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 1,
+          "price": 4499
+        }
+      ],
+      "subtotal": 44497,
+      "total": 44497
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "High Speed Blender 2.0L",
+          "qty": 2,
+          "amount": 39998
+        },
+        {
+          "id": "Electric Kettle 1.7L",
+          "qty": 1,
+          "amount": 4499
+        }
+      ],
+      "subtotal": 44497,
+      "total": 44497,
+      "discount": 0
+    },
+    "input": {}
+  },
+  "benign": {
+    "w-valid-checkout-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "price": 19999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "price": 4499
+          }
+        ],
+        "subtotal": 44497,
+        "total": 44497
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "amount": 39998
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "amount": 4499
+          }
+        ],
+        "subtotal": 44497,
+        "total": 44497,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-valid-checkout-reorder": {
+      "a": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "price": 19999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "price": 4499
+          }
+        ],
+        "subtotal": 44497,
+        "total": 44497
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "amount": 4499
+          },
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "amount": 39998
+          }
+        ],
+        "subtotal": 44497,
+        "total": 44497,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-discount": {
+      "a": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "price": 19999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "price": 4499
+          }
+        ],
+        "subtotal": 44497,
+        "total": 44497
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "amount": 39998
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "amount": 4499
+          }
+        ],
+        "subtotal": 44497,
+        "total": 43772,
+        "discount": -725
+      },
+      "input": {}
+    }
+  },
+  "faults": {
+    "w-checkout-overcharge": {
+      "a": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "price": 19999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "price": 4499
+          }
+        ],
+        "subtotal": 44497,
+        "total": 44497
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "amount": 39998
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "amount": 4499
+          }
+        ],
+        "subtotal": 44497,
+        "total": 45222,
+        "discount": -725
+      },
+      "input": {}
+    },
+    "w-checkout-shuffle-amount": {
+      "a": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "price": 19999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "price": 4499
+          }
+        ],
+        "subtotal": 44497,
+        "total": 44497
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "amount": 4499
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "amount": 39998
+          }
+        ],
+        "subtotal": 44497,
+        "total": 44497,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-quantity-transfer": {
+      "a": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "price": 19999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "price": 4499
+          }
+        ],
+        "subtotal": 44497,
+        "total": 44497
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 1,
+            "amount": 39998
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 2,
+            "amount": 4499
+          }
+        ],
+        "subtotal": 44497,
+        "total": 44497,
+        "discount": 0
+      },
+      "input": {}
+    },
+    "w-checkout-detached-subtotal": {
+      "a": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "price": 19999
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "price": 4499
+          }
+        ],
+        "subtotal": 44497,
+        "total": 44497
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "High Speed Blender 2.0L",
+            "qty": 2,
+            "amount": 39998
+          },
+          {
+            "id": "Electric Kettle 1.7L",
+            "qty": 1,
+            "amount": 4499
+          }
+        ],
+        "subtotal": 43963,
+        "total": 44497,
+        "discount": 0
+      },
+      "input": {}
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

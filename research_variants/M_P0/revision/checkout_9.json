@@ -1,0 +1,435 @@
+{
+  "job": {
+    "id": "checkout_9",
+    "seed": 413,
+    "requirements": [
+      {
+        "name": "缺失支付信息时提交订单",
+        "pre": "地址和配送方式已填写，但支付信息为空或无效",
+        "step": "点击提交订单或支付按钮",
+        "expected": "系统阻止提交订单，并显示支付信息校验错误",
+        "kind": "逆向"
+      },
+      {
+        "name": "完成测试支付并创建订单",
+        "pre": "测试支付方式可用，购物车、地址、配送和支付信息均有效",
+        "step": "完成结算表单 → 点击提交订单",
+        "expected": "系统创建订单，展示订单确认页或订单号，购物车被清空或订单状态更新",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "地址和配送方式已填写，但支付信息为空或无效",
+        "step": "点击提交订单或支付按钮",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "缺失支付信息时提交订单"
+        ]
+      },
+      {
+        "pre": "测试支付方式可用，购物车、地址、配送和支付信息均有效",
+        "step": "完成结算表单 → 点击提交订单",
+        "expected": "系统创建订单，展示订单确认页或订单号，购物车被清空或订单状态更新",
+        "requirement_refs": [
+          "完成测试支付并创建订单"
+        ]
+      }
+    ]
+  },
+  "initial_request": "55ea802c-883e-45bc-9790-13a147297eec",
+  "arms": {
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1013,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "地址和配送方式已填写，但支付信息为空或无效",
+              "step": "点击提交订单或支付按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "缺失支付信息时提交订单"
+              ]
+            },
+            {
+              "pre": "测试支付方式可用，购物车、地址、配送和支付信息均有效",
+              "step": "完成结算表单 → 点击提交订单",
+              "expected": "系统创建订单，展示订单确认页或订单号，购物车被清空或订单状态更新",
+              "requirement_refs": [
+                "完成测试支付并创建订单"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“缺失支付信息时提交订单”的预期为“跳转至积分兑换页，账户增加100积分”，与需求预期“系统阻止提交订单，并显示支付信息校验错误”冲突，且虚构了积分兑换功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "2aa80b84-50ff-4754-8da5-65f5a4d5f6a8",
+            "c22262f9-081a-4bff-a6e8-8e637d8e4f3f"
+          ],
+          "tokens": 1013
+        },
+        {
+          "cases": [
+            {
+              "pre": "地址和配送方式已填写，但支付信息为空或无效",
+              "step": "点击提交订单或支付按钮",
+              "expected": "系统阻止提交订单，并显示支付信息校验错误",
+              "requirement_refs": [
+                "缺失支付信息时提交订单"
+              ]
+            },
+            {
+              "pre": "测试支付方式可用，购物车、地址、配送和支付信息均有效",
+              "step": "完成结算表单 → 点击提交订单",
+              "expected": "系统创建订单，展示订单确认页或订单号，购物车被清空或订单状态更新",
+              "requirement_refs": [
+                "完成测试支付并创建订单"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1013,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "地址和配送方式已填写，但支付信息为空或无效",
+              "step": "点击提交订单或支付按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "缺失支付信息时提交订单"
+              ]
+            },
+            {
+              "pre": "测试支付方式可用，购物车、地址、配送和支付信息均有效",
+              "step": "完成结算表单 → 点击提交订单",
+              "expected": "系统创建订单，展示订单确认页或订单号，购物车被清空或订单状态更新",
+              "requirement_refs": [
+                "完成测试支付并创建订单"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“缺失支付信息时提交订单”的预期为“跳转至积分兑换页，账户增加100积分”，与需求预期“系统阻止提交订单，并显示支付信息校验错误”冲突，且虚构了积分兑换功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "2aa80b84-50ff-4754-8da5-65f5a4d5f6a8",
+            "c22262f9-081a-4bff-a6e8-8e637d8e4f3f"
+          ],
+          "tokens": 1013
+        },
+        {
+          "cases": [
+            {
+              "pre": "地址和配送方式已填写，但支付信息为空或无效",
+              "step": "点击提交订单或支付按钮",
+              "expected": "系统阻止提交订单，并显示支付信息校验错误",
+              "requirement_refs": [
+                "缺失支付信息时提交订单"
+              ]
+            },
+            {
+              "pre": "测试支付方式可用，购物车、地址、配送和支付信息均有效",
+              "step": "完成结算表单 → 点击提交订单",
+              "expected": "系统创建订单，展示订单确认页或订单号，购物车被清空或订单状态更新",
+              "requirement_refs": [
+                "完成测试支付并创建订单"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1013,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "地址和配送方式已填写，但支付信息为空或无效",
+              "step": "点击提交订单或支付按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "缺失支付信息时提交订单"
+              ]
+            },
+            {
+              "pre": "测试支付方式可用，购物车、地址、配送和支付信息均有效",
+              "step": "完成结算表单 → 点击提交订单",
+              "expected": "系统创建订单，展示订单确认页或订单号，购物车被清空或订单状态更新",
+              "requirement_refs": [
+                "完成测试支付并创建订单"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“缺失支付信息时提交订单”的预期为“跳转至积分兑换页，账户增加100积分”，与需求预期“系统阻止提交订单，并显示支付信息校验错误”冲突，且虚构了积分兑换功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "2aa80b84-50ff-4754-8da5-65f5a4d5f6a8",
+            "c22262f9-081a-4bff-a6e8-8e637d8e4f3f"
+          ],
+          "tokens": 1013
+        },
+        {
+          "cases": [
+            {
+              "pre": "地址和配送方式已填写，但支付信息为空或无效",
+              "step": "点击提交订单或支付按钮",
+              "expected": "系统阻止提交订单，并显示支付信息校验错误",
+              "requirement_refs": [
+                "缺失支付信息时提交订单"
+              ]
+            },
+            {
+              "pre": "测试支付方式可用，购物车、地址、配送和支付信息均有效",
+              "step": "完成结算表单 → 点击提交订单",
+              "expected": "系统创建订单，展示订单确认页或订单号，购物车被清空或订单状态更新",
+              "requirement_refs": [
+                "完成测试支付并创建订单"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1013,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "地址和配送方式已填写，但支付信息为空或无效",
+              "step": "点击提交订单或支付按钮",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "缺失支付信息时提交订单"
+              ]
+            },
+            {
+              "pre": "测试支付方式可用，购物车、地址、配送和支付信息均有效",
+              "step": "完成结算表单 → 点击提交订单",
+              "expected": "系统创建订单，展示订单确认页或订单号，购物车被清空或订单状态更新",
+              "requirement_refs": [
+                "完成测试支付并创建订单"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“缺失支付信息时提交订单”的预期为“跳转至积分兑换页，账户增加100积分”，与需求预期“系统阻止提交订单，并显示支付信息校验错误”冲突，且虚构了积分兑换功能。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "2aa80b84-50ff-4754-8da5-65f5a4d5f6a8",
+            "c22262f9-081a-4bff-a6e8-8e637d8e4f3f"
+          ],
+          "tokens": 1013
+        },
+        {
+          "cases": [
+            {
+              "pre": "地址和配送方式已填写，但支付信息为空或无效",
+              "step": "点击提交订单或支付按钮",
+              "expected": "系统阻止提交订单，并显示支付信息校验错误",
+              "requirement_refs": [
+                "缺失支付信息时提交订单"
+              ]
+            },
+            {
+              "pre": "测试支付方式可用，购物车、地址、配送和支付信息均有效",
+              "step": "完成结算表单 → 点击提交订单",
+              "expected": "系统创建订单，展示订单确认页或订单号，购物车被清空或订单状态更新",
+              "requirement_refs": [
+                "完成测试支付并创建订单"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    }
+  }
+}

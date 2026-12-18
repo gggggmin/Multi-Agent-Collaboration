@@ -1,0 +1,168 @@
+{
+  "llm": {
+    "clean": 16,
+    "killed": 44,
+    "mutants": 60,
+    "tokens": 7108,
+    "calls": 16,
+    "by_family": {
+      "increase": {
+        "control_pass": 4,
+        "killed": 11,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "remove": {
+        "control_pass": 4,
+        "killed": 11,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "hit": {
+        "control_pass": 4,
+        "killed": 11,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "miss": {
+        "control_pass": 4,
+        "killed": 11,
+        "mutants": 12,
+        "workflows": 4
+      }
+    },
+    "development_kills": 70
+  },
+  "greedy_no_feedback": {
+    "clean": 16,
+    "killed": 37,
+    "mutants": 60,
+    "tokens": 7108,
+    "calls": 16,
+    "by_family": {
+      "increase": {
+        "control_pass": 4,
+        "killed": 12,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "remove": {
+        "control_pass": 4,
+        "killed": 12,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "hit": {
+        "control_pass": 4,
+        "killed": 8,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "miss": {
+        "control_pass": 4,
+        "killed": 5,
+        "mutants": 12,
+        "workflows": 4
+      }
+    },
+    "development_kills": 76,
+    "paired_workflow_delta_mean_ci": [
+      -0.1406,
+      -0.2812,
+      -0.0104
+    ],
+    "win_tie_loss": [
+      2,
+      8,
+      6
+    ]
+  },
+  "generic_revision": {
+    "clean": 16,
+    "killed": 37,
+    "mutants": 60,
+    "tokens": 16300,
+    "calls": 32,
+    "by_family": {
+      "increase": {
+        "control_pass": 4,
+        "killed": 12,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "remove": {
+        "control_pass": 4,
+        "killed": 12,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "hit": {
+        "control_pass": 4,
+        "killed": 8,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "miss": {
+        "control_pass": 4,
+        "killed": 5,
+        "mutants": 12,
+        "workflows": 4
+      }
+    },
+    "development_kills": 78,
+    "paired_workflow_delta_mean_ci": [
+      -0.1406,
+      -0.2812,
+      -0.0104
+    ],
+    "win_tie_loss": [
+      2,
+      8,
+      6
+    ]
+  },
+  "feedback": {
+    "clean": 16,
+    "killed": 37,
+    "mutants": 60,
+    "tokens": 16498,
+    "calls": 32,
+    "by_family": {
+      "increase": {
+        "control_pass": 4,
+        "killed": 12,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "remove": {
+        "control_pass": 4,
+        "killed": 12,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "hit": {
+        "control_pass": 4,
+        "killed": 8,
+        "mutants": 16,
+        "workflows": 4
+      },
+      "miss": {
+        "control_pass": 4,
+        "killed": 5,
+        "mutants": 12,
+        "workflows": 4
+      }
+    },
+    "development_kills": 78,
+    "paired_workflow_delta_mean_ci": [
+      -0.1406,
+      -0.2812,
+      -0.0104
+    ],
+    "win_tie_loss": [
+      2,
+      8,
+      6
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"关键词搜索商品\", \"pre\": \"Spree sample data 已加载，商品目录中存在可搜索商品\", \"step\": \"在搜索框输入存在的商品关键词 → 提交搜索\", \"expected\": \"搜索结果页展示与关键词相关的商品，结果项包含商品名称、价格和商品链接\", \"kind\": \"正向\"}, {\"name\": \"搜索不存在的关键词\", \"pre\": \"Storefront 正常访问\", \"step\": \"在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索\", \"expected\": \"页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品\", \"kind\": \"逆向\"}], \"cases\": [{\"pre\": \"Spree sample data 已加载，商品目录中存在可搜索商品\", \"step\": \"在搜索框输入存在的商品关键词 → 提交搜索\", \"expected\": \"搜索结果页展示与关键词相关的商品，结果项包含商品名称、价格和商品链接\", \"requirement_refs\": [\"关键词搜索商品\"]}, {\"pre\": \"Storefront 正常访问\", \"step\": \"在搜索框输入随机不存在关键词，例如 `zzzz-not-exist-product` → 提交搜索\", \"expected\": \"页面显示无匹配结果、空状态提示或空商品列表，不应展示无关商品\", \"requirement_refs\": [\"搜索不存在的关键词\"]}]}"
+      }
+    ]
+  },
+  "request_id": "50b28852-a5a4-4a09-9a3f-d45a575692e2",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[]}",
+  "result": {
+    "issues": []
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 419,
+    "total_tokens": 424,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 163
+  }
+}

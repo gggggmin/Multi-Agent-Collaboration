@@ -1,0 +1,116 @@
+{
+  "run_id": "20260921_205435",
+  "dataset": "noisy_ambiguous_conflicting_requirements",
+  "num_requirements": 2,
+  "num_cases": 4,
+  "audit_passed": false,
+  "issue_counts": {
+    "ambiguous_requirement": 6,
+    "conflicting_requirement": 2,
+    "hallucination": 2,
+    "incomplete": 2
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "type": "ambiguous_requirement",
+      "test_id": "REQ",
+      "description": "需求包含模糊词 '待定'，可能导致生成用例不可验证",
+      "suggestion": "将模糊表述改为可观察、可断言的结果"
+    },
+    {
+      "severity": "warning",
+      "type": "ambiguous_requirement",
+      "test_id": "REQ",
+      "description": "需求包含模糊词 '尽快'，可能导致生成用例不可验证",
+      "suggestion": "将模糊表述改为可观察、可断言的结果"
+    },
+    {
+      "severity": "warning",
+      "type": "ambiguous_requirement",
+      "test_id": "REQ",
+      "description": "需求包含模糊词 '适当'，可能导致生成用例不可验证",
+      "suggestion": "将模糊表述改为可观察、可断言的结果"
+    },
+    {
+      "severity": "warning",
+      "type": "ambiguous_requirement",
+      "test_id": "REQ",
+      "description": "需求包含模糊词 '若干'，可能导致生成用例不可验证",
+      "suggestion": "将模糊表述改为可观察、可断言的结果"
+    },
+    {
+      "severity": "warning",
+      "type": "ambiguous_requirement",
+      "test_id": "REQ",
+      "description": "需求包含模糊词 '合理'，可能导致生成用例不可验证",
+      "suggestion": "将模糊表述改为可观察、可断言的结果"
+    },
+    {
+      "severity": "warning",
+      "type": "ambiguous_requirement",
+      "test_id": "REQ",
+      "description": "需求包含模糊词 '可能'，可能导致生成用例不可验证",
+      "suggestion": "将模糊表述改为可观察、可断言的结果"
+    },
+    {
+      "severity": "error",
+      "type": "conflicting_requirement",
+      "test_id": "REQ",
+      "description": "需求同时包含冲突表述：'必须登录' 与 '无需登录'",
+      "suggestion": "先消解需求冲突，再进入测试用例生成"
+    },
+    {
+      "severity": "error",
+      "type": "conflicting_requirement",
+      "test_id": "REQ",
+      "description": "需求同时包含冲突表述：'跳转登录页' 与 '可以访问'",
+      "suggestion": "先消解需求冲突，再进入测试用例生成"
+    },
+    {
+      "severity": "error",
+      "type": "hallucination",
+      "test_id": "TC-NOISY-003",
+      "description": "用例 '优惠券满减' 在需求文本中找不到依据",
+      "suggestion": "删除该用例，或补充对应需求来源"
+    },
+    {
+      "severity": "error",
+      "type": "incomplete",
+      "test_id": "TC-NOISY-004",
+      "description": "用例缺少操作步骤",
+      "suggestion": "补充详细操作步骤"
+    },
+    {
+      "severity": "error",
+      "type": "incomplete",
+      "test_id": "TC-NOISY-004",
+      "description": "用例缺少预期结果",
+      "suggestion": "补充预期结果"
+    },
+    {
+      "severity": "error",
+      "type": "hallucination",
+      "test_id": "TC-NOISY-004",
+      "description": "用例 '退款审核' 在需求文本中找不到依据",
+      "suggestion": "删除该用例，或补充对应需求来源"
+    }
+  ],
+  "rl_state": {
+    "current_iteration": 1,
+    "max_iterations": 3,
+    "num_issues": 12,
+    "num_cases": 4,
+    "coverage_estimate": 0.35,
+    "has_hallucination": true
+  },
+  "rl_observation": [
+    0.3333333432674408,
+    1.0,
+    0.3499999940395355,
+    1.0,
+    0.0
+  ],
+  "rl_action": 1,
+  "rl_action_name": "accept"
+}

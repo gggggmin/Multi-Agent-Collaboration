@@ -1,0 +1,105 @@
+{
+  "name": "semantic_rerank",
+  "checks": [
+    {
+      "field": "target_present",
+      "op": "eq",
+      "value": false
+    },
+    {
+      "field": "other_present",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "target_qty",
+      "op": "eq",
+      "value": 0
+    }
+  ],
+  "heldout": {
+    "id": "remove_2",
+    "clean": true,
+    "mutants": [
+      "removed_wrong_item",
+      "all_items_removed",
+      "total_excludes_remaining_item",
+      "subtotal_counts_deleted_item"
+    ],
+    "detected": [
+      "removed_wrong_item",
+      "all_items_removed"
+    ]
+  },
+  "development": [
+    {
+      "id": "remove_0",
+      "clean": true,
+      "mutants": [
+        "target_not_removed",
+        "other_quantity_changed",
+        "stale_amounts"
+      ],
+      "detected": [
+        "target_not_removed"
+      ]
+    },
+    {
+      "id": "remove_1",
+      "clean": true,
+      "mutants": [
+        "target_not_removed",
+        "other_quantity_changed",
+        "stale_amounts"
+      ],
+      "detected": [
+        "target_not_removed"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "9e900d15-409f-4c75-852f-bcc906970219",
+      "model": "deepseek-flash",
+      "completion_tokens": 14,
+      "prompt_tokens": 623,
+      "total_tokens": 637,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 623
+    },
+    {
+      "id": "50ddd58f-d43f-4d83-8eb7-11df32d83c84",
+      "model": "deepseek-flash",
+      "completion_tokens": 99,
+      "prompt_tokens": 516,
+      "total_tokens": 615,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 260
+    }
+  ],
+  "retrieved": [
+    "查看订单详情",
+    "从购物车进入结算"
+  ],
+  "retrieved_gold": false,
+  "rank8": [
+    "组合筛选无结果",
+    "查看订单详情",
+    "分类筛选商品",
+    "关键词搜索商品",
+    "未登录访问账户页面",
+    "清除筛选条件",
+    "填写有效配送地址",
+    "从购物车进入结算"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "basket-11",
+  "fixture_hash": "423e5fbe7c5c55b2ddf4177fd40d900f2a27b302d6948b9977bd7d484a1bffc3",
+  "patch": [
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Handheld Garment Steamer\"]) h3.text-lg.font-medium.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Handheld Garment Steamer"
+    },
+    {
+      "selector": "main div.p-6.flex:has(button[aria-label=\"Remove Handheld Garment Steamer\"]) p.mt-2.text-lg.font-semibold",
+      "read": "money",
+      "assert": "exact",
+      "expected": "49.99"
+    }
+  ],
+  "request_id": "2a9ca2b4-f813-4d49-b3d1-bbe04772ebd2",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 790,
+    "total_tokens": 905,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 790
+  },
+  "response": "{\"checks\":[{\"selector\":\"main div.p-6.flex:has(button[aria-label=\\\"Remove Handheld Garment Steamer\\\"]) h3.text-lg.font-medium.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Handheld Garment Steamer\"},{\"selector\":\"main div.p-6.flex:has(button[aria-label=\\\"Remove Handheld Garment Steamer\\\"]) p.mt-2.text-lg.font-semibold\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"49.99\"}]}"
+}

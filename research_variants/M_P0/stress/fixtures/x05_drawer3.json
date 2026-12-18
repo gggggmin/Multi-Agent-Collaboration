@@ -1,0 +1,176 @@
+{
+  "id": "x05_drawer3",
+  "block": 2,
+  "family": "drawer3",
+  "level": 4,
+  "product": {
+    "name": "Personal Blender 600ml",
+    "slug": "personal-blender",
+    "price": "$49.99"
+  },
+  "items": [
+    "digital-air-fryer-6l",
+    "ionic-hair-dryer",
+    "personal-blender"
+  ],
+  "route": "/products/personal-blender",
+  "fields": [
+    "target item row price",
+    "target item row quantity"
+  ],
+  "gold": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/personal-blender\"]) div.text-sm.font-medium span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "49.99"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/personal-blender\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/personal-blender\"])",
+  "broken": [
+    {
+      "selector": "[role=\"dialog\"] li:nth-child(1) .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.02"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:nth-child(1) .count",
+      "read": "text",
+      "assert": "exact",
+      "expected": "5"
+    }
+  ],
+  "contract": "购物车三商品的指定行金额与数量，排除其他商品",
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "button",
+      "group/button.inline-flex",
+      "Close cart"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/digital-air-fryer-6l"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/digital-air-fryer-6l"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Digital Air Fryer 6.2L"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$179.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/ionic-hair-dryer"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/ionic-hair-dryer"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Ionic Hair Dryer 2000W"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$69.99"
+    ],
+    [
+      "a",
+      "relative.w-24",
+      "/us/en/products/personal-blender"
+    ],
+    [
+      "a",
+      "font-medium.text-gray-900",
+      "/us/en/products/personal-blender"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Remove Personal Blender 600ml"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Decrease quantity"
+    ],
+    [
+      "span",
+      "px-3.py-2",
+      "1"
+    ],
+    [
+      "button",
+      "group/button.inline-flex",
+      "Increase quantity"
+    ],
+    [
+      "span",
+      "text-gray-900",
+      "$49.99"
+    ],
+    [
+      "span",
+      "",
+      "$299.97"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

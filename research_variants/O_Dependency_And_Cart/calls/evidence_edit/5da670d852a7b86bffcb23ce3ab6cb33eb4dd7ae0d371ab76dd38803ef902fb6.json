@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 360,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "恢复商城测试用例的预期字段。参照提供的需求证据，结合前置和操作，输出 JSON {\"expected\":\"可观察、可验证的结果\"}。如果证据与操作无关、无法可靠推断业务预期，输出 {\"expected\":null}。不要假设隐藏需求。"
+      },
+      {
+        "role": "user",
+        "content": "{\"case\": {\"pre\": \"Storefront 正常访问，注册功能开启\", \"step\": \"进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\"}, \"evidence\": {\"name\": \"错误密码登录\", \"pre\": \"存在有效用户账户\", \"step\": \"进入登录页面 → 输入正确邮箱和错误密码 → 提交登录\", \"expected\": \"登录失败，系统显示认证失败提示，不应进入账户页面\", \"kind\": \"逆向\"}}"
+      }
+    ]
+  },
+  "request_id": "3ddbaceb-d03a-4aca-b97a-989185191ffa",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":null}",
+  "result": {
+    "expected": null
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 205,
+    "total_tokens": 210,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 205
+  }
+}

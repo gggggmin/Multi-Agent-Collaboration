@@ -1,0 +1,34 @@
+{
+  "benchmark": "live_creator_auditor_generation",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "requirements_dir": "D:\\测试智能体\\experiments\\requirements",
+  "modules": [
+    "search"
+  ],
+  "repeats": 1,
+  "policy_checkpoints": {
+    "safe_ppo_0": "artifacts\\experiments\\ppo_20261120\\generation_ppo_seed_0.zip"
+  },
+  "planned_trials": 2,
+  "trials": [
+    {
+      "repeat": 0,
+      "module": "search",
+      "arm": "safe_ppo_0",
+      "failed": true,
+      "error_type": "ValueError",
+      "status_code": null,
+      "history": [],
+      "creator_usage": [
+        {
+          "input_tokens": 2050,
+          "output_tokens": 4096,
+          "total_tokens": 6146
+        }
+      ],
+      "auditor_usage": [],
+      "seconds": 17.415
+    }
+  ]
+}

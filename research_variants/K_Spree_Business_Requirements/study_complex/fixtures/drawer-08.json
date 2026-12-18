@@ -1,0 +1,91 @@
+{
+  "id": "drawer-08",
+  "block": 7,
+  "family": "drawer",
+  "route": "/products/smart-humidifier-4l",
+  "items": [
+    "robot-vacuum",
+    "smart-humidifier-4l"
+  ],
+  "product": {
+    "name": "Smart Humidifier 4.0L",
+    "slug": "smart-humidifier-4l",
+    "price": "129.99"
+  },
+  "row": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/smart-humidifier-4l\"])",
+  "gold": {
+    "name": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/smart-humidifier-4l\"]) a.font-medium",
+    "price": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/smart-humidifier-4l\"]) div.text-sm.font-medium span.text-gray-900"
+  },
+  "broken": [
+    {
+      "selector": "[role=\"dialog\"] li:first-child a",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Smart Humidifier 4.0L (previous model)"
+    },
+    {
+      "selector": "main p",
+      "read": "money",
+      "assert": "exact",
+      "expected": "132.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Smart Humidifier 4.0L (previous model)\", \"read\": \"text\", \"selector\": \"[role=\\\"dialog\\\"] li:first-child a\"}, {\"assert\": \"exact\", \"expected\": \"132.50\", \"read\": \"money\", \"selector\": \"main p\"}]",
+  "inventory": [
+    [
+      "h2.text-base.font-medium.text-foreground",
+      "Cart\n(2 items)",
+      "div.p-4.flex.flex-row",
+      "div.fixed.z-50.bg-background"
+    ],
+    [
+      "a.relative.w-24.h-24",
+      "/us/en/products/robot-vacuum",
+      "div.flex.gap-4",
+      "li.p-4"
+    ],
+    [
+      "a.font-medium.text-gray-900.line-clamp-2",
+      "/us/en/products/robot-vacuum",
+      "div.flex.justify-between.items-start",
+      "div.flex-1.min-w-0"
+    ],
+    [
+      "span.text-gray-900",
+      "$349.99",
+      "div.text-sm.font-medium",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "a.relative.w-24.h-24",
+      "/us/en/products/smart-humidifier-4l",
+      "div.flex.gap-4",
+      "li.p-4"
+    ],
+    [
+      "a.font-medium.text-gray-900.line-clamp-2",
+      "/us/en/products/smart-humidifier-4l",
+      "div.flex.justify-between.items-start",
+      "div.flex-1.min-w-0"
+    ],
+    [
+      "span.text-gray-900",
+      "$129.99",
+      "div.text-sm.font-medium",
+      "div.mt-3.flex.items-center"
+    ],
+    [
+      "span.",
+      "$479.98",
+      "div.flex.justify-between.items-center",
+      "div.space-y-2"
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

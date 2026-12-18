@@ -1,0 +1,321 @@
+{
+  "job": {
+    "id": "sort_5",
+    "family": "sort",
+    "split": "holdout",
+    "category": "air-and-climate/air-purifiers",
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ],
+    "index": 5
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "air-purifier-compact",
+          "name": "Air Purifier Compact",
+          "price": 14999
+        },
+        {
+          "id": "air-purifier-tower",
+          "name": "Air Purifier Tower",
+          "price": 34999
+        },
+        {
+          "id": "air-purifier-pro",
+          "name": "Air Purifier Pro",
+          "price": 54999
+        }
+      ]
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "air-purifier-pro",
+          "name": "Air Purifier Pro",
+          "price": 54999
+        },
+        {
+          "id": "air-purifier-tower",
+          "name": "Air Purifier Tower",
+          "price": 34999
+        },
+        {
+          "id": "air-purifier-compact",
+          "name": "Air Purifier Compact",
+          "price": 14999
+        }
+      ]
+    },
+    "input": {
+      "path": "/us/en/c/air-and-climate/air-purifiers"
+    }
+  },
+  "benign": {
+    "w-valid-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          },
+          {
+            "id": "air-purifier-tower",
+            "name": "Air Purifier Tower",
+            "price": 34999
+          },
+          {
+            "id": "air-purifier-pro",
+            "name": "Air Purifier Pro",
+            "price": 54999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "air-purifier-pro",
+            "name": "Air Purifier Pro",
+            "price": 54999
+          },
+          {
+            "id": "air-purifier-tower",
+            "name": "Air Purifier Tower",
+            "price": 34999
+          },
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/air-purifiers"
+      }
+    },
+    "w-valid-ties": {
+      "a": {
+        "rows": [
+          {
+            "id": "air-purifier-pro",
+            "name": "Air Purifier Pro",
+            "price": 14999
+          },
+          {
+            "id": "air-purifier-tower",
+            "name": "Air Purifier Tower",
+            "price": 14999
+          },
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          },
+          {
+            "id": "air-purifier-tower",
+            "name": "Air Purifier Tower",
+            "price": 14999
+          },
+          {
+            "id": "air-purifier-pro",
+            "name": "Air Purifier Pro",
+            "price": 14999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/air-purifiers"
+      }
+    },
+    "w-valid-reprice": {
+      "a": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 15499
+          },
+          {
+            "id": "air-purifier-tower",
+            "name": "Air Purifier Tower",
+            "price": 35499
+          },
+          {
+            "id": "air-purifier-pro",
+            "name": "Air Purifier Pro",
+            "price": 55499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "air-purifier-pro",
+            "name": "Air Purifier Pro",
+            "price": 55499
+          },
+          {
+            "id": "air-purifier-tower",
+            "name": "Air Purifier Tower",
+            "price": 35499
+          },
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 15499
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/air-purifiers"
+      }
+    }
+  },
+  "faults": {
+    "w-sort-exchange": {
+      "a": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          },
+          {
+            "id": "air-purifier-tower",
+            "name": "Air Purifier Tower",
+            "price": 34999
+          },
+          {
+            "id": "air-purifier-pro",
+            "name": "Air Purifier Pro",
+            "price": 54999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "air-purifier-tower",
+            "name": "Air Purifier Tower",
+            "price": 54999
+          },
+          {
+            "id": "air-purifier-pro",
+            "name": "Air Purifier Pro",
+            "price": 34999
+          },
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/air-purifiers"
+      }
+    },
+    "w-sort-duplicate": {
+      "a": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          },
+          {
+            "id": "air-purifier-tower",
+            "name": "Air Purifier Tower",
+            "price": 34999
+          },
+          {
+            "id": "air-purifier-pro",
+            "name": "Air Purifier Pro",
+            "price": 54999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "air-purifier-pro",
+            "name": "Air Purifier Pro",
+            "price": 54999
+          },
+          {
+            "id": "air-purifier-pro",
+            "name": "Air Purifier Pro",
+            "price": 54999
+          },
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/air-purifiers"
+      }
+    },
+    "w-sort-drop": {
+      "a": {
+        "rows": [
+          {
+            "id": "air-purifier-compact",
+            "name": "Air Purifier Compact",
+            "price": 14999
+          },
+          {
+            "id": "air-purifier-tower",
+            "name": "Air Purifier Tower",
+            "price": 34999
+          },
+          {
+            "id": "air-purifier-pro",
+            "name": "Air Purifier Pro",
+            "price": 54999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "air-purifier-pro",
+            "name": "Air Purifier Pro",
+            "price": 54999
+          },
+          {
+            "id": "air-purifier-tower",
+            "name": "Air Purifier Tower",
+            "price": 34999
+          }
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/air-and-climate/air-purifiers"
+      }
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

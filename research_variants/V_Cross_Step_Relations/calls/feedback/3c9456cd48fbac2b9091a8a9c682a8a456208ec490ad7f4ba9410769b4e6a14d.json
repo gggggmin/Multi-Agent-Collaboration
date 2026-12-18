@@ -1,0 +1,221 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 1700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "复核首轮候选，提出能覆盖独立业务错误的补充关系。只返回没有完全重复的候选，必须符合业务要求与表达式语法，只返回 JSON。 利用开发反例提供的成对真实业务观察。优先补充首轮全候选仍无法发现的问题；具体测试商品与观察值只用于理解行为，不要写死。\n阶段 before（操作前）、mid（第一步后）、after（操作全部完成）、reload（刷新后）。\n每阶段原始字段 rows 为商品 id/qty/unit 数组（金额为整数美分），另有 subtotal、total。\n断言 JSON {\"checks\":[{\"left\":[\"表达式\", \"...\"],\"op\":\"eq\",\"right\":[\"表达式\",\"...\"]}]}。\n表达式可用整数，也可用数组：\n[\"rows\",阶段,范围] 按商品身份排序后的行元组 (id,qty,unit)。\n[\"ordered_rows\",阶段,范围] 按界面顺序的同样元组。\n[\"keys\",阶段,范围] 按身份排序的商品列表。\n[\"qty_sum\",阶段,范围] 数量之和；[\"value_sum\",阶段,范围] 单价乘数量后求和。\n[\"unit\",阶段,\"target\"] 单一目标商品单价，缺失返回不可比较。\n[\"subtotal\",阶段] 与 [\"total\",阶段] 读取页面字段。\n[\"delta\",阶段] 是由任务操作参数得到的目标商品数量累计变化，非页面读数。\n范围 \"all\"、\"target\"、\"other\" 分别为全部、操作对象、非操作对象。\n[\"add\",表达式,表达式]、[\"sub\",...,...]、[\"mul\",...,...] 可组合计算。\n比较 op 为 eq/ne/ge/gt/le/lt。不要输出 Python 或 JS。\n保持正确的行排序变化、金额等价格式。商品名、价格与起始数量会随输入变化。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"移除目标商品的整行，刷新后保持移除。其他商品明细不应改变，金额反映剩余商品。无额外费用。\", \"operation\": \"remove\", \"target_product\": \"Temperature Control Kettle 1.7L\", \"development\": [{\"target\": \"Digital Air Fryer 4.2L\", \"actions\": [-1], \"clean\": {\"before\": {\"rows\": [{\"id\": \"Digital Air Fryer 4.2L\", \"qty\": 1, \"unit\": 11999}, {\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 37995, \"total\": 37995}, \"mid\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 25996}, \"after\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 25996}, \"reload\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 25996}}, \"benign_reload\": [{\"rows\": [{\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}, {\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}], \"subtotal\": 25996, \"total\": 25996}, {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 25996}]}, {\"target\": \"Personal Blender 600ml\", \"actions\": [-2], \"clean\": {\"before\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 26994, \"total\": 26994}, \"mid\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 16996}, \"after\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 16996}, \"reload\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 16996}}, \"benign_reload\": [{\"rows\": [{\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}, {\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}], \"subtotal\": 16996, \"total\": 16996}, {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 16996}]}], \"previous\": [{\"left\": [\"rows\", \"mid\", \"other\"], \"op\": \"eq\", \"right\": [\"rows\", \"before\", \"other\"]}, {\"left\": [\"rows\", \"after\", \"other\"], \"op\": \"eq\", \"right\": [\"rows\", \"before\", \"other\"]}, {\"left\": [\"rows\", \"reload\", \"other\"], \"op\": \"eq\", \"right\": [\"rows\", \"before\", \"other\"]}, {\"left\": [\"subtotal\", \"after\"], \"op\": \"eq\", \"right\": [\"value_sum\", \"after\", \"all\"]}, {\"left\": [\"total\", \"after\"], \"op\": \"eq\", \"right\": [\"subtotal\", \"after\"]}, {\"left\": [\"subtotal\", \"reload\"], \"op\": \"eq\", \"right\": [\"subtotal\", \"after\"]}], \"development_pairs\": [{\"fault\": \"dev-total-drift\", \"target\": \"Digital Air Fryer 4.2L\", \"actions\": [-1], \"first_pool_detecting_indices\": [4], \"normal\": {\"mid\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 25996}, \"after\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 25996}, \"reload\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 25996}}, \"faulty\": {\"mid\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 26363}, \"after\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 26363}, \"reload\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 26363}}}, {\"fault\": \"dev-companion-count\", \"target\": \"Digital Air Fryer 4.2L\", \"actions\": [-1], \"first_pool_detecting_indices\": [0, 1, 2, 3], \"normal\": {\"mid\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 25996}, \"after\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 25996}, \"reload\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 2, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 25996}}, \"faulty\": {\"mid\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 3, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 25996}, \"after\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 3, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 25996}, \"reload\": {\"rows\": [{\"id\": \"Personal Blender 600ml\", \"qty\": 3, \"unit\": 4999}, {\"id\": \"Temperature Control Kettle 1.7L\", \"qty\": 2, \"unit\": 7999}], \"subtotal\": 25996, \"total\": 25996}}}, {\"fault\": \"dev-total-drift\", \"target\": \"Personal Blender 600ml\", \"actions\": [-2], \"first_pool_detecting_indices\": [4], \"normal\": {\"mid\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 16996}, \"after\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 16996}, \"reload\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 16996}}, \"faulty\": {\"mid\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 17363}, \"after\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 17363}, \"reload\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 17363}}}, {\"fault\": \"dev-companion-count\", \"target\": \"Personal Blender 600ml\", \"actions\": [-2], \"first_pool_detecting_indices\": [0, 1, 2, 3], \"normal\": {\"mid\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 16996}, \"after\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 16996}, \"reload\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 2, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 16996}}, \"faulty\": {\"mid\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 3, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 16996}, \"after\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 3, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 16996}, \"reload\": {\"rows\": [{\"id\": \"Electric Kettle 1.7L\", \"qty\": 3, \"unit\": 4499}, {\"id\": \"2-Slice Toaster\", \"qty\": 2, \"unit\": 3999}], \"subtotal\": 16996, \"total\": 16996}}}]}"
+      }
+    ]
+  },
+  "request_id": "560c588b-0cbb-46eb-978d-6b6c94fdf243",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"left\":[\"total\",\"mid\"],\"op\":\"eq\",\"right\":[\"subtotal\",\"mid\"]},{\"left\":[\"total\",\"reload\"],\"op\":\"eq\",\"right\":[\"subtotal\",\"reload\"]},{\"left\":[\"subtotal\",\"mid\"],\"op\":\"eq\",\"right\":[\"value_sum\",\"mid\",\"all\"]},{\"left\":[\"subtotal\",\"reload\"],\"op\":\"eq\",\"right\":[\"value_sum\",\"reload\",\"all\"]},{\"left\":[\"qty_sum\",\"mid\",\"other\"],\"op\":\"eq\",\"right\":[\"qty_sum\",\"before\",\"other\"]},{\"left\":[\"qty_sum\",\"after\",\"other\"],\"op\":\"eq\",\"right\":[\"qty_sum\",\"before\",\"other\"]},{\"left\":[\"qty_sum\",\"reload\",\"other\"],\"op\":\"eq\",\"right\":[\"qty_sum\",\"before\",\"other\"]},{\"left\":[\"value_sum\",\"mid\",\"other\"],\"op\":\"eq\",\"right\":[\"value_sum\",\"before\",\"other\"]},{\"left\":[\"value_sum\",\"after\",\"other\"],\"op\":\"eq\",\"right\":[\"value_sum\",\"before\",\"other\"]},{\"left\":[\"value_sum\",\"reload\",\"other\"],\"op\":\"eq\",\"right\":[\"value_sum\",\"before\",\"other\"]},{\"left\":[\"keys\",\"mid\",\"target\"],\"op\":\"eq\",\"right\":[\"keys\",\"after\",\"target\"]},{\"left\":[\"keys\",\"reload\",\"target\"],\"op\":\"eq\",\"right\":[\"keys\",\"after\",\"target\"]},{\"left\":[\"qty_sum\",\"mid\",\"target\"],\"op\":\"eq\",\"right\":[\"qty_sum\",\"after\",\"target\"]},{\"left\":[\"qty_sum\",\"reload\",\"target\"],\"op\":\"eq\",\"right\":[\"qty_sum\",\"after\",\"target\"]}]}",
+  "result": {
+    "checks": [
+      {
+        "left": [
+          "total",
+          "mid"
+        ],
+        "op": "eq",
+        "right": [
+          "subtotal",
+          "mid"
+        ]
+      },
+      {
+        "left": [
+          "total",
+          "reload"
+        ],
+        "op": "eq",
+        "right": [
+          "subtotal",
+          "reload"
+        ]
+      },
+      {
+        "left": [
+          "subtotal",
+          "mid"
+        ],
+        "op": "eq",
+        "right": [
+          "value_sum",
+          "mid",
+          "all"
+        ]
+      },
+      {
+        "left": [
+          "subtotal",
+          "reload"
+        ],
+        "op": "eq",
+        "right": [
+          "value_sum",
+          "reload",
+          "all"
+        ]
+      },
+      {
+        "left": [
+          "qty_sum",
+          "mid",
+          "other"
+        ],
+        "op": "eq",
+        "right": [
+          "qty_sum",
+          "before",
+          "other"
+        ]
+      },
+      {
+        "left": [
+          "qty_sum",
+          "after",
+          "other"
+        ],
+        "op": "eq",
+        "right": [
+          "qty_sum",
+          "before",
+          "other"
+        ]
+      },
+      {
+        "left": [
+          "qty_sum",
+          "reload",
+          "other"
+        ],
+        "op": "eq",
+        "right": [
+          "qty_sum",
+          "before",
+          "other"
+        ]
+      },
+      {
+        "left": [
+          "value_sum",
+          "mid",
+          "other"
+        ],
+        "op": "eq",
+        "right": [
+          "value_sum",
+          "before",
+          "other"
+        ]
+      },
+      {
+        "left": [
+          "value_sum",
+          "after",
+          "other"
+        ],
+        "op": "eq",
+        "right": [
+          "value_sum",
+          "before",
+          "other"
+        ]
+      },
+      {
+        "left": [
+          "value_sum",
+          "reload",
+          "other"
+        ],
+        "op": "eq",
+        "right": [
+          "value_sum",
+          "before",
+          "other"
+        ]
+      },
+      {
+        "left": [
+          "keys",
+          "mid",
+          "target"
+        ],
+        "op": "eq",
+        "right": [
+          "keys",
+          "after",
+          "target"
+        ]
+      },
+      {
+        "left": [
+          "keys",
+          "reload",
+          "target"
+        ],
+        "op": "eq",
+        "right": [
+          "keys",
+          "after",
+          "target"
+        ]
+      },
+      {
+        "left": [
+          "qty_sum",
+          "mid",
+          "target"
+        ],
+        "op": "eq",
+        "right": [
+          "qty_sum",
+          "after",
+          "target"
+        ]
+      },
+      {
+        "left": [
+          "qty_sum",
+          "reload",
+          "target"
+        ],
+        "op": "eq",
+        "right": [
+          "qty_sum",
+          "after",
+          "target"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 369,
+    "prompt_tokens": 3697,
+    "total_tokens": 4066,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 3441
+  }
+}

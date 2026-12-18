@@ -1,0 +1,532 @@
+{
+  "run_id": "20261127_102551",
+  "method": "optuna_reward_weight_tuning",
+  "settings": {
+    "mode": "single",
+    "sampler": "TPE(multivariate)+MedianPruner",
+    "search_space": {
+      "success_reward": [
+        5.0,
+        40.0
+      ],
+      "accept_coverage": [
+        0.0,
+        16.0
+      ],
+      "accept_evidence": [
+        0.0,
+        8.0
+      ],
+      "cost_weight": [
+        0.1,
+        4.0
+      ],
+      "unsafe_accept_penalty": [
+        -60.0,
+        -5.0
+      ],
+      "step_coverage_gain": [
+        0.0,
+        16.0
+      ],
+      "step_error_fix": [
+        0.0,
+        6.0
+      ],
+      "max_iter_penalty": [
+        0.0,
+        30.0
+      ]
+    },
+    "eval_policy": "revision_ppo",
+    "objective": "accept_rate - unsafe_penalty*unsafe_rate - cost_penalty*avg_cost",
+    "unsafe_penalty": 2.0,
+    "cost_penalty": 0.05,
+    "n_trials_requested": 16,
+    "seeds_per_trial": 2,
+    "timesteps_per_seed": 8192,
+    "validation_scenario_seed": 20261127,
+    "validation_episodes": 350,
+    "test_scenario_seed": 20260929,
+    "test_episodes": 500,
+    "final_seeds": 0,
+    "storage": "sqlite:///artifacts/experiments/ppo_replication_20261127/tuning/reward_tuning.db",
+    "study_name": "safe_gen_reward_single_core_revision_ppo"
+  },
+  "tuning_seconds": 113.06,
+  "n_trials_total": 16,
+  "n_trials_complete": 11,
+  "n_trials_pruned": 5,
+  "default_weights": {
+    "success_reward": 20.0,
+    "accept_coverage": 8.0,
+    "accept_evidence": 3.0,
+    "cost_weight": 1.5,
+    "unsafe_accept_penalty": -25.0,
+    "unsafe_error": 4.0,
+    "unsafe_hallucination": 3.0,
+    "unsafe_coverage_gap": 5.0,
+    "step_coverage_gain": 8.0,
+    "step_error_fix": 2.5,
+    "step_hallucination_fix": 2.0,
+    "step_warning_fix": 0.8,
+    "step_evidence_gain": 3.0,
+    "max_iter_penalty": 12.0,
+    "max_iter_error": 2.0,
+    "max_iter_hallucination": 1.0
+  },
+  "best_weights": {
+    "success_reward": 10.06593048116817,
+    "accept_coverage": 12.80761939107597,
+    "accept_evidence": 2.6523998489828555,
+    "cost_weight": 0.3652526777521421,
+    "unsafe_accept_penalty": -10.918346217642714,
+    "unsafe_error": 4.0,
+    "unsafe_hallucination": 3.0,
+    "unsafe_coverage_gap": 5.0,
+    "step_coverage_gain": 3.680333924720303,
+    "step_error_fix": 1.4989581615359915,
+    "step_hallucination_fix": 2.0,
+    "step_warning_fix": 0.8,
+    "step_evidence_gain": 3.0,
+    "max_iter_penalty": 22.434114562606247,
+    "max_iter_error": 2.0,
+    "max_iter_hallucination": 1.0
+  },
+  "best_trial": {
+    "number": 10,
+    "validation": {
+      "accept_rate_pct": 88.0,
+      "avg_cost": 2.0907,
+      "avg_final_coverage": 0.9408,
+      "avg_iterations": 3.7043,
+      "avg_reward_default_weights": 27.4526,
+      "max_iteration_failure_rate_pct": 12.0,
+      "unsafe_accept_rate_pct": 0.0,
+      "utility_mean": 0.775464,
+      "utility_std": 0.001739
+    }
+  },
+  "baseline_trial_validation": {
+    "accept_rate_pct": 86.4285,
+    "avg_cost": 2.0833,
+    "avg_final_coverage": 0.9388,
+    "avg_iterations": 3.6929,
+    "avg_reward_default_weights": 26.8941,
+    "max_iteration_failure_rate_pct": 13.5715,
+    "unsafe_accept_rate_pct": 0.0,
+    "utility_mean": 0.760121,
+    "utility_std": 0.003964
+  },
+  "param_importances": {
+    "accept_evidence": 0.878822,
+    "step_error_fix": 0.035645,
+    "cost_weight": 0.033275,
+    "success_reward": 0.022873,
+    "accept_coverage": 0.013249,
+    "unsafe_accept_penalty": 0.007527,
+    "step_coverage_gain": 0.005883,
+    "max_iter_penalty": 0.002728
+  },
+  "final_test_comparison": {},
+  "trials": [
+    {
+      "number": 0,
+      "state": "COMPLETE",
+      "params": {
+        "success_reward": 20.0,
+        "accept_coverage": 8.0,
+        "accept_evidence": 3.0,
+        "cost_weight": 1.5,
+        "unsafe_accept_penalty": -25.0,
+        "step_coverage_gain": 8.0,
+        "step_error_fix": 2.5,
+        "max_iter_penalty": 12.0
+      },
+      "values": [
+        0.760121
+      ],
+      "validation": {
+        "accept_rate_pct": 86.4285,
+        "avg_cost": 2.0833,
+        "avg_final_coverage": 0.9388,
+        "avg_iterations": 3.6929,
+        "avg_reward_default_weights": 26.8941,
+        "max_iteration_failure_rate_pct": 13.5715,
+        "unsafe_accept_rate_pct": 0.0,
+        "utility_mean": 0.760121,
+        "utility_std": 0.003964
+      }
+    },
+    {
+      "number": 1,
+      "state": "COMPLETE",
+      "params": {
+        "success_reward": 18.108904159657687,
+        "accept_coverage": 15.211428902558659,
+        "accept_evidence": 5.855951534491241,
+        "cost_weight": 2.434768088368443,
+        "unsafe_accept_penalty": -51.418974775665994,
+        "step_coverage_gain": 2.4959123253792423,
+        "step_error_fix": 0.34850167300919677,
+        "max_iter_penalty": 25.985284373248057
+      },
+      "values": [
+        0.767243
+      ],
+      "validation": {
+        "accept_rate_pct": 87.1425,
+        "avg_cost": 2.0836,
+        "avg_final_coverage": 0.9406,
+        "avg_iterations": 3.6957,
+        "avg_reward_default_weights": 27.1617,
+        "max_iteration_failure_rate_pct": 12.8575,
+        "unsafe_accept_rate_pct": 0.0,
+        "utility_mean": 0.767243,
+        "utility_std": 0.008426
+      }
+    },
+    {
+      "number": 2,
+      "state": "COMPLETE",
+      "params": {
+        "success_reward": 26.039025411012307,
+        "accept_coverage": 11.329161244736728,
+        "accept_evidence": 0.16467595436641957,
+        "cost_weight": 3.8826484234317777,
+        "unsafe_accept_penalty": -14.215654755976807,
+        "step_coverage_gain": 3.3974257708524185,
+        "step_error_fix": 1.0909498032426037,
+        "max_iter_penalty": 5.502135295603015
+      },
+      "values": [
+        0.760424
+      ],
+      "validation": {
+        "accept_rate_pct": 86.4285,
+        "avg_cost": 2.0772,
+        "avg_final_coverage": 0.9397,
+        "avg_iterations": 3.6857,
+        "avg_reward_default_weights": 26.9182,
+        "max_iteration_failure_rate_pct": 13.5715,
+        "unsafe_accept_rate_pct": 0.0,
+        "utility_mean": 0.760424,
+        "utility_std": 0.00256
+      }
+    },
+    {
+      "number": 3,
+      "state": "COMPLETE",
+      "params": {
+        "success_reward": 15.64847850358382,
+        "accept_coverage": 8.396102906115805,
+        "accept_evidence": 3.455560149136926,
+        "cost_weight": 1.2357936467723636,
+        "unsafe_accept_penalty": -26.348090790269126,
+        "step_coverage_gain": 2.2319017704326694,
+        "step_error_fix": 1.752867891211309,
+        "max_iter_penalty": 10.99085529881075
+      },
+      "values": [
+        0.774477
+      ],
+      "validation": {
+        "accept_rate_pct": 87.857,
+        "avg_cost": 2.0819,
+        "avg_final_coverage": 0.9405,
+        "avg_iterations": 3.6914,
+        "avg_reward_default_weights": 27.4242,
+        "max_iteration_failure_rate_pct": 12.143,
+        "unsafe_accept_rate_pct": 0.0,
+        "utility_mean": 0.774477,
+        "utility_std": 0.002566
+      }
+    },
+    {
+      "number": 4,
+      "state": "COMPLETE",
+      "params": {
+        "success_reward": 20.962449447596256,
+        "accept_coverage": 12.562815382288218,
+        "accept_evidence": 1.5973902572668779,
+        "cost_weight": 2.1055143098130853,
+        "unsafe_accept_penalty": -27.417198712587663,
+        "step_coverage_gain": 0.7432066035199636,
+        "step_error_fix": 3.64526911140863,
+        "max_iter_penalty": 5.115723710618746
+      },
+      "values": [
+        0.764738
+      ],
+      "validation": {
+        "accept_rate_pct": 86.7145,
+        "avg_cost": 2.0481,
+        "avg_final_coverage": 0.9387,
+        "avg_iterations": 3.6486,
+        "avg_reward_default_weights": 27.084,
+        "max_iteration_failure_rate_pct": 13.2855,
+        "unsafe_accept_rate_pct": 0.0,
+        "utility_mean": 0.764738,
+        "utility_std": 0.008581
+      }
+    },
+    {
+      "number": 5,
+      "state": "COMPLETE",
+      "params": {
+        "success_reward": 7.2768057544847835,
+        "accept_coverage": 15.182168596053332,
+        "accept_evidence": 7.725056264596475,
+        "cost_weight": 3.2527496576541983,
+        "unsafe_accept_penalty": -43.246242695464616,
+        "step_coverage_gain": 1.562753824102142,
+        "step_error_fix": 4.105398159072942,
+        "max_iter_penalty": 13.204574812188039
+      },
+      "values": [
+        0.769678
+      ],
+      "validation": {
+        "accept_rate_pct": 87.4285,
+        "avg_cost": 2.0921,
+        "avg_final_coverage": 0.9405,
+        "avg_iterations": 3.7043,
+        "avg_reward_default_weights": 27.2509,
+        "max_iteration_failure_rate_pct": 12.5715,
+        "unsafe_accept_rate_pct": 0.0,
+        "utility_mean": 0.769678,
+        "utility_std": 0.009025
+      }
+    },
+    {
+      "number": 6,
+      "state": "COMPLETE",
+      "params": {
+        "success_reward": 9.271338219567259,
+        "accept_coverage": 7.922830561780323,
+        "accept_evidence": 0.27510816892174716,
+        "cost_weight": 3.64634956810725,
+        "unsafe_accept_penalty": -45.767101011999074,
+        "step_coverage_gain": 10.600356549663712,
+        "step_error_fix": 1.8702664565364657,
+        "max_iter_penalty": 15.602040635334324
+      },
+      "values": [
+        0.742918
+      ],
+      "validation": {
+        "accept_rate_pct": 85.0,
+        "avg_cost": 2.1416,
+        "avg_final_coverage": 0.9319,
+        "avg_iterations": 3.8486,
+        "avg_reward_default_weights": 26.4903,
+        "max_iteration_failure_rate_pct": 15.0,
+        "unsafe_accept_rate_pct": 0.0,
+        "utility_mean": 0.742918,
+        "utility_std": 0.034239
+      }
+    },
+    {
+      "number": 7,
+      "state": "COMPLETE",
+      "params": {
+        "success_reward": 24.13485977701479,
+        "accept_coverage": 2.9576712884084326,
+        "accept_evidence": 7.7566770221164685,
+        "cost_weight": 3.1230180111083468,
+        "unsafe_accept_penalty": -8.327558213969596,
+        "step_coverage_gain": 14.317237606842381,
+        "step_error_fix": 3.587399872866511,
+        "max_iter_penalty": 27.656227050693506
+      },
+      "values": [
+        0.766319
+      ],
+      "validation": {
+        "accept_rate_pct": 87.143,
+        "avg_cost": 2.1022,
+        "avg_final_coverage": 0.9409,
+        "avg_iterations": 3.7171,
+        "avg_reward_default_weights": 27.1326,
+        "max_iteration_failure_rate_pct": 12.857,
+        "unsafe_accept_rate_pct": 0.0,
+        "utility_mean": 0.766319,
+        "utility_std": 0.000454
+      }
+    },
+    {
+      "number": 8,
+      "state": "PRUNED",
+      "params": {
+        "success_reward": 8.097237571817182,
+        "accept_coverage": 3.135725798706323,
+        "accept_evidence": 0.36181831128430453,
+        "cost_weight": 1.368788289976731,
+        "unsafe_accept_penalty": -38.62274906707849,
+        "step_coverage_gain": 4.341584508382335,
+        "step_error_fix": 4.972425054911576,
+        "max_iter_penalty": 10.702599800807679
+      },
+      "values": [
+        0.70858285
+      ],
+      "validation": {}
+    },
+    {
+      "number": 9,
+      "state": "PRUNED",
+      "params": {
+        "success_reward": 14.832707839058326,
+        "accept_coverage": 8.683137330531975,
+        "accept_evidence": 1.1273937997981012,
+        "cost_weight": 3.2285682249407546,
+        "unsafe_accept_penalty": -55.89971459761261,
+        "step_coverage_gain": 15.790190985608277,
+        "step_error_fix": 4.633468615779945,
+        "max_iter_penalty": 5.961470446025173
+      },
+      "values": [
+        0.64289
+      ],
+      "validation": {}
+    },
+    {
+      "number": 10,
+      "state": "COMPLETE",
+      "params": {
+        "success_reward": 10.06593048116817,
+        "accept_coverage": 12.80761939107597,
+        "accept_evidence": 2.6523998489828555,
+        "cost_weight": 0.3652526777521421,
+        "unsafe_accept_penalty": -10.918346217642714,
+        "step_coverage_gain": 3.680333924720303,
+        "step_error_fix": 1.4989581615359915,
+        "max_iter_penalty": 22.434114562606247
+      },
+      "values": [
+        0.775464
+      ],
+      "validation": {
+        "accept_rate_pct": 88.0,
+        "avg_cost": 2.0907,
+        "avg_final_coverage": 0.9408,
+        "avg_iterations": 3.7043,
+        "avg_reward_default_weights": 27.4526,
+        "max_iteration_failure_rate_pct": 12.0,
+        "unsafe_accept_rate_pct": 0.0,
+        "utility_mean": 0.775464,
+        "utility_std": 0.001739
+      }
+    },
+    {
+      "number": 11,
+      "state": "COMPLETE",
+      "params": {
+        "success_reward": 9.71304774044865,
+        "accept_coverage": 15.12554782846688,
+        "accept_evidence": 3.832334725554804,
+        "cost_weight": 0.1466739731202126,
+        "unsafe_accept_penalty": -23.476891047651407,
+        "step_coverage_gain": 4.362237030563561,
+        "step_error_fix": 1.663513682660243,
+        "max_iter_penalty": 26.15667431046934
+      },
+      "values": [
+        0.765861
+      ],
+      "validation": {
+        "accept_rate_pct": 87.1425,
+        "avg_cost": 2.1113,
+        "avg_final_coverage": 0.9406,
+        "avg_iterations": 3.7286,
+        "avg_reward_default_weights": 27.1035,
+        "max_iteration_failure_rate_pct": 12.8575,
+        "unsafe_accept_rate_pct": 0.0,
+        "utility_mean": 0.765861,
+        "utility_std": 0.005936
+      }
+    },
+    {
+      "number": 12,
+      "state": "COMPLETE",
+      "params": {
+        "success_reward": 14.324409739706148,
+        "accept_coverage": 14.876923917830903,
+        "accept_evidence": 2.603078053851264,
+        "cost_weight": 1.1998023821880768,
+        "unsafe_accept_penalty": -24.40491532209006,
+        "step_coverage_gain": 7.399713298575293,
+        "step_error_fix": 0.9219497270880608,
+        "max_iter_penalty": 13.179177105583863
+      },
+      "values": [
+        0.775123
+      ],
+      "validation": {
+        "accept_rate_pct": 88.143,
+        "avg_cost": 2.1261,
+        "avg_final_coverage": 0.9425,
+        "avg_iterations": 3.7543,
+        "avg_reward_default_weights": 27.414,
+        "max_iteration_failure_rate_pct": 11.857,
+        "unsafe_accept_rate_pct": 0.0,
+        "utility_mean": 0.775123,
+        "utility_std": 0.001059
+      }
+    },
+    {
+      "number": 13,
+      "state": "PRUNED",
+      "params": {
+        "success_reward": 5.989381183209343,
+        "accept_coverage": 10.977307945953493,
+        "accept_evidence": 1.1872544980093502,
+        "cost_weight": 0.2011288593375997,
+        "unsafe_accept_penalty": -27.15594192129273,
+        "step_coverage_gain": 1.2230877025302669,
+        "step_error_fix": 0.09143643866499152,
+        "max_iter_penalty": 17.824646197051052
+      },
+      "values": [
+        0.76883285
+      ],
+      "validation": {}
+    },
+    {
+      "number": 14,
+      "state": "PRUNED",
+      "params": {
+        "success_reward": 6.375255645356969,
+        "accept_coverage": 13.503357109088668,
+        "accept_evidence": 3.1144996608501145,
+        "cost_weight": 0.27783363294642066,
+        "unsafe_accept_penalty": -17.35084461848652,
+        "step_coverage_gain": 6.295690890669535,
+        "step_error_fix": 0.8990534647038932,
+        "max_iter_penalty": 14.658091880079365
+      },
+      "values": [
+        0.7714757
+      ],
+      "validation": {}
+    },
+    {
+      "number": 15,
+      "state": "PRUNED",
+      "params": {
+        "success_reward": 12.4718755485785,
+        "accept_coverage": 7.740100834737315,
+        "accept_evidence": 3.1784333144992747,
+        "cost_weight": 0.8790142502352352,
+        "unsafe_accept_penalty": -20.904907327892197,
+        "step_coverage_gain": 2.2447861648651926,
+        "step_error_fix": 0.7748188147124804,
+        "max_iter_penalty": 21.620453016480596
+      },
+      "values": [
+        0.76585855
+      ],
+      "validation": {}
+    }
+  ]
+}

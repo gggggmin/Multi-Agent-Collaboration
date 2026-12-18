@@ -1,0 +1,88 @@
+{
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/automatic-espresso-machine\"]) div.text-sm.font-medium span:is(.text-red-600,.text-gray-900)",
+      "read": "money",
+      "expected": "879.99",
+      "assert": "exact"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/automatic-espresso-machine\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "expected": "1",
+      "assert": "exact"
+    }
+  ],
+  "fixture_hash": "be4b2ffc362c02f9849b23aff392ba8e3d068b4a38046ee7d02d12f0df35cb9d",
+  "result": {
+    "id": "x01_drawer3",
+    "request_id": "field-binding-x01_drawer3",
+    "clean": true,
+    "bound": true,
+    "gate": true,
+    "independent": "supported",
+    "probes": {
+      "gate": [
+        {
+          "mode": "bad",
+          "field": 0,
+          "value": "$880.00",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "bad",
+          "field": 1,
+          "value": "2",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "gate",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        }
+      ],
+      "heldout": [
+        {
+          "mode": "bad",
+          "field": 0,
+          "value": "$879.96",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "bad",
+          "field": 1,
+          "value": "3",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "mode": "end",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "mode": "move",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "mode": "format",
+          "field": null,
+          "value": null,
+          "expected": true,
+          "actual": true
+        }
+      ]
+    },
+    "browser": "145.0.7632.6"
+  }
+}

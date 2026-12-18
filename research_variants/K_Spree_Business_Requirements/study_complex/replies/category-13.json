@@ -1,0 +1,33 @@
+{
+  "id": "category-13",
+  "fixture_hash": "9832456831b0f660652f35027e4625747918262b987ca759d14f0770dadda541",
+  "patch": [
+    {
+      "selector": "a[href='/us/en/products/cordless-stick-vacuum-18v'] h3.text-sm.font-medium.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Cordless Stick Vacuum 18V"
+    },
+    {
+      "selector": "a[href='/us/en/products/cordless-stick-vacuum-18v'] span.text-lg.font-semibold.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "249.99"
+    }
+  ],
+  "request_id": "6002f207-05e2-443e-87ff-7fe81780a3a5",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 108,
+    "prompt_tokens": 657,
+    "total_tokens": 765,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 657
+  },
+  "response": "{\"checks\":[{\"selector\":\"a[href='/us/en/products/cordless-stick-vacuum-18v'] h3.text-sm.font-medium.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Cordless Stick Vacuum 18V\"},{\"selector\":\"a[href='/us/en/products/cordless-stick-vacuum-18v'] span.text-lg.font-semibold.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"249.99\"}]}"
+}

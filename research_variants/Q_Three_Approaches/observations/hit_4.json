@@ -1,0 +1,43 @@
+{
+  "before": {},
+  "after": {
+    "result_count": 4,
+    "target_found": true,
+    "target_link": "/us/en/products/bagless-upright-vacuum",
+    "target_price": true,
+    "empty_message": false,
+    "unrelated_count": 0
+  },
+  "oracle": {
+    "target_found": true,
+    "empty_message": false,
+    "unrelated_count": 0,
+    "target_link": "/us/en/products/bagless-upright-vacuum",
+    "target_price": true
+  },
+  "inputs": {
+    "keyword": "Vacuum",
+    "target": "Bagless Upright Vacuum",
+    "target_path": "/us/en/products/bagless-upright-vacuum",
+    "known_product_in_catalog": true
+  },
+  "job": {
+    "id": "hit_4",
+    "family": "hit",
+    "target": [
+      "bagless-upright-vacuum",
+      "Bagless Upright Vacuum",
+      "Vacuum"
+    ],
+    "other": [
+      "drip-coffee-maker",
+      "Drip Coffee Maker 1.5L",
+      "Coffee"
+    ],
+    "split": "heldout",
+    "index": 4
+  },
+  "chromium": "145.0.7632.6",
+  "url": "http://127.0.0.1:3001/us/en/products?q=Vacuum",
+  "mismatches": {}
+}

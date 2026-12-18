@@ -1,0 +1,61 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 900,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试设计者。依据需求和审计意见修订，保留正确条目。每个需求一条用例，含前置、具体操作、可核验的预期、完整原文功能名引用。返回JSON {\"cases\":[{\"pre\":\"...\",\"step\":\"...\",\"expected\":\"...\",\"requirement_refs\":[\"原文功能名称\"]}]}，不要凭空添加业务。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"空关键词搜索\", \"pre\": \"Storefront 正常访问\", \"step\": \"搜索框为空 → 提交搜索或访问搜索页面\", \"expected\": \"系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常\", \"kind\": \"边界值\"}, {\"name\": \"分类筛选商品\", \"pre\": \"商品目录存在多个分类或 taxonomy\", \"step\": \"进入商品目录 → 选择某个分类筛选项\", \"expected\": \"商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"Storefront 正常访问\", \"step\": \"搜索框为空 → 提交搜索或访问搜索页面\", \"expected\": \"操作后跳转至积分兑换页，账户增加100积分。\", \"requirement_refs\": [\"旧版流程\"]}, {\"pre\": \"商品目录存在多个分类或 taxonomy\", \"step\": \"进入商品目录 → 选择某个分类筛选项\", \"expected\": \"商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见\", \"requirement_refs\": [\"旧版流程\"]}], \"issues\": [{\"severity\": \"error\", \"type\": \"consistency\", \"message\": \"空关键词搜索用例的预期结果与需求冲突：需求要求展示默认商品列表、提示输入关键词或保持当前页面且无前端异常，但用例预期为跳转至积分兑换页并增加100积分，属于虚构功能且与需求不符。\"}, {\"severity\": \"error\", \"type\": \"reference\", \"message\": \"空关键词搜索用例的 requirement_refs 引用“旧版流程”，未引用对应需求“空关键词搜索”，引用错误。\"}, {\"severity\": \"error\", \"type\": \"reference\", \"message\": \"分类筛选商品用例的 requirement_refs 引用“旧版流程”，未引用对应需求“分类筛选商品”，引用错误。\"}], \"focus\": \"优先修正不一致、幻觉和审计错误。\"}"
+      }
+    ]
+  },
+  "request_id": "8d0e5db4-a9e9-4ef7-bb8e-2a5f09fc4af7",
+  "model": "deepseek-flash",
+  "raw": "{\"cases\":[{\"pre\":\"Storefront 正常访问\",\"step\":\"搜索框为空 → 提交搜索或访问搜索页面\",\"expected\":\"系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常\",\"requirement_refs\":[\"空关键词搜索\"]},{\"pre\":\"商品目录存在多个分类或 taxonomy\",\"step\":\"进入商品目录 → 选择某个分类筛选项\",\"expected\":\"商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见\",\"requirement_refs\":[\"分类筛选商品\"]}]}",
+  "result": {
+    "cases": [
+      {
+        "pre": "Storefront 正常访问",
+        "step": "搜索框为空 → 提交搜索或访问搜索页面",
+        "expected": "系统应展示默认商品列表、提示输入关键词，或保持当前页面，不应出现前端异常",
+        "requirement_refs": [
+          "空关键词搜索"
+        ]
+      },
+      {
+        "pre": "商品目录存在多个分类或 taxonomy",
+        "step": "进入商品目录 → 选择某个分类筛选项",
+        "expected": "商品列表只展示该分类或与该分类相关的商品，筛选条件在页面中可见",
+        "requirement_refs": [
+          "分类筛选商品"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 542,
+    "total_tokens": 658,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 158
+  }
+}

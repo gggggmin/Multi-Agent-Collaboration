@@ -1,0 +1,55 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 550,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是 Web 自动化测试审查专家。请审查已有候选断言，思考是否遗漏了重要的业务验收点或存在过于宽松的比较条件。\n只返回需要补充的新断言或更严格的断言（不要重复已有完全相同的断言），格式 JSON：{\"checks\":[...]}。\nfield 取自 allowed_fields，ref 取自 references，op 仅支持 eq、ne、gt、ge、lt、le。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"游客在结账页面尝试应用一个找不到的优惠码。\", \"allowed_fields\": {\"error_shown\": \"无效优惠码提示是否可见\", \"invalid_control\": \"输入是否标记为错误\", \"applied_code\": \"优惠码是否显示为已应用\", \"discount_shown\": \"优惠行是否可见\", \"subtotal_cents\": \"商品小计（美分）\", \"total_cents\": \"订单合计（美分）\"}, \"references\": {\"expected_subtotal\": \"按购物车已知商品单价与件数计算的小计（美分）\", \"unchanged_total\": \"尝试优惠码之前显示的订单合计（美分）\"}, \"existing_checks\": [{\"field\": \"error_shown\", \"op\": \"eq\", \"value\": true}, {\"field\": \"invalid_control\", \"op\": \"eq\", \"value\": true}, {\"field\": \"applied_code\", \"op\": \"eq\", \"value\": false}, {\"field\": \"total_cents\", \"op\": \"eq\", \"ref\": \"unchanged_total\"}]}"
+      }
+    ]
+  },
+  "request_id": "c7fe8d0c-d7d6-46f7-b590-cfb4880e7c10",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"discount_shown\",\"op\":\"eq\",\"value\":false},{\"field\":\"subtotal_cents\",\"op\":\"eq\",\"ref\":\"expected_subtotal\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "discount_shown",
+        "op": "eq",
+        "value": false
+      },
+      {
+        "field": "subtotal_cents",
+        "op": "eq",
+        "ref": "expected_subtotal"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 38,
+    "prompt_tokens": 342,
+    "total_tokens": 380,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 342
+  }
+}

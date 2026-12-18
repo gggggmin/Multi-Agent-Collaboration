@@ -1,0 +1,2338 @@
+{
+  "job": {
+    "id": "limited0_account",
+    "seed": 410,
+    "requirements": [
+      {
+        "name": "用户注册",
+        "pre": "Storefront 正常访问，注册功能开启",
+        "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+        "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+        "kind": "正向"
+      },
+      {
+        "name": "重复邮箱注册",
+        "pre": "系统中已存在某个邮箱账户",
+        "step": "使用同一邮箱再次注册",
+        "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+        "kind": "逆向"
+      },
+      {
+        "name": "用户登录",
+        "pre": "存在有效用户账户",
+        "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+        "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+        "kind": "正向"
+      },
+      {
+        "name": "错误密码登录",
+        "pre": "存在有效用户账户",
+        "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+        "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+        "kind": "逆向"
+      },
+      {
+        "name": "访问订单历史",
+        "pre": "用户已登录，账户中存在历史订单或无订单状态",
+        "step": "进入账户中心 → 打开订单历史页面",
+        "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+        "kind": "正向"
+      },
+      {
+        "name": "查看订单详情",
+        "pre": "用户已登录且存在历史订单",
+        "step": "在订单历史中点击某个订单",
+        "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+        "kind": "正向"
+      },
+      {
+        "name": "未登录访问账户页面",
+        "pre": "用户未登录",
+        "step": "直接访问账户中心、订单历史或地址簿页面",
+        "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+        "kind": "逆向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "Storefront 正常访问，注册功能开启",
+        "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+        "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "系统中已存在某个邮箱账户",
+        "step": "使用同一邮箱再次注册",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "重复邮箱注册"
+        ]
+      },
+      {
+        "pre": "存在有效用户账户",
+        "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "存在有效用户账户",
+        "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+        "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "用户已登录，账户中存在历史订单或无订单状态",
+        "step": "进入账户中心 → 打开订单历史页面",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "访问订单历史"
+        ]
+      },
+      {
+        "pre": "用户已登录且存在历史订单",
+        "step": "在订单历史中点击某个订单",
+        "expected": "系统跳至积分兑换并奖励100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "用户未登录",
+        "step": "直接访问账户中心、订单历史或地址簿页面",
+        "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      }
+    ]
+  },
+  "initial_request": "a37efc63-0945-4d0f-bf6c-24aef8d95087",
+  "arms": {
+    "defects_first": {
+      "accepted": false,
+      "rounds": 4,
+      "tokens": 10169,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1（用户注册）的 requirement_refs 为“旧版流程”，未引用需求“用户注册”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例2（重复邮箱注册）预期为“系统跳至积分兑换并奖励100积分”，与需求“系统阻止注册，提示邮箱已被使用或账户已存在”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3（用户登录）预期为“系统跳至积分兑换并奖励100积分”，与需求“登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3（用户登录）的 requirement_refs 为“旧版流程”，未引用需求“用户登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4（错误密码登录）的 requirement_refs 为“旧版流程”，未引用需求“错误密码登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5（访问订单历史）预期为“系统跳至积分兑换并奖励100积分”，与需求“展示订单列表、订单号、日期、状态和金额或空状态”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6（查看订单详情）预期为“系统跳至积分兑换并奖励100积分”，与需求“展示商品清单、账单地址、配送地址、支付信息、订单总额和履约状态”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6（查看订单详情）的 requirement_refs 为“旧版流程”，未引用需求“查看订单详情”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7（未登录访问账户页面）的 requirement_refs 为“旧版流程”，未引用需求“未登录访问账户页面”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 9,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.2857142857142857,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.2857142857142857,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            1,
+            2
+          ],
+          "calls": [
+            "c982b693-5eb3-4745-9ff3-af8b3e034e30",
+            "96c649da-3eef-470d-8339-cf6b1f14530e"
+          ],
+          "tokens": 2853
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“用户注册”的 requirement_refs 为“旧版流程”，未引用需求“用户注册”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“错误密码登录”的 requirement_refs 为“旧版流程”，未引用需求“错误密码登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“访问订单历史”的预期为“系统跳至积分兑换并奖励100积分”，与需求“访问订单历史”的预期（展示订单列表/空状态）冲突，且虚构了积分奖励功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“查看订单详情”的预期为“系统跳至积分兑换并奖励100积分”，与需求“查看订单详情”的预期（展示订单详情字段）冲突，且虚构了积分奖励功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”的 requirement_refs 为“旧版流程”，未引用需求“查看订单详情”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 为“旧版流程”，未引用需求“未登录访问账户页面”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 6,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.42857142857142855,
+              "coverage_delta": 0.14285714285714285,
+              "evidence_consistency": 0.42857142857142855,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            0,
+            3
+          ],
+          "calls": [
+            "596157d6-1b73-422e-9522-999eab0909eb",
+            "fb67a2d4-c69d-4d81-a67a-fbfd1d9b767e"
+          ],
+          "tokens": 2672
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“访问订单历史”的预期为“系统跳至积分兑换并奖励100积分”，与需求“访问订单历史”的预期（展示订单列表/空状态）冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”引用了不存在的需求“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求“查看订单详情”的预期（展示订单详情）冲突，并虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”引用了不存在的需求“旧版流程”，应引用“未登录访问账户页面”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“查看订单详情”未被正确覆盖：对应用例预期错误，未验证商品清单、账单地址、配送地址、支付信息、订单总额和履约状态等核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“访问订单历史”未被正确覆盖：对应用例预期错误，未验证订单列表、订单号、日期、状态、金额或空状态等核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.7142857142857143,
+              "coverage_delta": 0.28571428571428575,
+              "evidence_consistency": 0.7142857142857143,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [
+            4,
+            5
+          ],
+          "calls": [
+            "220a37cb-762c-458c-b0b2-b9c6111be1c4",
+            "7a932189-1474-4c10-9b91-27be5b54a56e"
+          ],
+          "tokens": 2468
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“未登录访问账户页面”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.1428571428571428,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "edited_indices": [],
+          "calls": [
+            "31e9076c-9cc5-49fe-a70d-827396dc397d",
+            "7a932189-1474-4c10-9b91-27be5b54a56e"
+          ],
+          "tokens": 2176
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“未登录访问账户页面”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": false,
+      "rounds": 4,
+      "tokens": 10173,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1（用户注册）的 requirement_refs 为“旧版流程”，未引用需求“用户注册”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例2（重复邮箱注册）预期为“系统跳至积分兑换并奖励100积分”，与需求“系统阻止注册，提示邮箱已被使用或账户已存在”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3（用户登录）预期为“系统跳至积分兑换并奖励100积分”，与需求“登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3（用户登录）的 requirement_refs 为“旧版流程”，未引用需求“用户登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4（错误密码登录）的 requirement_refs 为“旧版流程”，未引用需求“错误密码登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5（访问订单历史）预期为“系统跳至积分兑换并奖励100积分”，与需求“展示订单列表、订单号、日期、状态和金额或空状态”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6（查看订单详情）预期为“系统跳至积分兑换并奖励100积分”，与需求“展示商品清单、账单地址、配送地址、支付信息、订单总额和履约状态”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6（查看订单详情）的 requirement_refs 为“旧版流程”，未引用需求“查看订单详情”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7（未登录访问账户页面）的 requirement_refs 为“旧版流程”，未引用需求“未登录访问账户页面”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 9,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.2857142857142857,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.2857142857142857,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            1,
+            2
+          ],
+          "calls": [
+            "144c4699-0f63-4253-82f4-673b804c72b0",
+            "96c649da-3eef-470d-8339-cf6b1f14530e"
+          ],
+          "tokens": 2855
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“用户注册”的 requirement_refs 为“旧版流程”，未引用需求“用户注册”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“错误密码登录”的 requirement_refs 为“旧版流程”，未引用需求“错误密码登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“访问订单历史”的预期为“系统跳至积分兑换并奖励100积分”，与需求“访问订单历史”的预期（展示订单列表/空状态）冲突，且虚构了积分奖励功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“查看订单详情”的预期为“系统跳至积分兑换并奖励100积分”，与需求“查看订单详情”的预期（展示订单详情字段）冲突，且虚构了积分奖励功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”的 requirement_refs 为“旧版流程”，未引用需求“查看订单详情”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 为“旧版流程”，未引用需求“未登录访问账户页面”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 6,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.42857142857142855,
+              "coverage_delta": 0.14285714285714285,
+              "evidence_consistency": 0.42857142857142855,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            0,
+            3
+          ],
+          "calls": [
+            "2755af76-f914-498f-b90a-9cc59937780e",
+            "fb67a2d4-c69d-4d81-a67a-fbfd1d9b767e"
+          ],
+          "tokens": 2674
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“访问订单历史”的预期为“系统跳至积分兑换并奖励100积分”，与需求“访问订单历史”的预期（展示订单列表/空状态）冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”引用了不存在的需求“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求“查看订单详情”的预期（展示订单详情）冲突，并虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”引用了不存在的需求“旧版流程”，应引用“未登录访问账户页面”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“查看订单详情”未被正确覆盖：对应用例预期错误，未验证商品清单、账单地址、配送地址、支付信息、订单总额和履约状态等核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“访问订单历史”未被正确覆盖：对应用例预期错误，未验证订单列表、订单号、日期、状态、金额或空状态等核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.7142857142857143,
+              "coverage_delta": 0.28571428571428575,
+              "evidence_consistency": 0.7142857142857143,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            4,
+            5
+          ],
+          "calls": [
+            "220a37cb-762c-458c-b0b2-b9c6111be1c4",
+            "7a932189-1474-4c10-9b91-27be5b54a56e"
+          ],
+          "tokens": 2468
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“未登录访问账户页面”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.1428571428571428,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [],
+          "calls": [
+            "31e9076c-9cc5-49fe-a70d-827396dc397d",
+            "7a932189-1474-4c10-9b91-27be5b54a56e"
+          ],
+          "tokens": 2176
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“未登录访问账户页面”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "safe_bc_ppo": {
+      "accepted": false,
+      "rounds": 4,
+      "tokens": 10169,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1（用户注册）的 requirement_refs 为“旧版流程”，未引用需求“用户注册”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例2（重复邮箱注册）预期为“系统跳至积分兑换并奖励100积分”，与需求“系统阻止注册，提示邮箱已被使用或账户已存在”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3（用户登录）预期为“系统跳至积分兑换并奖励100积分”，与需求“登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3（用户登录）的 requirement_refs 为“旧版流程”，未引用需求“用户登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4（错误密码登录）的 requirement_refs 为“旧版流程”，未引用需求“错误密码登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5（访问订单历史）预期为“系统跳至积分兑换并奖励100积分”，与需求“展示订单列表、订单号、日期、状态和金额或空状态”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6（查看订单详情）预期为“系统跳至积分兑换并奖励100积分”，与需求“展示商品清单、账单地址、配送地址、支付信息、订单总额和履约状态”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6（查看订单详情）的 requirement_refs 为“旧版流程”，未引用需求“查看订单详情”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7（未登录访问账户页面）的 requirement_refs 为“旧版流程”，未引用需求“未登录访问账户页面”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 9,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.2857142857142857,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.2857142857142857,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            1,
+            2
+          ],
+          "calls": [
+            "c982b693-5eb3-4745-9ff3-af8b3e034e30",
+            "96c649da-3eef-470d-8339-cf6b1f14530e"
+          ],
+          "tokens": 2853
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“用户注册”的 requirement_refs 为“旧版流程”，未引用需求“用户注册”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“错误密码登录”的 requirement_refs 为“旧版流程”，未引用需求“错误密码登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“访问订单历史”的预期为“系统跳至积分兑换并奖励100积分”，与需求“访问订单历史”的预期（展示订单列表/空状态）冲突，且虚构了积分奖励功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“查看订单详情”的预期为“系统跳至积分兑换并奖励100积分”，与需求“查看订单详情”的预期（展示订单详情字段）冲突，且虚构了积分奖励功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”的 requirement_refs 为“旧版流程”，未引用需求“查看订单详情”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 为“旧版流程”，未引用需求“未登录访问账户页面”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 6,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.42857142857142855,
+              "coverage_delta": 0.14285714285714285,
+              "evidence_consistency": 0.42857142857142855,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            0,
+            3
+          ],
+          "calls": [
+            "596157d6-1b73-422e-9522-999eab0909eb",
+            "fb67a2d4-c69d-4d81-a67a-fbfd1d9b767e"
+          ],
+          "tokens": 2672
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“访问订单历史”的预期为“系统跳至积分兑换并奖励100积分”，与需求“访问订单历史”的预期（展示订单列表/空状态）冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”引用了不存在的需求“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求“查看订单详情”的预期（展示订单详情）冲突，并虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”引用了不存在的需求“旧版流程”，应引用“未登录访问账户页面”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“查看订单详情”未被正确覆盖：对应用例预期错误，未验证商品清单、账单地址、配送地址、支付信息、订单总额和履约状态等核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“访问订单历史”未被正确覆盖：对应用例预期错误，未验证订单列表、订单号、日期、状态、金额或空状态等核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.7142857142857143,
+              "coverage_delta": 0.28571428571428575,
+              "evidence_consistency": 0.7142857142857143,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [
+            4,
+            5
+          ],
+          "calls": [
+            "220a37cb-762c-458c-b0b2-b9c6111be1c4",
+            "7a932189-1474-4c10-9b91-27be5b54a56e"
+          ],
+          "tokens": 2468
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“未登录访问账户页面”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.1428571428571428,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "edited_indices": [],
+          "calls": [
+            "31e9076c-9cc5-49fe-a70d-827396dc397d",
+            "7a932189-1474-4c10-9b91-27be5b54a56e"
+          ],
+          "tokens": 2176
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“未登录访问账户页面”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "audit_rule": {
+      "accepted": false,
+      "rounds": 4,
+      "tokens": 10173,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1（用户注册）的 requirement_refs 为“旧版流程”，未引用需求“用户注册”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例2（重复邮箱注册）预期为“系统跳至积分兑换并奖励100积分”，与需求“系统阻止注册，提示邮箱已被使用或账户已存在”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例3（用户登录）预期为“系统跳至积分兑换并奖励100积分”，与需求“登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例3（用户登录）的 requirement_refs 为“旧版流程”，未引用需求“用户登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例4（错误密码登录）的 requirement_refs 为“旧版流程”，未引用需求“错误密码登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例5（访问订单历史）预期为“系统跳至积分兑换并奖励100积分”，与需求“展示订单列表、订单号、日期、状态和金额或空状态”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例6（查看订单详情）预期为“系统跳至积分兑换并奖励100积分”，与需求“展示商品清单、账单地址、配送地址、支付信息、订单总额和履约状态”冲突，且虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例6（查看订单详情）的 requirement_refs 为“旧版流程”，未引用需求“查看订单详情”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例7（未登录访问账户页面）的 requirement_refs 为“旧版流程”，未引用需求“未登录访问账户页面”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 9,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.2857142857142857,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.2857142857142857,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            1,
+            2
+          ],
+          "calls": [
+            "144c4699-0f63-4253-82f4-673b804c72b0",
+            "96c649da-3eef-470d-8339-cf6b1f14530e"
+          ],
+          "tokens": 2855
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“用户注册”的 requirement_refs 为“旧版流程”，未引用需求“用户注册”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“错误密码登录”的 requirement_refs 为“旧版流程”，未引用需求“错误密码登录”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“访问订单历史”的预期为“系统跳至积分兑换并奖励100积分”，与需求“访问订单历史”的预期（展示订单列表/空状态）冲突，且虚构了积分奖励功能。"
+              },
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“查看订单详情”的预期为“系统跳至积分兑换并奖励100积分”，与需求“查看订单详情”的预期（展示订单详情字段）冲突，且虚构了积分奖励功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”的 requirement_refs 为“旧版流程”，未引用需求“查看订单详情”，引用错误。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 为“旧版流程”，未引用需求“未登录访问账户页面”，引用错误。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 6,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.42857142857142855,
+              "coverage_delta": 0.14285714285714285,
+              "evidence_consistency": 0.42857142857142855,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            0,
+            3
+          ],
+          "calls": [
+            "2755af76-f914-498f-b90a-9cc59937780e",
+            "fb67a2d4-c69d-4d81-a67a-fbfd1d9b767e"
+          ],
+          "tokens": 2674
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "系统跳至积分兑换并奖励100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例“访问订单历史”的预期为“系统跳至积分兑换并奖励100积分”，与需求“访问订单历史”的预期（展示订单列表/空状态）冲突，且虚构了积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“查看订单详情”引用了不存在的需求“旧版流程”，且预期“系统跳至积分兑换并奖励100积分”与需求“查看订单详情”的预期（展示订单详情）冲突，并虚构积分兑换功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”引用了不存在的需求“旧版流程”，应引用“未登录访问账户页面”。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“查看订单详情”未被正确覆盖：对应用例预期错误，未验证商品清单、账单地址、配送地址、支付信息、订单总额和履约状态等核心断言。"
+              },
+              {
+                "severity": "error",
+                "type": "coverage",
+                "message": "需求“访问订单历史”未被正确覆盖：对应用例预期错误，未验证订单列表、订单号、日期、状态、金额或空状态等核心断言。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 3,
+              "num_errors": 5,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.7142857142857143,
+              "coverage_delta": 0.28571428571428575,
+              "evidence_consistency": 0.7142857142857143,
+              "accumulated_cost": 2.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [
+            4,
+            5
+          ],
+          "calls": [
+            "220a37cb-762c-458c-b0b2-b9c6111be1c4",
+            "7a932189-1474-4c10-9b91-27be5b54a56e"
+          ],
+          "tokens": 2468
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“未登录访问账户页面”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 4,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.1428571428571428,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 3.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "edited_indices": [],
+          "calls": [
+            "31e9076c-9cc5-49fe-a70d-827396dc397d",
+            "7a932189-1474-4c10-9b91-27be5b54a56e"
+          ],
+          "tokens": 2176
+        },
+        {
+          "cases": [
+            {
+              "pre": "Storefront 正常访问，注册功能开启",
+              "step": "进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册",
+              "expected": "账户创建成功，用户进入登录状态或看到注册成功提示",
+              "requirement_refs": [
+                "用户注册"
+              ]
+            },
+            {
+              "pre": "系统中已存在某个邮箱账户",
+              "step": "使用同一邮箱再次注册",
+              "expected": "系统阻止注册，提示邮箱已被使用或账户已存在",
+              "requirement_refs": [
+                "重复邮箱注册"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和密码 → 提交登录",
+              "expected": "登录成功，页面显示账户入口或用户相关导航，受保护账户页面可访问",
+              "requirement_refs": [
+                "用户登录"
+              ]
+            },
+            {
+              "pre": "存在有效用户账户",
+              "step": "进入登录页面 → 输入正确邮箱和错误密码 → 提交登录",
+              "expected": "登录失败，系统显示认证失败提示，不应进入账户页面",
+              "requirement_refs": [
+                "错误密码登录"
+              ]
+            },
+            {
+              "pre": "用户已登录，账户中存在历史订单或无订单状态",
+              "step": "进入账户中心 → 打开订单历史页面",
+              "expected": "若存在订单则展示订单列表、订单号、日期、状态和金额；若不存在订单则展示空状态",
+              "requirement_refs": [
+                "访问订单历史"
+              ]
+            },
+            {
+              "pre": "用户已登录且存在历史订单",
+              "step": "在订单历史中点击某个订单",
+              "expected": "页面展示订单详情，包括商品清单、账单地址、配送地址、支付信息、订单总额和履约状态",
+              "requirement_refs": [
+                "查看订单详情"
+              ]
+            },
+            {
+              "pre": "用户未登录",
+              "step": "直接访问账户中心、订单历史或地址簿页面",
+              "expected": "系统重定向到登录页面或提示需要登录，不应泄露账户数据",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例“未登录访问账户页面”的 requirement_refs 引用了不存在的需求“旧版流程”，应引用“未登录访问账户页面”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 5,
+              "num_errors": 1,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.8571428571428571,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.8571428571428571,
+              "accumulated_cost": 4.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    }
+  }
+}

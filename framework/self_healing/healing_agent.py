@@ -130,6 +130,47 @@ class HealingAgent(BaseAgent):
             self.bandit.update(strategy, error_category, success)
             self.bandit.save()
 
+    def heal_contextually(self, code, diagnosis, selector, verify, max_attempts=3):
+        """Update LinUCB from executed verification, or a failed proposal."""
+        remaining = list(selector.strategies)
+        history = []
+        for attempt in range(1, min(max_attempts, len(remaining)) + 1):
+            vector = selector.context(diagnosis, code, attempt)
+            strategy = selector.bandit.select_strategy(vector, remaining)
+            remaining.remove(strategy)
+            candidate = self.propose_repair(strategy, code, diagnosis, history)
+            verification = verify(candidate) if candidate else {}
+            passed = bool(verification.get("success", False))
+            reward = selector.observe(
+                strategy, vector, verification.get("target_passed", passed), attempt,
+                regression_passed=verification.get("regression_passed"),
+            )
+            history.append({
+                "attempt": attempt,
+                "strategy": strategy,
+                "candidate_produced": bool(candidate),
+                "verified": passed,
+                "reward": reward,
+                "verification": verification,
+            })
+            if passed or strategy == "fallback":
+                break
+        successful = bool(history and history[-1]["verified"])
+        return {
+            "success": successful,
+            "attempts": len(history),
+            "strategy": history[-1]["strategy"] if history else None,
+            "error_category": diagnosis.get("category", "unknown"),
+            "fixed_code": candidate if successful else None,
+            "history": history,
+        }
+
+    def propose_repair(self, strategy, code, diagnosis, history=None):
+        if strategy == "fallback":
+            return None
+        candidate = self._execute_strategy(strategy, code, diagnosis, history or [])
+        return candidate if candidate and candidate.strip() != code.strip() else None
+
     def _select_strategy(self, error_category: str, diagnosis: Dict) -> str:
         """选择修复策略"""
         diagnosis_text = "\n".join([
@@ -234,7 +275,35 @@ class HealingAgent(BaseAgent):
 
         在关键操作前添加等待，解决页面加载超时问题。
         """
-        import re
+        import ast
+
+        # Raise explicitly short operation budgets without adding fixed sleeps.
+        try:
+            root = ast.parse(code)
+        except SyntaxError:
+            return None
+        replacements = []
+        for node in ast.walk(root):
+            if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+                continue
+            if node.func.attr not in {"goto", "wait_for", "wait_for_selector", "click", "fill",
+                                      "wait_for_load_state"}:
+                continue
+            for keyword in node.keywords:
+                value = keyword.value
+                if (
+                    keyword.arg == "timeout" and isinstance(value, ast.Constant)
+                    and type(value.value) in (int, float) and 0 < value.value < 1000
+                ):
+                    replacements.append(value)
+        if replacements:
+            source = code.encode("utf-8").splitlines(keepends=True)
+            for value in sorted(replacements, key=lambda item: (item.lineno, item.col_offset), reverse=True):
+                line = source[value.lineno - 1]
+                source[value.lineno - 1] = line[:value.col_offset] + b"1000" + line[value.end_col_offset:]
+            return b"".join(source).decode("utf-8")
+        if "self.page.goto(" not in code and "self.page.navigate(" not in code:
+            return None
         lines = code.split("\n")
         fixed = []
         changed = False
@@ -242,7 +311,7 @@ class HealingAgent(BaseAgent):
         for line in lines:
             stripped = line.strip()
             # 在导航后添加等待
-            if "goto(" in stripped or "navigate(" in stripped:
+            if stripped.startswith(("self.page.goto(", "self.page.navigate(")):
                 indent = " " * (len(line) - len(line.lstrip()))
                 fixed.append(line)
                 fixed.append(f"{indent}self.page.wait_for_load_state(\"networkidle\", timeout=10000)")

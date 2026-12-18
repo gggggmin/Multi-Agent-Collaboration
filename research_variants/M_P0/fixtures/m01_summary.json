@@ -1,0 +1,156 @@
+{
+  "id": "m01_summary",
+  "family": "summary",
+  "block": 1,
+  "level": 2,
+  "route": "/cart",
+  "items": [
+    "pedestal-fan",
+    "dual-basket-air-fryer"
+  ],
+  "product": {
+    "name": "Dual Basket Air Fryer 8L",
+    "slug": "dual-basket-air-fryer",
+    "price": "$249.99"
+  },
+  "row": null,
+  "fields": [
+    "order subtotal",
+    "order total"
+  ],
+  "contract": "购物车订单小计金额与总计金额",
+  "gold": [
+    {
+      "selector": "main dt:text-is(\"Subtotal\") + dd",
+      "read": "money",
+      "assert": "exact",
+      "expected": "309.98"
+    },
+    {
+      "selector": "main dt:text-is(\"Total\") + dd",
+      "read": "money",
+      "assert": "exact",
+      "expected": "309.98"
+    }
+  ],
+  "broken": [
+    {
+      "selector": "main dt:text-is(\"Subtotal\") + dd",
+      "read": "money",
+      "assert": "exact",
+      "expected": "309.98"
+    },
+    {
+      "selector": "main .retired-amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "0.01"
+    }
+  ],
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "inventory": [
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Shopping Cart",
+      "div.container.mx-auto.px-4",
+      "main.flex-1"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Pedestal Fan 40cm",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "span.px-3.py-2.text-sm",
+      "1",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Pedestal Fan 40cm",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h3.text-lg.font-medium.text-gray-900",
+      "Dual Basket Air Fryer 8L",
+      "div.flex-1.min-w-0",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Decrease quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "span.px-3.py-2.text-sm",
+      "1",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Increase quantity",
+      "div.flex.items-center.border",
+      "div.flex.flex-col.items-end"
+    ],
+    [
+      "button.inline-flex.shrink-0.items-center",
+      "Remove Dual Basket Air Fryer 8L",
+      "div.flex.flex-col.items-end",
+      "div.p-6.flex.gap-6"
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Order Summary",
+      "div.bg-white.rounded-xl.border",
+      "div."
+    ],
+    [
+      "dt.text-gray-500",
+      "Subtotal",
+      "div.flex.justify-between",
+      "dl.mt-6.space-y-4"
+    ],
+    [
+      "dd.text-gray-900",
+      "$309.98",
+      "div.flex.justify-between",
+      "dl.mt-6.space-y-4"
+    ],
+    [
+      "dt.text-lg.font-medium.text-gray-900",
+      "Total",
+      "div.border-t.pt-4.flex",
+      "dl.mt-6.space-y-4"
+    ],
+    [
+      "dd.text-lg.font-bold.text-gray-900",
+      "$309.98",
+      "div.border-t.pt-4.flex",
+      "dl.mt-6.space-y-4"
+    ]
+  ],
+  "precheck": {
+    "reference": true,
+    "broken": false
+  }
+}

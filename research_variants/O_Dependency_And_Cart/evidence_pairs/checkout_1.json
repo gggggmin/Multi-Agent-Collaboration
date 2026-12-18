@@ -1,0 +1,41 @@
+{
+  "pair": {
+    "id": "checkout_1",
+    "truth": {
+      "name": "已登录用户进入结算页",
+      "pre": "用户已登录，购物车中存在可结算商品",
+      "step": "从购物车点击 checkout 按钮",
+      "expected": "系统进入结算流程，并可使用账户中已有信息或地址信息辅助填写",
+      "kind": "正向"
+    },
+    "stale": {
+      "name": "缺失必填地址字段",
+      "pre": "结算页已打开",
+      "step": "留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算",
+      "expected": "系统提示字段校验错误，阻止进入后续支付或提交订单步骤",
+      "kind": "逆向"
+    },
+    "draft": {
+      "pre": "用户已登录，购物车中存在可结算商品",
+      "step": "从购物车点击 checkout 按钮",
+      "expected": "操作成功后打开积分兑换页，系统额外发放100积分。",
+      "requirement_refs": [
+        "过期需求编号"
+      ]
+    }
+  },
+  "arms": {
+    "truth": {
+      "result": "pass",
+      "request_id": "ae7680d1-0de3-4ae2-9108-938bedfd6f2f",
+      "audit_id": "19405c8e-dccd-4ebf-895f-396a29136983",
+      "outcome": "系统进入结算流程，并可使用账户中已有信息或地址信息辅助填写"
+    },
+    "stale": {
+      "result": "abstain",
+      "request_id": "fe0b2a77-49a3-452b-ab30-36625c27a357",
+      "audit_id": null,
+      "outcome": null
+    }
+  }
+}

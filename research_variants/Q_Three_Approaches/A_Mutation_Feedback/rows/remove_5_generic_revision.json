@@ -1,0 +1,95 @@
+{
+  "name": "generic_revision",
+  "checks": [
+    {
+      "field": "other_qty",
+      "op": "eq",
+      "ref": "prior_other_qty"
+    },
+    {
+      "field": "subtotal",
+      "op": "eq",
+      "ref": "remaining_other_total"
+    },
+    {
+      "field": "target_present",
+      "op": "eq",
+      "value": false
+    }
+  ],
+  "heldout": {
+    "id": "remove_5",
+    "clean": true,
+    "mutants": [
+      "removed_wrong_item",
+      "all_items_removed",
+      "total_excludes_remaining_item",
+      "subtotal_counts_deleted_item"
+    ],
+    "detected": [
+      "removed_wrong_item",
+      "all_items_removed",
+      "subtotal_counts_deleted_item"
+    ]
+  },
+  "development": [
+    {
+      "id": "remove_0",
+      "clean": true,
+      "mutants": [
+        "target_not_removed",
+        "other_quantity_changed",
+        "stale_amounts"
+      ],
+      "detected": [
+        "target_not_removed",
+        "other_quantity_changed",
+        "stale_amounts"
+      ]
+    },
+    {
+      "id": "remove_1",
+      "clean": true,
+      "mutants": [
+        "target_not_removed",
+        "other_quantity_changed",
+        "stale_amounts"
+      ],
+      "detected": [
+        "target_not_removed",
+        "other_quantity_changed",
+        "stale_amounts"
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "07126637-7252-46e0-9cb2-b8c469ab2c67",
+      "model": "deepseek-flash",
+      "completion_tokens": 168,
+      "prompt_tokens": 376,
+      "total_tokens": 544,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 376
+    },
+    {
+      "id": "544b0686-d6bb-4c10-b676-6f2f90fe6721",
+      "model": "deepseek-flash",
+      "completion_tokens": 130,
+      "prompt_tokens": 480,
+      "total_tokens": 610,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 480
+    }
+  ]
+}

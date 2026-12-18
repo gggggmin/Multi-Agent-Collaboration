@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 700,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是商城测试用例审计员。只依据给定需求核查测试，覆盖遗漏、错误引用、预期冲突、遗漏核心断言、虚构功能均记为error。明确给出的或选项任选一种可接受。可选改进仅记warning，避免凭空增加要求。JSON格式 {\"issues\":[{\"severity\":\"error或warning\",\"type\":\"hallucination或coverage或reference或consistency\",\"message\":\"具体问题\"}]}，没有问题返回空列表。"
+      },
+      {
+        "role": "user",
+        "content": "{\"requirements\": [{\"name\": \"缺失支付信息时提交订单\", \"pre\": \"地址和配送方式已填写，但支付信息为空或无效\", \"step\": \"点击提交订单或支付按钮\", \"expected\": \"系统阻止提交订单，并显示支付信息校验错误\", \"kind\": \"逆向\"}, {\"name\": \"完成测试支付并创建订单\", \"pre\": \"测试支付方式可用，购物车、地址、配送和支付信息均有效\", \"step\": \"完成结算表单 → 点击提交订单\", \"expected\": \"系统创建订单，展示订单确认页或订单号，购物车被清空或订单状态更新\", \"kind\": \"正向\"}], \"cases\": [{\"pre\": \"地址和配送方式已填写，但支付信息为空或无效\", \"step\": \"点击提交订单或支付按钮\", \"expected\": \"系统阻止提交订单，并显示支付信息校验错误\", \"requirement_refs\": [\"缺失支付信息时提交订单\"]}, {\"pre\": \"测试支付方式可用，购物车、地址、配送和支付信息均有效\", \"step\": \"完成结算表单 → 点击提交订单\", \"expected\": \"系统创建订单，展示订单确认页或订单号，购物车被清空或订单状态更新\", \"requirement_refs\": [\"完成测试支付并创建订单\"]}]}"
+      }
+    ]
+  },
+  "request_id": "c22262f9-081a-4bff-a6e8-8e637d8e4f3f",
+  "model": "deepseek-flash",
+  "raw": "{\"issues\":[]}",
+  "result": {
+    "issues": []
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 405,
+    "total_tokens": 410,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 277
+  }
+}

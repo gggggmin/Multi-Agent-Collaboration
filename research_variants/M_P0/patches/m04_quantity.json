@@ -1,0 +1,21 @@
+{
+  "id": "m04_quantity",
+  "hash": "a94d58779bc9646b5bf15bf0d6c471a106219f2e6bded496ee259a614f8d89ed",
+  "request_id": "f83de428-e61e-4192-a2f7-63c626783b0a",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main .retired-heading",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Personal Blender 600ml"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/personal-blender\"]) button[aria-label=\"Decrease quantity\"] + span",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 1011
+}

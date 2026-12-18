@@ -1,0 +1,1431 @@
+{
+  "by_budget": {
+    "1": {
+      "rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 30,
+          "faults": 72,
+          "effective_kills": 30
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "faults": 24,
+            "effective_kills": 12
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 0,
+            "faults": 24,
+            "effective_kills": 0
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6
+        }
+      },
+      "single": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 30,
+          "faults": 72,
+          "effective_kills": 30
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "faults": 24,
+            "effective_kills": 12
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "faults": 24,
+            "effective_kills": 12
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "faults": 24,
+            "effective_kills": 6
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-address-stale-zip": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6
+        }
+      },
+      "single_probe": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 30,
+          "faults": 72,
+          "effective_kills": 30
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "faults": 24,
+            "effective_kills": 12
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 0,
+            "faults": 24,
+            "effective_kills": 0
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6
+        }
+      },
+      "generic": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 30,
+          "faults": 72,
+          "effective_kills": 30
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "faults": 24,
+            "effective_kills": 12
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 0,
+            "faults": 24,
+            "effective_kills": 0
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6
+        }
+      },
+      "hybrid": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 30,
+          "faults": 72,
+          "effective_kills": 30
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "faults": 24,
+            "effective_kills": 12
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 0,
+            "faults": 24,
+            "effective_kills": 0
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6
+        }
+      }
+    },
+    "2": {
+      "rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 42,
+          "faults": 72,
+          "effective_kills": 42
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "faults": 24,
+            "effective_kills": 6
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-phone-short": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6
+        }
+      },
+      "single": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 30,
+          "faults": 72,
+          "effective_kills": 30
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "faults": 24,
+            "effective_kills": 12
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "faults": 24,
+            "effective_kills": 12
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "faults": 24,
+            "effective_kills": 6
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-address-stale-zip": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6
+        }
+      },
+      "single_probe": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 42,
+          "faults": 72,
+          "effective_kills": 42
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "faults": 24,
+            "effective_kills": 6
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-phone-short": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6
+        }
+      },
+      "generic": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 42,
+          "faults": 72,
+          "effective_kills": 42
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "faults": 24,
+            "effective_kills": 6
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-phone-short": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6
+        }
+      },
+      "hybrid": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 42,
+          "faults": 72,
+          "effective_kills": 42
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "faults": 24,
+            "effective_kills": 6
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-phone-short": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6
+        }
+      }
+    },
+    "3": {
+      "rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 48,
+          "faults": 72,
+          "effective_kills": 48
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "faults": 24,
+            "effective_kills": 6
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-phone-short": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6,
+          "x-rate-tax": 6
+        }
+      },
+      "single": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 42,
+          "faults": 72,
+          "effective_kills": 42
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "faults": 24,
+            "effective_kills": 12
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "faults": 24,
+            "effective_kills": 12
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-address-stale-zip": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6
+        }
+      },
+      "single_probe": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 48,
+          "faults": 72,
+          "effective_kills": 48
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "faults": 24,
+            "effective_kills": 6
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-phone-short": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6,
+          "x-rate-tax": 6
+        }
+      },
+      "generic": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 48,
+          "faults": 72,
+          "effective_kills": 48
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "faults": 24,
+            "effective_kills": 6
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-phone-short": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6,
+          "x-rate-tax": 6
+        }
+      },
+      "hybrid": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 48,
+          "faults": 72,
+          "effective_kills": 48
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "faults": 24,
+            "effective_kills": 6
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-phone-short": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6,
+          "x-rate-tax": 6
+        }
+      }
+    },
+    "5": {
+      "rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 54,
+          "faults": 72,
+          "effective_kills": 54
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "faults": 24,
+            "effective_kills": 12
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-phone-short": 6,
+          "x-address-stale-zip": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6,
+          "x-rate-tax": 6
+        }
+      },
+      "single": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 54,
+          "faults": 72,
+          "effective_kills": 54
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "faults": 24,
+            "effective_kills": 12
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-lost-street": 6,
+          "x-address-stale-zip": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6,
+          "x-rate-tax": 6
+        }
+      },
+      "single_probe": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 54,
+          "faults": 72,
+          "effective_kills": 54
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "faults": 24,
+            "effective_kills": 12
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-phone-short": 6,
+          "x-address-stale-zip": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6,
+          "x-rate-tax": 6
+        }
+      },
+      "generic": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 48,
+          "faults": 72,
+          "effective_kills": 48
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 6,
+            "faults": 24,
+            "effective_kills": 6
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-phone-short": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6,
+          "x-rate-tax": 6
+        }
+      },
+      "hybrid": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 54,
+          "faults": 72,
+          "effective_kills": 54
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 18,
+            "faults": 24,
+            "effective_kills": 18
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 12,
+            "faults": 24,
+            "effective_kills": 12
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-phone-short": 6,
+          "x-address-stale-zip": 6,
+          "x-address-zip-city": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6,
+          "x-rate-tax": 6
+        }
+      }
+    },
+    "all": {
+      "rule": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 72,
+          "faults": 72,
+          "effective_kills": 72
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-lost-street": 6,
+          "x-contact-phone-short": 6,
+          "x-address-stale-zip": 6,
+          "x-address-lost-apt": 6,
+          "x-address-zip-city": 6,
+          "x-address-phone": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6,
+          "x-rate-tax": 6
+        }
+      },
+      "single": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 72,
+          "faults": 72,
+          "effective_kills": 72
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-lost-street": 6,
+          "x-contact-phone-short": 6,
+          "x-address-stale-zip": 6,
+          "x-address-lost-apt": 6,
+          "x-address-zip-city": 6,
+          "x-address-phone": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6,
+          "x-rate-tax": 6
+        }
+      },
+      "single_probe": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 72,
+          "faults": 72,
+          "effective_kills": 72
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-lost-street": 6,
+          "x-contact-phone-short": 6,
+          "x-address-stale-zip": 6,
+          "x-address-lost-apt": 6,
+          "x-address-zip-city": 6,
+          "x-address-phone": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6,
+          "x-rate-tax": 6
+        }
+      },
+      "generic": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 72,
+          "faults": 72,
+          "effective_kills": 72
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-lost-street": 6,
+          "x-contact-phone-short": 6,
+          "x-address-stale-zip": 6,
+          "x-address-lost-apt": 6,
+          "x-address-zip-city": 6,
+          "x-address-phone": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6,
+          "x-rate-tax": 6
+        }
+      },
+      "hybrid": {
+        "overall": {
+          "clean": 18,
+          "benign": 54,
+          "benign_total": 54,
+          "killed": 72,
+          "faults": 72,
+          "effective_kills": 72
+        },
+        "families": {
+          "contact": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          },
+          "address": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          },
+          "rate": {
+            "clean": 6,
+            "benign": 18,
+            "benign_total": 18,
+            "killed": 24,
+            "faults": 24,
+            "effective_kills": 24
+          }
+        },
+        "mechanisms": {
+          "x-contact-stale": 6,
+          "x-contact-domain": 6,
+          "x-contact-lost-street": 6,
+          "x-contact-phone-short": 6,
+          "x-address-stale-zip": 6,
+          "x-address-lost-apt": 6,
+          "x-address-zip-city": 6,
+          "x-address-phone": 6,
+          "x-rate-wrong-totals": 6,
+          "x-rate-quoted-price": 6,
+          "x-rate-double": 6,
+          "x-rate-tax": 6
+        }
+      }
+    }
+  },
+  "cost": {
+    "single": {
+      "calls": 18,
+      "tokens": 49254
+    },
+    "generic": {
+      "calls": 36,
+      "tokens": 103710
+    },
+    "hybrid": {
+      "calls": 18,
+      "tokens": 49254
+    }
+  },
+  "paired": {
+    "1": {
+      "rule": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "single": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          6,
+          6,
+          6
+        ],
+        "bootstrap_interval": [
+          -19.444444444444443,
+          19.444444444444443
+        ]
+      },
+      "single_probe": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "generic": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "2": {
+      "rule": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "single": {
+        "delta_pp": 16.666666666666668,
+        "win_tie_loss": [
+          12,
+          0,
+          6
+        ],
+        "bootstrap_interval": [
+          2.7777777777777777,
+          31.944444444444443
+        ]
+      },
+      "single_probe": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "generic": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "3": {
+      "rule": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "single": {
+        "delta_pp": 8.333333333333334,
+        "win_tie_loss": [
+          12,
+          0,
+          6
+        ],
+        "bootstrap_interval": [
+          -2.7777777777777777,
+          19.444444444444443
+        ]
+      },
+      "single_probe": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "generic": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "5": {
+      "rule": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "single": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "single_probe": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "generic": {
+        "delta_pp": 8.333333333333334,
+        "win_tie_loss": [
+          6,
+          12,
+          0
+        ],
+        "bootstrap_interval": [
+          2.7777777777777777,
+          13.88888888888889
+        ]
+      }
+    },
+    "all": {
+      "rule": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "single": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "single_probe": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "generic": {
+        "delta_pp": 0.0,
+        "win_tie_loss": [
+          0,
+          18,
+          0
+        ],
+        "bootstrap_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

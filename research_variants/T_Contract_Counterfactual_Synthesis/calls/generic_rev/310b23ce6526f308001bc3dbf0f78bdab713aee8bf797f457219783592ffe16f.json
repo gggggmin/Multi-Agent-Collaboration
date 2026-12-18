@@ -1,0 +1,65 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 550,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是 Web 自动化测试审查专家。请审查已有候选断言，思考是否遗漏了重要的业务验收点或存在过于宽松的比较条件。\n只返回需要补充的新断言或更严格的断言（不要重复已有完全相同的断言），格式 JSON：{\"checks\":[...]}。\nfield 取自 allowed_fields，ref 取自 references，op 仅支持 eq、ne、gt、ge、lt、le。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"用户准备多买一件篮中已有的目标商品。\", \"allowed_fields\": {\"target_qty\": \"目标商品当前数量（整数）\", \"other_qty\": \"另一未操作商品当前数量（整数）\", \"target_present\": \"目标商品是否在购物车可见（布尔）\", \"other_present\": \"另一未操作商品是否在购物车可见（布尔）\", \"subtotal\": \"购物车商品小计（美分，整数）\", \"total\": \"购物车订单总价（美分，整数）\"}, \"references\": {\"prior_target_qty\": \"操作前目标商品件数\", \"prior_other_qty\": \"操作前另一商品件数\", \"unchanged_total\": \"操作前购物车总价（美分）\", \"incremented_target_qty\": \"目标商品原件数加一\", \"increase_total\": \"目标加购一件后的理论总价（美分）\", \"remaining_other_total\": \"另一商品单价乘原件数（美分）\", \"target_unit_cents\": \"目标商品单价（美分）\"}, \"existing_checks\": [{\"field\": \"target_qty\", \"op\": \"eq\", \"ref\": \"incremented_target_qty\"}, {\"field\": \"other_qty\", \"op\": \"eq\", \"ref\": \"prior_other_qty\"}, {\"field\": \"total\", \"op\": \"eq\", \"ref\": \"increase_total\"}, {\"field\": \"target_present\", \"op\": \"eq\", \"value\": true}]}"
+      }
+    ]
+  },
+  "request_id": "89c0cd9d-d6f7-41ec-ad7c-b716649e8386",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"other_present\",\"op\":\"eq\",\"value\":true},{\"field\":\"subtotal\",\"op\":\"eq\",\"ref\":\"increase_total\"},{\"field\":\"total\",\"op\":\"gt\",\"ref\":\"unchanged_total\"},{\"field\":\"target_qty\",\"op\":\"gt\",\"ref\":\"prior_target_qty\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "other_present",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "subtotal",
+        "op": "eq",
+        "ref": "increase_total"
+      },
+      {
+        "field": "total",
+        "op": "gt",
+        "ref": "unchanged_total"
+      },
+      {
+        "field": "target_qty",
+        "op": "gt",
+        "ref": "prior_target_qty"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 67,
+    "prompt_tokens": 439,
+    "total_tokens": 506,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 439
+  }
+}

@@ -1,0 +1,909 @@
+{
+  "mode": "simulation",
+  "settings": {
+    "cmd": "simulate",
+    "output_dir": "experiments\\results\\healing_scheduler",
+    "seeds": 200,
+    "faults": 120,
+    "families": 12,
+    "spurious_rate": 0.35,
+    "budgets": [
+      10,
+      20,
+      40
+    ]
+  },
+  "scenarios": {
+    "family_structured": {
+      "budgets": {
+        "10": {
+          "summary": {
+            "fifo": {
+              "true_valid_repairs": 26.235,
+              "believed_repairs": 26.235,
+              "spurious_accepted": 0
+            },
+            "greedy": {
+              "true_valid_repairs": 26.79,
+              "believed_repairs": 26.79,
+              "spurious_accepted": 0
+            },
+            "budgeted_linucb": {
+              "true_valid_repairs": 27.32,
+              "believed_repairs": 27.32,
+              "spurious_accepted": 0
+            },
+            "budget_aware": {
+              "true_valid_repairs": 27.28,
+              "believed_repairs": 27.28,
+              "spurious_accepted": 0
+            },
+            "transfer": {
+              "true_valid_repairs": 27.54,
+              "believed_repairs": 27.54,
+              "spurious_accepted": 0
+            },
+            "budget_transfer": {
+              "true_valid_repairs": 27.395,
+              "believed_repairs": 27.395,
+              "spurious_accepted": 0
+            },
+            "fifo+target_only": {
+              "true_valid_repairs": 26.235,
+              "believed_repairs": 27.955,
+              "spurious_accepted": 1.72
+            },
+            "budgeted_linucb+target_only": {
+              "true_valid_repairs": 27.055,
+              "believed_repairs": 28.51,
+              "spurious_accepted": 1.455
+            }
+          },
+          "paired_vs_fifo": {
+            "greedy": {
+              "mean_diff": 0.555,
+              "ci95": [
+                0.275,
+                0.835
+              ],
+              "wins": 100,
+              "losses": 56
+            },
+            "budgeted_linucb": {
+              "mean_diff": 1.085,
+              "ci95": [
+                0.76,
+                1.415
+              ],
+              "wins": 124,
+              "losses": 49
+            },
+            "budget_aware": {
+              "mean_diff": 1.045,
+              "ci95": [
+                0.71,
+                1.4
+              ],
+              "wins": 121,
+              "losses": 47
+            },
+            "transfer": {
+              "mean_diff": 1.305,
+              "ci95": [
+                0.98,
+                1.635
+              ],
+              "wins": 125,
+              "losses": 39
+            },
+            "budget_transfer": {
+              "mean_diff": 1.16,
+              "ci95": [
+                0.825,
+                1.505
+              ],
+              "wins": 120,
+              "losses": 52
+            }
+          },
+          "paired_vs_budgeted_linucb": {
+            "greedy": {
+              "mean_diff": -0.53,
+              "ci95": [
+                -0.855,
+                -0.21
+              ],
+              "wins": 68,
+              "losses": 101
+            },
+            "budget_aware": {
+              "mean_diff": -0.04,
+              "ci95": [
+                -0.22,
+                0.135
+              ],
+              "wins": 61,
+              "losses": 61
+            },
+            "transfer": {
+              "mean_diff": 0.22,
+              "ci95": [
+                0.125,
+                0.325
+              ],
+              "wins": 53,
+              "losses": 18
+            },
+            "budget_transfer": {
+              "mean_diff": 0.075,
+              "ci95": [
+                -0.1,
+                0.245
+              ],
+              "wins": 68,
+              "losses": 56
+            }
+          },
+          "H1_naive_validation_overcount": {
+            "mean_diff": 1.19,
+            "ci95": [
+              0.995,
+              1.395
+            ],
+            "wins": 115,
+            "losses": 5
+          },
+          "H1_true_gain_of_trusted_over_target_only": {
+            "mean_diff": 0.265,
+            "ci95": [
+              0.095,
+              0.43
+            ],
+            "wins": 57,
+            "losses": 33
+          }
+        },
+        "20": {
+          "summary": {
+            "fifo": {
+              "true_valid_repairs": 31.14,
+              "believed_repairs": 31.14,
+              "spurious_accepted": 0
+            },
+            "greedy": {
+              "true_valid_repairs": 32.84,
+              "believed_repairs": 32.84,
+              "spurious_accepted": 0
+            },
+            "budgeted_linucb": {
+              "true_valid_repairs": 33.47,
+              "believed_repairs": 33.47,
+              "spurious_accepted": 0
+            },
+            "budget_aware": {
+              "true_valid_repairs": 33.27,
+              "believed_repairs": 33.27,
+              "spurious_accepted": 0
+            },
+            "transfer": {
+              "true_valid_repairs": 33.85,
+              "believed_repairs": 33.85,
+              "spurious_accepted": 0
+            },
+            "budget_transfer": {
+              "true_valid_repairs": 33.755,
+              "believed_repairs": 33.755,
+              "spurious_accepted": 0
+            },
+            "fifo+target_only": {
+              "true_valid_repairs": 31.14,
+              "believed_repairs": 34.585,
+              "spurious_accepted": 3.445
+            },
+            "budgeted_linucb+target_only": {
+              "true_valid_repairs": 32.99,
+              "believed_repairs": 35.85,
+              "spurious_accepted": 2.86
+            }
+          },
+          "paired_vs_fifo": {
+            "greedy": {
+              "mean_diff": 1.7,
+              "ci95": [
+                1.275,
+                2.15
+              ],
+              "wins": 129,
+              "losses": 46
+            },
+            "budgeted_linucb": {
+              "mean_diff": 2.33,
+              "ci95": [
+                1.895,
+                2.8
+              ],
+              "wins": 146,
+              "losses": 39
+            },
+            "budget_aware": {
+              "mean_diff": 2.13,
+              "ci95": [
+                1.68,
+                2.61
+              ],
+              "wins": 133,
+              "losses": 43
+            },
+            "transfer": {
+              "mean_diff": 2.71,
+              "ci95": [
+                2.25,
+                3.165
+              ],
+              "wins": 151,
+              "losses": 36
+            },
+            "budget_transfer": {
+              "mean_diff": 2.615,
+              "ci95": [
+                2.135,
+                3.095
+              ],
+              "wins": 143,
+              "losses": 37
+            }
+          },
+          "paired_vs_budgeted_linucb": {
+            "greedy": {
+              "mean_diff": -0.63,
+              "ci95": [
+                -1.115,
+                -0.155
+              ],
+              "wins": 71,
+              "losses": 102
+            },
+            "budget_aware": {
+              "mean_diff": -0.2,
+              "ci95": [
+                -0.425,
+                0.025
+              ],
+              "wins": 64,
+              "losses": 69
+            },
+            "transfer": {
+              "mean_diff": 0.38,
+              "ci95": [
+                0.175,
+                0.59
+              ],
+              "wins": 82,
+              "losses": 42
+            },
+            "budget_transfer": {
+              "mean_diff": 0.285,
+              "ci95": [
+                0.03,
+                0.535
+              ],
+              "wins": 83,
+              "losses": 52
+            }
+          },
+          "H1_naive_validation_overcount": {
+            "mean_diff": 2.38,
+            "ci95": [
+              2.09,
+              2.695
+            ],
+            "wins": 154,
+            "losses": 13
+          },
+          "H1_true_gain_of_trusted_over_target_only": {
+            "mean_diff": 0.48,
+            "ci95": [
+              0.22,
+              0.75
+            ],
+            "wins": 80,
+            "losses": 48
+          }
+        },
+        "40": {
+          "summary": {
+            "fifo": {
+              "true_valid_repairs": 41.315,
+              "believed_repairs": 41.315,
+              "spurious_accepted": 0
+            },
+            "greedy": {
+              "true_valid_repairs": 43.985,
+              "believed_repairs": 43.985,
+              "spurious_accepted": 0
+            },
+            "budgeted_linucb": {
+              "true_valid_repairs": 44.405,
+              "believed_repairs": 44.405,
+              "spurious_accepted": 0
+            },
+            "budget_aware": {
+              "true_valid_repairs": 44.03,
+              "believed_repairs": 44.03,
+              "spurious_accepted": 0
+            },
+            "transfer": {
+              "true_valid_repairs": 45.33,
+              "believed_repairs": 45.33,
+              "spurious_accepted": 0
+            },
+            "budget_transfer": {
+              "true_valid_repairs": 44.92,
+              "believed_repairs": 44.92,
+              "spurious_accepted": 0
+            },
+            "fifo+target_only": {
+              "true_valid_repairs": 41.315,
+              "believed_repairs": 48.305,
+              "spurious_accepted": 6.99
+            },
+            "budgeted_linucb+target_only": {
+              "true_valid_repairs": 43.98,
+              "believed_repairs": 50.02,
+              "spurious_accepted": 6.04
+            }
+          },
+          "paired_vs_fifo": {
+            "greedy": {
+              "mean_diff": 2.67,
+              "ci95": [
+                2.16,
+                3.225
+              ],
+              "wins": 138,
+              "losses": 51
+            },
+            "budgeted_linucb": {
+              "mean_diff": 3.09,
+              "ci95": [
+                2.53,
+                3.675
+              ],
+              "wins": 137,
+              "losses": 45
+            },
+            "budget_aware": {
+              "mean_diff": 2.715,
+              "ci95": [
+                2.15,
+                3.335
+              ],
+              "wins": 136,
+              "losses": 51
+            },
+            "transfer": {
+              "mean_diff": 4.015,
+              "ci95": [
+                3.43,
+                4.615
+              ],
+              "wins": 152,
+              "losses": 33
+            },
+            "budget_transfer": {
+              "mean_diff": 3.605,
+              "ci95": [
+                3.025,
+                4.205
+              ],
+              "wins": 148,
+              "losses": 41
+            }
+          },
+          "paired_vs_budgeted_linucb": {
+            "greedy": {
+              "mean_diff": -0.42,
+              "ci95": [
+                -0.9,
+                0.08
+              ],
+              "wins": 70,
+              "losses": 97
+            },
+            "budget_aware": {
+              "mean_diff": -0.375,
+              "ci95": [
+                -0.605,
+                -0.145
+              ],
+              "wins": 54,
+              "losses": 76
+            },
+            "transfer": {
+              "mean_diff": 0.925,
+              "ci95": [
+                0.635,
+                1.235
+              ],
+              "wins": 113,
+              "losses": 40
+            },
+            "budget_transfer": {
+              "mean_diff": 0.515,
+              "ci95": [
+                0.22,
+                0.81
+              ],
+              "wins": 101,
+              "losses": 58
+            }
+          },
+          "H1_naive_validation_overcount": {
+            "mean_diff": 5.615,
+            "ci95": [
+              5.125,
+              6.15
+            ],
+            "wins": 187,
+            "losses": 4
+          },
+          "H1_true_gain_of_trusted_over_target_only": {
+            "mean_diff": 0.425,
+            "ci95": [
+              0,
+              0.865
+            ],
+            "wins": 92,
+            "losses": 70
+          }
+        }
+      }
+    },
+    "no_family_structure(negative_control)": {
+      "budgets": {
+        "10": {
+          "summary": {
+            "fifo": {
+              "true_valid_repairs": 26.09,
+              "believed_repairs": 26.09,
+              "spurious_accepted": 0
+            },
+            "greedy": {
+              "true_valid_repairs": 26.18,
+              "believed_repairs": 26.18,
+              "spurious_accepted": 0
+            },
+            "budgeted_linucb": {
+              "true_valid_repairs": 26.2,
+              "believed_repairs": 26.2,
+              "spurious_accepted": 0
+            },
+            "budget_aware": {
+              "true_valid_repairs": 26.24,
+              "believed_repairs": 26.24,
+              "spurious_accepted": 0
+            },
+            "transfer": {
+              "true_valid_repairs": 26.155,
+              "believed_repairs": 26.155,
+              "spurious_accepted": 0
+            },
+            "budget_transfer": {
+              "true_valid_repairs": 26.335,
+              "believed_repairs": 26.335,
+              "spurious_accepted": 0
+            },
+            "fifo+target_only": {
+              "true_valid_repairs": 26.09,
+              "believed_repairs": 27.83,
+              "spurious_accepted": 1.74
+            },
+            "budgeted_linucb+target_only": {
+              "true_valid_repairs": 26.22,
+              "believed_repairs": 28.075,
+              "spurious_accepted": 1.855
+            }
+          },
+          "paired_vs_fifo": {
+            "greedy": {
+              "mean_diff": 0.09,
+              "ci95": [
+                -0.175,
+                0.35
+              ],
+              "wins": 79,
+              "losses": 70
+            },
+            "budgeted_linucb": {
+              "mean_diff": 0.11,
+              "ci95": [
+                -0.18,
+                0.385
+              ],
+              "wins": 88,
+              "losses": 86
+            },
+            "budget_aware": {
+              "mean_diff": 0.15,
+              "ci95": [
+                -0.135,
+                0.435
+              ],
+              "wins": 90,
+              "losses": 80
+            },
+            "transfer": {
+              "mean_diff": 0.065,
+              "ci95": [
+                -0.21,
+                0.335
+              ],
+              "wins": 81,
+              "losses": 82
+            },
+            "budget_transfer": {
+              "mean_diff": 0.245,
+              "ci95": [
+                -0.035,
+                0.51
+              ],
+              "wins": 95,
+              "losses": 74
+            }
+          },
+          "paired_vs_budgeted_linucb": {
+            "greedy": {
+              "mean_diff": -0.02,
+              "ci95": [
+                -0.32,
+                0.275
+              ],
+              "wins": 79,
+              "losses": 82
+            },
+            "budget_aware": {
+              "mean_diff": 0.04,
+              "ci95": [
+                -0.115,
+                0.2
+              ],
+              "wins": 59,
+              "losses": 58
+            },
+            "transfer": {
+              "mean_diff": -0.045,
+              "ci95": [
+                -0.175,
+                0.09
+              ],
+              "wins": 50,
+              "losses": 57
+            },
+            "budget_transfer": {
+              "mean_diff": 0.135,
+              "ci95": [
+                -0.02,
+                0.295
+              ],
+              "wins": 62,
+              "losses": 49
+            }
+          },
+          "H1_naive_validation_overcount": {
+            "mean_diff": 1.875,
+            "ci95": [
+              1.66,
+              2.095
+            ],
+            "wins": 156,
+            "losses": 4
+          },
+          "H1_true_gain_of_trusted_over_target_only": {
+            "mean_diff": -0.02,
+            "ci95": [
+              -0.205,
+              0.16
+            ],
+            "wins": 48,
+            "losses": 59
+          }
+        },
+        "20": {
+          "summary": {
+            "fifo": {
+              "true_valid_repairs": 31.145,
+              "believed_repairs": 31.145,
+              "spurious_accepted": 0
+            },
+            "greedy": {
+              "true_valid_repairs": 31.18,
+              "believed_repairs": 31.18,
+              "spurious_accepted": 0
+            },
+            "budgeted_linucb": {
+              "true_valid_repairs": 31.31,
+              "believed_repairs": 31.31,
+              "spurious_accepted": 0
+            },
+            "budget_aware": {
+              "true_valid_repairs": 31.315,
+              "believed_repairs": 31.315,
+              "spurious_accepted": 0
+            },
+            "transfer": {
+              "true_valid_repairs": 31.16,
+              "believed_repairs": 31.16,
+              "spurious_accepted": 0
+            },
+            "budget_transfer": {
+              "true_valid_repairs": 31.37,
+              "believed_repairs": 31.37,
+              "spurious_accepted": 0
+            },
+            "fifo+target_only": {
+              "true_valid_repairs": 31.145,
+              "believed_repairs": 34.6,
+              "spurious_accepted": 3.455
+            },
+            "budgeted_linucb+target_only": {
+              "true_valid_repairs": 31.34,
+              "believed_repairs": 34.72,
+              "spurious_accepted": 3.38
+            }
+          },
+          "paired_vs_fifo": {
+            "greedy": {
+              "mean_diff": 0.035,
+              "ci95": [
+                -0.345,
+                0.395
+              ],
+              "wins": 88,
+              "losses": 80
+            },
+            "budgeted_linucb": {
+              "mean_diff": 0.165,
+              "ci95": [
+                -0.23,
+                0.54
+              ],
+              "wins": 99,
+              "losses": 78
+            },
+            "budget_aware": {
+              "mean_diff": 0.17,
+              "ci95": [
+                -0.25,
+                0.565
+              ],
+              "wins": 99,
+              "losses": 81
+            },
+            "transfer": {
+              "mean_diff": 0.015,
+              "ci95": [
+                -0.375,
+                0.38
+              ],
+              "wins": 83,
+              "losses": 81
+            },
+            "budget_transfer": {
+              "mean_diff": 0.225,
+              "ci95": [
+                -0.205,
+                0.62
+              ],
+              "wins": 95,
+              "losses": 74
+            }
+          },
+          "paired_vs_budgeted_linucb": {
+            "greedy": {
+              "mean_diff": -0.13,
+              "ci95": [
+                -0.485,
+                0.225
+              ],
+              "wins": 82,
+              "losses": 89
+            },
+            "budget_aware": {
+              "mean_diff": 0.005,
+              "ci95": [
+                -0.205,
+                0.205
+              ],
+              "wins": 69,
+              "losses": 62
+            },
+            "transfer": {
+              "mean_diff": -0.15,
+              "ci95": [
+                -0.35,
+                0.05
+              ],
+              "wins": 49,
+              "losses": 70
+            },
+            "budget_transfer": {
+              "mean_diff": 0.06,
+              "ci95": [
+                -0.16,
+                0.28
+              ],
+              "wins": 73,
+              "losses": 60
+            }
+          },
+          "H1_naive_validation_overcount": {
+            "mean_diff": 3.41,
+            "ci95": [
+              3.085,
+              3.72
+            ],
+            "wins": 182,
+            "losses": 5
+          },
+          "H1_true_gain_of_trusted_over_target_only": {
+            "mean_diff": -0.03,
+            "ci95": [
+              -0.275,
+              0.23
+            ],
+            "wins": 67,
+            "losses": 72
+          }
+        },
+        "40": {
+          "summary": {
+            "fifo": {
+              "true_valid_repairs": 41.03,
+              "believed_repairs": 41.03,
+              "spurious_accepted": 0
+            },
+            "greedy": {
+              "true_valid_repairs": 41.06,
+              "believed_repairs": 41.06,
+              "spurious_accepted": 0
+            },
+            "budgeted_linucb": {
+              "true_valid_repairs": 41.22,
+              "believed_repairs": 41.22,
+              "spurious_accepted": 0
+            },
+            "budget_aware": {
+              "true_valid_repairs": 41.32,
+              "believed_repairs": 41.32,
+              "spurious_accepted": 0
+            },
+            "transfer": {
+              "true_valid_repairs": 41.35,
+              "believed_repairs": 41.35,
+              "spurious_accepted": 0
+            },
+            "budget_transfer": {
+              "true_valid_repairs": 41.295,
+              "believed_repairs": 41.295,
+              "spurious_accepted": 0
+            },
+            "fifo+target_only": {
+              "true_valid_repairs": 41.03,
+              "believed_repairs": 47.93,
+              "spurious_accepted": 6.9
+            },
+            "budgeted_linucb+target_only": {
+              "true_valid_repairs": 41.14,
+              "believed_repairs": 48.085,
+              "spurious_accepted": 6.945
+            }
+          },
+          "paired_vs_fifo": {
+            "greedy": {
+              "mean_diff": 0.03,
+              "ci95": [
+                -0.41,
+                0.48
+              ],
+              "wins": 92,
+              "losses": 86
+            },
+            "budgeted_linucb": {
+              "mean_diff": 0.19,
+              "ci95": [
+                -0.275,
+                0.665
+              ],
+              "wins": 101,
+              "losses": 70
+            },
+            "budget_aware": {
+              "mean_diff": 0.29,
+              "ci95": [
+                -0.205,
+                0.78
+              ],
+              "wins": 100,
+              "losses": 74
+            },
+            "transfer": {
+              "mean_diff": 0.32,
+              "ci95": [
+                -0.185,
+                0.805
+              ],
+              "wins": 106,
+              "losses": 70
+            },
+            "budget_transfer": {
+              "mean_diff": 0.265,
+              "ci95": [
+                -0.22,
+                0.74
+              ],
+              "wins": 105,
+              "losses": 74
+            }
+          },
+          "paired_vs_budgeted_linucb": {
+            "greedy": {
+              "mean_diff": -0.16,
+              "ci95": [
+                -0.505,
+                0.205
+              ],
+              "wins": 76,
+              "losses": 83
+            },
+            "budget_aware": {
+              "mean_diff": 0.1,
+              "ci95": [
+                -0.08,
+                0.305
+              ],
+              "wins": 68,
+              "losses": 53
+            },
+            "transfer": {
+              "mean_diff": 0.13,
+              "ci95": [
+                -0.105,
+                0.375
+              ],
+              "wins": 80,
+              "losses": 65
+            },
+            "budget_transfer": {
+              "mean_diff": 0.075,
+              "ci95": [
+                -0.185,
+                0.32
+              ],
+              "wins": 87,
+              "losses": 65
+            }
+          },
+          "H1_naive_validation_overcount": {
+            "mean_diff": 6.865,
+            "ci95": [
+              6.39,
+              7.335
+            ],
+            "wins": 198,
+            "losses": 1
+          },
+          "H1_true_gain_of_trusted_over_target_only": {
+            "mean_diff": 0.08,
+            "ci95": [
+              -0.235,
+              0.41
+            ],
+            "wins": 85,
+            "losses": 86
+          }
+        }
+      }
+    }
+  },
+  "run_id": "20261204_142315"
+}

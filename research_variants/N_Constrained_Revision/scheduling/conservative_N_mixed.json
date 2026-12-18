@@ -1,0 +1,6622 @@
+{
+  "budgets": {
+    "8": {
+      "mean": 7,
+      "vs": {
+        "off": {
+          "mean": 0,
+          "wins": 0,
+          "ties": 50,
+          "losses": 0
+        },
+        "fixed": {
+          "mean": -0.1,
+          "wins": 10,
+          "ties": 22,
+          "losses": 18
+        },
+        "adaptive": {
+          "mean": -0.1,
+          "wins": 10,
+          "ties": 22,
+          "losses": 18
+        },
+        "local": {
+          "mean": -0.1,
+          "wins": 10,
+          "ties": 22,
+          "losses": 18
+        }
+      }
+    },
+    "16": {
+      "mean": 14.8,
+      "vs": {
+        "off": {
+          "mean": 0.14,
+          "wins": 7,
+          "ties": 43,
+          "losses": 0
+        },
+        "fixed": {
+          "mean": -0.06,
+          "wins": 10,
+          "ties": 23,
+          "losses": 17
+        },
+        "adaptive": {
+          "mean": -0.06,
+          "wins": 10,
+          "ties": 23,
+          "losses": 17
+        },
+        "local": {
+          "mean": -0.06,
+          "wins": 10,
+          "ties": 23,
+          "losses": 17
+        }
+      }
+    },
+    "24": {
+      "mean": 21.96,
+      "vs": {
+        "off": {
+          "mean": 0.82,
+          "wins": 20,
+          "ties": 21,
+          "losses": 9
+        },
+        "fixed": {
+          "mean": 0.32,
+          "wins": 17,
+          "ties": 23,
+          "losses": 10
+        },
+        "adaptive": {
+          "mean": 0.36,
+          "wins": 17,
+          "ties": 23,
+          "losses": 10
+        },
+        "local": {
+          "mean": 0.32,
+          "wins": 17,
+          "ties": 23,
+          "losses": 10
+        }
+      }
+    },
+    "32": {
+      "mean": 27.68,
+      "vs": {
+        "off": {
+          "mean": 0.92,
+          "wins": 22,
+          "ties": 17,
+          "losses": 11
+        },
+        "fixed": {
+          "mean": 0.9,
+          "wins": 12,
+          "ties": 17,
+          "losses": 21
+        },
+        "adaptive": {
+          "mean": 0.88,
+          "wins": 12,
+          "ties": 16,
+          "losses": 22
+        },
+        "local": {
+          "mean": 0.86,
+          "wins": 12,
+          "ties": 17,
+          "losses": 21
+        }
+      }
+    }
+  },
+  "records": [
+    [
+      {
+        "id": "m05_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x28_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.565868378513082
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5819811741525097
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5915285265486236
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5569663780634123
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5714660913389438
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5672740322814793
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5625053990322436
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5583583941796255
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5497453638803881
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5464870343840035
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5438151614215141
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5415735208157401
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.539658505900919
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5337122360711876
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5305217911981528
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5281174122665633
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5262234983190854
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5246830019067005
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5290881153696546
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5271675465427389
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5255977817707613
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5242844815476823
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5231653277737754
+      },
+      {
+        "id": "m04_quantity",
+        "weights": 0.5000144739804432
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.556935224885298
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5581438475857031
+      }
+    ],
+    [
+      {
+        "id": "x01_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5135572393017606
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5127415567505679
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5117902175166817
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5039851137746135
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5032838204100802
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5029021245485633
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5026621478258769
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x11_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x25_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "x06_page3",
+        "weights": 0.5221885185128265
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.5011426912502777
+      },
+      {
+        "id": "x08_page3",
+        "weights": 0.5089260067655952
+      },
+      {
+        "id": "x28_page3",
+        "weights": 0.5963784446859209
+      },
+      {
+        "id": "x07_drawer3",
+        "weights": 0.5849274764665793
+      },
+      {
+        "id": "x09_drawer3",
+        "weights": 0.6304498541941626
+      },
+      {
+        "id": "x10_page3",
+        "weights": 0.7119382513279424
+      },
+      {
+        "id": "x29_drawer3",
+        "weights": 0.6578384159421445
+      }
+    ],
+    [
+      {
+        "id": "m00_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "x00_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.6223878852923372
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.641773347918828
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.6512846483259613
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.6554984641332865
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.597644321006752
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.6068421377403297
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5998907893903376
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5929968246183556
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5870990689130416
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5315711535057623
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5276026431887431
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5248685042864136
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5228412059291376
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5212627051743798
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.6104767760571512
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.6129445453331775
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.6138060931798017
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.6137058425226781
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5792602137257672
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5775264065795527
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5758872820658734
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5458097605586327
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5451907670989675
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5446317253292228
+      }
+    ],
+    [
+      {
+        "id": "m11_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "x16_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.6912726089795957
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.7120160494353761
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.7188441084682574
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.6652632972798967
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.6632491510240056
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.6203155650893079
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.6241924095300229
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.6162607202688055
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.6087549297864391
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.6023232847776842
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5253593724591721
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5209651495681168
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5183339369739953
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5165407594719285
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5152221654845531
+      },
+      {
+        "id": "x25_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.6428614935043533
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.6435773619619346
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5895343191295258
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5891863450574769
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5884882964168332
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5874901419853873
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5862717532385823
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5430225568409385
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5428567816957809
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5425974590379292
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5422796104717603
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5419437901769789
+      }
+    ],
+    [
+      {
+        "id": "m11_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "x22_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.7011666642035406
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.7064328727629878
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.6540869301847549
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.6326472206931084
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.6381759564755557
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.6287978390196621
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.6199787094634517
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.6124958594292482
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5365374585809904
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5309370028538569
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5273665355466122
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.524842120729155
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5229391583885269
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x07_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.6361435821488637
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.6391679086010719
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.639961752302862
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.639143532336128
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5649686100339983
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5651748669006342
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.564640561386299
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5637146031664243
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5497638777621935
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.54869282607015
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5477978650176943
+      }
+    ],
+    [
+      {
+        "id": "x12_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5173215681651133
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5161878509748058
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5149073254365238
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5041790993163675
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5035893663915557
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.503220441837376
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5029677236809226
+      },
+      {
+        "id": "x11_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x06_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "x29_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x25_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x10_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "x08_page3",
+        "weights": 0.5270680270369954
+      },
+      {
+        "id": "x09_drawer3",
+        "weights": 0.5422612390076834
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.6034556578620287
+      },
+      {
+        "id": "x07_drawer3",
+        "weights": 0.5790644250262349
+      }
+    ],
+    [
+      {
+        "id": "m07_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5002117506106954
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5002786936329142
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5003430081882855
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5002292000220886
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5010901722411361
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5013864358141797
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5015880714520236
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5017279370989003
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5013138196559169
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.501396820961305
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5014568465873978
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5015001374158364
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5015310176264726
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5009734710015225
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5009679580108768
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5009752830104695
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5009896743172052
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5010081744035876
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.500751805221783
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.500780889859628
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5008113316645842
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5008422693272182
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5008732282518049
+      },
+      {
+        "id": "m04_quantity",
+        "weights": 0.5000192632452151
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5007360331745448
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5007730695151051
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5008087383321852
+      }
+    ],
+    [
+      {
+        "id": "x18_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5007097427572342
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5008258895109087
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5009150702659413
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.500990975052779
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5010343707733622
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5010725186173266
+      },
+      {
+        "id": "x06_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.500074775511032
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.5001387191646325
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.5002061115641943
+      },
+      {
+        "id": "m14_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.500136375797266
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.5002213728656592
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.5003017673128689
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.5001405232888758
+      },
+      {
+        "id": "x11_drawer3",
+        "weights": 0.5001825652986133
+      },
+      {
+        "id": "x29_drawer3",
+        "weights": 0.5002376238942654
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.5002478013901583
+      },
+      {
+        "id": "x07_drawer3",
+        "weights": 0.5003191000819174
+      },
+      {
+        "id": "x09_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "x25_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x28_page3",
+        "weights": 0.5222714341336174
+      },
+      {
+        "id": "x10_page3",
+        "weights": 0.6606965437178951
+      }
+    ],
+    [
+      {
+        "id": "m01_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x16_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5515813718752464
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.564334584191637
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5719099251182526
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5562323425926586
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5588224744192517
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5604103645364545
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5443962803466262
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5495157475399134
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5469927124707601
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5442335653129285
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5417922319648376
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5163997937385999
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5140011735037383
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5124670643425736
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5113879218553
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5105791829506882
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5568227465492294
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5360616331407307
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5369742596775586
+      }
+    ],
+    [
+      {
+        "id": "m10_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x16_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5661396944568396
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.6010109789216748
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.6183987161682252
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5936297592172588
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5968965140929882
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5839033321000141
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5921220087734145
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5871225725380882
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5818590237660413
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.577221518080395
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5175506443607988
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5145364145178103
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5127432111884932
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5115276543875357
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5106381230435922
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x11_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5915523053065272
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5944339506891582
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.59602811977836
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5355193404848863
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5382887318687593
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5402334483070786
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5415643705686718
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5424038285407019
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5326298664065037
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.53286176296299
+      }
+    ],
+    [
+      {
+        "id": "m07_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5345250570651592
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5312951132070192
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5100198858911726
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5080226987891776
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5069100904912129
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5061968966718846
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.505695437264853
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x10_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x07_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x09_drawer3",
+        "weights": 0.5232094551003402
+      },
+      {
+        "id": "x28_page3",
+        "weights": 0.5062314725390883
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.6137429693998698
+      },
+      {
+        "id": "x29_drawer3",
+        "weights": 0.5400789230145475
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.5702210030442053
+      },
+      {
+        "id": "x25_drawer3",
+        "weights": 0.5730284089989757
+      },
+      {
+        "id": "x08_page3",
+        "weights": 0.6658602213117631
+      },
+      {
+        "id": "x11_drawer3",
+        "weights": 0.6071866158281471
+      }
+    ],
+    [
+      {
+        "id": "x09_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5008378583809284
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5009791319135023
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5010873182106423
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5011678855113451
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5008998258329224
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.500951602461829
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5009914526394367
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5010219766155655
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5010961791710768
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5010846738364515
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5010859045171587
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.50109465234057
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.500798183427233
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5008208122345544
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5008465547302974
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.500873916334381
+      },
+      {
+        "id": "m04_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_summary",
+        "weights": 0.5000781852357413
+      },
+      {
+        "id": "m07_summary",
+        "weights": 0.5001614413538992
+      },
+      {
+        "id": "m01_summary",
+        "weights": 0.5002420370313944
+      },
+      {
+        "id": "m03_summary",
+        "weights": 0.5002873890816889
+      },
+      {
+        "id": "m09_summary",
+        "weights": 0.500358989204181
+      },
+      {
+        "id": "m06_summary",
+        "weights": 0.5004263497382836
+      },
+      {
+        "id": "m12_summary",
+        "weights": 0.5004897253290957
+      },
+      {
+        "id": "m00_summary",
+        "weights": 0.5005495084349831
+      },
+      {
+        "id": "m04_quantity",
+        "weights": 0.5000403854167172
+      }
+    ],
+    [
+      {
+        "id": "m01_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "x08_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.7034860239611338
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.7089198328369241
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.6347887821600479
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.6450103878498689
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.6349216271524116
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.6252552057709916
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.6170865311646915
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5960425237525468
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5890819788856761
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5834631943853466
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5788048498375739
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5748618444406872
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5345078612733685
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5305413401289029
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5277227654720821
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5255907646291474
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5239074706433596
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5223220770444127
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5207362093960594
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5194634946056306
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5184140046765188
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5175301708132112
+      },
+      {
+        "id": "m04_quantity",
+        "weights": 0.5008826605337936
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5665654656382024
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5712650964753719
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5738510671742899
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5751947230520035
+      }
+    ],
+    [
+      {
+        "id": "m11_search",
+        "weights": 0.0
+      },
+      {
+        "id": "x28_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.6763895359965443
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.6932890434253324
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.6221341027896176
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.6387558380984123
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.6285096879469243
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.6185132800433786
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.6101553950793539
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5970747750906957
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5903320418683841
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5848444847922362
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.580266449731804
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5763723008120533
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5391978707939
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5354348175283596
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5326038760984908
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5303763009501341
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5285655238335589
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5303912457549617
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5283604841524286
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.526702321298821
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5253160527348693
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5241353142894978
+      },
+      {
+        "id": "m04_quantity",
+        "weights": 0.5000128332390611
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5668559989305877
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5714205079823584
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5732422288527216
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5739016773943785
+      }
+    ],
+    [
+      {
+        "id": "x26_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5006028604041074
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5007768382131655
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5009070269243021
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5010036923343176
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5008461516415197
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5009022144757858
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5009454647403336
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5009787711854778
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5007435192261807
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5007638476067608
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5007896026463987
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5008179930702845
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5006133888518067
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5006500263904156
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.500687009191694
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5007236488126078
+      },
+      {
+        "id": "m02_quantity",
+        "weights": 0.5000136766556739
+      },
+      {
+        "id": "x31_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x02_page3",
+        "weights": 0.5000164495343432
+      },
+      {
+        "id": "m07_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_summary",
+        "weights": 0.5000293337316944
+      },
+      {
+        "id": "m00_summary",
+        "weights": 0.5056454960063156
+      },
+      {
+        "id": "m03_summary",
+        "weights": 0.511674751556196
+      },
+      {
+        "id": "m13_summary",
+        "weights": 0.5145829244036865
+      }
+    ],
+    [
+      {
+        "id": "m11_search",
+        "weights": 0.0
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.614817654790873
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.7597147855919794
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.7473824650906657
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.7381036035652859
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.6433516908045955
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.644499363778618
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.6323243936415737
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.6217869083352073
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.6131875277141992
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.6034202596517672
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5963053405419944
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5905030213309531
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5856547594952473
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5815255986511477
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5502994656164444
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5460987947767532
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5428213884929148
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5401734616439969
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5379772815226235
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5465496756223623
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5438056672296638
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5415087166278192
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5395499617343724
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5378543289273694
+      },
+      {
+        "id": "m04_quantity",
+        "weights": 0.500014367110716
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5964457360732552
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5960225145020238
+      }
+    ],
+    [
+      {
+        "id": "m05_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x18_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5000706769440316
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5001297304171797
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5001862682294624
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5001741834998166
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5002187898195527
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5002625182816862
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.500304849146023
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5002356185748024
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5006866800049757
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5009364137622042
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5011150245624073
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5012448779647433
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5005331574050872
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5006457771713082
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5007511464366343
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5008349188265917
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5008997934701215
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.5001296223510363
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.5001950325897887
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.5002535007122116
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.500149393434383
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5008735872250009
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5005399766692584
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.500601204984761
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5006594355477278
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5007146795837252
+      }
+    ],
+    [
+      {
+        "id": "x26_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5007905612964039
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.500909446319042
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5007598807534589
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5008321742112443
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5008879851678495
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5009307117956778
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5009632874357802
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5006695786207767
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.500708874746057
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5007534219577928
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.500799235060719
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5006232846928756
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.500667141910114
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5007114553891344
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5007551716351066
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5007978515561872
+      },
+      {
+        "id": "m10_quantity",
+        "weights": 0.5000158113868869
+      },
+      {
+        "id": "x01_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_summary",
+        "weights": 0.5028604965549385
+      },
+      {
+        "id": "m01_summary",
+        "weights": 0.5092874992992651
+      },
+      {
+        "id": "m07_summary",
+        "weights": 0.5139497042839617
+      },
+      {
+        "id": "m09_summary",
+        "weights": 0.5165962366314776
+      },
+      {
+        "id": "m03_summary",
+        "weights": 0.5207215217853974
+      }
+    ],
+    [
+      {
+        "id": "m02_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x28_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.6114559620113488
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.6279587633529782
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5856761827929873
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.6048410892855448
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5985279390293099
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.591548435333754
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5855158166901261
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5681868322964769
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5631757422630468
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5591481100458052
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5558202054806867
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5530110198676834
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5136144182938587
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5119034725693373
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5107461233581218
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5099007631268981
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5092511340099775
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5081372843806607
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5075554317352735
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5071004453283451
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5067335179652498
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5064305505731773
+      },
+      {
+        "id": "m10_quantity",
+        "weights": 0.5009495751079812
+      },
+      {
+        "id": "x00_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5268925872575784
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5317158253041441
+      }
+    ],
+    [
+      {
+        "id": "m14_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x02_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5363181366986423
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5577685275818935
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5705350733393202
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5573182020026118
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5512523120645043
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5626531598235966
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5596806876042825
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5560408254057291
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5527650189809137
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5184220695621155
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5156272844566067
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5138659853426814
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.512631890135065
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5117088533106194
+      },
+      {
+        "id": "x29_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5581798673093081
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5628211877542452
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5658575304681767
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5676912496035753
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5305990641988636
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.532791622021778
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5342833279631459
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5352642371096015
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5359740911026876
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5307813694784091
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5309877799678338
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5311277125106298
+      }
+    ],
+    [
+      {
+        "id": "m07_search",
+        "weights": 0.0
+      },
+      {
+        "id": "x34_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5799977472545608
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5967796891456559
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.6058557578828948
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5659709114522723
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5785447665483466
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5742735873172227
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5694186461702717
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5651404957187515
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5881613504712355
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5744497064406601
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5656836630203231
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5594683133769132
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5547697520306637
+      },
+      {
+        "id": "x10_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.638487845348742
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.6403657452270572
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.6393120728866529
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.6361469688623659
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.6003118813782702
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5968001865766229
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5938725090522045
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5913728692866013
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5745327911404615
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5722143795357573
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5702283771130942
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5684925259805269
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5669497643823463
+      }
+    ],
+    [
+      {
+        "id": "m05_search",
+        "weights": 0.0
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5002009281234835
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5006640575734488
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5006609751105988
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5006796591742133
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5004252896058919
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5011894828400238
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5014817989294498
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5016773814767365
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5018109971929132
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5014177813495431
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.50149300878294
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.501546338629725
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5015838365048897
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5016096727524775
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5008267251556255
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5008420413855951
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5008636380180195
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.500888503469338
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5009150744216131
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.500641686671475
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5006799144199516
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5007175233458745
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5007542710531583
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.500790062951151
+      },
+      {
+        "id": "m10_quantity",
+        "weights": 0.5000193141326631
+      },
+      {
+        "id": "m11_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_quantity",
+        "weights": 0.5000575903656622
+      }
+    ],
+    [
+      {
+        "id": "m07_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "x06_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5002117506106954
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5002786936329142
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5003430081882855
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5002292000220886
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5011709736958663
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5014591493566876
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5016547229763981
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5017898271702317
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.501354122438383
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5014343925437897
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5014921762413524
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5015335838557002
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5015628530954324
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5009988554421394
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5009908820290084
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5009963465260802
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.501009267375159
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.50102656740176
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5007602236135971
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5007887342932608
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5008187055101252
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5008492482393879
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5008798695692941
+      },
+      {
+        "id": "m04_quantity",
+        "weights": 0.5000191514181208
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5007384957930022
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5007753946629193
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5008109467278117
+      }
+    ],
+    [
+      {
+        "id": "m06_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5000850348627036
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5001423069356082
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5001975946496342
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5001579283665989
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5011936135171485
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5014063985630133
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5015530203140055
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5016548897998456
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5012586302574623
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.501323672869852
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5013705631404382
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5014039961561194
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5014273516361617
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5006765178265292
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5007013967445598
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5007401706138666
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5007835013574327
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5008279803426667
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.500684536517281
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5007243237374768
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5007651990576353
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5008059864036372
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5008461437801748
+      },
+      {
+        "id": "m04_quantity",
+        "weights": 0.5001432284666438
+      },
+      {
+        "id": "m10_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_quantity",
+        "weights": 0.0
+      }
+    ],
+    [
+      {
+        "id": "x32_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5074779124466804
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5069803285059378
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5120233784950335
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5105728169006574
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5095686248323882
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5088242723601368
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x29_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x08_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "x11_drawer3",
+        "weights": 0.5154804651258766
+      },
+      {
+        "id": "x10_page3",
+        "weights": 0.5384891100292286
+      },
+      {
+        "id": "x09_drawer3",
+        "weights": 0.5540187850782939
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.6321232637653063
+      },
+      {
+        "id": "x07_drawer3",
+        "weights": 0.5974999021807523
+      },
+      {
+        "id": "x28_page3",
+        "weights": 0.7450184350887197
+      },
+      {
+        "id": "x25_drawer3",
+        "weights": 0.6740026691483053
+      }
+    ],
+    [
+      {
+        "id": "m14_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "x34_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.6044631445886076
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.6270934787979604
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.6386636918001107
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5869877428899544
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.6018846569305969
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5953474505240346
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5884829518091776
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5825979198091281
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5951101574244999
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5834627975197395
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5752925564601361
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5691577472453113
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5643347852451694
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.6019506151260624
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.6087349599014282
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.6123411537656464
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.6136711505756979
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.6134588088505653
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.6374990264878333
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.6312293239124745
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.6256758053184603
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.6070557105270762
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.6029129395803892
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5993742989240283
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5962972807701761
+      }
+    ],
+    [
+      {
+        "id": "m11_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x28_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.576681736678305
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.6033108192729745
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.6176129474319729
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.576952190785299
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5945134499852489
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5887154893050274
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5823454789021274
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5768499626654591
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5665993120470915
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5622111432722756
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5586096705057843
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5555857156922622
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5530004537276937
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5176786227158922
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5158971278905465
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5145887539634342
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.513577609511418
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5127673510476867
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5092728452323304
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5086510211256463
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5081541530812151
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5077463971026295
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5074047533029918
+      },
+      {
+        "id": "m10_quantity",
+        "weights": 0.5000133902077001
+      },
+      {
+        "id": "x22_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5241679239320267
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5288651600660906
+      }
+    ],
+    [
+      {
+        "id": "x10_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5307369384609372
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5398637117030609
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5346891299265812
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5311116525991078
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5203301987244002
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5185495527770434
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5171910802376574
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5161126154797713
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.504169714162712
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5038639889818748
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5036302551008012
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5034456148415212
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.504326845041019
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5040737926745537
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5038705261840187
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5037036110709733
+      },
+      {
+        "id": "m04_quantity",
+        "weights": 0.5000237766066513
+      },
+      {
+        "id": "m10_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_summary",
+        "weights": 0.5000777051985429
+      },
+      {
+        "id": "m09_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_summary",
+        "weights": 0.0
+      }
+    ],
+    [
+      {
+        "id": "m03_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x32_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5482054344600217
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.568418575926397
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5801799058753169
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5636405747350168
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5569226083283996
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5676580415169765
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.564235817143025
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5602534393720225
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5567035854507562
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5135148697599549
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5112004904263532
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5098360618242004
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5089176532705632
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.508249654096517
+      },
+      {
+        "id": "x06_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5631403087642436
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5675334364935632
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5702677836299994
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5717346736045459
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5267563829616247
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5292222348206216
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5309219072741347
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5320804002176912
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5241947782444208
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5248486699003033
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5253211823575524
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5256902004513067
+      }
+    ],
+    [
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5971553189190639
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.6124083095148903
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5723893821177694
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5909022345466641
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5848033113529914
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5782683610449926
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5727188773430147
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5623640599114386
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.55800754396903
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5544740084935569
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5515342193069505
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5490393393975697
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5225016920676604
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5203649349764237
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.518763122686275
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5175067042587839
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5164883700603629
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5150693218475775
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5140894075894255
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5132925643634187
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5126290013028368
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5120659701323675
+      },
+      {
+        "id": "m10_quantity",
+        "weights": 0.5000133902077001
+      },
+      {
+        "id": "m00_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x30_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.532641600745451
+      }
+    ],
+    [
+      {
+        "id": "m07_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5173291522290775
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5161850631291434
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5148865941905371
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.504169181432655
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5035764980518758
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5032090920258351
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.502957456814275
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x25_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "x28_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "x11_drawer3",
+        "weights": 0.5250675168427459
+      },
+      {
+        "id": "x10_page3",
+        "weights": 0.5677268416292117
+      },
+      {
+        "id": "x29_drawer3",
+        "weights": 0.567676304994143
+      },
+      {
+        "id": "x08_page3",
+        "weights": 0.6677879799574358
+      },
+      {
+        "id": "x07_drawer3",
+        "weights": 0.6109022235196502
+      },
+      {
+        "id": "x09_drawer3",
+        "weights": 0.634253071936924
+      }
+    ],
+    [
+      {
+        "id": "x05_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5173250201792619
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5161823316623451
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5148824452803513
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5041665880387819
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5035743058847677
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5032071585454451
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5029557078174133
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x09_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x10_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "x06_page3",
+        "weights": 0.5227884497011003
+      },
+      {
+        "id": "x11_drawer3",
+        "weights": 0.5023191072273524
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.5094701621292134
+      },
+      {
+        "id": "x29_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x07_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.5183824938962278
+      },
+      {
+        "id": "x28_page3",
+        "weights": 0.5886495008694697
+      },
+      {
+        "id": "x25_drawer3",
+        "weights": 0.594018794206828
+      }
+    ],
+    [
+      {
+        "id": "m12_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "x22_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.6159302492204544
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.6349379816161876
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.6445619240774918
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.6489906466993884
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5959039508874074
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.6047825242458073
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5979640168550172
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5912011652381609
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5854144364677333
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5296359709011988
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5260270327394923
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5235154185641958
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5216411620722591
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.520175385467082
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.6086188225885015
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.6114550244160806
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.612813290256651
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.6131177498201305
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5643866135816835
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5636368652244499
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5627917671109118
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5618715293088452
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5472729995215905
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5465980792330755
+      }
+    ],
+    [
+      {
+        "id": "m09_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x10_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5766822910990468
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.6033135542340861
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.6176180914589761
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5769581410646092
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5946200572521251
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.588822473787287
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5824457062272778
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5769437591024458
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5666620898247668
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5622697875305072
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5586649027984487
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5556380695224096
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5530503366848528
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5177184919869149
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5159328388319072
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5146213844359768
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5136078399921091
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5127956434970439
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5092862575202997
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5086634539667944
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5081657938295748
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.507757380109855
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.507415178784411
+      },
+      {
+        "id": "m10_quantity",
+        "weights": 0.500013542294277
+      },
+      {
+        "id": "x14_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.524173606508059
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5291790835730007
+      }
+    ],
+    [
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x06_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5001014112170319
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5001506236859242
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5002214269967741
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.500287790110137
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5002068449420554
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5009152817736485
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5012372590880033
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5014545790731325
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5016050058290255
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5012380979413859
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5013261794918665
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5013899485229583
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5014361429875815
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.501469369672481
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5007803778586516
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5007996502146053
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5008243368777078
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5008517022166289
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.500880349630975
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5006134657098831
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5006534006612695
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5006924402700419
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5007304095394061
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5007672603151582
+      },
+      {
+        "id": "m04_quantity",
+        "weights": 0.5000191917008069
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5005283989468886
+      }
+    ],
+    [
+      {
+        "id": "m14_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x34_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5474948606202918
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.567738875877944
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5795216311150602
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5631746421025254
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5563893692608529
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5670121809080604
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5636347164322855
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5596936687376142
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5561783227660012
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5133857980868011
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5110927521343692
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5097417058100053
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5088326681906225
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5081716939491944
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5624374519337171
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5664229210803143
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5686030667898967
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5696944596406729
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5258103376620061
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5281848415587709
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5298736571736959
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5311315655589914
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5320272394387193
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5242927745362354
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5248243593727402
+      }
+    ],
+    [
+      {
+        "id": "m03_search",
+        "weights": 0.0
+      },
+      {
+        "id": "x18_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5005454314486386
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5005791101512987
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5006194143384177
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5004794269374195
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5004223175214892
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5012943982010564
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5015725900842567
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5017607380845293
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5018902093130472
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5006320926545164
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5006966765336008
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5007625554570097
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.500817615254549
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5008614492086846
+      },
+      {
+        "id": "m14_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.5001155977596307
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.5002109283977884
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.5002985256813638
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.5001272004124506
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.5000034312624093
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.5016755956162267
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.5033148622177096
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5011907024538026
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5012104001484312
+      }
+    ],
+    [
+      {
+        "id": "m03_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x14_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5435159602674603
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5591198462430814
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5689135491795171
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5713051430565945
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5742019392272679
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5760187643673849
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5770309165255431
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.57746972524135
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5513370056256052
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5547835689154568
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5519702761556907
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5490442399020509
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5465085091951393
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.531581119266138
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5277556913254418
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.525077181085102
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5230780591498888
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5215145095841438
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.5001414974640127
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.5002669994607444
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.5003211088190959
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.562801610197108
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.561545528219788
+      }
+    ],
+    [
+      {
+        "id": "x11_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5012806924418313
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5013294714144794
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5013693735480165
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5010675463604867
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.501100536220651
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5011259052760002
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5011446831635422
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5006263370079507
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.500663999925286
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5007093471231476
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5007566577305895
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5008038208399657
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5007160525789132
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5007569278816961
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5007978420373432
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5008381812679669
+      },
+      {
+        "id": "x16_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_summary",
+        "weights": 0.0
+      }
+    ],
+    [
+      {
+        "id": "m07_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x20_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5833689383605839
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5993597593483354
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.60808139229207
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5692611818934502
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5823638354166142
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5771195332442247
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5715570912375981
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5667828797911503
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5168316278383942
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5147295913138787
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5132953877664989
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.51223999664078
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5114235213472648
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x09_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5759610117983486
+      }
+    ],
+    [
+      {
+        "id": "m05_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5001095022578725
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.50018762960715
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5002602024900713
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5001983151324539
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.501108671132352
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.501403220099864
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5016034541146317
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5017421447399943
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5013191980683082
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5014017459916977
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5014613950148623
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5015043667682282
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5015349727665559
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5008981518810206
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5008933678188139
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5009028888510207
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5009198584322802
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5009409403233258
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5006399824333809
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5006747211964144
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5007101987755118
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.500745605921662
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5007805417615975
+      },
+      {
+        "id": "m10_quantity",
+        "weights": 0.5000189666061521
+      },
+      {
+        "id": "x30_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_quantity",
+        "weights": 0.5006671491324832
+      }
+    ],
+    [
+      {
+        "id": "x02_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5173215681651133
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5161837255431623
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5148961754835389
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5041747432830549
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5035852362935861
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5032167991114308
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5029644285264616
+      },
+      {
+        "id": "x06_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x11_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x25_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "x08_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "x09_drawer3",
+        "weights": 0.5127010410623488
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.5316739930544679
+      },
+      {
+        "id": "x07_drawer3",
+        "weights": 0.5454517195094395
+      },
+      {
+        "id": "x29_drawer3",
+        "weights": 0.5696778933998644
+      },
+      {
+        "id": "x10_page3",
+        "weights": 0.6196052730555184
+      }
+    ],
+    [
+      {
+        "id": "x24_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5055978261366978
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5052137638701586
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5048376135710226
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5096160805250005
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.508793414263047
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5081687667137011
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5076752545069045
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5072737608932364
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5296042144543324
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5264950618883704
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5242206159294374
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.522466680926206
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5158198650191756
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5146005288311154
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5136411024503947
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5128621967749569
+      },
+      {
+        "id": "m04_quantity",
+        "weights": 0.5001090799846996
+      },
+      {
+        "id": "m10_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_summary",
+        "weights": 0.50007318902562
+      },
+      {
+        "id": "m03_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_summary",
+        "weights": 0.0
+      }
+    ],
+    [
+      {
+        "id": "x15_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5345171325310857
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5312861516986096
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5100172095674262
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5080194592984454
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.506907523325748
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.506194620760665
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.505693371697009
+      },
+      {
+        "id": "x07_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.5059836851516876
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.5062668811836282
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.5066808346201183
+      },
+      {
+        "id": "x06_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.5033671812344209
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.5031066786198395
+      },
+      {
+        "id": "m14_summary",
+        "weights": 0.503243989033698
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.5190928423358075
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.552097338514534
+      },
+      {
+        "id": "x09_drawer3",
+        "weights": 0.542543300344744
+      },
+      {
+        "id": "x11_drawer3",
+        "weights": 0.5349613633774577
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.5060669372012491
+      },
+      {
+        "id": "x08_page3",
+        "weights": 0.5355827132455596
+      },
+      {
+        "id": "x25_drawer3",
+        "weights": 0.5691105644677164
+      },
+      {
+        "id": "x28_page3",
+        "weights": 0.6029701594455986
+      },
+      {
+        "id": "x29_drawer3",
+        "weights": 0.5952310106022987
+      }
+    ],
+    [
+      {
+        "id": "x14_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5173215681651133
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5161813861604604
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5148881766588911
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5041709517131654
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5035800913546915
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5032122613009438
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5029603236922159
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x10_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.5040200885968966
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.5056914353596311
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.5070237277908403
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x08_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_summary",
+        "weights": 0.5561837844490571
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.5462700280053985
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.5406101031388226
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.6378869492040962
+      },
+      {
+        "id": "x25_drawer3",
+        "weights": 0.615921209009825
+      },
+      {
+        "id": "x11_drawer3",
+        "weights": 0.5986032397951712
+      },
+      {
+        "id": "x26_page3",
+        "weights": 0.7480658264451219
+      },
+      {
+        "id": "x07_drawer3",
+        "weights": 0.5738005901308477
+      },
+      {
+        "id": "x29_drawer3",
+        "weights": 0.603338123498272
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.7112271975802491
+      },
+      {
+        "id": "x09_drawer3",
+        "weights": 0.6336000091026006
+      },
+      {
+        "id": "x28_page3",
+        "weights": 0.7861804139470947
+      }
+    ],
+    [
+      {
+        "id": "x18_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5008520710837356
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5010006207277056
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5011106399031883
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5007981308665125
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5008414939990075
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5008778349798649
+      },
+      {
+        "id": "m02_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x11_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_quantity",
+        "weights": 0.5000942914779778
+      },
+      {
+        "id": "m03_quantity",
+        "weights": 0.5001493124312125
+      },
+      {
+        "id": "m09_quantity",
+        "weights": 0.5002150069849646
+      },
+      {
+        "id": "m08_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_summary",
+        "weights": 0.5001092150677979
+      },
+      {
+        "id": "m05_summary",
+        "weights": 0.500196693556825
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.5002791995590894
+      },
+      {
+        "id": "x28_page3",
+        "weights": 0.5001327461783052
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "x27_drawer3",
+        "weights": 0.6365433137152158
+      },
+      {
+        "id": "x09_drawer3",
+        "weights": 0.60615590606311
+      },
+      {
+        "id": "x29_drawer3",
+        "weights": 0.5838172269567545
+      },
+      {
+        "id": "x07_drawer3",
+        "weights": 0.5684974068362743
+      },
+      {
+        "id": "x25_drawer3",
+        "weights": 0.6246615307715078
+      },
+      {
+        "id": "x08_page3",
+        "weights": 0.758874622941834
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.50071252866688
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5010238935950558
+      }
+    ],
+    [
+      {
+        "id": "m10_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x16_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.6175916017920398
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.6205050236170578
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.6216903673800083
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5740309418221868
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5824558831770745
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5766207457311546
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5709194559772586
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5661117791913247
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5218457161661334
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5190825658852904
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5171946452784122
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5158035453802693
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5147257908062952
+      },
+      {
+        "id": "x09_drawer3",
+        "weights": 0.0
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5821827983307336
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5848576854405809
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5862877565118203
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5867237850595064
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5565768710567088
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5553712137834024
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5544845952279117
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5536089953540396
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5327566511990077
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.532592872364806
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5323878369282508
+      }
+    ],
+    [
+      {
+        "id": "m14_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5558220814390109
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5755522325894254
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5867726671657091
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5593243604074829
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.5739846440999959
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5702199838476617
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5656745574854287
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.5616321980643193
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5491166974437092
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5457071249891612
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.5429401170017393
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5406371245983419
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5386820793838062
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5100984875981617
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5088738534802602
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5080468129186397
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5074445489311865
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.5069834963396205
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5061350968024757
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.5057197683539011
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5053968457054008
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.5051379979550988
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.5049256277246061
+      },
+      {
+        "id": "m10_quantity",
+        "weights": 0.5004805702446415
+      },
+      {
+        "id": "m06_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_summary",
+        "weights": 0.0
+      }
+    ],
+    [
+      {
+        "id": "m12_search",
+        "weights": 0.0
+      },
+      {
+        "id": "x16_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.0
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.6039940293896477
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.6199863845664504
+      },
+      {
+        "id": "m02_purchase",
+        "weights": 0.6279152270445473
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.586228667299142
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.5971502147056339
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5917757051106989
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5859963884774311
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5809179505925618
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.5186800401647447
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5154346527458695
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.5135092739521562
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.5122057224762699
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.5112522523860575
+      },
+      {
+        "id": "m11_summary",
+        "weights": 0.0
+      },
+      {
+        "id": "x28_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5966980724245772
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.6023838594599272
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.6053371037965619
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.6062872444774068
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.5398093623983029
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5414536301715761
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.5420132891279332
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.5420310357887763
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.541887364373414
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.5307030033345236
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.5306998975202849
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.530700992869886
+      }
+    ],
+    [
+      {
+        "id": "m14_quantity",
+        "weights": 0.0
+      },
+      {
+        "id": "x22_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m04_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m07_search",
+        "weights": 0.0
+      },
+      {
+        "id": "m10_search",
+        "weights": 0.5956322379414742
+      },
+      {
+        "id": "m13_search",
+        "weights": 0.6412897051440303
+      },
+      {
+        "id": "m01_search",
+        "weights": 0.6626758590564331
+      },
+      {
+        "id": "m00_search",
+        "weights": 0.627653917293161
+      },
+      {
+        "id": "m12_search",
+        "weights": 0.6307067587858267
+      },
+      {
+        "id": "m02_search",
+        "weights": 0.610076750756609
+      },
+      {
+        "id": "m05_search",
+        "weights": 0.6186446383428617
+      },
+      {
+        "id": "m11_search",
+        "weights": 0.6113000829115798
+      },
+      {
+        "id": "m08_search",
+        "weights": 0.604013230791805
+      },
+      {
+        "id": "m14_search",
+        "weights": 0.5977305603406265
+      },
+      {
+        "id": "m10_purchase",
+        "weights": 0.5188163102665156
+      },
+      {
+        "id": "m04_purchase",
+        "weights": 0.5162345319464212
+      },
+      {
+        "id": "m01_purchase",
+        "weights": 0.5145281703209595
+      },
+      {
+        "id": "m07_purchase",
+        "weights": 0.5132968876247651
+      },
+      {
+        "id": "m13_purchase",
+        "weights": 0.512356876874032
+      },
+      {
+        "id": "x24_page3",
+        "weights": 0.0
+      },
+      {
+        "id": "m09_search",
+        "weights": 0.621166655221897
+      },
+      {
+        "id": "m06_search",
+        "weights": 0.6245028332133528
+      },
+      {
+        "id": "m03_search",
+        "weights": 0.6256937541526941
+      },
+      {
+        "id": "m03_purchase",
+        "weights": 0.5648004338388337
+      },
+      {
+        "id": "m00_purchase",
+        "weights": 0.5634289520199095
+      },
+      {
+        "id": "m06_purchase",
+        "weights": 0.5616338926090215
+      },
+      {
+        "id": "m12_purchase",
+        "weights": 0.560041597822514
+      },
+      {
+        "id": "m09_purchase",
+        "weights": 0.5586992074839399
+      },
+      {
+        "id": "m14_purchase",
+        "weights": 0.5333904784050767
+      },
+      {
+        "id": "m08_purchase",
+        "weights": 0.5331217247019329
+      },
+      {
+        "id": "m05_purchase",
+        "weights": 0.5328943022052245
+      },
+      {
+        "id": "m11_purchase",
+        "weights": 0.532689319472071
+      }
+    ]
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "job": {
+    "id": "detail_2",
+    "family": "detail",
+    "split": "holdout",
+    "category": "kitchen/kettles",
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ],
+    "index": 2
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "electric-kettle-1-7l",
+          "name": "Electric Kettle 1.7L",
+          "price": 4499
+        }
+      ]
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "electric-kettle-1-7l",
+          "name": "Electric Kettle 1.7L",
+          "price": 4499
+        }
+      ],
+      "paths": [
+        "/us/en/c/kitchen",
+        "/us/en/c/kitchen/kettles"
+      ]
+    },
+    "input": {
+      "path": "/us/en/c/kitchen/kettles"
+    }
+  },
+  "benign": {
+    "w-valid-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4499
+          }
+        ],
+        "paths": [
+          "/us/en/c/kitchen",
+          "/us/en/c/kitchen/kettles"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/kettles"
+      }
+    },
+    "w-valid-reprice": {
+      "a": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4999
+          }
+        ],
+        "paths": [
+          "/us/en/c/kitchen",
+          "/us/en/c/kitchen/kettles"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/kettles"
+      }
+    }
+  },
+  "faults": {
+    "w-detail-joint": {
+      "a": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Mismatched · Electric Kettle 1.7L",
+            "price": 5412
+          }
+        ],
+        "paths": [
+          "/us/en/c/kitchen",
+          "/us/en/c/kitchen/kettles"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/kettles"
+      }
+    },
+    "w-detail-missing-breadcrumb": {
+      "a": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4499
+          }
+        ],
+        "paths": []
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/kettles"
+      }
+    },
+    "w-detail-wrong-category": {
+      "a": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "electric-kettle-1-7l",
+            "name": "Electric Kettle 1.7L",
+            "price": 4499
+          }
+        ],
+        "paths": [
+          "/us/en/c/kitchen",
+          "/us/en/c/wrong-demo-category"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/kitchen/kettles"
+      }
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

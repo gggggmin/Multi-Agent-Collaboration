@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 360,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "恢复商城测试用例的预期字段。参照提供的需求证据，结合前置和操作，输出 JSON {\"expected\":\"可观察、可验证的结果\"}。如果证据与操作无关、无法可靠推断业务预期，输出 {\"expected\":null}。不要假设隐藏需求。"
+      },
+      {
+        "role": "user",
+        "content": "{\"case\": {\"pre\": \"Storefront 正常访问，注册功能开启\", \"step\": \"进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\"}, \"evidence\": {\"name\": \"用户注册\", \"pre\": \"Storefront 正常访问，注册功能开启\", \"step\": \"进入注册页面 → 输入有效邮箱、密码和必填信息 → 提交注册\", \"expected\": \"账户创建成功，用户进入登录状态或看到注册成功提示\", \"kind\": \"正向\"}}"
+      }
+    ]
+  },
+  "request_id": "4fe061a5-d25a-4b00-a322-fa2ac0c8b587",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":\"账户创建成功，用户进入登录状态或看到注册成功提示\"}",
+  "result": {
+    "expected": "账户创建成功，用户进入登录状态或看到注册成功提示"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 17,
+    "prompt_tokens": 212,
+    "total_tokens": 229,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 212
+  }
+}

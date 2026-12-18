@@ -1,0 +1,65 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 550,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是 Web 自动化测试工程师。根据给定的用户测试任务与页面可观测字段，编写该测试用例所需的关键结构化业务断言。\n只返回合法 JSON：{\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"value\":true}]} 或 {\"checks\":[{\"field\":\"字段名\",\"op\":\"eq\",\"ref\":\"参考量名\"}]}。\n要求：\n1. field 必须取自输入 allowed_fields；op 仅支持 eq、ne、gt、ge、lt、le（非整数字段仅支持 eq、ne）。\n2. 与输入数据或前置状态绑定的金额、数量、链接优先使用 ref（取自 references），不要同时写 ref 和 value。\n3. 请像编写实际回归测试一样，按重要性输出你认为必要的关键断言（通常 2 至 4 项），不要堆砌无关检查。\n4. 金额单位为美分；不要生成脚本代码。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"游客在结账页面尝试应用一个找不到的优惠码。\", \"allowed_fields\": {\"error_shown\": \"无效优惠码提示是否可见\", \"invalid_control\": \"输入是否标记为错误\", \"applied_code\": \"优惠码是否显示为已应用\", \"discount_shown\": \"优惠行是否可见\", \"subtotal_cents\": \"商品小计（美分）\", \"total_cents\": \"订单合计（美分）\"}, \"references\": {\"expected_subtotal\": \"按购物车已知商品单价与件数计算的小计（美分）\", \"unchanged_total\": \"尝试优惠码之前显示的订单合计（美分）\"}, \"requirements\": [{\"id\": \"R28\", \"name\": \"应用无效优惠码\", \"body\": \"应用无效优惠码\\n结算页已打开\\n输入不存在或不满足条件的优惠码 → 点击应用\\n系统显示优惠码无效或不可用提示，订单金额不应减少\"}, {\"id\": \"R21\", \"name\": \"游客用户进入结算页\", \"body\": \"游客用户进入结算页\\n购物车中存在可结算商品，用户未登录\\n从购物车点击 checkout 按钮\\n系统允许游客进入结算流程，显示联系方式、地址、配送方式、支付方式和订单摘要等区域\"}]}"
+      }
+    ]
+  },
+  "request_id": "ebebfe48-9d9f-40ac-96f2-ed228af6fedf",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"error_shown\",\"op\":\"eq\",\"value\":true},{\"field\":\"applied_code\",\"op\":\"eq\",\"value\":false},{\"field\":\"discount_shown\",\"op\":\"eq\",\"value\":false},{\"field\":\"total_cents\",\"op\":\"eq\",\"ref\":\"unchanged_total\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "error_shown",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "applied_code",
+        "op": "eq",
+        "value": false
+      },
+      {
+        "field": "discount_shown",
+        "op": "eq",
+        "value": false
+      },
+      {
+        "field": "total_cents",
+        "op": "eq",
+        "ref": "unchanged_total"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 65,
+    "prompt_tokens": 495,
+    "total_tokens": 560,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 239
+  }
+}

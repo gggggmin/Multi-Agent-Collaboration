@@ -1,0 +1,33 @@
+{
+  "id": "detail-10",
+  "fixture_hash": "ba0b3ddf0e6c16ba904983c8324e4fec60f3a97ec7cda8a8a80923a39175173f",
+  "patch": [
+    {
+      "selector": "h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Steam Generator Iron"
+    },
+    {
+      "selector": "span.text-3xl.font-bold.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "249.99"
+    }
+  ],
+  "request_id": "6c835b2d-cac4-4cfb-9566-5c941d64d1ed",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 67,
+    "prompt_tokens": 612,
+    "total_tokens": 679,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 612
+  },
+  "response": "{\"checks\":[{\"selector\":\"h1.text-3xl.font-bold.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Steam Generator Iron\"},{\"selector\":\"span.text-3xl.font-bold.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"249.99\"}]}"
+}

@@ -1,0 +1,52 @@
+{
+  "after": {
+    "error_shown": true,
+    "invalid_control": true,
+    "applied_code": false,
+    "discount_shown": false,
+    "subtotal_cents": 13998,
+    "total_cents": 13998
+  },
+  "oracle": {
+    "error_shown": true,
+    "invalid_control": true,
+    "applied_code": false,
+    "discount_shown": false,
+    "subtotal_cents": 13998,
+    "total_cents": 13998
+  },
+  "refs": {
+    "expected_subtotal": 13998,
+    "unchanged_total": 13998
+  },
+  "source": {
+    "prices": [
+      8999,
+      4999
+    ]
+  },
+  "job": {
+    "id": "invalid_coupon_6",
+    "family": "invalid_coupon",
+    "index": 6,
+    "seed": 410,
+    "split": "holdout",
+    "band": [
+      42,
+      119
+    ],
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-6"
+  },
+  "chromium": "145.0.7632.6",
+  "mismatches": {}
+}

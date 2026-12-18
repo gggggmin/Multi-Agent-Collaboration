@@ -1,0 +1,3878 @@
+{
+  "seeds": [
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419
+  ],
+  "total_steps": 5000,
+  "max_ep_steps": 25,
+  "elapsed_sec": 259.3,
+  "runs": {
+    "random": [
+      {
+        "method": "random",
+        "seed": 410,
+        "final": {
+          "lines": 186,
+          "states": 272,
+          "deep_states": 179,
+          "transitions": 1280,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 143,
+            "states": 91,
+            "deep_states": 28,
+            "transitions": 293,
+            "bugs": 1
+          },
+          "1000": {
+            "lines": 151,
+            "states": 140,
+            "deep_states": 66,
+            "transitions": 507,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 184,
+            "states": 180,
+            "deep_states": 96,
+            "transitions": 745,
+            "bugs": 3
+          },
+          "3000": {
+            "lines": 184,
+            "states": 200,
+            "deep_states": 109,
+            "transitions": 914,
+            "bugs": 3
+          },
+          "4000": {
+            "lines": 185,
+            "states": 231,
+            "deep_states": 139,
+            "transitions": 1078,
+            "bugs": 4
+          },
+          "5000": {
+            "lines": 186,
+            "states": 272,
+            "deep_states": 179,
+            "transitions": 1280,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 116,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 736,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 869,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 3498,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 4525
+        }
+      },
+      {
+        "method": "random",
+        "seed": 411,
+        "final": {
+          "lines": 174,
+          "states": 249,
+          "deep_states": 152,
+          "transitions": 1299,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 150,
+            "states": 87,
+            "deep_states": 26,
+            "transitions": 300,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 151,
+            "states": 125,
+            "deep_states": 48,
+            "transitions": 503,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 174,
+            "states": 188,
+            "deep_states": 102,
+            "transitions": 822,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 174,
+            "states": 206,
+            "deep_states": 116,
+            "transitions": 998,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 174,
+            "states": 232,
+            "deep_states": 137,
+            "transitions": 1173,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 174,
+            "states": 249,
+            "deep_states": 152,
+            "transitions": 1299,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 70,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 150,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 648,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 1450,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 1466
+        }
+      },
+      {
+        "method": "random",
+        "seed": 412,
+        "final": {
+          "lines": 154,
+          "states": 255,
+          "deep_states": 162,
+          "transitions": 1235,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 132,
+            "states": 78,
+            "deep_states": 21,
+            "transitions": 274,
+            "bugs": 0
+          },
+          "1000": {
+            "lines": 151,
+            "states": 116,
+            "deep_states": 51,
+            "transitions": 451,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 154,
+            "states": 161,
+            "deep_states": 85,
+            "transitions": 704,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 154,
+            "states": 194,
+            "deep_states": 115,
+            "transitions": 889,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 154,
+            "states": 239,
+            "deep_states": 152,
+            "transitions": 1074,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 154,
+            "states": 255,
+            "deep_states": 162,
+            "transitions": 1235,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 542,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 749,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 840,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 1263,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 1553
+        }
+      },
+      {
+        "method": "random",
+        "seed": 413,
+        "final": {
+          "lines": 154,
+          "states": 246,
+          "deep_states": 151,
+          "transitions": 1208,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 142,
+            "states": 79,
+            "deep_states": 14,
+            "transitions": 273,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 145,
+            "states": 128,
+            "deep_states": 49,
+            "transitions": 476,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 151,
+            "states": 177,
+            "deep_states": 88,
+            "transitions": 731,
+            "bugs": 3
+          },
+          "3000": {
+            "lines": 152,
+            "states": 198,
+            "deep_states": 107,
+            "transitions": 923,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 154,
+            "states": 233,
+            "deep_states": 139,
+            "transitions": 1099,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 154,
+            "states": 246,
+            "deep_states": 151,
+            "transitions": 1208,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 298,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 317,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 550,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 2622,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 3482
+        }
+      },
+      {
+        "method": "random",
+        "seed": 414,
+        "final": {
+          "lines": 186,
+          "states": 245,
+          "deep_states": 150,
+          "transitions": 1240,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 143,
+            "states": 89,
+            "deep_states": 33,
+            "transitions": 316,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 149,
+            "states": 129,
+            "deep_states": 65,
+            "transitions": 491,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 150,
+            "states": 161,
+            "deep_states": 86,
+            "transitions": 733,
+            "bugs": 3
+          },
+          "3000": {
+            "lines": 151,
+            "states": 202,
+            "deep_states": 111,
+            "transitions": 946,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 186,
+            "states": 224,
+            "deep_states": 129,
+            "transitions": 1113,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 186,
+            "states": 245,
+            "deep_states": 150,
+            "transitions": 1240,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 42,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 61,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 764,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 2043,
+          "BUG_07_REORDER_BYPASSES_STOCK_LIMIT": 3545
+        }
+      },
+      {
+        "method": "random",
+        "seed": 415,
+        "final": {
+          "lines": 173,
+          "states": 242,
+          "deep_states": 147,
+          "transitions": 1216,
+          "bugs": 4
+        },
+        "curves": {
+          "500": {
+            "lines": 146,
+            "states": 97,
+            "deep_states": 42,
+            "transitions": 329,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 171,
+            "states": 126,
+            "deep_states": 53,
+            "transitions": 500,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 172,
+            "states": 169,
+            "deep_states": 84,
+            "transitions": 777,
+            "bugs": 3
+          },
+          "3000": {
+            "lines": 172,
+            "states": 198,
+            "deep_states": 109,
+            "transitions": 940,
+            "bugs": 3
+          },
+          "4000": {
+            "lines": 173,
+            "states": 218,
+            "deep_states": 125,
+            "transitions": 1069,
+            "bugs": 4
+          },
+          "5000": {
+            "lines": 173,
+            "states": 242,
+            "deep_states": 147,
+            "transitions": 1216,
+            "bugs": 4
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 215,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 399,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 570,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 3007
+        }
+      },
+      {
+        "method": "random",
+        "seed": 416,
+        "final": {
+          "lines": 152,
+          "states": 254,
+          "deep_states": 151,
+          "transitions": 1326,
+          "bugs": 4
+        },
+        "curves": {
+          "500": {
+            "lines": 146,
+            "states": 101,
+            "deep_states": 41,
+            "transitions": 313,
+            "bugs": 1
+          },
+          "1000": {
+            "lines": 150,
+            "states": 137,
+            "deep_states": 67,
+            "transitions": 501,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 152,
+            "states": 203,
+            "deep_states": 111,
+            "transitions": 805,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 152,
+            "states": 226,
+            "deep_states": 126,
+            "transitions": 1008,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 152,
+            "states": 248,
+            "deep_states": 147,
+            "transitions": 1205,
+            "bugs": 4
+          },
+          "5000": {
+            "lines": 152,
+            "states": 254,
+            "deep_states": 151,
+            "transitions": 1326,
+            "bugs": 4
+          }
+        },
+        "bugs_found": {
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 21,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 599,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 599,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 729
+        }
+      },
+      {
+        "method": "random",
+        "seed": 417,
+        "final": {
+          "lines": 153,
+          "states": 255,
+          "deep_states": 162,
+          "transitions": 1250,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 140,
+            "states": 99,
+            "deep_states": 43,
+            "transitions": 318,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 147,
+            "states": 126,
+            "deep_states": 57,
+            "transitions": 476,
+            "bugs": 5
+          },
+          "2000": {
+            "lines": 152,
+            "states": 184,
+            "deep_states": 102,
+            "transitions": 746,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 153,
+            "states": 214,
+            "deep_states": 127,
+            "transitions": 946,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 153,
+            "states": 240,
+            "deep_states": 150,
+            "transitions": 1113,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 153,
+            "states": 255,
+            "deep_states": 162,
+            "transitions": 1250,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 50,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 50,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 307,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 398,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 848
+        }
+      },
+      {
+        "method": "random",
+        "seed": 418,
+        "final": {
+          "lines": 189,
+          "states": 256,
+          "deep_states": 165,
+          "transitions": 1244,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 143,
+            "states": 68,
+            "deep_states": 11,
+            "transitions": 263,
+            "bugs": 1
+          },
+          "1000": {
+            "lines": 183,
+            "states": 120,
+            "deep_states": 46,
+            "transitions": 483,
+            "bugs": 2
+          },
+          "2000": {
+            "lines": 185,
+            "states": 167,
+            "deep_states": 81,
+            "transitions": 742,
+            "bugs": 3
+          },
+          "3000": {
+            "lines": 189,
+            "states": 199,
+            "deep_states": 112,
+            "transitions": 925,
+            "bugs": 6
+          },
+          "4000": {
+            "lines": 189,
+            "states": 237,
+            "deep_states": 146,
+            "transitions": 1106,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 189,
+            "states": 256,
+            "deep_states": 165,
+            "transitions": 1244,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 24,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 945,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 1890,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 2011,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 2731,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 2902
+        }
+      },
+      {
+        "method": "random",
+        "seed": 419,
+        "final": {
+          "lines": 154,
+          "states": 243,
+          "deep_states": 148,
+          "transitions": 1283,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 142,
+            "states": 79,
+            "deep_states": 23,
+            "transitions": 288,
+            "bugs": 1
+          },
+          "1000": {
+            "lines": 148,
+            "states": 119,
+            "deep_states": 53,
+            "transitions": 461,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 153,
+            "states": 169,
+            "deep_states": 84,
+            "transitions": 776,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 153,
+            "states": 190,
+            "deep_states": 98,
+            "transitions": 943,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 153,
+            "states": 218,
+            "deep_states": 123,
+            "transitions": 1124,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 154,
+            "states": 243,
+            "deep_states": 148,
+            "transitions": 1283,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 387,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 745,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 931,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 1293,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 1989
+        }
+      }
+    ],
+    "dfs": [
+      {
+        "method": "dfs",
+        "seed": 410,
+        "final": {
+          "lines": 176,
+          "states": 312,
+          "deep_states": 213,
+          "transitions": 1653,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 143,
+            "states": 113,
+            "deep_states": 50,
+            "transitions": 385,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 152,
+            "states": 155,
+            "deep_states": 77,
+            "transitions": 613,
+            "bugs": 5
+          },
+          "2000": {
+            "lines": 174,
+            "states": 221,
+            "deep_states": 133,
+            "transitions": 1008,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 175,
+            "states": 260,
+            "deep_states": 167,
+            "transitions": 1251,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 176,
+            "states": 287,
+            "deep_states": 192,
+            "transitions": 1466,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 176,
+            "states": 312,
+            "deep_states": 213,
+            "transitions": 1653,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 86,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 185,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 260,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 268,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 697,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 3744
+        }
+      },
+      {
+        "method": "dfs",
+        "seed": 411,
+        "final": {
+          "lines": 151,
+          "states": 288,
+          "deep_states": 177,
+          "transitions": 1553,
+          "bugs": 4
+        },
+        "curves": {
+          "500": {
+            "lines": 142,
+            "states": 113,
+            "deep_states": 52,
+            "transitions": 370,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 144,
+            "states": 162,
+            "deep_states": 88,
+            "transitions": 636,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 151,
+            "states": 212,
+            "deep_states": 123,
+            "transitions": 994,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 151,
+            "states": 248,
+            "deep_states": 149,
+            "transitions": 1238,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 151,
+            "states": 260,
+            "deep_states": 158,
+            "transitions": 1407,
+            "bugs": 4
+          },
+          "5000": {
+            "lines": 151,
+            "states": 288,
+            "deep_states": 177,
+            "transitions": 1553,
+            "bugs": 4
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 48,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 105,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 166,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 557
+        }
+      },
+      {
+        "method": "dfs",
+        "seed": 412,
+        "final": {
+          "lines": 174,
+          "states": 249,
+          "deep_states": 150,
+          "transitions": 1524,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 146,
+            "states": 111,
+            "deep_states": 48,
+            "transitions": 389,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 146,
+            "states": 147,
+            "deep_states": 69,
+            "transitions": 634,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 146,
+            "states": 176,
+            "deep_states": 89,
+            "transitions": 942,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 146,
+            "states": 213,
+            "deep_states": 121,
+            "transitions": 1187,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 170,
+            "states": 228,
+            "deep_states": 131,
+            "transitions": 1375,
+            "bugs": 4
+          },
+          "5000": {
+            "lines": 174,
+            "states": 249,
+            "deep_states": 150,
+            "transitions": 1524,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 58,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 65,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 65,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 125,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 4370
+        }
+      },
+      {
+        "method": "dfs",
+        "seed": 413,
+        "final": {
+          "lines": 154,
+          "states": 302,
+          "deep_states": 201,
+          "transitions": 1616,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 139,
+            "states": 103,
+            "deep_states": 40,
+            "transitions": 367,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 140,
+            "states": 147,
+            "deep_states": 71,
+            "transitions": 630,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 152,
+            "states": 207,
+            "deep_states": 119,
+            "transitions": 956,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 152,
+            "states": 261,
+            "deep_states": 167,
+            "transitions": 1252,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 154,
+            "states": 290,
+            "deep_states": 191,
+            "transitions": 1464,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 154,
+            "states": 302,
+            "deep_states": 201,
+            "transitions": 1616,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 246,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 358,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 399,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 1135,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 3867
+        }
+      },
+      {
+        "method": "dfs",
+        "seed": 414,
+        "final": {
+          "lines": 175,
+          "states": 293,
+          "deep_states": 188,
+          "transitions": 1611,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 144,
+            "states": 108,
+            "deep_states": 40,
+            "transitions": 375,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 149,
+            "states": 150,
+            "deep_states": 66,
+            "transitions": 623,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 171,
+            "states": 197,
+            "deep_states": 102,
+            "transitions": 946,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 172,
+            "states": 226,
+            "deep_states": 131,
+            "transitions": 1202,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 173,
+            "states": 257,
+            "deep_states": 160,
+            "transitions": 1388,
+            "bugs": 4
+          },
+          "5000": {
+            "lines": 175,
+            "states": 293,
+            "deep_states": 188,
+            "transitions": 1611,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 150,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 315,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 330,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 1466,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 4391
+        }
+      },
+      {
+        "method": "dfs",
+        "seed": 415,
+        "final": {
+          "lines": 175,
+          "states": 297,
+          "deep_states": 190,
+          "transitions": 1623,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 144,
+            "states": 113,
+            "deep_states": 52,
+            "transitions": 374,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 173,
+            "states": 172,
+            "deep_states": 100,
+            "transitions": 657,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 173,
+            "states": 232,
+            "deep_states": 137,
+            "transitions": 1017,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 173,
+            "states": 254,
+            "deep_states": 152,
+            "transitions": 1242,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 173,
+            "states": 275,
+            "deep_states": 168,
+            "transitions": 1461,
+            "bugs": 4
+          },
+          "5000": {
+            "lines": 175,
+            "states": 297,
+            "deep_states": 190,
+            "transitions": 1623,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 147,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 170,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 298,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 590,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 4784
+        }
+      },
+      {
+        "method": "dfs",
+        "seed": 416,
+        "final": {
+          "lines": 152,
+          "states": 283,
+          "deep_states": 182,
+          "transitions": 1557,
+          "bugs": 4
+        },
+        "curves": {
+          "500": {
+            "lines": 147,
+            "states": 115,
+            "deep_states": 53,
+            "transitions": 399,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 151,
+            "states": 166,
+            "deep_states": 88,
+            "transitions": 640,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 151,
+            "states": 202,
+            "deep_states": 110,
+            "transitions": 972,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 152,
+            "states": 226,
+            "deep_states": 132,
+            "transitions": 1208,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 152,
+            "states": 244,
+            "deep_states": 143,
+            "transitions": 1388,
+            "bugs": 4
+          },
+          "5000": {
+            "lines": 152,
+            "states": 283,
+            "deep_states": 182,
+            "transitions": 1557,
+            "bugs": 4
+          }
+        },
+        "bugs_found": {
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 56,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 71,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 165,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 347
+        }
+      },
+      {
+        "method": "dfs",
+        "seed": 417,
+        "final": {
+          "lines": 152,
+          "states": 308,
+          "deep_states": 209,
+          "transitions": 1665,
+          "bugs": 4
+        },
+        "curves": {
+          "500": {
+            "lines": 146,
+            "states": 111,
+            "deep_states": 52,
+            "transitions": 390,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 146,
+            "states": 152,
+            "deep_states": 80,
+            "transitions": 602,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 151,
+            "states": 223,
+            "deep_states": 131,
+            "transitions": 1004,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 152,
+            "states": 259,
+            "deep_states": 163,
+            "transitions": 1273,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 152,
+            "states": 294,
+            "deep_states": 195,
+            "transitions": 1495,
+            "bugs": 4
+          },
+          "5000": {
+            "lines": 152,
+            "states": 308,
+            "deep_states": 209,
+            "transitions": 1665,
+            "bugs": 4
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 213,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 213,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 342,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 406
+        }
+      },
+      {
+        "method": "dfs",
+        "seed": 418,
+        "final": {
+          "lines": 188,
+          "states": 288,
+          "deep_states": 187,
+          "transitions": 1602,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 132,
+            "states": 96,
+            "deep_states": 37,
+            "transitions": 360,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 170,
+            "states": 156,
+            "deep_states": 81,
+            "transitions": 637,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 183,
+            "states": 223,
+            "deep_states": 134,
+            "transitions": 974,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 185,
+            "states": 257,
+            "deep_states": 163,
+            "transitions": 1259,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 187,
+            "states": 276,
+            "deep_states": 175,
+            "transitions": 1464,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 188,
+            "states": 288,
+            "deep_states": 187,
+            "transitions": 1602,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 142,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 188,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 660,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 673,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 3560
+        }
+      },
+      {
+        "method": "dfs",
+        "seed": 419,
+        "final": {
+          "lines": 189,
+          "states": 308,
+          "deep_states": 206,
+          "transitions": 1602,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 135,
+            "states": 93,
+            "deep_states": 35,
+            "transitions": 368,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 143,
+            "states": 142,
+            "deep_states": 64,
+            "transitions": 632,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 185,
+            "states": 231,
+            "deep_states": 139,
+            "transitions": 998,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 187,
+            "states": 271,
+            "deep_states": 175,
+            "transitions": 1242,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 187,
+            "states": 292,
+            "deep_states": 191,
+            "transitions": 1427,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 189,
+            "states": 308,
+            "deep_states": 206,
+            "transitions": 1602,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 11,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 11,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 160,
+          "BUG_07_REORDER_BYPASSES_STOCK_LIMIT": 1347,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 1372,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 4621
+        }
+      }
+    ],
+    "greedy_curiosity": [
+      {
+        "method": "greedy_curiosity",
+        "seed": 410,
+        "final": {
+          "lines": 184,
+          "states": 362,
+          "deep_states": 256,
+          "transitions": 2237,
+          "bugs": 4
+        },
+        "curves": {
+          "500": {
+            "lines": 178,
+            "states": 127,
+            "deep_states": 51,
+            "transitions": 430,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 183,
+            "states": 181,
+            "deep_states": 91,
+            "transitions": 758,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 184,
+            "states": 231,
+            "deep_states": 135,
+            "transitions": 1223,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 184,
+            "states": 268,
+            "deep_states": 168,
+            "transitions": 1583,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 184,
+            "states": 330,
+            "deep_states": 227,
+            "transitions": 1973,
+            "bugs": 4
+          },
+          "5000": {
+            "lines": 184,
+            "states": 362,
+            "deep_states": 256,
+            "transitions": 2237,
+            "bugs": 4
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 23,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 314,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 453,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 768
+        }
+      },
+      {
+        "method": "greedy_curiosity",
+        "seed": 411,
+        "final": {
+          "lines": 189,
+          "states": 370,
+          "deep_states": 261,
+          "transitions": 2207,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 141,
+            "states": 125,
+            "deep_states": 63,
+            "transitions": 431,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 152,
+            "states": 199,
+            "deep_states": 117,
+            "transitions": 772,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 152,
+            "states": 252,
+            "deep_states": 157,
+            "transitions": 1254,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 186,
+            "states": 308,
+            "deep_states": 208,
+            "transitions": 1625,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 189,
+            "states": 334,
+            "deep_states": 233,
+            "transitions": 1932,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 189,
+            "states": 370,
+            "deep_states": 261,
+            "transitions": 2207,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 16,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 222,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 334,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 499,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 3845,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 3869
+        }
+      },
+      {
+        "method": "greedy_curiosity",
+        "seed": 412,
+        "final": {
+          "lines": 174,
+          "states": 401,
+          "deep_states": 282,
+          "transitions": 2276,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 147,
+            "states": 124,
+            "deep_states": 61,
+            "transitions": 426,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 147,
+            "states": 205,
+            "deep_states": 113,
+            "transitions": 768,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 152,
+            "states": 250,
+            "deep_states": 149,
+            "transitions": 1241,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 152,
+            "states": 326,
+            "deep_states": 219,
+            "transitions": 1668,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 152,
+            "states": 363,
+            "deep_states": 248,
+            "transitions": 1972,
+            "bugs": 4
+          },
+          "5000": {
+            "lines": 174,
+            "states": 401,
+            "deep_states": 282,
+            "transitions": 2276,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 106,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 234,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 321,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 368,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 4567
+        }
+      },
+      {
+        "method": "greedy_curiosity",
+        "seed": 413,
+        "final": {
+          "lines": 155,
+          "states": 389,
+          "deep_states": 278,
+          "transitions": 2262,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 140,
+            "states": 100,
+            "deep_states": 27,
+            "transitions": 411,
+            "bugs": 1
+          },
+          "1000": {
+            "lines": 152,
+            "states": 194,
+            "deep_states": 108,
+            "transitions": 765,
+            "bugs": 5
+          },
+          "2000": {
+            "lines": 155,
+            "states": 270,
+            "deep_states": 173,
+            "transitions": 1280,
+            "bugs": 6
+          },
+          "3000": {
+            "lines": 155,
+            "states": 313,
+            "deep_states": 212,
+            "transitions": 1674,
+            "bugs": 6
+          },
+          "4000": {
+            "lines": 155,
+            "states": 369,
+            "deep_states": 259,
+            "transitions": 2012,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 155,
+            "states": 389,
+            "deep_states": 278,
+            "transitions": 2262,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 314,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 518,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 585,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 741,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 967,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 1432
+        }
+      },
+      {
+        "method": "greedy_curiosity",
+        "seed": 414,
+        "final": {
+          "lines": 176,
+          "states": 386,
+          "deep_states": 275,
+          "transitions": 2244,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 142,
+            "states": 120,
+            "deep_states": 47,
+            "transitions": 426,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 150,
+            "states": 170,
+            "deep_states": 77,
+            "transitions": 756,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 154,
+            "states": 257,
+            "deep_states": 154,
+            "transitions": 1283,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 175,
+            "states": 303,
+            "deep_states": 196,
+            "transitions": 1654,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 175,
+            "states": 350,
+            "deep_states": 241,
+            "transitions": 1947,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 176,
+            "states": 386,
+            "deep_states": 275,
+            "transitions": 2244,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 18,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 39,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 182,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 1195,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 1425,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 4871
+        }
+      },
+      {
+        "method": "greedy_curiosity",
+        "seed": 415,
+        "final": {
+          "lines": 193,
+          "states": 369,
+          "deep_states": 259,
+          "transitions": 2239,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 140,
+            "states": 121,
+            "deep_states": 56,
+            "transitions": 434,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 141,
+            "states": 170,
+            "deep_states": 81,
+            "transitions": 754,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 184,
+            "states": 236,
+            "deep_states": 140,
+            "transitions": 1256,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 187,
+            "states": 302,
+            "deep_states": 202,
+            "transitions": 1669,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 187,
+            "states": 345,
+            "deep_states": 241,
+            "transitions": 1983,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 193,
+            "states": 369,
+            "deep_states": 259,
+            "transitions": 2239,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 112,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 175,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 233,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 275,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 2788
+        }
+      },
+      {
+        "method": "greedy_curiosity",
+        "seed": 416,
+        "final": {
+          "lines": 196,
+          "states": 389,
+          "deep_states": 280,
+          "transitions": 2268,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 146,
+            "states": 125,
+            "deep_states": 57,
+            "transitions": 438,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 155,
+            "states": 182,
+            "deep_states": 97,
+            "transitions": 773,
+            "bugs": 6
+          },
+          "2000": {
+            "lines": 189,
+            "states": 245,
+            "deep_states": 148,
+            "transitions": 1245,
+            "bugs": 6
+          },
+          "3000": {
+            "lines": 189,
+            "states": 301,
+            "deep_states": 198,
+            "transitions": 1666,
+            "bugs": 6
+          },
+          "4000": {
+            "lines": 189,
+            "states": 351,
+            "deep_states": 244,
+            "transitions": 1981,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 196,
+            "states": 389,
+            "deep_states": 280,
+            "transitions": 2268,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 67,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 121,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 214,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 298,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 529,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 545
+        }
+      },
+      {
+        "method": "greedy_curiosity",
+        "seed": 417,
+        "final": {
+          "lines": 187,
+          "states": 396,
+          "deep_states": 291,
+          "transitions": 2219,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 142,
+            "states": 112,
+            "deep_states": 44,
+            "transitions": 411,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 147,
+            "states": 158,
+            "deep_states": 79,
+            "transitions": 733,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 153,
+            "states": 237,
+            "deep_states": 139,
+            "transitions": 1242,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 153,
+            "states": 293,
+            "deep_states": 195,
+            "transitions": 1626,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 174,
+            "states": 326,
+            "deep_states": 225,
+            "transitions": 1931,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 187,
+            "states": 396,
+            "deep_states": 291,
+            "transitions": 2219,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 22,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 222,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 447,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 517,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 1740
+        }
+      },
+      {
+        "method": "greedy_curiosity",
+        "seed": 418,
+        "final": {
+          "lines": 175,
+          "states": 363,
+          "deep_states": 248,
+          "transitions": 2188,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 146,
+            "states": 119,
+            "deep_states": 55,
+            "transitions": 435,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 174,
+            "states": 187,
+            "deep_states": 102,
+            "transitions": 761,
+            "bugs": 5
+          },
+          "2000": {
+            "lines": 175,
+            "states": 254,
+            "deep_states": 157,
+            "transitions": 1251,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 175,
+            "states": 306,
+            "deep_states": 201,
+            "transitions": 1648,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 175,
+            "states": 336,
+            "deep_states": 231,
+            "transitions": 1929,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 175,
+            "states": 363,
+            "deep_states": 248,
+            "transitions": 2188,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 43,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 67,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 480,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 694,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 904
+        }
+      },
+      {
+        "method": "greedy_curiosity",
+        "seed": 419,
+        "final": {
+          "lines": 189,
+          "states": 396,
+          "deep_states": 285,
+          "transitions": 2267,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 169,
+            "states": 128,
+            "deep_states": 60,
+            "transitions": 439,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 173,
+            "states": 192,
+            "deep_states": 100,
+            "transitions": 761,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 173,
+            "states": 263,
+            "deep_states": 162,
+            "transitions": 1275,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 173,
+            "states": 321,
+            "deep_states": 212,
+            "transitions": 1695,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 189,
+            "states": 376,
+            "deep_states": 266,
+            "transitions": 2018,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 189,
+            "states": 396,
+            "deep_states": 285,
+            "transitions": 2267,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 223,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 469,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 740,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 780,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 3397,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 3398
+        }
+      }
+    ],
+    "bfs_graph": [
+      {
+        "method": "bfs_graph",
+        "seed": 410,
+        "final": {
+          "lines": 188,
+          "states": 381,
+          "deep_states": 283,
+          "transitions": 2141,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 132,
+            "states": 101,
+            "deep_states": 34,
+            "transitions": 403,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 146,
+            "states": 159,
+            "deep_states": 77,
+            "transitions": 770,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 152,
+            "states": 246,
+            "deep_states": 154,
+            "transitions": 1327,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 152,
+            "states": 291,
+            "deep_states": 199,
+            "transitions": 1659,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 188,
+            "states": 332,
+            "deep_states": 236,
+            "transitions": 1907,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 188,
+            "states": 381,
+            "deep_states": 283,
+            "transitions": 2141,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 163,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 163,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 544,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 955,
+          "BUG_09_CANCEL_ALREADY_REFUNDED_ORDER": 3149
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 411,
+        "final": {
+          "lines": 175,
+          "states": 387,
+          "deep_states": 287,
+          "transitions": 2372,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 142,
+            "states": 109,
+            "deep_states": 54,
+            "transitions": 418,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 146,
+            "states": 164,
+            "deep_states": 88,
+            "transitions": 770,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 173,
+            "states": 254,
+            "deep_states": 167,
+            "transitions": 1382,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 173,
+            "states": 322,
+            "deep_states": 233,
+            "transitions": 1928,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 175,
+            "states": 361,
+            "deep_states": 265,
+            "transitions": 2211,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 175,
+            "states": 387,
+            "deep_states": 287,
+            "transitions": 2372,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 197,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 273,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 317,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 714,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 3047
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 412,
+        "final": {
+          "lines": 194,
+          "states": 556,
+          "deep_states": 434,
+          "transitions": 3167,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 141,
+            "states": 112,
+            "deep_states": 57,
+            "transitions": 430,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 154,
+            "states": 171,
+            "deep_states": 91,
+            "transitions": 779,
+            "bugs": 6
+          },
+          "2000": {
+            "lines": 154,
+            "states": 270,
+            "deep_states": 179,
+            "transitions": 1440,
+            "bugs": 6
+          },
+          "3000": {
+            "lines": 187,
+            "states": 347,
+            "deep_states": 252,
+            "transitions": 1996,
+            "bugs": 6
+          },
+          "4000": {
+            "lines": 187,
+            "states": 462,
+            "deep_states": 350,
+            "transitions": 2614,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 194,
+            "states": 556,
+            "deep_states": 434,
+            "transitions": 3167,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 58,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 65,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 65,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 275,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 742,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 743
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 413,
+        "final": {
+          "lines": 201,
+          "states": 419,
+          "deep_states": 321,
+          "transitions": 2484,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 131,
+            "states": 90,
+            "deep_states": 26,
+            "transitions": 390,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 146,
+            "states": 172,
+            "deep_states": 93,
+            "transitions": 770,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 184,
+            "states": 279,
+            "deep_states": 185,
+            "transitions": 1410,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 191,
+            "states": 359,
+            "deep_states": 261,
+            "transitions": 1982,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 198,
+            "states": 390,
+            "deep_states": 292,
+            "transitions": 2294,
+            "bugs": 4
+          },
+          "5000": {
+            "lines": 201,
+            "states": 419,
+            "deep_states": 321,
+            "transitions": 2484,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 83,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 325,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 513,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 517,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 4248,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 4791
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 414,
+        "final": {
+          "lines": 200,
+          "states": 406,
+          "deep_states": 298,
+          "transitions": 2481,
+          "bugs": 8
+        },
+        "curves": {
+          "500": {
+            "lines": 141,
+            "states": 97,
+            "deep_states": 37,
+            "transitions": 416,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 152,
+            "states": 179,
+            "deep_states": 99,
+            "transitions": 783,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 154,
+            "states": 247,
+            "deep_states": 149,
+            "transitions": 1350,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 199,
+            "states": 292,
+            "deep_states": 190,
+            "transitions": 1658,
+            "bugs": 7
+          },
+          "4000": {
+            "lines": 200,
+            "states": 377,
+            "deep_states": 269,
+            "transitions": 2254,
+            "bugs": 8
+          },
+          "5000": {
+            "lines": 200,
+            "states": 406,
+            "deep_states": 298,
+            "transitions": 2481,
+            "bugs": 8
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 64,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 230,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 540,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 947,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 1822,
+          "BUG_06_DOUBLE_REFUND_OVERFLOW": 2365,
+          "BUG_09_CANCEL_ALREADY_REFUNDED_ORDER": 2370,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 3840
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 415,
+        "final": {
+          "lines": 176,
+          "states": 432,
+          "deep_states": 319,
+          "transitions": 2553,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 139,
+            "states": 93,
+            "deep_states": 34,
+            "transitions": 405,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 150,
+            "states": 158,
+            "deep_states": 83,
+            "transitions": 765,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 153,
+            "states": 244,
+            "deep_states": 158,
+            "transitions": 1386,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 155,
+            "states": 351,
+            "deep_states": 256,
+            "transitions": 1972,
+            "bugs": 6
+          },
+          "4000": {
+            "lines": 176,
+            "states": 406,
+            "deep_states": 295,
+            "transitions": 2297,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 176,
+            "states": 432,
+            "deep_states": 319,
+            "transitions": 2553,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 120,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 374,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 544,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 1560,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 1891,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 2094
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 416,
+        "final": {
+          "lines": 205,
+          "states": 487,
+          "deep_states": 367,
+          "transitions": 2893,
+          "bugs": 8
+        },
+        "curves": {
+          "500": {
+            "lines": 142,
+            "states": 104,
+            "deep_states": 41,
+            "transitions": 413,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 184,
+            "states": 207,
+            "deep_states": 130,
+            "transitions": 797,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 185,
+            "states": 293,
+            "deep_states": 193,
+            "transitions": 1410,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 187,
+            "states": 379,
+            "deep_states": 274,
+            "transitions": 2017,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 187,
+            "states": 448,
+            "deep_states": 330,
+            "transitions": 2584,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 205,
+            "states": 487,
+            "deep_states": 367,
+            "transitions": 2893,
+            "bugs": 8
+          }
+        },
+        "bugs_found": {
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 56,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 71,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 125,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 189,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 2524,
+          "BUG_09_CANCEL_ALREADY_REFUNDED_ORDER": 4778,
+          "BUG_06_DOUBLE_REFUND_OVERFLOW": 4853,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 4966
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 417,
+        "final": {
+          "lines": 176,
+          "states": 355,
+          "deep_states": 252,
+          "transitions": 1911,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 139,
+            "states": 98,
+            "deep_states": 32,
+            "transitions": 412,
+            "bugs": 1
+          },
+          "1000": {
+            "lines": 150,
+            "states": 163,
+            "deep_states": 88,
+            "transitions": 773,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 152,
+            "states": 247,
+            "deep_states": 158,
+            "transitions": 1186,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 153,
+            "states": 278,
+            "deep_states": 182,
+            "transitions": 1440,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 155,
+            "states": 318,
+            "deep_states": 217,
+            "transitions": 1687,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 176,
+            "states": 355,
+            "deep_states": 252,
+            "transitions": 1911,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 298,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 694,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 753,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 813,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 1899,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 3299
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 418,
+        "final": {
+          "lines": 189,
+          "states": 474,
+          "deep_states": 354,
+          "transitions": 3136,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 144,
+            "states": 97,
+            "deep_states": 34,
+            "transitions": 402,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 185,
+            "states": 190,
+            "deep_states": 105,
+            "transitions": 769,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 186,
+            "states": 238,
+            "deep_states": 143,
+            "transitions": 1397,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 187,
+            "states": 306,
+            "deep_states": 205,
+            "transitions": 2000,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 189,
+            "states": 388,
+            "deep_states": 277,
+            "transitions": 2589,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 189,
+            "states": 474,
+            "deep_states": 354,
+            "transitions": 3136,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 84,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 260,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 366,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 616,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 2145,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 3681
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 419,
+        "final": {
+          "lines": 186,
+          "states": 482,
+          "deep_states": 355,
+          "transitions": 3122,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 142,
+            "states": 104,
+            "deep_states": 46,
+            "transitions": 416,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 152,
+            "states": 185,
+            "deep_states": 106,
+            "transitions": 797,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 174,
+            "states": 257,
+            "deep_states": 160,
+            "transitions": 1439,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 175,
+            "states": 315,
+            "deep_states": 213,
+            "transitions": 2004,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 186,
+            "states": 396,
+            "deep_states": 288,
+            "transitions": 2572,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 186,
+            "states": 482,
+            "deep_states": 355,
+            "transitions": 3122,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 11,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 11,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 671,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 735,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 1341
+        }
+      }
+    ],
+    "plain_ppo": [
+      {
+        "method": "plain_ppo",
+        "seed": 410,
+        "final": {
+          "lines": 155,
+          "states": 345,
+          "deep_states": 243,
+          "transitions": 1493,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 142,
+            "states": 110,
+            "deep_states": 49,
+            "transitions": 330,
+            "bugs": 1
+          },
+          "1000": {
+            "lines": 150,
+            "states": 166,
+            "deep_states": 91,
+            "transitions": 533,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 154,
+            "states": 219,
+            "deep_states": 139,
+            "transitions": 828,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 155,
+            "states": 278,
+            "deep_states": 189,
+            "transitions": 1126,
+            "bugs": 6
+          },
+          "4000": {
+            "lines": 155,
+            "states": 327,
+            "deep_states": 234,
+            "transitions": 1336,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 155,
+            "states": 345,
+            "deep_states": 243,
+            "transitions": 1493,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 175,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 585,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 704,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 816,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 1624,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 2130
+        }
+      },
+      {
+        "method": "plain_ppo",
+        "seed": 411,
+        "final": {
+          "lines": 176,
+          "states": 416,
+          "deep_states": 315,
+          "transitions": 1680,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 146,
+            "states": 94,
+            "deep_states": 37,
+            "transitions": 299,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 148,
+            "states": 143,
+            "deep_states": 73,
+            "transitions": 495,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 154,
+            "states": 260,
+            "deep_states": 180,
+            "transitions": 873,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 154,
+            "states": 318,
+            "deep_states": 222,
+            "transitions": 1194,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 155,
+            "states": 361,
+            "deep_states": 260,
+            "transitions": 1460,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 176,
+            "states": 416,
+            "deep_states": 315,
+            "transitions": 1680,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 15,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 62,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 363,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 750,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 1521,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 3554
+        }
+      },
+      {
+        "method": "plain_ppo",
+        "seed": 412,
+        "final": {
+          "lines": 174,
+          "states": 259,
+          "deep_states": 149,
+          "transitions": 1432,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 140,
+            "states": 91,
+            "deep_states": 37,
+            "transitions": 310,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 150,
+            "states": 120,
+            "deep_states": 57,
+            "transitions": 467,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 174,
+            "states": 194,
+            "deep_states": 100,
+            "transitions": 746,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 174,
+            "states": 224,
+            "deep_states": 121,
+            "transitions": 983,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 174,
+            "states": 253,
+            "deep_states": 143,
+            "transitions": 1255,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 174,
+            "states": 259,
+            "deep_states": 149,
+            "transitions": 1432,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 75,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 80,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 93,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 395,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 1015
+        }
+      },
+      {
+        "method": "plain_ppo",
+        "seed": 413,
+        "final": {
+          "lines": 193,
+          "states": 537,
+          "deep_states": 404,
+          "transitions": 1792,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 135,
+            "states": 93,
+            "deep_states": 32,
+            "transitions": 320,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 170,
+            "states": 159,
+            "deep_states": 79,
+            "transitions": 503,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 185,
+            "states": 277,
+            "deep_states": 158,
+            "transitions": 905,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 192,
+            "states": 357,
+            "deep_states": 234,
+            "transitions": 1233,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 193,
+            "states": 444,
+            "deep_states": 320,
+            "transitions": 1511,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 193,
+            "states": 537,
+            "deep_states": 404,
+            "transitions": 1792,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 99,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 250,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 669,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 1619,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 2169,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 3956
+        }
+      },
+      {
+        "method": "plain_ppo",
+        "seed": 414,
+        "final": {
+          "lines": 151,
+          "states": 273,
+          "deep_states": 166,
+          "transitions": 1417,
+          "bugs": 4
+        },
+        "curves": {
+          "500": {
+            "lines": 144,
+            "states": 94,
+            "deep_states": 31,
+            "transitions": 322,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 145,
+            "states": 155,
+            "deep_states": 68,
+            "transitions": 539,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 150,
+            "states": 199,
+            "deep_states": 101,
+            "transitions": 797,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 151,
+            "states": 236,
+            "deep_states": 135,
+            "transitions": 1022,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 151,
+            "states": 243,
+            "deep_states": 141,
+            "transitions": 1247,
+            "bugs": 4
+          },
+          "5000": {
+            "lines": 151,
+            "states": 273,
+            "deep_states": 166,
+            "transitions": 1417,
+            "bugs": 4
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 12,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 104,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 106,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 574
+        }
+      },
+      {
+        "method": "plain_ppo",
+        "seed": 415,
+        "final": {
+          "lines": 201,
+          "states": 372,
+          "deep_states": 269,
+          "transitions": 1410,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 141,
+            "states": 83,
+            "deep_states": 31,
+            "transitions": 288,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 152,
+            "states": 150,
+            "deep_states": 74,
+            "transitions": 507,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 186,
+            "states": 259,
+            "deep_states": 161,
+            "transitions": 842,
+            "bugs": 6
+          },
+          "3000": {
+            "lines": 193,
+            "states": 349,
+            "deep_states": 248,
+            "transitions": 1127,
+            "bugs": 6
+          },
+          "4000": {
+            "lines": 201,
+            "states": 370,
+            "deep_states": 267,
+            "transitions": 1278,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 201,
+            "states": 372,
+            "deep_states": 269,
+            "transitions": 1410,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 192,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 258,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 517,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 521,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 1600,
+          "BUG_06_DOUBLE_REFUND_OVERFLOW": 1665
+        }
+      },
+      {
+        "method": "plain_ppo",
+        "seed": 416,
+        "final": {
+          "lines": 176,
+          "states": 308,
+          "deep_states": 204,
+          "transitions": 1361,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 137,
+            "states": 101,
+            "deep_states": 46,
+            "transitions": 325,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 144,
+            "states": 163,
+            "deep_states": 85,
+            "transitions": 550,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 149,
+            "states": 195,
+            "deep_states": 111,
+            "transitions": 785,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 151,
+            "states": 212,
+            "deep_states": 122,
+            "transitions": 999,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 174,
+            "states": 233,
+            "deep_states": 140,
+            "transitions": 1139,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 176,
+            "states": 308,
+            "deep_states": 204,
+            "transitions": 1361,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 49,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 331,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 337,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 424,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 3969,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 4313
+        }
+      },
+      {
+        "method": "plain_ppo",
+        "seed": 417,
+        "final": {
+          "lines": 176,
+          "states": 407,
+          "deep_states": 298,
+          "transitions": 1525,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 130,
+            "states": 93,
+            "deep_states": 33,
+            "transitions": 310,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 146,
+            "states": 134,
+            "deep_states": 56,
+            "transitions": 493,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 176,
+            "states": 213,
+            "deep_states": 123,
+            "transitions": 775,
+            "bugs": 6
+          },
+          "3000": {
+            "lines": 176,
+            "states": 318,
+            "deep_states": 225,
+            "transitions": 1092,
+            "bugs": 6
+          },
+          "4000": {
+            "lines": 176,
+            "states": 361,
+            "deep_states": 266,
+            "transitions": 1316,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 176,
+            "states": 407,
+            "deep_states": 298,
+            "transitions": 1525,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 40,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 44,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 370,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 631,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 1368,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 1575
+        }
+      },
+      {
+        "method": "plain_ppo",
+        "seed": 418,
+        "final": {
+          "lines": 155,
+          "states": 410,
+          "deep_states": 309,
+          "transitions": 1719,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 144,
+            "states": 116,
+            "deep_states": 60,
+            "transitions": 346,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 145,
+            "states": 209,
+            "deep_states": 138,
+            "transitions": 620,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 148,
+            "states": 277,
+            "deep_states": 201,
+            "transitions": 919,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 148,
+            "states": 365,
+            "deep_states": 270,
+            "transitions": 1283,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 148,
+            "states": 400,
+            "deep_states": 301,
+            "transitions": 1530,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 155,
+            "states": 410,
+            "deep_states": 309,
+            "transitions": 1719,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 67,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 145,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 462,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 505,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 1048,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 4463
+        }
+      },
+      {
+        "method": "plain_ppo",
+        "seed": 419,
+        "final": {
+          "lines": 198,
+          "states": 513,
+          "deep_states": 394,
+          "transitions": 1853,
+          "bugs": 7
+        },
+        "curves": {
+          "500": {
+            "lines": 145,
+            "states": 97,
+            "deep_states": 46,
+            "transitions": 286,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 171,
+            "states": 175,
+            "deep_states": 101,
+            "transitions": 527,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 190,
+            "states": 301,
+            "deep_states": 219,
+            "transitions": 912,
+            "bugs": 7
+          },
+          "3000": {
+            "lines": 197,
+            "states": 382,
+            "deep_states": 289,
+            "transitions": 1257,
+            "bugs": 7
+          },
+          "4000": {
+            "lines": 197,
+            "states": 438,
+            "deep_states": 336,
+            "transitions": 1542,
+            "bugs": 7
+          },
+          "5000": {
+            "lines": 198,
+            "states": 513,
+            "deep_states": 394,
+            "transitions": 1853,
+            "bugs": 7
+          }
+        },
+        "bugs_found": {
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 98,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 283,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 283,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 624,
+          "BUG_07_REORDER_BYPASSES_STOCK_LIMIT": 1066,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 1644,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 1822
+        }
+      }
+    ],
+    "bsg_ppo": [
+      {
+        "method": "bsg_ppo",
+        "seed": 410,
+        "final": {
+          "lines": 188,
+          "states": 486,
+          "deep_states": 379,
+          "transitions": 1645,
+          "bugs": 7
+        },
+        "curves": {
+          "500": {
+            "lines": 141,
+            "states": 106,
+            "deep_states": 45,
+            "transitions": 325,
+            "bugs": 1
+          },
+          "1000": {
+            "lines": 150,
+            "states": 147,
+            "deep_states": 77,
+            "transitions": 494,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 155,
+            "states": 252,
+            "deep_states": 169,
+            "transitions": 842,
+            "bugs": 6
+          },
+          "3000": {
+            "lines": 155,
+            "states": 347,
+            "deep_states": 259,
+            "transitions": 1168,
+            "bugs": 6
+          },
+          "4000": {
+            "lines": 188,
+            "states": 417,
+            "deep_states": 323,
+            "transitions": 1420,
+            "bugs": 7
+          },
+          "5000": {
+            "lines": 188,
+            "states": 486,
+            "deep_states": 379,
+            "transitions": 1645,
+            "bugs": 7
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 175,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 518,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 585,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 783,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 1753,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 1891,
+          "BUG_06_DOUBLE_REFUND_OVERFLOW": 3839
+        }
+      },
+      {
+        "method": "bsg_ppo",
+        "seed": 411,
+        "final": {
+          "lines": 176,
+          "states": 437,
+          "deep_states": 313,
+          "transitions": 1555,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 146,
+            "states": 94,
+            "deep_states": 37,
+            "transitions": 299,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 146,
+            "states": 135,
+            "deep_states": 54,
+            "transitions": 475,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 175,
+            "states": 239,
+            "deep_states": 139,
+            "transitions": 797,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 175,
+            "states": 287,
+            "deep_states": 174,
+            "transitions": 1060,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 176,
+            "states": 359,
+            "deep_states": 237,
+            "transitions": 1302,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 176,
+            "states": 437,
+            "deep_states": 313,
+            "transitions": 1555,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 15,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 62,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 363,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 1072,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 1391,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 3041
+        }
+      },
+      {
+        "method": "bsg_ppo",
+        "seed": 412,
+        "final": {
+          "lines": 188,
+          "states": 314,
+          "deep_states": 219,
+          "transitions": 1378,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 140,
+            "states": 91,
+            "deep_states": 37,
+            "transitions": 310,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 152,
+            "states": 119,
+            "deep_states": 55,
+            "transitions": 464,
+            "bugs": 5
+          },
+          "2000": {
+            "lines": 187,
+            "states": 187,
+            "deep_states": 106,
+            "transitions": 764,
+            "bugs": 6
+          },
+          "3000": {
+            "lines": 188,
+            "states": 232,
+            "deep_states": 140,
+            "transitions": 1023,
+            "bugs": 6
+          },
+          "4000": {
+            "lines": 188,
+            "states": 275,
+            "deep_states": 181,
+            "transitions": 1195,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 188,
+            "states": 314,
+            "deep_states": 219,
+            "transitions": 1378,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 75,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 80,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 93,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 395,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 968,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 1560
+        }
+      },
+      {
+        "method": "bsg_ppo",
+        "seed": 413,
+        "final": {
+          "lines": 207,
+          "states": 444,
+          "deep_states": 320,
+          "transitions": 1563,
+          "bugs": 8
+        },
+        "curves": {
+          "500": {
+            "lines": 135,
+            "states": 93,
+            "deep_states": 32,
+            "transitions": 320,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 170,
+            "states": 163,
+            "deep_states": 80,
+            "transitions": 519,
+            "bugs": 3
+          },
+          "2000": {
+            "lines": 207,
+            "states": 320,
+            "deep_states": 209,
+            "transitions": 927,
+            "bugs": 8
+          },
+          "3000": {
+            "lines": 207,
+            "states": 373,
+            "deep_states": 257,
+            "transitions": 1165,
+            "bugs": 8
+          },
+          "4000": {
+            "lines": 207,
+            "states": 401,
+            "deep_states": 280,
+            "transitions": 1367,
+            "bugs": 8
+          },
+          "5000": {
+            "lines": 207,
+            "states": 444,
+            "deep_states": 320,
+            "transitions": 1563,
+            "bugs": 8
+          }
+        },
+        "bugs_found": {
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 99,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 250,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 669,
+          "BUG_09_CANCEL_ALREADY_REFUNDED_ORDER": 1071,
+          "BUG_03_CANCEL_STOCK_LEAK": 1073,
+          "BUG_06_DOUBLE_REFUND_OVERFLOW": 1122,
+          "BUG_07_REORDER_BYPASSES_STOCK_LIMIT": 1150,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 1441
+        }
+      },
+      {
+        "method": "bsg_ppo",
+        "seed": 414,
+        "final": {
+          "lines": 176,
+          "states": 344,
+          "deep_states": 237,
+          "transitions": 1481,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 144,
+            "states": 94,
+            "deep_states": 31,
+            "transitions": 322,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 145,
+            "states": 157,
+            "deep_states": 68,
+            "transitions": 543,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 145,
+            "states": 193,
+            "deep_states": 100,
+            "transitions": 795,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 145,
+            "states": 212,
+            "deep_states": 119,
+            "transitions": 1012,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 176,
+            "states": 257,
+            "deep_states": 161,
+            "transitions": 1241,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 176,
+            "states": 344,
+            "deep_states": 237,
+            "transitions": 1481,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 12,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 104,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 106,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 574,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 3695,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 3868
+        }
+      },
+      {
+        "method": "bsg_ppo",
+        "seed": 415,
+        "final": {
+          "lines": 201,
+          "states": 448,
+          "deep_states": 327,
+          "transitions": 1539,
+          "bugs": 9
+        },
+        "curves": {
+          "500": {
+            "lines": 141,
+            "states": 83,
+            "deep_states": 31,
+            "transitions": 288,
+            "bugs": 2
+          },
+          "1000": {
+            "lines": 152,
+            "states": 150,
+            "deep_states": 74,
+            "transitions": 507,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 201,
+            "states": 255,
+            "deep_states": 162,
+            "transitions": 815,
+            "bugs": 9
+          },
+          "3000": {
+            "lines": 201,
+            "states": 339,
+            "deep_states": 240,
+            "transitions": 1059,
+            "bugs": 9
+          },
+          "4000": {
+            "lines": 201,
+            "states": 387,
+            "deep_states": 275,
+            "transitions": 1284,
+            "bugs": 9
+          },
+          "5000": {
+            "lines": 201,
+            "states": 448,
+            "deep_states": 327,
+            "transitions": 1539,
+            "bugs": 9
+          }
+        },
+        "bugs_found": {
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 192,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 258,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 517,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 521,
+          "BUG_09_CANCEL_ALREADY_REFUNDED_ORDER": 1167,
+          "BUG_06_DOUBLE_REFUND_OVERFLOW": 1424,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 1574,
+          "BUG_07_REORDER_BYPASSES_STOCK_LIMIT": 1713,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 1818
+        }
+      },
+      {
+        "method": "bsg_ppo",
+        "seed": 416,
+        "final": {
+          "lines": 186,
+          "states": 338,
+          "deep_states": 238,
+          "transitions": 1388,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 137,
+            "states": 101,
+            "deep_states": 46,
+            "transitions": 325,
+            "bugs": 4
+          },
+          "1000": {
+            "lines": 144,
+            "states": 164,
+            "deep_states": 90,
+            "transitions": 551,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 144,
+            "states": 184,
+            "deep_states": 107,
+            "transitions": 714,
+            "bugs": 4
+          },
+          "3000": {
+            "lines": 151,
+            "states": 198,
+            "deep_states": 117,
+            "transitions": 897,
+            "bugs": 4
+          },
+          "4000": {
+            "lines": 172,
+            "states": 282,
+            "deep_states": 196,
+            "transitions": 1170,
+            "bugs": 4
+          },
+          "5000": {
+            "lines": 186,
+            "states": 338,
+            "deep_states": 238,
+            "transitions": 1388,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 49,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 331,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 337,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 424,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 4446
+        }
+      },
+      {
+        "method": "bsg_ppo",
+        "seed": 417,
+        "final": {
+          "lines": 155,
+          "states": 466,
+          "deep_states": 345,
+          "transitions": 1755,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 130,
+            "states": 93,
+            "deep_states": 33,
+            "transitions": 310,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 146,
+            "states": 142,
+            "deep_states": 58,
+            "transitions": 513,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 153,
+            "states": 231,
+            "deep_states": 131,
+            "transitions": 831,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 155,
+            "states": 312,
+            "deep_states": 203,
+            "transitions": 1145,
+            "bugs": 6
+          },
+          "4000": {
+            "lines": 155,
+            "states": 403,
+            "deep_states": 287,
+            "transitions": 1441,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 155,
+            "states": 466,
+            "deep_states": 345,
+            "transitions": 1755,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 40,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 44,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 370,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 631,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 1113,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 2896
+        }
+      },
+      {
+        "method": "bsg_ppo",
+        "seed": 418,
+        "final": {
+          "lines": 148,
+          "states": 394,
+          "deep_states": 286,
+          "transitions": 1633,
+          "bugs": 5
+        },
+        "curves": {
+          "500": {
+            "lines": 144,
+            "states": 116,
+            "deep_states": 60,
+            "transitions": 346,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 146,
+            "states": 215,
+            "deep_states": 144,
+            "transitions": 622,
+            "bugs": 5
+          },
+          "2000": {
+            "lines": 148,
+            "states": 287,
+            "deep_states": 203,
+            "transitions": 967,
+            "bugs": 5
+          },
+          "3000": {
+            "lines": 148,
+            "states": 358,
+            "deep_states": 260,
+            "transitions": 1287,
+            "bugs": 5
+          },
+          "4000": {
+            "lines": 148,
+            "states": 378,
+            "deep_states": 272,
+            "transitions": 1467,
+            "bugs": 5
+          },
+          "5000": {
+            "lines": 148,
+            "states": 394,
+            "deep_states": 286,
+            "transitions": 1633,
+            "bugs": 5
+          }
+        },
+        "bugs_found": {
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 67,
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 145,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 462,
+          "BUG_02_NEGATIVE_TOTAL_COUPON_STACK": 505,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 895
+        }
+      },
+      {
+        "method": "bsg_ppo",
+        "seed": 419,
+        "final": {
+          "lines": 189,
+          "states": 419,
+          "deep_states": 287,
+          "transitions": 1639,
+          "bugs": 6
+        },
+        "curves": {
+          "500": {
+            "lines": 145,
+            "states": 97,
+            "deep_states": 46,
+            "transitions": 286,
+            "bugs": 3
+          },
+          "1000": {
+            "lines": 171,
+            "states": 171,
+            "deep_states": 96,
+            "transitions": 515,
+            "bugs": 4
+          },
+          "2000": {
+            "lines": 188,
+            "states": 237,
+            "deep_states": 148,
+            "transitions": 821,
+            "bugs": 6
+          },
+          "3000": {
+            "lines": 189,
+            "states": 346,
+            "deep_states": 238,
+            "transitions": 1144,
+            "bugs": 6
+          },
+          "4000": {
+            "lines": 189,
+            "states": 375,
+            "deep_states": 261,
+            "transitions": 1387,
+            "bugs": 6
+          },
+          "5000": {
+            "lines": 189,
+            "states": 419,
+            "deep_states": 287,
+            "transitions": 1639,
+            "bugs": 6
+          }
+        },
+        "bugs_found": {
+          "BUG_04_VIP_DISCOUNT_LEAKS_AFTER_LOGOUT": 98,
+          "BUG_01_DISCOUNT_RETAINED_BELOW_THRESHOLD": 283,
+          "BUG_10_GUEST_CART_MERGE_CLOBBERS_QTY": 283,
+          "BUG_05_EXPRESS_SHIPPING_LOST_ON_COUPON_UPDATE": 624,
+          "BUG_03_CANCEL_STOCK_LEAK": 1196,
+          "BUG_08_CHECKOUT_EMPTY_ADDRESS_EXPRESS_CRASH": 1242
+        }
+      }
+    ]
+  },
+  "comparisons": {
+    "bsg_ppo_vs_random": {
+      "lines": {
+        "mean": 13.9,
+        "ci95_low": -2.5,
+        "ci95_high": 29.8,
+        "wins": 8,
+        "ties": 0,
+        "losses": 2
+      },
+      "bugs": {
+        "mean": 1.5,
+        "ci95_low": 0.6,
+        "ci95_high": 2.5,
+        "wins": 9,
+        "ties": 0,
+        "losses": 1
+      }
+    },
+    "bsg_ppo_vs_dfs": {
+      "lines": {
+        "mean": 12.8,
+        "ci95_low": -1.9,
+        "ci95_high": 27.1,
+        "wins": 8,
+        "ties": 1,
+        "losses": 1
+      },
+      "bugs": {
+        "mean": 1.5,
+        "ci95_low": 0.8,
+        "ci95_high": 2.3,
+        "wins": 8,
+        "ties": 2,
+        "losses": 0
+      }
+    },
+    "bsg_ppo_vs_greedy_curiosity": {
+      "lines": {
+        "mean": -0.4,
+        "ci95_low": -13.4,
+        "ci95_high": 14.4,
+        "wins": 4,
+        "ties": 2,
+        "losses": 4
+      },
+      "bugs": {
+        "mean": 1,
+        "ci95_low": 0.1,
+        "ci95_high": 2,
+        "wins": 5,
+        "ties": 4,
+        "losses": 1
+      }
+    },
+    "bsg_ppo_vs_bfs_graph": {
+      "lines": {
+        "mean": -7.6,
+        "ci95_low": -18.4,
+        "ci95_high": 3.5,
+        "wins": 4,
+        "ties": 1,
+        "losses": 5
+      },
+      "bugs": {
+        "mean": 0.3,
+        "ci95_low": -0.8,
+        "ci95_high": 1.4,
+        "wins": 5,
+        "ties": 2,
+        "losses": 3
+      }
+    },
+    "bsg_ppo_vs_plain_ppo": {
+      "lines": {
+        "mean": 5.9,
+        "ci95_low": -3.8,
+        "ci95_high": 15.4,
+        "wins": 5,
+        "ties": 2,
+        "losses": 3
+      },
+      "bugs": {
+        "mean": 0.6,
+        "ci95_low": -0.2,
+        "ci95_high": 1.5,
+        "wins": 5,
+        "ties": 2,
+        "losses": 3
+      }
+    }
+  }
+}

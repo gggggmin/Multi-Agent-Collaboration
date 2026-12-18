@@ -1,0 +1,96 @@
+{
+  "mode": "replay",
+  "source": "artifacts\\experiments\\budgeted_healing_20261122\\results.json",
+  "faults": 24,
+  "budgets": {
+    "6": {
+      "fifo": {
+        "mean_valid_repairs": 14,
+        "ci95_over_orders": [
+          14.0,
+          14.0
+        ]
+      },
+      "greedy": {
+        "mean_valid_repairs": 14,
+        "ci95_over_orders": [
+          14.0,
+          14.0
+        ]
+      },
+      "budgeted_linucb": {
+        "mean_valid_repairs": 14,
+        "ci95_over_orders": [
+          14.0,
+          14.0
+        ]
+      },
+      "budget_aware": {
+        "mean_valid_repairs": 14,
+        "ci95_over_orders": [
+          14.0,
+          14.0
+        ]
+      },
+      "transfer": {
+        "mean_valid_repairs": 14,
+        "ci95_over_orders": [
+          14.0,
+          14.0
+        ]
+      },
+      "budget_transfer": {
+        "mean_valid_repairs": 14,
+        "ci95_over_orders": [
+          14.0,
+          14.0
+        ]
+      }
+    },
+    "12": {
+      "fifo": {
+        "mean_valid_repairs": 20,
+        "ci95_over_orders": [
+          20.0,
+          20.0
+        ]
+      },
+      "greedy": {
+        "mean_valid_repairs": 20,
+        "ci95_over_orders": [
+          20.0,
+          20.0
+        ]
+      },
+      "budgeted_linucb": {
+        "mean_valid_repairs": 20,
+        "ci95_over_orders": [
+          20.0,
+          20.0
+        ]
+      },
+      "budget_aware": {
+        "mean_valid_repairs": 20,
+        "ci95_over_orders": [
+          20.0,
+          20.0
+        ]
+      },
+      "transfer": {
+        "mean_valid_repairs": 20,
+        "ci95_over_orders": [
+          20.0,
+          20.0
+        ]
+      },
+      "budget_transfer": {
+        "mean_valid_repairs": 20,
+        "ci95_over_orders": [
+          20.0,
+          20.0
+        ]
+      }
+    }
+  },
+  "run_id": "20261204_142331"
+}

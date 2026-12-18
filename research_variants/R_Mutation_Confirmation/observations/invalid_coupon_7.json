@@ -1,0 +1,52 @@
+{
+  "after": {
+    "error_shown": true,
+    "invalid_control": true,
+    "applied_code": false,
+    "discount_shown": false,
+    "subtotal_cents": 24498,
+    "total_cents": 24498
+  },
+  "oracle": {
+    "error_shown": true,
+    "invalid_control": true,
+    "applied_code": false,
+    "discount_shown": false,
+    "subtotal_cents": 24498,
+    "total_cents": 24498
+  },
+  "refs": {
+    "expected_subtotal": 24498,
+    "unchanged_total": 24498
+  },
+  "source": {
+    "prices": [
+      19999,
+      4499
+    ]
+  },
+  "job": {
+    "id": "invalid_coupon_7",
+    "family": "invalid_coupon",
+    "index": 7,
+    "seed": 411,
+    "split": "holdout",
+    "band": [
+      118,
+      259
+    ],
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-7"
+  },
+  "chromium": "145.0.7632.6",
+  "mismatches": {}
+}

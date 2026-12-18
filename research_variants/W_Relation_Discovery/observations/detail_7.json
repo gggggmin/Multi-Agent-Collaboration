@@ -1,0 +1,184 @@
+{
+  "job": {
+    "id": "detail_7",
+    "family": "detail",
+    "split": "holdout",
+    "category": "personal-care/hair-dryers",
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ],
+    "index": 7
+  },
+  "clean": {
+    "a": {
+      "rows": [
+        {
+          "id": "travel-hair-dryer",
+          "name": "Compact Travel Hair Dryer",
+          "price": 3499
+        }
+      ]
+    },
+    "b": {
+      "rows": [
+        {
+          "id": "travel-hair-dryer",
+          "name": "Compact Travel Hair Dryer",
+          "price": 3499
+        }
+      ],
+      "paths": [
+        "/us/en/c/personal-care",
+        "/us/en/c/personal-care/hair-dryers"
+      ]
+    },
+    "input": {
+      "path": "/us/en/c/personal-care/hair-dryers"
+    }
+  },
+  "benign": {
+    "w-valid-format": {
+      "a": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3499
+          }
+        ],
+        "paths": [
+          "/us/en/c/personal-care",
+          "/us/en/c/personal-care/hair-dryers"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/personal-care/hair-dryers"
+      }
+    },
+    "w-valid-reprice": {
+      "a": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3999
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3999
+          }
+        ],
+        "paths": [
+          "/us/en/c/personal-care",
+          "/us/en/c/personal-care/hair-dryers"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/personal-care/hair-dryers"
+      }
+    }
+  },
+  "faults": {
+    "w-detail-joint": {
+      "a": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Mismatched · Compact Travel Hair Dryer",
+            "price": 4412
+          }
+        ],
+        "paths": [
+          "/us/en/c/personal-care",
+          "/us/en/c/personal-care/hair-dryers"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/personal-care/hair-dryers"
+      }
+    },
+    "w-detail-missing-breadcrumb": {
+      "a": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3499
+          }
+        ],
+        "paths": []
+      },
+      "input": {
+        "path": "/us/en/c/personal-care/hair-dryers"
+      }
+    },
+    "w-detail-wrong-category": {
+      "a": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3499
+          }
+        ]
+      },
+      "b": {
+        "rows": [
+          {
+            "id": "travel-hair-dryer",
+            "name": "Compact Travel Hair Dryer",
+            "price": 3499
+          }
+        ],
+        "paths": [
+          "/us/en/c/personal-care",
+          "/us/en/c/wrong-demo-category"
+        ]
+      },
+      "input": {
+        "path": "/us/en/c/personal-care/hair-dryers"
+      }
+    }
+  },
+  "benign_noop": [],
+  "chromium": "145.0.7632.6"
+}

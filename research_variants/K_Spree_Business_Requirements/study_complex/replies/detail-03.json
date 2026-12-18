@@ -1,0 +1,33 @@
+{
+  "id": "detail-03",
+  "fixture_hash": "1a269aa88e2e60a91bdf9ccf1126c83117c9bdb95d286a3a7ac56b794c2594bc",
+  "patch": [
+    {
+      "selector": "h1.text-3xl.font-bold.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "High Speed Blender 2.0L"
+    },
+    {
+      "selector": "span.text-3xl.font-bold.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "199.99"
+    }
+  ],
+  "request_id": "c8e8fb7b-4593-4720-8c44-0048f92fc0d8",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 72,
+    "prompt_tokens": 692,
+    "total_tokens": 764,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 692
+  },
+  "response": "{\"checks\":[{\"selector\":\"h1.text-3xl.font-bold.text-gray-900\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"High Speed Blender 2.0L\"},{\"selector\":\"span.text-3xl.font-bold.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"199.99\"}]}"
+}

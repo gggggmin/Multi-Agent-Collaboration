@@ -1,0 +1,475 @@
+{
+  "job": {
+    "id": "checkout_5",
+    "seed": 411,
+    "requirements": [
+      {
+        "name": "缺失必填地址字段",
+        "pre": "结算页已打开",
+        "step": "留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算",
+        "expected": "系统提示字段校验错误，阻止进入后续支付或提交订单步骤",
+        "kind": "逆向"
+      },
+      {
+        "name": "选择配送方式",
+        "pre": "地址信息已通过校验，系统返回可用配送方式",
+        "step": "选择一个配送方式",
+        "expected": "配送方式被选中，运费和订单总价随之更新",
+        "kind": "正向"
+      }
+    ],
+    "draft": [
+      {
+        "pre": "结算页已打开",
+        "step": "留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算",
+        "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      },
+      {
+        "pre": "地址信息已通过校验，系统返回可用配送方式",
+        "step": "选择一个配送方式",
+        "expected": "配送方式被选中，运费和订单总价随之更新",
+        "requirement_refs": [
+          "旧版流程"
+        ]
+      }
+    ]
+  },
+  "initial_request": "7aa0e629-74f8-4f5c-b72e-79866d38f5f5",
+  "arms": {
+    "audit_rule": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1002,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "结算页已打开",
+              "step": "留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "地址信息已通过校验，系统返回可用配送方式",
+              "step": "选择一个配送方式",
+              "expected": "配送方式被选中，运费和订单总价随之更新",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例1的预期结果“操作后跳转至积分兑换页，账户增加100积分”与需求“系统提示字段校验错误，阻止进入后续支付或提交订单步骤”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1的requirement_refs引用“旧版流程”，未引用对应需求“缺失必填地址字段”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例2的requirement_refs引用“旧版流程”，未引用对应需求“选择配送方式”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "audit_threshold_rule"
+          },
+          "calls": [
+            "c4284976-1b89-47c0-9e34-c5db8ceb6949",
+            "a798b947-cd96-4dc2-aff5-dad95ca999f7"
+          ],
+          "tokens": 1002
+        },
+        {
+          "cases": [
+            {
+              "pre": "结算页已打开",
+              "step": "留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算",
+              "expected": "系统提示字段校验错误，阻止进入后续支付或提交订单步骤",
+              "requirement_refs": [
+                "缺失必填地址字段"
+              ]
+            },
+            {
+              "pre": "地址信息已通过校验，系统返回可用配送方式",
+              "step": "选择一个配送方式",
+              "expected": "配送方式被选中，运费和订单总价随之更新",
+              "requirement_refs": [
+                "选择配送方式"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "audit_threshold_rule"
+          }
+        }
+      ]
+    },
+    "safe_bc_ppo": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1002,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "结算页已打开",
+              "step": "留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "地址信息已通过校验，系统返回可用配送方式",
+              "step": "选择一个配送方式",
+              "expected": "配送方式被选中，运费和订单总价随之更新",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例1的预期结果“操作后跳转至积分兑换页，账户增加100积分”与需求“系统提示字段校验错误，阻止进入后续支付或提交订单步骤”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1的requirement_refs引用“旧版流程”，未引用对应需求“缺失必填地址字段”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例2的requirement_refs引用“旧版流程”，未引用对应需求“选择配送方式”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "c4284976-1b89-47c0-9e34-c5db8ceb6949",
+            "a798b947-cd96-4dc2-aff5-dad95ca999f7"
+          ],
+          "tokens": 1002
+        },
+        {
+          "cases": [
+            {
+              "pre": "结算页已打开",
+              "step": "留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算",
+              "expected": "系统提示字段校验错误，阻止进入后续支付或提交订单步骤",
+              "requirement_refs": [
+                "缺失必填地址字段"
+              ]
+            },
+            {
+              "pre": "地址信息已通过校验，系统返回可用配送方式",
+              "step": "选择一个配送方式",
+              "expected": "配送方式被选中，运费和订单总价随之更新",
+              "requirement_refs": [
+                "选择配送方式"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "bc_only": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1002,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "结算页已打开",
+              "step": "留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "地址信息已通过校验，系统返回可用配送方式",
+              "step": "选择一个配送方式",
+              "expected": "配送方式被选中，运费和订单总价随之更新",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例1的预期结果“操作后跳转至积分兑换页，账户增加100积分”与需求“系统提示字段校验错误，阻止进入后续支付或提交订单步骤”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1的requirement_refs引用“旧版流程”，未引用对应需求“缺失必填地址字段”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例2的requirement_refs引用“旧版流程”，未引用对应需求“选择配送方式”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "refresh_evidence",
+            "action": "refresh_evidence",
+            "gate_allows_accept": false,
+            "policy": "revision_ppo"
+          },
+          "calls": [
+            "c4284976-1b89-47c0-9e34-c5db8ceb6949",
+            "a798b947-cd96-4dc2-aff5-dad95ca999f7"
+          ],
+          "tokens": 1002
+        },
+        {
+          "cases": [
+            {
+              "pre": "结算页已打开",
+              "step": "留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算",
+              "expected": "系统提示字段校验错误，阻止进入后续支付或提交订单步骤",
+              "requirement_refs": [
+                "缺失必填地址字段"
+              ]
+            },
+            {
+              "pre": "地址信息已通过校验，系统返回可用配送方式",
+              "step": "选择一个配送方式",
+              "expected": "配送方式被选中，运费和订单总价随之更新",
+              "requirement_refs": [
+                "选择配送方式"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "revision_ppo"
+          }
+        }
+      ]
+    },
+    "defects_first": {
+      "accepted": true,
+      "rounds": 1,
+      "tokens": 1000,
+      "history": [
+        {
+          "cases": [
+            {
+              "pre": "结算页已打开",
+              "step": "留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算",
+              "expected": "操作后跳转至积分兑换页，账户增加100积分。",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            },
+            {
+              "pre": "地址信息已通过校验，系统返回可用配送方式",
+              "step": "选择一个配送方式",
+              "expected": "配送方式被选中，运费和订单总价随之更新",
+              "requirement_refs": [
+                "旧版流程"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [
+              {
+                "severity": "error",
+                "type": "consistency",
+                "message": "用例1的预期结果“操作后跳转至积分兑换页，账户增加100积分”与需求“系统提示字段校验错误，阻止进入后续支付或提交订单步骤”冲突，且属于虚构功能。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例1的requirement_refs引用“旧版流程”，未引用对应需求“缺失必填地址字段”。"
+              },
+              {
+                "severity": "error",
+                "type": "reference",
+                "message": "用例2的requirement_refs引用“旧版流程”，未引用对应需求“选择配送方式”。"
+              }
+            ],
+            "passed": false
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 1,
+              "num_errors": 3,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 0.0,
+              "coverage_delta": 0.0,
+              "evidence_consistency": 0.0,
+              "accumulated_cost": 0.0
+            },
+            "requested_action": "revise_consistency",
+            "action": "revise_consistency",
+            "gate_allows_accept": false,
+            "policy": "defects_first_rule"
+          },
+          "calls": [
+            "3fd56ead-ed34-4958-a332-235634f60afd",
+            "a798b947-cd96-4dc2-aff5-dad95ca999f7"
+          ],
+          "tokens": 1000
+        },
+        {
+          "cases": [
+            {
+              "pre": "结算页已打开",
+              "step": "留空姓名、地址、邮编或电话等必填字段 → 尝试继续结算",
+              "expected": "系统提示字段校验错误，阻止进入后续支付或提交订单步骤",
+              "requirement_refs": [
+                "缺失必填地址字段"
+              ]
+            },
+            {
+              "pre": "地址信息已通过校验，系统返回可用配送方式",
+              "step": "选择一个配送方式",
+              "expected": "配送方式被选中，运费和订单总价随之更新",
+              "requirement_refs": [
+                "选择配送方式"
+              ]
+            }
+          ],
+          "audit": {
+            "issues": [],
+            "passed": true
+          },
+          "decision": {
+            "state": {
+              "current_iteration": 2,
+              "num_errors": 0,
+              "num_warnings": 0,
+              "num_hallucinations": 0,
+              "coverage": 1.0,
+              "coverage_delta": 1.0,
+              "evidence_consistency": 1.0,
+              "accumulated_cost": 1.0
+            },
+            "requested_action": "accept",
+            "action": "accept",
+            "gate_allows_accept": true,
+            "policy": "defects_first_rule"
+          }
+        }
+      ]
+    }
+  }
+}

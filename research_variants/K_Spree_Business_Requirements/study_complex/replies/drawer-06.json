@@ -1,0 +1,33 @@
+{
+  "id": "drawer-06",
+  "fixture_hash": "3a0dbf755dd4fc02ff12afefa8ed21fc80785468ba8116b4527650fa79493753",
+  "patch": [
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/food-processor-3l\"]) a.font-medium",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Food Processor 3.0L"
+    },
+    {
+      "selector": "[role=\"dialog\"] li:has(a[href=\"/us/en/products/food-processor-3l\"]) div.text-sm.font-medium span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "149.99"
+    }
+  ],
+  "request_id": "ae28656b-fb4c-4c40-a075-3e56f1debc55",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 662,
+    "total_tokens": 774,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 662
+  },
+  "response": "{\"checks\":[{\"selector\":\"[role=\\\"dialog\\\"] li:has(a[href=\\\"/us/en/products/food-processor-3l\\\"]) a.font-medium\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Food Processor 3.0L\"},{\"selector\":\"[role=\\\"dialog\\\"] li:has(a[href=\\\"/us/en/products/food-processor-3l\\\"]) div.text-sm.font-medium span.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"149.99\"}]}"
+}

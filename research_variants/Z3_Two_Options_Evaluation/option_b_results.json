@@ -1,0 +1,2005 @@
+{
+  "n_actions": 87,
+  "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015
+  ],
+  "total_steps": 5000,
+  "elapsed_sec": 490.7,
+  "runs": {
+    "bfs_graph": [
+      {
+        "method": "bfs_graph",
+        "seed": 2001,
+        "bugs": 5,
+        "bug_auc": 4.283,
+        "lines": 239,
+        "states": 509,
+        "sa_pairs": 3461,
+        "return_ratio_pct": 25.18,
+        "wall_sec": 4.567,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 86,
+          "PBUG_02_NEGATIVE_TOTAL": 190,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 193,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 323,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 2798
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 2002,
+        "bugs": 5,
+        "bug_auc": 4.2136,
+        "lines": 210,
+        "states": 574,
+        "sa_pairs": 3510,
+        "return_ratio_pct": 21.78,
+        "wall_sec": 4.568,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 142,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 594,
+          "PBUG_02_NEGATIVE_TOTAL": 637,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 639,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1925
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 2003,
+        "bugs": 6,
+        "bug_auc": 4.9996,
+        "lines": 216,
+        "states": 470,
+        "sa_pairs": 2799,
+        "return_ratio_pct": 23.5,
+        "wall_sec": 4.482,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 110,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 115,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 396,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 644,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 948,
+          "PBUG_11_POBOX_OVERNIGHT_500": 2795
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 2004,
+        "bugs": 6,
+        "bug_auc": 5.1392,
+        "lines": 189,
+        "states": 548,
+        "sa_pairs": 3541,
+        "return_ratio_pct": 23.94,
+        "wall_sec": 4.5,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 22,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 349,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 470,
+          "PBUG_02_NEGATIVE_TOTAL": 975,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 979,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1515
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 2005,
+        "bugs": 6,
+        "bug_auc": 4.8466,
+        "lines": 240,
+        "states": 580,
+        "sa_pairs": 3558,
+        "return_ratio_pct": 24.3,
+        "wall_sec": 4.601,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 16,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 118,
+          "PBUG_02_NEGATIVE_TOTAL": 538,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 995,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1666,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 2440
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 2006,
+        "bugs": 5,
+        "bug_auc": 4.5024,
+        "lines": 229,
+        "states": 522,
+        "sa_pairs": 3543,
+        "return_ratio_pct": 21.26,
+        "wall_sec": 4.478,
+        "bugs_found": {
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 369,
+          "PBUG_02_NEGATIVE_TOTAL": 405,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 448,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 600,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 671
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 2007,
+        "bugs": 5,
+        "bug_auc": 3.9552,
+        "lines": 224,
+        "states": 554,
+        "sa_pairs": 3540,
+        "return_ratio_pct": 21.64,
+        "wall_sec": 4.312,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 28,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 173,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 193,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 488,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 4347
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 2008,
+        "bugs": 6,
+        "bug_auc": 4.6498,
+        "lines": 238,
+        "states": 622,
+        "sa_pairs": 3641,
+        "return_ratio_pct": 21.28,
+        "wall_sec": 4.641,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 114,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 348,
+          "PBUG_02_NEGATIVE_TOTAL": 759,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1097,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1873,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 2566
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 2009,
+        "bugs": 6,
+        "bug_auc": 4.1142,
+        "lines": 238,
+        "states": 584,
+        "sa_pairs": 3577,
+        "return_ratio_pct": 22.74,
+        "wall_sec": 4.65,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 290,
+          "PBUG_02_NEGATIVE_TOTAL": 432,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 435,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1495,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 3296,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 3487
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 2010,
+        "bugs": 7,
+        "bug_auc": 5.2498,
+        "lines": 239,
+        "states": 619,
+        "sa_pairs": 3599,
+        "return_ratio_pct": 19.94,
+        "wall_sec": 4.694,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 114,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 118,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 695,
+          "PBUG_02_NEGATIVE_TOTAL": 788,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1911,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 2091,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 3041
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 2011,
+        "bugs": 8,
+        "bug_auc": 5.8522,
+        "lines": 231,
+        "states": 628,
+        "sa_pairs": 3523,
+        "return_ratio_pct": 23.3,
+        "wall_sec": 4.748,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 66,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 299,
+          "PBUG_02_NEGATIVE_TOTAL": 388,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 390,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1436,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 2648,
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 2759,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 2761
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 2012,
+        "bugs": 4,
+        "bug_auc": 3.0544,
+        "lines": 207,
+        "states": 237,
+        "sa_pairs": 1238,
+        "return_ratio_pct": 21.0,
+        "wall_sec": 4.337,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 537,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1196,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1374,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1625
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 2013,
+        "bugs": 7,
+        "bug_auc": 4.7288,
+        "lines": 242,
+        "states": 574,
+        "sa_pairs": 3257,
+        "return_ratio_pct": 19.92,
+        "wall_sec": 4.738,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 594,
+          "PBUG_02_NEGATIVE_TOTAL": 681,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 799,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1450,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 2418,
+          "PBUG_11_POBOX_OVERNIGHT_500": 2687,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 2734
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 2014,
+        "bugs": 6,
+        "bug_auc": 4.8458,
+        "lines": 222,
+        "states": 598,
+        "sa_pairs": 3628,
+        "return_ratio_pct": 23.06,
+        "wall_sec": 4.816,
+        "bugs_found": {
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 111,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 169,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 420,
+          "PBUG_02_NEGATIVE_TOTAL": 557,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1420,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 3100
+        }
+      },
+      {
+        "method": "bfs_graph",
+        "seed": 2015,
+        "bugs": 5,
+        "bug_auc": 3.2176,
+        "lines": 236,
+        "states": 608,
+        "sa_pairs": 3540,
+        "return_ratio_pct": 20.96,
+        "wall_sec": 4.618,
+        "bugs_found": {
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 517,
+          "PBUG_02_NEGATIVE_TOTAL": 617,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1241,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1600,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 4942
+        }
+      }
+    ],
+    "sel_uniform": [
+      {
+        "method": "sel_uniform",
+        "seed": 2001,
+        "bugs": 5,
+        "bug_auc": 2.7956,
+        "lines": 186,
+        "states": 515,
+        "sa_pairs": 2550,
+        "return_ratio_pct": 27.06,
+        "wall_sec": 4.748,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1471,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 2188,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 2346,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 2511,
+          "PBUG_02_NEGATIVE_TOTAL": 2511
+        }
+      },
+      {
+        "method": "sel_uniform",
+        "seed": 2002,
+        "bugs": 6,
+        "bug_auc": 4.8956,
+        "lines": 236,
+        "states": 491,
+        "sa_pairs": 2299,
+        "return_ratio_pct": 29.34,
+        "wall_sec": 4.662,
+        "bugs_found": {
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 46,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 94,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 220,
+          "PBUG_02_NEGATIVE_TOTAL": 432,
+          "PBUG_11_POBOX_OVERNIGHT_500": 1372,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 3364
+        }
+      },
+      {
+        "method": "sel_uniform",
+        "seed": 2003,
+        "bugs": 7,
+        "bug_auc": 5.1774,
+        "lines": 192,
+        "states": 475,
+        "sa_pairs": 2396,
+        "return_ratio_pct": 30.2,
+        "wall_sec": 4.568,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 32,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 48,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 513,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 645,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1672,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 2975,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 3235
+        }
+      },
+      {
+        "method": "sel_uniform",
+        "seed": 2004,
+        "bugs": 6,
+        "bug_auc": 4.6962,
+        "lines": 235,
+        "states": 560,
+        "sa_pairs": 2389,
+        "return_ratio_pct": 31.5,
+        "wall_sec": 4.671,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 22,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 125,
+          "PBUG_02_NEGATIVE_TOTAL": 141,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 419,
+          "PBUG_11_POBOX_OVERNIGHT_500": 2311,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 3507
+        }
+      },
+      {
+        "method": "sel_uniform",
+        "seed": 2005,
+        "bugs": 5,
+        "bug_auc": 3.8318,
+        "lines": 226,
+        "states": 531,
+        "sa_pairs": 2561,
+        "return_ratio_pct": 25.76,
+        "wall_sec": 4.367,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 16,
+          "PBUG_02_NEGATIVE_TOTAL": 445,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 449,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 662,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 4274
+        }
+      },
+      {
+        "method": "sel_uniform",
+        "seed": 2006,
+        "bugs": 8,
+        "bug_auc": 6.1228,
+        "lines": 258,
+        "states": 568,
+        "sa_pairs": 2623,
+        "return_ratio_pct": 26.04,
+        "wall_sec": 4.684,
+        "bugs_found": {
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 66,
+          "PBUG_02_NEGATIVE_TOTAL": 70,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 317,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 398,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 466,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 1347,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 3340,
+          "PBUG_11_POBOX_OVERNIGHT_500": 3390
+        }
+      },
+      {
+        "method": "sel_uniform",
+        "seed": 2007,
+        "bugs": 7,
+        "bug_auc": 4.0302,
+        "lines": 253,
+        "states": 508,
+        "sa_pairs": 2415,
+        "return_ratio_pct": 28.26,
+        "wall_sec": 4.462,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 94,
+          "PBUG_02_NEGATIVE_TOTAL": 137,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 170,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 2472,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 3400,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 3695,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 4888
+        }
+      },
+      {
+        "method": "sel_uniform",
+        "seed": 2008,
+        "bugs": 6,
+        "bug_auc": 4.2016,
+        "lines": 255,
+        "states": 588,
+        "sa_pairs": 2638,
+        "return_ratio_pct": 28.84,
+        "wall_sec": 4.446,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 174,
+          "PBUG_02_NEGATIVE_TOTAL": 1075,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1198,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1911,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 2220,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 2420
+        }
+      },
+      {
+        "method": "sel_uniform",
+        "seed": 2009,
+        "bugs": 8,
+        "bug_auc": 5.6648,
+        "lines": 244,
+        "states": 625,
+        "sa_pairs": 2782,
+        "return_ratio_pct": 25.48,
+        "wall_sec": 4.723,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 190,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 247,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 561,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 597,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1164,
+          "PBUG_11_POBOX_OVERNIGHT_500": 1748,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 2195,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 4982
+        }
+      },
+      {
+        "method": "sel_uniform",
+        "seed": 2010,
+        "bugs": 5,
+        "bug_auc": 4.4484,
+        "lines": 222,
+        "states": 470,
+        "sa_pairs": 2438,
+        "return_ratio_pct": 25.74,
+        "wall_sec": 4.51,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 95,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 323,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 399,
+          "PBUG_02_NEGATIVE_TOTAL": 698,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1248
+        }
+      },
+      {
+        "method": "sel_uniform",
+        "seed": 2011,
+        "bugs": 5,
+        "bug_auc": 3.2964,
+        "lines": 245,
+        "states": 547,
+        "sa_pairs": 2526,
+        "return_ratio_pct": 29.18,
+        "wall_sec": 4.685,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 175,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 689,
+          "PBUG_02_NEGATIVE_TOTAL": 2144,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 2391,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 3124
+        }
+      },
+      {
+        "method": "sel_uniform",
+        "seed": 2012,
+        "bugs": 7,
+        "bug_auc": 4.4794,
+        "lines": 255,
+        "states": 588,
+        "sa_pairs": 2656,
+        "return_ratio_pct": 28.7,
+        "wall_sec": 5.573,
+        "bugs_found": {
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 323,
+          "PBUG_02_NEGATIVE_TOTAL": 346,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 350,
+          "PBUG_11_POBOX_OVERNIGHT_500": 1047,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 2014,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 4214,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 4316
+        }
+      },
+      {
+        "method": "sel_uniform",
+        "seed": 2013,
+        "bugs": 6,
+        "bug_auc": 4.9032,
+        "lines": 252,
+        "states": 657,
+        "sa_pairs": 2657,
+        "return_ratio_pct": 28.64,
+        "wall_sec": 4.818,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 45,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 223,
+          "PBUG_02_NEGATIVE_TOTAL": 509,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 888,
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 1315,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 2510
+        }
+      },
+      {
+        "method": "sel_uniform",
+        "seed": 2014,
+        "bugs": 6,
+        "bug_auc": 3.0092,
+        "lines": 241,
+        "states": 488,
+        "sa_pairs": 2360,
+        "return_ratio_pct": 26.44,
+        "wall_sec": 4.987,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 220,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 791,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 2398,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 2918,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 4092,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 4541
+        }
+      },
+      {
+        "method": "sel_uniform",
+        "seed": 2015,
+        "bugs": 6,
+        "bug_auc": 5.2692,
+        "lines": 226,
+        "states": 542,
+        "sa_pairs": 2422,
+        "return_ratio_pct": 26.76,
+        "wall_sec": 4.853,
+        "bugs_found": {
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 123,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 208,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 550,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 667,
+          "PBUG_02_NEGATIVE_TOTAL": 671,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1441
+        }
+      }
+    ],
+    "sel_count_greedy": [
+      {
+        "method": "sel_count_greedy",
+        "seed": 2001,
+        "bugs": 7,
+        "bug_auc": 4.724,
+        "lines": 249,
+        "states": 624,
+        "sa_pairs": 2958,
+        "return_ratio_pct": 26.6,
+        "wall_sec": 4.57,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 140,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 295,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 364,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 871,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1172,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 4235,
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 4310
+        }
+      },
+      {
+        "method": "sel_count_greedy",
+        "seed": 2002,
+        "bugs": 6,
+        "bug_auc": 5.1326,
+        "lines": 251,
+        "states": 673,
+        "sa_pairs": 2992,
+        "return_ratio_pct": 28.58,
+        "wall_sec": 4.778,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 20,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 269,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 350,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 546,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 735,
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 2423
+        }
+      },
+      {
+        "method": "sel_count_greedy",
+        "seed": 2003,
+        "bugs": 5,
+        "bug_auc": 4.2792,
+        "lines": 241,
+        "states": 614,
+        "sa_pairs": 2893,
+        "return_ratio_pct": 28.1,
+        "wall_sec": 4.892,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 73,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 163,
+          "PBUG_02_NEGATIVE_TOTAL": 1089,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1092,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1192
+        }
+      },
+      {
+        "method": "sel_count_greedy",
+        "seed": 2004,
+        "bugs": 5,
+        "bug_auc": 4.2756,
+        "lines": 242,
+        "states": 588,
+        "sa_pairs": 2876,
+        "return_ratio_pct": 28.5,
+        "wall_sec": 4.488,
+        "bugs_found": {
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 93,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 497,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 645,
+          "PBUG_02_NEGATIVE_TOTAL": 667,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1725
+        }
+      },
+      {
+        "method": "sel_count_greedy",
+        "seed": 2005,
+        "bugs": 6,
+        "bug_auc": 4.4254,
+        "lines": 249,
+        "states": 555,
+        "sa_pairs": 2845,
+        "return_ratio_pct": 32.24,
+        "wall_sec": 4.654,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 246,
+          "PBUG_02_NEGATIVE_TOTAL": 939,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1315,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1319,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1370,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 2690
+        }
+      },
+      {
+        "method": "sel_count_greedy",
+        "seed": 2006,
+        "bugs": 9,
+        "bug_auc": 4.5998,
+        "lines": 261,
+        "states": 677,
+        "sa_pairs": 3065,
+        "return_ratio_pct": 27.34,
+        "wall_sec": 4.589,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 624,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 638,
+          "PBUG_02_NEGATIVE_TOTAL": 990,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1000,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1493,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 4173,
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 4237,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 4239,
+          "PBUG_11_POBOX_OVERNIGHT_500": 4616
+        }
+      },
+      {
+        "method": "sel_count_greedy",
+        "seed": 2007,
+        "bugs": 7,
+        "bug_auc": 4.2778,
+        "lines": 248,
+        "states": 577,
+        "sa_pairs": 2857,
+        "return_ratio_pct": 27.22,
+        "wall_sec": 4.643,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 340,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 774,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1349,
+          "PBUG_02_NEGATIVE_TOTAL": 1670,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1674,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 3066,
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 4745
+        }
+      },
+      {
+        "method": "sel_count_greedy",
+        "seed": 2008,
+        "bugs": 7,
+        "bug_auc": 4.9924,
+        "lines": 244,
+        "states": 552,
+        "sa_pairs": 2681,
+        "return_ratio_pct": 31.86,
+        "wall_sec": 4.925,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 119,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1041,
+          "PBUG_02_NEGATIVE_TOTAL": 1043,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 1387,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1665,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 2293,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 2497
+        }
+      },
+      {
+        "method": "sel_count_greedy",
+        "seed": 2009,
+        "bugs": 8,
+        "bug_auc": 5.5034,
+        "lines": 258,
+        "states": 641,
+        "sa_pairs": 2872,
+        "return_ratio_pct": 29.5,
+        "wall_sec": 4.664,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 6,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 14,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 45,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 522,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 833,
+          "PBUG_11_POBOX_OVERNIGHT_500": 3243,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 3467,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 4361
+        }
+      },
+      {
+        "method": "sel_count_greedy",
+        "seed": 2010,
+        "bugs": 9,
+        "bug_auc": 7.235,
+        "lines": 245,
+        "states": 583,
+        "sa_pairs": 2699,
+        "return_ratio_pct": 33.12,
+        "wall_sec": 4.705,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 71,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 141,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 362,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 475,
+          "PBUG_11_POBOX_OVERNIGHT_500": 792,
+          "PBUG_02_NEGATIVE_TOTAL": 1181,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 1291,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1642,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 2879
+        }
+      },
+      {
+        "method": "sel_count_greedy",
+        "seed": 2011,
+        "bugs": 8,
+        "bug_auc": 5.6616,
+        "lines": 259,
+        "states": 693,
+        "sa_pairs": 3027,
+        "return_ratio_pct": 26.84,
+        "wall_sec": 4.92,
+        "bugs_found": {
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 12,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 139,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 800,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 808,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 1520,
+          "PBUG_02_NEGATIVE_TOTAL": 1534,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 2697,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 4190
+        }
+      },
+      {
+        "method": "sel_count_greedy",
+        "seed": 2012,
+        "bugs": 10,
+        "bug_auc": 6.7908,
+        "lines": 259,
+        "states": 668,
+        "sa_pairs": 2976,
+        "return_ratio_pct": 28.22,
+        "wall_sec": 4.918,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 344,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 446,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 548,
+          "PBUG_02_NEGATIVE_TOTAL": 623,
+          "PBUG_11_POBOX_OVERNIGHT_500": 698,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 905,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 1592,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 2791,
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 3329,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 4780
+        }
+      },
+      {
+        "method": "sel_count_greedy",
+        "seed": 2013,
+        "bugs": 6,
+        "bug_auc": 4.8304,
+        "lines": 243,
+        "states": 638,
+        "sa_pairs": 2921,
+        "return_ratio_pct": 27.52,
+        "wall_sec": 5.124,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 330,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 535,
+          "PBUG_02_NEGATIVE_TOTAL": 592,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 663,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 771,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 2963
+        }
+      },
+      {
+        "method": "sel_count_greedy",
+        "seed": 2014,
+        "bugs": 5,
+        "bug_auc": 4.0182,
+        "lines": 238,
+        "states": 535,
+        "sa_pairs": 2901,
+        "return_ratio_pct": 27.22,
+        "wall_sec": 5.027,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 16,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 397,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 691,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 963,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 2847
+        }
+      },
+      {
+        "method": "sel_count_greedy",
+        "seed": 2015,
+        "bugs": 7,
+        "bug_auc": 5.4772,
+        "lines": 254,
+        "states": 590,
+        "sa_pairs": 2900,
+        "return_ratio_pct": 25.36,
+        "wall_sec": 5.014,
+        "bugs_found": {
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 86,
+          "PBUG_02_NEGATIVE_TOTAL": 215,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 220,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 893,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1167,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 2220,
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 2820
+        }
+      }
+    ],
+    "sel_frozen_net": [
+      {
+        "method": "sel_frozen_net",
+        "seed": 2001,
+        "bugs": 7,
+        "bug_auc": 5.9002,
+        "lines": 256,
+        "states": 562,
+        "sa_pairs": 2449,
+        "return_ratio_pct": 28.92,
+        "wall_sec": 6.498,
+        "bugs_found": {
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 175,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 191,
+          "PBUG_11_POBOX_OVERNIGHT_500": 371,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 410,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 617,
+          "PBUG_02_NEGATIVE_TOTAL": 1296,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 2446
+        }
+      },
+      {
+        "method": "sel_frozen_net",
+        "seed": 2002,
+        "bugs": 7,
+        "bug_auc": 3.904,
+        "lines": 218,
+        "states": 541,
+        "sa_pairs": 2555,
+        "return_ratio_pct": 28.6,
+        "wall_sec": 6.153,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 113,
+          "PBUG_02_NEGATIVE_TOTAL": 113,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1394,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 2471,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 2699,
+          "PBUG_11_POBOX_OVERNIGHT_500": 4067,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 4630
+        }
+      },
+      {
+        "method": "sel_frozen_net",
+        "seed": 2003,
+        "bugs": 6,
+        "bug_auc": 4.0364,
+        "lines": 225,
+        "states": 531,
+        "sa_pairs": 2419,
+        "return_ratio_pct": 29.66,
+        "wall_sec": 5.988,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1157,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1248,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 1392,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1662,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 2074,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 2291
+        }
+      },
+      {
+        "method": "sel_frozen_net",
+        "seed": 2004,
+        "bugs": 7,
+        "bug_auc": 5.1404,
+        "lines": 253,
+        "states": 530,
+        "sa_pairs": 2487,
+        "return_ratio_pct": 30.78,
+        "wall_sec": 6.089,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 49,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 525,
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 549,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 947,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 1186,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 2031,
+          "PBUG_02_NEGATIVE_TOTAL": 4018
+        }
+      },
+      {
+        "method": "sel_frozen_net",
+        "seed": 2005,
+        "bugs": 7,
+        "bug_auc": 4.9754,
+        "lines": 228,
+        "states": 531,
+        "sa_pairs": 2457,
+        "return_ratio_pct": 26.74,
+        "wall_sec": 5.962,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 355,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 409,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 699,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 849,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1699,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 2900,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 3219
+        }
+      },
+      {
+        "method": "sel_frozen_net",
+        "seed": 2006,
+        "bugs": 6,
+        "bug_auc": 4.8336,
+        "lines": 244,
+        "states": 556,
+        "sa_pairs": 2371,
+        "return_ratio_pct": 30.7,
+        "wall_sec": 5.894,
+        "bugs_found": {
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 194,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 444,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 547,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1250,
+          "PBUG_02_NEGATIVE_TOTAL": 1365,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 2038
+        }
+      },
+      {
+        "method": "sel_frozen_net",
+        "seed": 2007,
+        "bugs": 7,
+        "bug_auc": 4.961,
+        "lines": 252,
+        "states": 530,
+        "sa_pairs": 2458,
+        "return_ratio_pct": 29.16,
+        "wall_sec": 6.007,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 148,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 238,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 340,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 775,
+          "PBUG_02_NEGATIVE_TOTAL": 1700,
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 2764,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 4237
+        }
+      },
+      {
+        "method": "sel_frozen_net",
+        "seed": 2008,
+        "bugs": 6,
+        "bug_auc": 4.373,
+        "lines": 194,
+        "states": 461,
+        "sa_pairs": 2343,
+        "return_ratio_pct": 32.8,
+        "wall_sec": 5.996,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 137,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 861,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1046,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 1611,
+          "PBUG_02_NEGATIVE_TOTAL": 2151,
+          "PBUG_11_POBOX_OVERNIGHT_500": 2335
+        }
+      },
+      {
+        "method": "sel_frozen_net",
+        "seed": 2009,
+        "bugs": 6,
+        "bug_auc": 4.9792,
+        "lines": 193,
+        "states": 573,
+        "sa_pairs": 2587,
+        "return_ratio_pct": 29.26,
+        "wall_sec": 5.985,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 16,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 20,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 60,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 91,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 875,
+          "PBUG_11_POBOX_OVERNIGHT_500": 4048
+        }
+      },
+      {
+        "method": "sel_frozen_net",
+        "seed": 2010,
+        "bugs": 6,
+        "bug_auc": 3.8288,
+        "lines": 254,
+        "states": 620,
+        "sa_pairs": 2647,
+        "return_ratio_pct": 28.2,
+        "wall_sec": 6.016,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 394,
+          "PBUG_02_NEGATIVE_TOTAL": 564,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1321,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1474,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 2448,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 4661
+        }
+      },
+      {
+        "method": "sel_frozen_net",
+        "seed": 2011,
+        "bugs": 7,
+        "bug_auc": 4.8474,
+        "lines": 229,
+        "states": 488,
+        "sa_pairs": 2468,
+        "return_ratio_pct": 31.96,
+        "wall_sec": 5.94,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 92,
+          "PBUG_02_NEGATIVE_TOTAL": 119,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 622,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 824,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 966,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 3884,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 4263
+        }
+      },
+      {
+        "method": "sel_frozen_net",
+        "seed": 2012,
+        "bugs": 7,
+        "bug_auc": 4.895,
+        "lines": 254,
+        "states": 604,
+        "sa_pairs": 2661,
+        "return_ratio_pct": 29.82,
+        "wall_sec": 6.018,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 87,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1098,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1098,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1374,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 1823,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 2014,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 3038
+        }
+      },
+      {
+        "method": "sel_frozen_net",
+        "seed": 2013,
+        "bugs": 5,
+        "bug_auc": 3.1734,
+        "lines": 252,
+        "states": 601,
+        "sa_pairs": 2611,
+        "return_ratio_pct": 26.48,
+        "wall_sec": 5.869,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 142,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1125,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1388,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1718,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 4765
+        }
+      },
+      {
+        "method": "sel_frozen_net",
+        "seed": 2014,
+        "bugs": 5,
+        "bug_auc": 3.5126,
+        "lines": 233,
+        "states": 482,
+        "sa_pairs": 2404,
+        "return_ratio_pct": 28.84,
+        "wall_sec": 5.855,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 86,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 189,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 923,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1595,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 4649
+        }
+      },
+      {
+        "method": "sel_frozen_net",
+        "seed": 2015,
+        "bugs": 7,
+        "bug_auc": 4.3536,
+        "lines": 238,
+        "states": 457,
+        "sa_pairs": 2338,
+        "return_ratio_pct": 29.96,
+        "wall_sec": 5.722,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 168,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 174,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1238,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1275,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1991,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 3773,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 4620
+        }
+      }
+    ],
+    "sel_ppo_blind": [
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2001,
+        "bugs": 7,
+        "bug_auc": 4.8764,
+        "lines": 218,
+        "states": 598,
+        "sa_pairs": 2727,
+        "return_ratio_pct": 27.2,
+        "wall_sec": 8.255,
+        "bugs_found": {
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 175,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 191,
+          "PBUG_11_POBOX_OVERNIGHT_500": 371,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 410,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 489,
+          "PBUG_02_NEGATIVE_TOTAL": 4371,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 4618
+        }
+      },
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2002,
+        "bugs": 8,
+        "bug_auc": 4.6594,
+        "lines": 253,
+        "states": 933,
+        "sa_pairs": 3117,
+        "return_ratio_pct": 26.74,
+        "wall_sec": 6.479,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 113,
+          "PBUG_02_NEGATIVE_TOTAL": 113,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 541,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 595,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 2644,
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 3921,
+          "PBUG_07_REORDER_STOCK_BYPASS": 3946,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 4838
+        }
+      },
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2003,
+        "bugs": 6,
+        "bug_auc": 4.5096,
+        "lines": 187,
+        "states": 755,
+        "sa_pairs": 2793,
+        "return_ratio_pct": 27.42,
+        "wall_sec": 6.393,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 585,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 646,
+          "PBUG_02_NEGATIVE_TOTAL": 1180,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 1248,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1475,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 2324
+        }
+      },
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2004,
+        "bugs": 6,
+        "bug_auc": 4.6778,
+        "lines": 215,
+        "states": 568,
+        "sa_pairs": 2779,
+        "return_ratio_pct": 28.2,
+        "wall_sec": 6.284,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 49,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 615,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1048,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 1072,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 1894,
+          "PBUG_02_NEGATIVE_TOTAL": 1939
+        }
+      },
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2005,
+        "bugs": 5,
+        "bug_auc": 4.1262,
+        "lines": 186,
+        "states": 667,
+        "sa_pairs": 2888,
+        "return_ratio_pct": 27.66,
+        "wall_sec": 6.272,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 364,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 497,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 598,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 1171,
+          "PBUG_02_NEGATIVE_TOTAL": 1744
+        }
+      },
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2006,
+        "bugs": 8,
+        "bug_auc": 4.5038,
+        "lines": 258,
+        "states": 854,
+        "sa_pairs": 3004,
+        "return_ratio_pct": 27.68,
+        "wall_sec": 6.461,
+        "bugs_found": {
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 194,
+          "PBUG_02_NEGATIVE_TOTAL": 430,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1474,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1562,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 1773,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 3825,
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 3868,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 4363
+        }
+      },
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2007,
+        "bugs": 5,
+        "bug_auc": 2.709,
+        "lines": 247,
+        "states": 676,
+        "sa_pairs": 3004,
+        "return_ratio_pct": 25.16,
+        "wall_sec": 6.298,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 148,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 540,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 3250,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 3539,
+          "PBUG_02_NEGATIVE_TOTAL": 3983
+        }
+      },
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2008,
+        "bugs": 5,
+        "bug_auc": 4.3566,
+        "lines": 239,
+        "states": 718,
+        "sa_pairs": 2748,
+        "return_ratio_pct": 25.1,
+        "wall_sec": 6.449,
+        "bugs_found": {
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 137,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 412,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 622,
+          "PBUG_02_NEGATIVE_TOTAL": 985,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 1066
+        }
+      },
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2009,
+        "bugs": 7,
+        "bug_auc": 5.4594,
+        "lines": 192,
+        "states": 588,
+        "sa_pairs": 2767,
+        "return_ratio_pct": 26.78,
+        "wall_sec": 6.244,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 16,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 20,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 60,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 91,
+          "PBUG_11_POBOX_OVERNIGHT_500": 620,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 1918,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 4985
+        }
+      },
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2010,
+        "bugs": 4,
+        "bug_auc": 3.2012,
+        "lines": 247,
+        "states": 676,
+        "sa_pairs": 2969,
+        "return_ratio_pct": 26.26,
+        "wall_sec": 6.383,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 547,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 718,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 1349,
+          "PBUG_02_NEGATIVE_TOTAL": 1384
+        }
+      },
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2011,
+        "bugs": 5,
+        "bug_auc": 3.8872,
+        "lines": 226,
+        "states": 581,
+        "sa_pairs": 2670,
+        "return_ratio_pct": 34.06,
+        "wall_sec": 6.199,
+        "bugs_found": {
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 92,
+          "PBUG_02_NEGATIVE_TOTAL": 119,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 417,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 1094,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 3847
+        }
+      },
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2012,
+        "bugs": 5,
+        "bug_auc": 3.915,
+        "lines": 186,
+        "states": 776,
+        "sa_pairs": 3021,
+        "return_ratio_pct": 31.0,
+        "wall_sec": 6.322,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 87,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 687,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 722,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 1194,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 2740
+        }
+      },
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2013,
+        "bugs": 5,
+        "bug_auc": 3.037,
+        "lines": 249,
+        "states": 611,
+        "sa_pairs": 2921,
+        "return_ratio_pct": 22.46,
+        "wall_sec": 6.342,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 142,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 1096,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1713,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 2047,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 4822
+        }
+      },
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2014,
+        "bugs": 5,
+        "bug_auc": 3.714,
+        "lines": 186,
+        "states": 654,
+        "sa_pairs": 2939,
+        "return_ratio_pct": 25.88,
+        "wall_sec": 6.446,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 86,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 189,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 249,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 2212,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 3699
+        }
+      },
+      {
+        "method": "sel_ppo_blind",
+        "seed": 2015,
+        "bugs": 9,
+        "bug_auc": 5.882,
+        "lines": 258,
+        "states": 677,
+        "sa_pairs": 2748,
+        "return_ratio_pct": 31.12,
+        "wall_sec": 6.158,
+        "bugs_found": {
+          "PBUG_02_NEGATIVE_TOTAL": 168,
+          "PBUG_12_CATEGORY_COUPON_RETAINED": 174,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 300,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 372,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 2497,
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 2672,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 2675,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 3245,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 3496
+        }
+      }
+    ],
+    "sel_ctx_ucb_blind": [
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2001,
+        "bugs": 7,
+        "bug_auc": 6.0204,
+        "lines": 254,
+        "states": 611,
+        "sa_pairs": 2733,
+        "return_ratio_pct": 25.38,
+        "wall_sec": 5.885,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_02_NEGATIVE_TOTAL": 61,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 170,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 309,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 840,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 3496
+        }
+      },
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2002,
+        "bugs": 7,
+        "bug_auc": 6.436,
+        "lines": 257,
+        "states": 768,
+        "sa_pairs": 3057,
+        "return_ratio_pct": 24.34,
+        "wall_sec": 5.772,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_02_NEGATIVE_TOTAL": 62,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 168,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 343,
+          "PBUG_11_POBOX_OVERNIGHT_500": 415,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1810
+        }
+      },
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2003,
+        "bugs": 7,
+        "bug_auc": 6.6208,
+        "lines": 256,
+        "states": 671,
+        "sa_pairs": 2666,
+        "return_ratio_pct": 32.02,
+        "wall_sec": 6.156,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_02_NEGATIVE_TOTAL": 88,
+          "PBUG_08_EMPTY_ADDR_EXPRESS_500": 160,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 241,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 423,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 962
+        }
+      },
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2004,
+        "bugs": 7,
+        "bug_auc": 5.4774,
+        "lines": 253,
+        "states": 684,
+        "sa_pairs": 3019,
+        "return_ratio_pct": 25.8,
+        "wall_sec": 6.0,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 112,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 194,
+          "PBUG_02_NEGATIVE_TOTAL": 570,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 2399,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 4316
+        }
+      },
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2005,
+        "bugs": 7,
+        "bug_auc": 6.172,
+        "lines": 253,
+        "states": 784,
+        "sa_pairs": 3044,
+        "return_ratio_pct": 23.3,
+        "wall_sec": 6.272,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 497,
+          "PBUG_02_NEGATIVE_TOTAL": 644,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 667,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 818,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 1492
+        }
+      },
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2006,
+        "bugs": 6,
+        "bug_auc": 5.5574,
+        "lines": 251,
+        "states": 656,
+        "sa_pairs": 2766,
+        "return_ratio_pct": 26.22,
+        "wall_sec": 5.931,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_02_NEGATIVE_TOTAL": 113,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 388,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 420,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1269
+        }
+      },
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2007,
+        "bugs": 7,
+        "bug_auc": 6.248,
+        "lines": 253,
+        "states": 697,
+        "sa_pairs": 2983,
+        "return_ratio_pct": 23.52,
+        "wall_sec": 5.987,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 114,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 266,
+          "PBUG_02_NEGATIVE_TOTAL": 545,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1043,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 1770
+        }
+      },
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2008,
+        "bugs": 6,
+        "bug_auc": 5.5154,
+        "lines": 253,
+        "states": 756,
+        "sa_pairs": 3042,
+        "return_ratio_pct": 25.42,
+        "wall_sec": 6.044,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_02_NEGATIVE_TOTAL": 39,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 195,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 766,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1400
+        }
+      },
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2009,
+        "bugs": 7,
+        "bug_auc": 6.1482,
+        "lines": 254,
+        "states": 816,
+        "sa_pairs": 3061,
+        "return_ratio_pct": 26.7,
+        "wall_sec": 6.164,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_02_NEGATIVE_TOTAL": 219,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 460,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 590,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1149,
+          "PBUG_05_EXPRESS_SHIPPING_ZEROED": 1819
+        }
+      },
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2010,
+        "bugs": 6,
+        "bug_auc": 5.549,
+        "lines": 252,
+        "states": 747,
+        "sa_pairs": 2990,
+        "return_ratio_pct": 22.84,
+        "wall_sec": 6.324,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_02_NEGATIVE_TOTAL": 37,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 63,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 466,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1666
+        }
+      },
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2011,
+        "bugs": 6,
+        "bug_auc": 4.7948,
+        "lines": 251,
+        "states": 760,
+        "sa_pairs": 2976,
+        "return_ratio_pct": 24.92,
+        "wall_sec": 6.067,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 204,
+          "PBUG_02_NEGATIVE_TOTAL": 740,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1248,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 3811
+        }
+      },
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2012,
+        "bugs": 6,
+        "bug_auc": 5.4172,
+        "lines": 252,
+        "states": 709,
+        "sa_pairs": 2871,
+        "return_ratio_pct": 24.54,
+        "wall_sec": 6.236,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_02_NEGATIVE_TOTAL": 68,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 137,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 436,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 2250
+        }
+      },
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2013,
+        "bugs": 6,
+        "bug_auc": 5.2818,
+        "lines": 253,
+        "states": 706,
+        "sa_pairs": 2824,
+        "return_ratio_pct": 27.12,
+        "wall_sec": 5.961,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 185,
+          "PBUG_02_NEGATIVE_TOTAL": 609,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1350,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 1424
+        }
+      },
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2014,
+        "bugs": 7,
+        "bug_auc": 6.3574,
+        "lines": 258,
+        "states": 767,
+        "sa_pairs": 2945,
+        "return_ratio_pct": 25.32,
+        "wall_sec": 6.203,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 69,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 392,
+          "PBUG_11_POBOX_OVERNIGHT_500": 492,
+          "PBUG_02_NEGATIVE_TOTAL": 1101,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 1137
+        }
+      },
+      {
+        "method": "sel_ctx_ucb_blind",
+        "seed": 2015,
+        "bugs": 8,
+        "bug_auc": 7.5894,
+        "lines": 259,
+        "states": 725,
+        "sa_pairs": 2946,
+        "return_ratio_pct": 23.92,
+        "wall_sec": 6.167,
+        "bugs_found": {
+          "PBUG_06_DOUBLE_REFUND_OVERFLOW": 14,
+          "PBUG_09_CANCEL_REFUNDED_ORDER": 15,
+          "PBUG_02_NEGATIVE_TOTAL": 39,
+          "PBUG_11_POBOX_OVERNIGHT_500": 245,
+          "PBUG_07_REORDER_STOCK_BYPASS": 268,
+          "PBUG_10_GUEST_CART_MERGE_CLOBBER": 308,
+          "PBUG_01_THRESHOLD_COUPON_RETAINED": 389,
+          "PBUG_04_VIP_COUPON_AFTER_LOGOUT": 783
+        }
+      }
+    ]
+  },
+  "comparisons": {
+    "sel_ppo_blind_vs_bfs_graph": {
+      "bugs": {
+        "mean": 0.2,
+        "ci95_low": -0.867,
+        "ci95_high": 1.267,
+        "wins": 6,
+        "ties": 3,
+        "losses": 6
+      },
+      "bug_auc": {
+        "mean": -0.276,
+        "ci95_low": -0.892,
+        "ci95_high": 0.376,
+        "wins": 6,
+        "ties": 0,
+        "losses": 9
+      },
+      "lines": {
+        "mean": -3.533,
+        "ci95_low": -18.667,
+        "ci95_high": 11,
+        "wins": 8,
+        "ties": 0,
+        "losses": 7
+      }
+    },
+    "sel_ppo_blind_vs_sel_uniform": {
+      "bugs": {
+        "mean": -0.2,
+        "ci95_low": -0.867,
+        "ci95_high": 0.6,
+        "wins": 3,
+        "ties": 4,
+        "losses": 8
+      },
+      "bug_auc": {
+        "mean": -0.22,
+        "ci95_low": -0.734,
+        "ci95_high": 0.287,
+        "wins": 6,
+        "ties": 0,
+        "losses": 9
+      },
+      "lines": {
+        "mean": -11.933,
+        "ci95_low": -27.6,
+        "ci95_high": 3.467,
+        "wins": 4,
+        "ties": 1,
+        "losses": 10
+      }
+    },
+    "sel_ppo_blind_vs_sel_count_greedy": {
+      "bugs": {
+        "mean": -1,
+        "ci95_low": -2.067,
+        "ci95_high": 0,
+        "wins": 4,
+        "ties": 2,
+        "losses": 9
+      },
+      "bug_auc": {
+        "mean": -0.847,
+        "ci95_low": -1.553,
+        "ci95_high": -0.266,
+        "wins": 4,
+        "ties": 0,
+        "losses": 11
+      },
+      "lines": {
+        "mean": -26.267,
+        "ci95_low": -40.667,
+        "ci95_high": -12.4,
+        "wins": 4,
+        "ties": 0,
+        "losses": 11
+      }
+    },
+    "sel_ppo_blind_vs_sel_frozen_net": {
+      "bugs": {
+        "mean": -0.4,
+        "ci95_low": -1.067,
+        "ci95_high": 0.333,
+        "wins": 4,
+        "ties": 4,
+        "losses": 7
+      },
+      "bug_auc": {
+        "mean": -0.28,
+        "ci95_low": -0.739,
+        "ci95_high": 0.169,
+        "wins": 5,
+        "ties": 0,
+        "losses": 10
+      },
+      "lines": {
+        "mean": -11.733,
+        "ci95_low": -28.067,
+        "ci95_high": 4.4,
+        "wins": 4,
+        "ties": 0,
+        "losses": 11
+      }
+    },
+    "sel_ctx_ucb_blind_vs_bfs_graph": {
+      "bugs": {
+        "mean": 0.867,
+        "ci95_low": 0.2,
+        "ci95_high": 1.533,
+        "wins": 11,
+        "ties": 1,
+        "losses": 3
+      },
+      "bug_auc": {
+        "mean": 1.436,
+        "ci95_low": 0.85,
+        "ci95_high": 2.079,
+        "wins": 14,
+        "ties": 0,
+        "losses": 1
+      },
+      "lines": {
+        "mean": 27.267,
+        "ci95_low": 20,
+        "ci95_high": 35.667,
+        "wins": 15,
+        "ties": 0,
+        "losses": 0
+      }
+    },
+    "sel_ctx_ucb_blind_vs_sel_uniform": {
+      "bugs": {
+        "mean": 0.467,
+        "ci95_low": -0.133,
+        "ci95_high": 1.067,
+        "wins": 8,
+        "ties": 4,
+        "losses": 3
+      },
+      "bug_auc": {
+        "mean": 1.491,
+        "ci95_low": 0.977,
+        "ci95_high": 2.015,
+        "wins": 14,
+        "ties": 0,
+        "losses": 1
+      },
+      "lines": {
+        "mean": 18.867,
+        "ci95_low": 8.267,
+        "ci95_high": 30.4,
+        "wins": 11,
+        "ties": 1,
+        "losses": 3
+      }
+    },
+    "sel_ctx_ucb_blind_vs_sel_count_greedy": {
+      "bugs": {
+        "mean": -0.333,
+        "ci95_low": -1.267,
+        "ci95_high": 0.6,
+        "wins": 6,
+        "ties": 3,
+        "losses": 6
+      },
+      "bug_auc": {
+        "mean": 0.864,
+        "ci95_low": 0.218,
+        "ci95_high": 1.449,
+        "wins": 12,
+        "ties": 0,
+        "losses": 3
+      },
+      "lines": {
+        "mean": 4.533,
+        "ci95_low": 0.267,
+        "ci95_high": 8.8,
+        "wins": 11,
+        "ties": 0,
+        "losses": 4
+      }
+    },
+    "sel_ctx_ucb_blind_vs_sel_frozen_net": {
+      "bugs": {
+        "mean": 0.267,
+        "ci95_low": -0.133,
+        "ci95_high": 0.667,
+        "wins": 5,
+        "ties": 8,
+        "losses": 2
+      },
+      "bug_auc": {
+        "mean": 1.431,
+        "ci95_low": 0.924,
+        "ci95_high": 1.967,
+        "wins": 14,
+        "ties": 0,
+        "losses": 1
+      },
+      "lines": {
+        "mean": 19.067,
+        "ci95_low": 9,
+        "ci95_high": 29.933,
+        "wins": 11,
+        "ties": 1,
+        "losses": 3
+      }
+    },
+    "sel_ctx_ucb_blind_vs_sel_ppo_blind": {
+      "bugs": {
+        "mean": 0.667,
+        "ci95_low": 0.067,
+        "ci95_high": 1.267,
+        "wins": 10,
+        "ties": 2,
+        "losses": 3
+      },
+      "bug_auc": {
+        "mean": 1.711,
+        "ci95_low": 1.337,
+        "ci95_high": 2.118,
+        "wins": 15,
+        "ties": 0,
+        "losses": 0
+      }
+    }
+  }
+}

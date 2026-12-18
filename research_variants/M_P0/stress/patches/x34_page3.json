@@ -1,0 +1,21 @@
+{
+  "id": "x34_page3",
+  "hash": "1fca79b169150576f866118c6307bf5dc32a4b257167f9a55ce2d90a2015cb20",
+  "request_id": "c0622fb4-6739-4750-856c-cff9f9af4944",
+  "model": "deepseek-flash",
+  "patch": [
+    {
+      "selector": "main [data-sku=\"food-processor-3l\"] .amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "149.99"
+    },
+    {
+      "selector": "main [data-sku=\"food-processor-3l\"] .quantity",
+      "read": "text",
+      "assert": "exact",
+      "expected": "1"
+    }
+  ],
+  "tokens": 653
+}

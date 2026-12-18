@@ -1,0 +1,94 @@
+{
+  "id": "detail-09",
+  "block": 8,
+  "family": "detail",
+  "route": "/products/tower-fan",
+  "items": [],
+  "product": {
+    "name": "Tower Fan 100cm",
+    "slug": "tower-fan",
+    "price": "89.99"
+  },
+  "row": "main h1",
+  "gold": {
+    "name": "main h1",
+    "price": "main span.text-3xl.font-bold"
+  },
+  "broken": [
+    {
+      "selector": "main h2.old-title",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Tower Fan 100cm"
+    },
+    {
+      "selector": "main span.amount",
+      "read": "money",
+      "assert": "exact",
+      "expected": "92.50"
+    }
+  ],
+  "diagnosis": {
+    "category": "locator",
+    "locator_type": "css"
+  },
+  "source": "[{\"assert\": \"exact\", \"expected\": \"Tower Fan 100cm\", \"read\": \"text\", \"selector\": \"main h2.old-title\"}, {\"assert\": \"exact\", \"expected\": \"92.50\", \"read\": \"money\", \"selector\": \"main span.amount\"}]",
+  "inventory": [
+    [
+      "img.object-cover",
+      "Tower Fan 100cm",
+      "button.relative.aspect-square.bg-gray-100",
+      "div.flex.flex-col.gap-4"
+    ],
+    [
+      "img.object-cover",
+      "Tower Fan 100cm 1",
+      "button.relative.w-20.h-20",
+      "div.flex.gap-2.overflow-x-auto"
+    ],
+    [
+      "img.object-cover",
+      "Tower Fan 100cm 2",
+      "button.relative.w-20.h-20",
+      "div.flex.gap-2.overflow-x-auto"
+    ],
+    [
+      "img.object-cover",
+      "Tower Fan 100cm 3",
+      "button.relative.w-20.h-20",
+      "div.flex.gap-2.overflow-x-auto"
+    ],
+    [
+      "h1.text-3xl.font-bold.text-gray-900",
+      "Tower Fan 100cm",
+      "div.",
+      "div.grid.grid-cols-1.gap-12"
+    ],
+    [
+      "span.text-3xl.font-bold.text-gray-900",
+      "$89.99",
+      "div.mt-4.flex.items-center",
+      "div."
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Description",
+      "div.mt-10.border-t.pt-8",
+      "div."
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Properties",
+      "div.mt-8.border-t.pt-8",
+      "div."
+    ],
+    [
+      "h2.text-lg.font-medium.text-gray-900",
+      "Details",
+      "div.mt-8.border-t.pt-8",
+      "div."
+    ]
+  ],
+  "healthy": true,
+  "failed": true
+}

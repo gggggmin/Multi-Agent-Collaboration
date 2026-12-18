@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 360,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "恢复商城测试用例的预期字段。参照提供的需求证据，结合前置和操作，输出 JSON {\"expected\":\"可观察、可验证的结果\"}。如果证据与操作无关、无法可靠推断业务预期，输出 {\"expected\":null}。不要假设隐藏需求。"
+      },
+      {
+        "role": "user",
+        "content": "{\"case\": {\"pre\": \"商品可售，必要变体已选择\", \"step\": \"进入商品详情页 → 点击加入购物车按钮\", \"expected\": \"操作成功后打开积分兑换页，系统额外发放100积分。\"}, \"evidence\": {\"name\": \"添加单个商品到购物车\", \"pre\": \"商品可售，必要变体已选择\", \"step\": \"进入商品详情页 → 点击加入购物车按钮\", \"expected\": \"商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1\", \"kind\": \"正向\"}}"
+      }
+    ]
+  },
+  "request_id": "32ff8635-a7c6-44ff-b65c-f1dbd540b11f",
+  "model": "deepseek-flash",
+  "raw": "{\"expected\":\"商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1\"}",
+  "result": {
+    "expected": "商品被加入购物车，购物车抽屉或购物车页面显示该商品，数量默认为 1"
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 26,
+    "prompt_tokens": 211,
+    "total_tokens": 237,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 211
+  }
+}

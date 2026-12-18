@@ -1,0 +1,706 @@
+[
+  {
+    "id": "price_filter_0",
+    "family": "price_filter",
+    "index": 0,
+    "seed": 410,
+    "split": "development",
+    "band": [
+      32,
+      78
+    ],
+    "products": [
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ],
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-0"
+  },
+  {
+    "id": "price_filter_1",
+    "family": "price_filter",
+    "index": 1,
+    "seed": 411,
+    "split": "development",
+    "band": [
+      71,
+      131
+    ],
+    "products": [
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-1"
+  },
+  {
+    "id": "price_filter_2",
+    "family": "price_filter",
+    "index": 2,
+    "seed": 412,
+    "split": "holdout",
+    "band": [
+      34,
+      86
+    ],
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-2"
+  },
+  {
+    "id": "price_filter_3",
+    "family": "price_filter",
+    "index": 3,
+    "seed": 413,
+    "split": "holdout",
+    "band": [
+      58,
+      138
+    ],
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-3"
+  },
+  {
+    "id": "price_filter_4",
+    "family": "price_filter",
+    "index": 4,
+    "seed": 414,
+    "split": "holdout",
+    "band": [
+      83,
+      144
+    ],
+    "products": [
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-4"
+  },
+  {
+    "id": "price_filter_5",
+    "family": "price_filter",
+    "index": 5,
+    "seed": 415,
+    "split": "holdout",
+    "band": [
+      100,
+      225
+    ],
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-5"
+  },
+  {
+    "id": "price_filter_6",
+    "family": "price_filter",
+    "index": 6,
+    "seed": 410,
+    "split": "holdout",
+    "band": [
+      42,
+      119
+    ],
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-6"
+  },
+  {
+    "id": "price_filter_7",
+    "family": "price_filter",
+    "index": 7,
+    "seed": 411,
+    "split": "holdout",
+    "band": [
+      118,
+      259
+    ],
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-7"
+  },
+  {
+    "id": "clear_filter_0",
+    "family": "clear_filter",
+    "index": 0,
+    "seed": 410,
+    "split": "development",
+    "band": [
+      32,
+      78
+    ],
+    "products": [
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ],
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-0"
+  },
+  {
+    "id": "clear_filter_1",
+    "family": "clear_filter",
+    "index": 1,
+    "seed": 411,
+    "split": "development",
+    "band": [
+      71,
+      131
+    ],
+    "products": [
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-1"
+  },
+  {
+    "id": "clear_filter_2",
+    "family": "clear_filter",
+    "index": 2,
+    "seed": 412,
+    "split": "holdout",
+    "band": [
+      34,
+      86
+    ],
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-2"
+  },
+  {
+    "id": "clear_filter_3",
+    "family": "clear_filter",
+    "index": 3,
+    "seed": 413,
+    "split": "holdout",
+    "band": [
+      58,
+      138
+    ],
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-3"
+  },
+  {
+    "id": "clear_filter_4",
+    "family": "clear_filter",
+    "index": 4,
+    "seed": 414,
+    "split": "holdout",
+    "band": [
+      83,
+      144
+    ],
+    "products": [
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-4"
+  },
+  {
+    "id": "clear_filter_5",
+    "family": "clear_filter",
+    "index": 5,
+    "seed": 415,
+    "split": "holdout",
+    "band": [
+      100,
+      225
+    ],
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-5"
+  },
+  {
+    "id": "clear_filter_6",
+    "family": "clear_filter",
+    "index": 6,
+    "seed": 410,
+    "split": "holdout",
+    "band": [
+      42,
+      119
+    ],
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-6"
+  },
+  {
+    "id": "clear_filter_7",
+    "family": "clear_filter",
+    "index": 7,
+    "seed": 411,
+    "split": "holdout",
+    "band": [
+      118,
+      259
+    ],
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-7"
+  },
+  {
+    "id": "checkout_summary_0",
+    "family": "checkout_summary",
+    "index": 0,
+    "seed": 410,
+    "split": "development",
+    "band": [
+      32,
+      78
+    ],
+    "products": [
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ],
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-0"
+  },
+  {
+    "id": "checkout_summary_1",
+    "family": "checkout_summary",
+    "index": 1,
+    "seed": 411,
+    "split": "development",
+    "band": [
+      71,
+      131
+    ],
+    "products": [
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-1"
+  },
+  {
+    "id": "checkout_summary_2",
+    "family": "checkout_summary",
+    "index": 2,
+    "seed": 412,
+    "split": "holdout",
+    "band": [
+      34,
+      86
+    ],
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-2"
+  },
+  {
+    "id": "checkout_summary_3",
+    "family": "checkout_summary",
+    "index": 3,
+    "seed": 413,
+    "split": "holdout",
+    "band": [
+      58,
+      138
+    ],
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-3"
+  },
+  {
+    "id": "checkout_summary_4",
+    "family": "checkout_summary",
+    "index": 4,
+    "seed": 414,
+    "split": "holdout",
+    "band": [
+      83,
+      144
+    ],
+    "products": [
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-4"
+  },
+  {
+    "id": "checkout_summary_5",
+    "family": "checkout_summary",
+    "index": 5,
+    "seed": 415,
+    "split": "holdout",
+    "band": [
+      100,
+      225
+    ],
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-5"
+  },
+  {
+    "id": "checkout_summary_6",
+    "family": "checkout_summary",
+    "index": 6,
+    "seed": 410,
+    "split": "holdout",
+    "band": [
+      42,
+      119
+    ],
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-6"
+  },
+  {
+    "id": "checkout_summary_7",
+    "family": "checkout_summary",
+    "index": 7,
+    "seed": 411,
+    "split": "holdout",
+    "band": [
+      118,
+      259
+    ],
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-7"
+  },
+  {
+    "id": "invalid_coupon_0",
+    "family": "invalid_coupon",
+    "index": 0,
+    "seed": 410,
+    "split": "development",
+    "band": [
+      32,
+      78
+    ],
+    "products": [
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ],
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-0"
+  },
+  {
+    "id": "invalid_coupon_1",
+    "family": "invalid_coupon",
+    "index": 1,
+    "seed": 411,
+    "split": "development",
+    "band": [
+      71,
+      131
+    ],
+    "products": [
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ],
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-1"
+  },
+  {
+    "id": "invalid_coupon_2",
+    "family": "invalid_coupon",
+    "index": 2,
+    "seed": 412,
+    "split": "holdout",
+    "band": [
+      34,
+      86
+    ],
+    "products": [
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ],
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-2"
+  },
+  {
+    "id": "invalid_coupon_3",
+    "family": "invalid_coupon",
+    "index": 3,
+    "seed": 413,
+    "split": "holdout",
+    "band": [
+      58,
+      138
+    ],
+    "products": [
+      [
+        "temperature-control-kettle",
+        "Temperature Control Kettle"
+      ],
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-3"
+  },
+  {
+    "id": "invalid_coupon_4",
+    "family": "invalid_coupon",
+    "index": 4,
+    "seed": 414,
+    "split": "holdout",
+    "band": [
+      83,
+      144
+    ],
+    "products": [
+      [
+        "2-slice-toaster",
+        "2-Slice Toaster"
+      ],
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-4"
+  },
+  {
+    "id": "invalid_coupon_5",
+    "family": "invalid_coupon",
+    "index": 5,
+    "seed": 415,
+    "split": "holdout",
+    "band": [
+      100,
+      225
+    ],
+    "products": [
+      [
+        "4-slice-toaster",
+        "4-Slice Toaster"
+      ],
+      [
+        "digital-air-fryer-4l",
+        "Digital Air Fryer 4.2L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-5"
+  },
+  {
+    "id": "invalid_coupon_6",
+    "family": "invalid_coupon",
+    "index": 6,
+    "seed": 410,
+    "split": "holdout",
+    "band": [
+      42,
+      119
+    ],
+    "products": [
+      [
+        "drip-coffee-maker",
+        "Drip Coffee Maker 1.5L"
+      ],
+      [
+        "personal-blender",
+        "Personal Blender 600ml"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-6"
+  },
+  {
+    "id": "invalid_coupon_7",
+    "family": "invalid_coupon",
+    "index": 7,
+    "seed": 411,
+    "split": "holdout",
+    "band": [
+      118,
+      259
+    ],
+    "products": [
+      [
+        "high-speed-blender",
+        "High Speed Blender 2.0L"
+      ],
+      [
+        "electric-kettle-1-7l",
+        "Electric Kettle 1.7L"
+      ]
+    ],
+    "coupon": "RESEARCH-INVALID-613758-7"
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 550,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是 Web 自动化测试精炼专家。系统在开发样本的正常页面观测上运行了通用反事实扰动探针（如布尔取反、整数边界 ±1/±100/0 扰动、链接篡改），并找出了当前断言集未能拦截的存活扰动（surviving_counterfactual_probes）。\n请结合业务任务与（如有）系统需求契约，针对以下两类缺口定向补充断言：\n1. uncovered_fields 中属于该业务应验证、但首轮完全未检查的字段；\n2. weak_comparator_fields 中比较算子过于宽松（如仅查 >0 而未查精确相等或边界）的字段，请改用精确 ref 或严格边界条件。\n只返回需要新增或强化的断言，格式 JSON：{\"checks\":[...]}。不要重复已有完全相同的断言，不要编造不存在的字段或参考量。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"买家输入商品名称中的单词查找对应货品。\", \"allowed_fields\": {\"result_count\": \"搜索结果条目总数（整数）\", \"target_found\": \"目标商品是否出现在结果列表中（布尔）\", \"target_link\": \"目标商品卡片的链接路径（字符串）\", \"target_price\": \"目标商品卡片是否正常显示价格（布尔）\", \"empty_message\": \"页面是否显示无匹配结果提示（布尔）\", \"unrelated_count\": \"结果中与关键词无关的商品数（整数）\"}, \"references\": {\"target_path\": \"目标商品在目录中的标准链接路径\"}, \"existing_checks\": [{\"field\": \"target_found\", \"op\": \"eq\", \"value\": true}, {\"field\": \"target_link\", \"op\": \"eq\", \"ref\": \"target_path\"}, {\"field\": \"target_price\", \"op\": \"eq\", \"value\": true}, {\"field\": \"unrelated_count\", \"op\": \"eq\", \"value\": 0}], \"surviving_counterfactual_probes\": {\"uncovered_fields\": [{\"field\": \"result_count\", \"survived_probes\": 7, \"total_probes\": 7, \"example_perturbations\": [\"1 -> 0\", \"1 -> 2\"]}, {\"field\": \"empty_message\", \"survived_probes\": 2, \"total_probes\": 2, \"example_perturbations\": [\"False -> True\", \"False -> True\"]}], \"weak_comparator_fields\": []}}"
+      }
+    ]
+  },
+  "request_id": "d9c015a5-970c-4cd4-91fd-9cb55aa346a2",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"result_count\",\"op\":\"eq\",\"value\":1},{\"field\":\"empty_message\",\"op\":\"eq\",\"value\":false}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "result_count",
+        "op": "eq",
+        "value": 1
+      },
+      {
+        "field": "empty_message",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 538,
+    "total_tokens": 569,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 538
+  }
+}

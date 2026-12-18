@@ -1,0 +1,33 @@
+{
+  "id": "drawer-01",
+  "fixture_hash": "fbe9a6078b3f53ab4a3d9ec8ad5b4ac99b4306087bbae28ea2008c5efc62bd14",
+  "patch": [
+    {
+      "selector": "a.font-medium.text-gray-900.line-clamp-2",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Automatic Espresso Machine"
+    },
+    {
+      "selector": "span.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "879.99"
+    }
+  ],
+  "request_id": "0601b794-2c64-4540-9499-0a3dcbc98e5a",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 62,
+    "prompt_tokens": 601,
+    "total_tokens": 663,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 601
+  },
+  "response": "{\"checks\":[{\"selector\":\"a.font-medium.text-gray-900.line-clamp-2\",\"read\":\"text\",\"assert\":\"exact\",\"expected\":\"Automatic Espresso Machine\"},{\"selector\":\"span.text-gray-900\",\"read\":\"money\",\"assert\":\"exact\",\"expected\":\"879.99\"}]}"
+}

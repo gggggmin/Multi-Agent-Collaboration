@@ -1,0 +1,55 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 550,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是 Web 自动化测试精炼专家。系统在开发样本的正常页面观测上运行了通用反事实扰动探针（如布尔取反、整数边界 ±1/±100/0 扰动、链接篡改），并找出了当前断言集未能拦截的存活扰动（surviving_counterfactual_probes）。\n请结合业务任务与（如有）系统需求契约，针对以下两类缺口定向补充断言：\n1. uncovered_fields 中属于该业务应验证、但首轮完全未检查的字段；\n2. weak_comparator_fields 中比较算子过于宽松（如仅查 >0 而未查精确相等或边界）的字段，请改用精确 ref 或严格边界条件。\n只返回需要新增或强化的断言，格式 JSON：{\"checks\":[...]}。不要重复已有完全相同的断言，不要编造不存在的字段或参考量。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"购物篮原本有两款商品，顾客把目标商品撤掉。\", \"allowed_fields\": {\"target_qty\": \"目标商品当前数量（整数）\", \"other_qty\": \"另一保留商品当前数量（整数）\", \"target_present\": \"目标商品是否仍存在于购物车（布尔）\", \"other_present\": \"另一保留商品是否仍存在于购物车（布尔）\", \"subtotal\": \"购物车商品小计（美分，整数）\", \"total\": \"购物车订单总价（美分，整数）\"}, \"references\": {\"prior_target_qty\": \"操作前目标商品件数\", \"prior_other_qty\": \"操作前另一商品件数\", \"unchanged_total\": \"操作前购物车总价（美分）\", \"incremented_target_qty\": \"目标商品原件数加一\", \"increase_total\": \"目标加购一件后的理论总价（美分）\", \"remaining_other_total\": \"仅保留另一商品时的理论总价（美分）\", \"target_unit_cents\": \"目标商品单价（美分）\"}, \"existing_checks\": [{\"field\": \"target_present\", \"op\": \"eq\", \"value\": false}, {\"field\": \"other_present\", \"op\": \"eq\", \"value\": true}, {\"field\": \"other_qty\", \"op\": \"eq\", \"ref\": \"prior_other_qty\"}, {\"field\": \"total\", \"op\": \"eq\", \"ref\": \"remaining_other_total\"}], \"surviving_counterfactual_probes\": {\"uncovered_fields\": [{\"field\": \"target_qty\", \"survived_probes\": 4, \"total_probes\": 4, \"example_perturbations\": [\"0 -> 1\", \"0 -> 100\"]}, {\"field\": \"subtotal\", \"survived_probes\": 10, \"total_probes\": 10, \"example_perturbations\": [\"5999 -> 5998\", \"5999 -> 6000\"]}], \"weak_comparator_fields\": []}}"
+      }
+    ]
+  },
+  "request_id": "2a83d619-23b2-465f-80d6-ca784e811215",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"field\":\"target_qty\",\"op\":\"eq\",\"value\":0},{\"field\":\"subtotal\",\"op\":\"eq\",\"ref\":\"remaining_other_total\"}]}",
+  "result": {
+    "checks": [
+      {
+        "field": "target_qty",
+        "op": "eq",
+        "value": 0
+      },
+      {
+        "field": "subtotal",
+        "op": "eq",
+        "ref": "remaining_other_total"
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 36,
+    "prompt_tokens": 660,
+    "total_tokens": 696,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 660
+  }
+}

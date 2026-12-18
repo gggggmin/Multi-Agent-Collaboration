@@ -1,0 +1,153 @@
+{
+  "request": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "max_tokens": 1400,
+    "response_format": {
+      "type": "json_object"
+    },
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "根据任务和开发正常、良性轨迹归纳跨阶段断言，按重要性返回至少4条至多10条候选。只返回 JSON。\n输入 a、b 为流程两个阶段，input.path 是测试的分类路由（若适用）。rows 为原始项，每条可有 id、name、price（单价）、qty、amount（行金额）。subtotal,total,discount 为整数美分，discount 为负数或0；paths 为可见导航路径。\n输出 JSON {\"checks\":[{\"left\":表达式,\"op\":\"eq\",\"right\":表达式}]}。\n表达式允许整数、布尔值、作用于 map 或 seq 的行字段 \"id\",\"name\",\"price\",\"qty\",\"amount\"。\n[\"field\",\"a或b或input\",\"subtotal或total或discount或paths或path\"] 读标量或路径列表。\n[\"seq\",\"a或b\",表达式] 保留原行顺序的列，例如 [\"seq\",\"b\",\"price\"]。\n[\"map\",\"a或b\",表达式] 将表达式作用于每行，返回按商品身份排序的 (id,value) 多重集，例如 [\"map\",\"a\",[\"mul\",\"qty\",\"price\"]]。\n[\"asc\",表达式] 和 [\"desc\",表达式] 判断列表是否单调，允许相等。\n[\"sum\",表达式]，[\"len\",表达式]，[\"mul\",表达式,表达式]，[\"add\",表达式,表达式]，[\"sub\",表达式,表达式]。\n比较 op 支持 eq,ne,lt,le,gt,ge,contains（左边为列表）。不允许执行脚本。只写在任意合法样本上成立的要求，禁止固定商品名、价格、顺序等非必要细节。"
+      },
+      {
+        "role": "user",
+        "content": "{\"task\": \"对同一个分类目录先按价格升序再降序。比较同一分类、相同商品与价格映射，以及排序方向。允许同价不同顺序、展示格式变化、两次浏览均生效的合法商品调价。\", \"workflow\": \"sort\", \"scenario\": \"kitchen/toasters\", \"development\": [{\"normal\": {\"a\": {\"rows\": [{\"id\": \"digital-air-fryer-4l\", \"name\": \"Digital Air Fryer 4.2L\", \"price\": 11999}, {\"id\": \"digital-air-fryer-6l\", \"name\": \"Digital Air Fryer 6.2L\", \"price\": 17999}, {\"id\": \"dual-basket-air-fryer\", \"name\": \"Dual Basket Air Fryer 8L\", \"price\": 24999}]}, \"b\": {\"rows\": [{\"id\": \"dual-basket-air-fryer\", \"name\": \"Dual Basket Air Fryer 8L\", \"price\": 24999}, {\"id\": \"digital-air-fryer-6l\", \"name\": \"Digital Air Fryer 6.2L\", \"price\": 17999}, {\"id\": \"digital-air-fryer-4l\", \"name\": \"Digital Air Fryer 4.2L\", \"price\": 11999}]}, \"input\": {\"path\": \"/us/en/c/kitchen/air-fryers\"}}, \"benign\": [{\"a\": {\"rows\": [{\"id\": \"digital-air-fryer-4l\", \"name\": \"Digital Air Fryer 4.2L\", \"price\": 11999}, {\"id\": \"digital-air-fryer-6l\", \"name\": \"Digital Air Fryer 6.2L\", \"price\": 17999}, {\"id\": \"dual-basket-air-fryer\", \"name\": \"Dual Basket Air Fryer 8L\", \"price\": 24999}]}, \"b\": {\"rows\": [{\"id\": \"dual-basket-air-fryer\", \"name\": \"Dual Basket Air Fryer 8L\", \"price\": 24999}, {\"id\": \"digital-air-fryer-6l\", \"name\": \"Digital Air Fryer 6.2L\", \"price\": 17999}, {\"id\": \"digital-air-fryer-4l\", \"name\": \"Digital Air Fryer 4.2L\", \"price\": 11999}]}, \"input\": {\"path\": \"/us/en/c/kitchen/air-fryers\"}}, {\"a\": {\"rows\": [{\"id\": \"dual-basket-air-fryer\", \"name\": \"Dual Basket Air Fryer 8L\", \"price\": 11999}, {\"id\": \"digital-air-fryer-6l\", \"name\": \"Digital Air Fryer 6.2L\", \"price\": 11999}, {\"id\": \"digital-air-fryer-4l\", \"name\": \"Digital Air Fryer 4.2L\", \"price\": 11999}]}, \"b\": {\"rows\": [{\"id\": \"digital-air-fryer-4l\", \"name\": \"Digital Air Fryer 4.2L\", \"price\": 11999}, {\"id\": \"digital-air-fryer-6l\", \"name\": \"Digital Air Fryer 6.2L\", \"price\": 11999}, {\"id\": \"dual-basket-air-fryer\", \"name\": \"Dual Basket Air Fryer 8L\", \"price\": 11999}]}, \"input\": {\"path\": \"/us/en/c/kitchen/air-fryers\"}}, {\"a\": {\"rows\": [{\"id\": \"digital-air-fryer-4l\", \"name\": \"Digital Air Fryer 4.2L\", \"price\": 12499}, {\"id\": \"digital-air-fryer-6l\", \"name\": \"Digital Air Fryer 6.2L\", \"price\": 18499}, {\"id\": \"dual-basket-air-fryer\", \"name\": \"Dual Basket Air Fryer 8L\", \"price\": 25499}]}, \"b\": {\"rows\": [{\"id\": \"dual-basket-air-fryer\", \"name\": \"Dual Basket Air Fryer 8L\", \"price\": 25499}, {\"id\": \"digital-air-fryer-6l\", \"name\": \"Digital Air Fryer 6.2L\", \"price\": 18499}, {\"id\": \"digital-air-fryer-4l\", \"name\": \"Digital Air Fryer 4.2L\", \"price\": 12499}]}, \"input\": {\"path\": \"/us/en/c/kitchen/air-fryers\"}}]}, {\"normal\": {\"a\": {\"rows\": [{\"id\": \"personal-blender\", \"name\": \"Personal Blender 600ml\", \"price\": 4999}, {\"id\": \"high-speed-blender\", \"name\": \"High Speed Blender 2.0L\", \"price\": 19999}]}, \"b\": {\"rows\": [{\"id\": \"high-speed-blender\", \"name\": \"High Speed Blender 2.0L\", \"price\": 19999}, {\"id\": \"personal-blender\", \"name\": \"Personal Blender 600ml\", \"price\": 4999}]}, \"input\": {\"path\": \"/us/en/c/kitchen/blenders\"}}, \"benign\": [{\"a\": {\"rows\": [{\"id\": \"personal-blender\", \"name\": \"Personal Blender 600ml\", \"price\": 4999}, {\"id\": \"high-speed-blender\", \"name\": \"High Speed Blender 2.0L\", \"price\": 19999}]}, \"b\": {\"rows\": [{\"id\": \"high-speed-blender\", \"name\": \"High Speed Blender 2.0L\", \"price\": 19999}, {\"id\": \"personal-blender\", \"name\": \"Personal Blender 600ml\", \"price\": 4999}]}, \"input\": {\"path\": \"/us/en/c/kitchen/blenders\"}}, {\"a\": {\"rows\": [{\"id\": \"high-speed-blender\", \"name\": \"High Speed Blender 2.0L\", \"price\": 4999}, {\"id\": \"personal-blender\", \"name\": \"Personal Blender 600ml\", \"price\": 4999}]}, \"b\": {\"rows\": [{\"id\": \"personal-blender\", \"name\": \"Personal Blender 600ml\", \"price\": 4999}, {\"id\": \"high-speed-blender\", \"name\": \"High Speed Blender 2.0L\", \"price\": 4999}]}, \"input\": {\"path\": \"/us/en/c/kitchen/blenders\"}}, {\"a\": {\"rows\": [{\"id\": \"personal-blender\", \"name\": \"Personal Blender 600ml\", \"price\": 5499}, {\"id\": \"high-speed-blender\", \"name\": \"High Speed Blender 2.0L\", \"price\": 20499}]}, \"b\": {\"rows\": [{\"id\": \"high-speed-blender\", \"name\": \"High Speed Blender 2.0L\", \"price\": 20499}, {\"id\": \"personal-blender\", \"name\": \"Personal Blender 600ml\", \"price\": 5499}]}, \"input\": {\"path\": \"/us/en/c/kitchen/blenders\"}}]}]}"
+      }
+    ]
+  },
+  "request_id": "22900bcd-7b92-41e9-8e83-4e8142721324",
+  "model": "deepseek-flash",
+  "raw": "{\"checks\":[{\"left\":[\"asc\",[\"seq\",\"a\",\"price\"]],\"op\":\"eq\",\"right\":true},{\"left\":[\"desc\",[\"seq\",\"b\",\"price\"]],\"op\":\"eq\",\"right\":true},{\"left\":[\"map\",\"a\",\"id\"],\"op\":\"eq\",\"right\":[\"map\",\"b\",\"id\"]},{\"left\":[\"map\",\"a\",\"price\"],\"op\":\"eq\",\"right\":[\"map\",\"b\",\"price\"]},{\"left\":[\"len\",[\"seq\",\"a\",\"id\"]],\"op\":\"eq\",\"right\":[\"len\",[\"seq\",\"b\",\"id\"]]},{\"left\":[\"field\",\"a\",\"path\"],\"op\":\"eq\",\"right\":[\"field\",\"b\",\"path\"]},{\"left\":[\"field\",\"input\",\"path\"],\"op\":\"eq\",\"right\":[\"field\",\"a\",\"path\"]},{\"left\":[\"field\",\"input\",\"path\"],\"op\":\"eq\",\"right\":[\"field\",\"b\",\"path\"]}]}",
+  "result": {
+    "checks": [
+      {
+        "left": [
+          "asc",
+          [
+            "seq",
+            "a",
+            "price"
+          ]
+        ],
+        "op": "eq",
+        "right": true
+      },
+      {
+        "left": [
+          "desc",
+          [
+            "seq",
+            "b",
+            "price"
+          ]
+        ],
+        "op": "eq",
+        "right": true
+      },
+      {
+        "left": [
+          "map",
+          "a",
+          "id"
+        ],
+        "op": "eq",
+        "right": [
+          "map",
+          "b",
+          "id"
+        ]
+      },
+      {
+        "left": [
+          "map",
+          "a",
+          "price"
+        ],
+        "op": "eq",
+        "right": [
+          "map",
+          "b",
+          "price"
+        ]
+      },
+      {
+        "left": [
+          "len",
+          [
+            "seq",
+            "a",
+            "id"
+          ]
+        ],
+        "op": "eq",
+        "right": [
+          "len",
+          [
+            "seq",
+            "b",
+            "id"
+          ]
+        ]
+      },
+      {
+        "left": [
+          "field",
+          "a",
+          "path"
+        ],
+        "op": "eq",
+        "right": [
+          "field",
+          "b",
+          "path"
+        ]
+      },
+      {
+        "left": [
+          "field",
+          "input",
+          "path"
+        ],
+        "op": "eq",
+        "right": [
+          "field",
+          "a",
+          "path"
+        ]
+      },
+      {
+        "left": [
+          "field",
+          "input",
+          "path"
+        ],
+        "op": "eq",
+        "right": [
+          "field",
+          "b",
+          "path"
+        ]
+      }
+    ]
+  },
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 198,
+    "prompt_tokens": 2005,
+    "total_tokens": 2203,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2005
+  }
+}

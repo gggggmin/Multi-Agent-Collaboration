@@ -1,0 +1,33 @@
+{
+  "id": "category-07",
+  "fixture_hash": "edc8947f100be79275ef3714c73fa9ed40fc975aa0195ae846128d3ad4082f84",
+  "patch": [
+    {
+      "selector": "a[href^=\"/us/en/products/air-purifier-compact\"] h3.text-sm.font-medium.text-gray-900",
+      "read": "text",
+      "assert": "exact",
+      "expected": "Air Purifier Compact"
+    },
+    {
+      "selector": "a[href^=\"/us/en/products/air-purifier-compact\"] span.text-lg.font-semibold.text-gray-900",
+      "read": "money",
+      "assert": "exact",
+      "expected": "149.99"
+    }
+  ],
+  "request_id": "8316daaf-cdbe-4c04-b4fe-215634c72617",
+  "model": "deepseek-flash",
+  "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 669,
+    "total_tokens": 790,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 669
+  },
+  "response": "{\"type\": \"json_object\", \"checks\": [{\"selector\": \"a[href^=\\\"/us/en/products/air-purifier-compact\\\"] h3.text-sm.font-medium.text-gray-900\", \"read\": \"text\", \"assert\": \"exact\", \"expected\": \"Air Purifier Compact\"}, {\"selector\": \"a[href^=\\\"/us/en/products/air-purifier-compact\\\"] span.text-lg.font-semibold.text-gray-900\", \"read\": \"money\", \"assert\": \"exact\", \"expected\": \"149.99\"}]}"
+}
